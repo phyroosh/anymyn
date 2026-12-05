@@ -1,0 +1,26 @@
+{
+  "projectSlug": "money-management-part-12",
+  "provider": "gemini-tts",
+  "modelId": "gemini-3.8-flash-tts",
+  "voiceId": "en-us-mako",
+  "voiceName": "Mako \u2014 Energetic and colorful, Low pitch",
+  "style": "Intense dramatic",
+  "languageCode": "en-US",
+  "mimeType": "audio/wav",
+  "scriptSource": "videos/money-management-part-12/voiceover/elevenlabs_script.txt",
+  "scriptFingerprint": "c3b8ce236b9578e0353684e1f198bd9f7264b9c1de1c04a392ed8c4cf27be05a",
+  "characterCount": 1058,
+  "wordCount": 189,
+  "duration": 65.53,
+  "durationSec": 65.53,
+  "audioFormat": "mp3_44100_192",
+  "qc": {
+    "codec": "mp3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "duration": 65.53,
+    "sizeBytes": 1574287
+  },
+  "status": "ready",
+  "generatedAt": "2026-12-03T05:35:43.711611+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_c83ed3c59f73",
+  "partNumber": 7,
+  "projectSlug": "money-management-part-7",
+  "episodeTitle": "The 100% Instant Return: The Employer 401(k) Match",
+  "centralTopic": "Capturing employer 401(k) match as the foundational step of investing and the guaranteed 100% instant return",
+  "uniqueAngle": "While market investing yields long-term average returns, the employer match provides an instant 100% risk-free return on Day 1. Leaving an employer match unclaimed is literally leaving earned compensation on the table.",
+  "hook": "What if your job offered you a legal way to double your money the exact second you got paid?",
+  "mainTakeaway": "Before investing anywhere else, capture every single dollar of your employer 401(k) match. It is an instant, risk-free 100% return that beats any market on Earth.",
+  "topicsCovered": [],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-7",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-7/script/script.md",
+    "storyboardPath": "videos/money-management-part-7/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-7/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-7/research/research_notes.md",
+      "videos/money-management-part-7/research/verified_calculations.json",
+      "videos/money-management-part-7/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-7/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-7/audio/voiceover_elevenlabs_original.mp3",
+    "voiceId": "PmelHiOxd6s1PUEdOmwF",
+    "voiceModel": "eleven_multilingual_v2",
+    "finalVideoPath": "videos/money-management-part-7/renders/money_management_part_7_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-7/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "tyZaak-aG_U",
+    "url": "https://youtu.be/tyZaak-aG_U",
+    "publicationStatus": "published",
+    "playlistId": null
+  },
+  "status": "published",
+  "statusLabel": "Published",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-11-20T15:21:19.662Z",
+  "updatedAt": "2026-12-04T20:04:12.390Z",
+  "completedAt": "2026-11-20T16:29:42.897Z"
+}

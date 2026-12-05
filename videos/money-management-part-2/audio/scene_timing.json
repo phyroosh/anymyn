@@ -1,0 +1,56 @@
+[
+  {
+    "id": "scene1",
+    "name": "The Anti-Tracking Hook",
+    "start_sec": 0,
+    "end_sec": 4.4,
+    "start_frame": 0,
+    "duration_frames": 132,
+    "text": "The worst thing you can do for your budget is track every single rupee you spend."
+  },
+  {
+    "id": "scene2",
+    "name": "Decision Fatigue & The Single-Pot Illusion",
+    "start_sec": 4.4,
+    "end_sec": 18.5,
+    "start_frame": 132,
+    "duration_frames": 423,
+    "text": "Logging three hundred tiny expenses a month drains your willpower until you quit. Worse, when rent, groceries, and fun share one bank account, your balance lies to you. One casual dinner quietly steals from your bills."
+  },
+  {
+    "id": "scene3",
+    "name": "The 3-Channel Brass Aqueduct",
+    "start_sec": 18.5,
+    "end_sec": 30.667,
+    "start_frame": 555,
+    "duration_frames": 365,
+    "text": "Instead of tracking every purchase, split your paycheck into three simple buckets the moment it arrives. Fifty percent for your needs. Thirty percent for your wants. And twenty percent for future you."
+  },
+  {
+    "id": "scene4",
+    "name": "Concrete 60k Split & Guilt-Free Zone",
+    "start_sec": 30.667,
+    "end_sec": 43.667,
+    "start_frame": 920,
+    "duration_frames": 390,
+    "text": "On sixty thousand rupees a month, thirty thousand covers your rent and food. Eighteen thousand fills your wants bucket to spend completely guilt-free, without logging a single coffee. And twelve thousand locks away for your future."
+  },
+  {
+    "id": "scene5",
+    "name": "The Built-In 50% Needs Warning Gauge",
+    "start_sec": 43.667,
+    "end_sec": 50.4,
+    "start_frame": 1310,
+    "duration_frames": 202,
+    "text": "Best of all, if essential bills ever creep past fifty percent, you spot the warning light before debt can start."
+  },
+  {
+    "id": "scene6",
+    "name": "The 3-Wall Seal & Monumental Takeaway",
+    "start_sec": 50.4,
+    "end_sec": 57.9,
+    "start_frame": 1512,
+    "duration_frames": 225,
+    "text": "Stop chasing every receipt. Build three clear walls for your money, and let the buckets do the budgeting."
+  }
+]

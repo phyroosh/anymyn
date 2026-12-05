@@ -1,7 +1,7 @@
 const { google } = require('googleapis');
 const { YouTubeAuth, YouTubeVideos } = require('./db');
-const { getOAuthClient, getAuthUrl } = require('./youtube_client');
-const { getGrantedPermissions } = require('./youtube_manage');
+const { getOAuthClient } = require('./youtube_client');
+const { getGrantedPermissions, resolveChannelKey, buildUpgradeUrl } = require('./youtube_manage');
 
 /**
  * Calculates start and end date strings (YYYY-MM-DD) for analytics queries.
@@ -32,20 +32,19 @@ function getDateRange(range = '28d') {
 /**
  * Queries official YouTube Analytics API for channel-level metrics and daily time-series.
  */
-async function getChannelAnalytics({ range = '28d', port = 4242 } = {}) {
-  const permissions = getGrantedPermissions();
+async function getChannelAnalytics({ range = '28d', port = 4242, channelKey = null } = {}) {
+  const resolvedKey = resolveChannelKey({ channelKey });
+  const permissions = getGrantedPermissions(resolvedKey);
   if (!permissions.canAnalytics) {
-    const { getAuthUrl } = require('./youtube_client');
-    const authRecord = YouTubeAuth.get();
     return {
       available: false,
       requiresPermissionUpgrade: true,
-      authUrl: getAuthUrl(authRecord?.client_id, authRecord?.client_secret, port),
+      authUrl: buildUpgradeUrl(resolvedKey, port),
       message: 'YouTube Analytics permission (yt-analytics.readonly) is required to view performance reports. Click Connect Analytics to authorize.'
     };
   }
 
-  const oauth2Client = getOAuthClient(port);
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const ytAnalytics = google.youtubeAnalytics({ version: 'v2', auth: oauth2Client });
@@ -136,12 +135,10 @@ async function getChannelAnalytics({ range = '28d', port = 4242 } = {}) {
     console.error('[YouTube Analytics Error]:', err.message);
     // If permission or 403 error
     if (err.message.includes('insufficient') || err.message.includes('PERMISSION_DENIED') || err.code === 403) {
-      const { getAuthUrl } = require('./youtube_client');
-      const authRecord = YouTubeAuth.get();
       return {
         available: false,
         requiresPermissionUpgrade: true,
-        authUrl: getAuthUrl(authRecord?.client_id, authRecord?.client_secret, port),
+        authUrl: buildUpgradeUrl(resolvedKey, port),
         message: 'Google returned 403: Additional Analytics scope is needed. Please reconnect with Analytics enabled.'
       };
     }
@@ -152,10 +149,11 @@ async function getChannelAnalytics({ range = '28d', port = 4242 } = {}) {
 /**
  * Queries analytics for a specific video.
  */
-async function getVideoAnalytics({ videoId, range = '28d', port = 4242 }) {
+async function getVideoAnalytics({ videoId, range = '28d', port = 4242, channelKey = null }) {
   if (!videoId) throw new Error('Video ID is required');
 
-  const permissions = getGrantedPermissions();
+  const resolvedKey = resolveChannelKey({ channelKey, videoId });
+  const permissions = getGrantedPermissions(resolvedKey);
   if (!permissions.canAnalytics) {
     return {
       available: false,
@@ -163,7 +161,7 @@ async function getVideoAnalytics({ videoId, range = '28d', port = 4242 }) {
     };
   }
 
-  const oauth2Client = getOAuthClient(port);
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const ytAnalytics = google.youtubeAnalytics({ version: 'v2', auth: oauth2Client });

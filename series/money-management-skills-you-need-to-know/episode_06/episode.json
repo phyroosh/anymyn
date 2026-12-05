@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_e3ced5c574a7",
+  "partNumber": 6,
+  "projectSlug": "money-management-part-6",
+  "episodeTitle": "The Debt Anchor: The Guaranteed 24% Return",
+  "centralTopic": "Eliminating high-interest credit card debt before investing by understanding the reverse compound engine and the guaranteed return of debt payoff",
+  "uniqueAngle": "Compound interest works both ways. While an index fund compounds for you at 10%, credit card debt compounds against you at 24%. Paying off high-interest debt isn't just relief—it is mathematically the highest guaranteed, risk-free return in the financial world.",
+  "hook": "The highest guaranteed return in the financial world isn't a secret stock or real estate. It's paying off your credit card.",
+  "mainTakeaway": "Before you feed your investment flywheel, cut the anchor. Paying off a 24% debt gives you an instant, risk-free return that no market on Earth can beat.",
+  "topicsCovered": [],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-6",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-6/script/script.md",
+    "storyboardPath": "videos/money-management-part-6/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-6/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-6/research/research_notes.md",
+      "videos/money-management-part-6/research/verified_calculations.json",
+      "videos/money-management-part-6/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-6/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-6/audio/voiceover_elevenlabs_original.mp3",
+    "voiceId": "PmelHiOxd6s1PUEdOmwF",
+    "voiceModel": "eleven_multilingual_v2",
+    "finalVideoPath": "videos/money-management-part-6/renders/money_management_part_6_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-6/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "pkMRAW9Tin0",
+    "url": "https://youtu.be/pkMRAW9Tin0",
+    "publicationStatus": "published",
+    "playlistId": null
+  },
+  "status": "published",
+  "statusLabel": "Published",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-11-19T07:13:29.429Z",
+  "updatedAt": "2026-12-04T20:04:12.240Z",
+  "completedAt": "2026-11-19T08:10:24.655Z"
+}

@@ -1,0 +1,46 @@
+{
+  "project": "money-management-part-8",
+  "series": "Money Management Skills You Need to Know",
+  "part_number": 8,
+  "title": "The Roth IRA Tax Shield",
+  "parameters": {
+    "monthly_deposit_usd": 500.0,
+    "annual_deposit_usd": 6000.0,
+    "annual_return_cagr": 0.08,
+    "time_horizon_years": 30,
+    "retirement_tax_rate": 0.2,
+    "single_year_max_contribution_limit_usd": 7000.0
+  },
+  "monthly_annuity_30_year_schedule": {
+    "total_principal_invested_usd": 180000.0,
+    "final_portfolio_balance_usd": 745179.72,
+    "pure_compound_growth_usd": 565179.72,
+    "taxes_owed_in_taxable_account_usd": 113035.94,
+    "taxes_owed_in_roth_ira_usd": 0.0,
+    "tax_free_wealth_shielded_usd": 113035.94,
+    "growth_ratio": 3.14
+  },
+  "single_deposit_seed_vs_orchard": {
+    "seed_usd": 7000.0,
+    "orchard_30_year_value_usd": 70438.6,
+    "pure_growth_usd": 63438.6,
+    "tax_saved_usd": 12687.72,
+    "growth_multiple": 10.06
+  },
+  "milestones": {
+    "year_10": {
+      "balance_usd": 91473.02,
+      "invested_usd": 60000.0
+    },
+    "year_20": {
+      "balance_usd": 294510.21,
+      "invested_usd": 120000.0
+    },
+    "year_30": {
+      "balance_usd": 745179.72,
+      "invested_usd": 180000.0,
+      "compound_growth_usd": 565179.72,
+      "tax_saved_usd": 113035.94
+    }
+  }
+}

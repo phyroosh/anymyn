@@ -1,0 +1,119 @@
+{
+  "version": "1.1",
+  "activeProfile": "usa",
+  "defaultProfile": "usa",
+  "voicePresets": {
+    "mako_finance": {
+      "id": "mako_finance",
+      "label": "Mako — Finance / High-Stakes Explainer",
+      "niche": "finance",
+      "provider": "gemini-tts",
+      "modelId": "gemini-3.8-flash-tts",
+      "voiceId": "en-us-mako",
+      "voiceName": "Mako — Energetic and colorful, Low pitch",
+      "style": "Intense dramatic",
+      "temperature": null,
+      "languageCode": "en-US"
+    },
+    "arlo_self_improvement": {
+      "id": "arlo_self_improvement",
+      "label": "Arlo — Self Improvement / Grounded Podcast",
+      "niche": "self_improvement",
+      "provider": "gemini-tts",
+      "modelId": "gemini-3.8-flash-tts",
+      "voiceId": "en-us-arlo",
+      "voiceName": "Arlo — Confident and clear, Deep pitch",
+      "style": "Speak in a grounded, relaxed, and conversational tone—like a smart friend explaining a topic clearly on a podcast. Keep the pacing natural and steady without sounding like a hyped-up commercial announcer.",
+      "temperature": 2.0,
+      "languageCode": "en-US"
+    },
+    "eli10_storyteller": {
+      "id": "eli10_storyteller",
+      "label": "Arlo — ELI10 Fun Explainer (Kitchen-Table Storyteller)",
+      "niche": "general",
+      "provider": "gemini-tts",
+      "modelId": "gemini-3.8-flash-tts",
+      "voiceId": "en-us-arlo",
+      "voiceName": "Arlo — Confident and clear, Deep pitch",
+      "style": "Speak like a fun, curious older sibling explaining a wild secret to a ten-year-old at a kitchen table. Warm, expressive, playful, and crystal clear—never like a serious news anchor or boring textbook.",
+      "temperature": 1.6,
+      "languageCode": "en-US"
+    }
+  },
+  "profiles": {
+    "usa": {
+      "id": "usa",
+      "name": "United States (Default)",
+      "isDefault": true,
+      "targetMarket": "United States",
+      "primaryAudience": "American viewers",
+      "primaryLanguage": "English (United States)",
+      "language": "en",
+      "languageLocale": "en-US",
+      "currency": "USD",
+      "currencyCode": "USD",
+      "currencySymbol": "$",
+      "currencySpokenForm": "dollars",
+      "currencySubunit": "cents",
+      "numberFormatting": {
+        "decimalSeparator": ".",
+        "thousandsSeparator": ",",
+        "style": "en-US",
+        "conventions": "US standard (e.g. $1,000, $10,000, $125,500.50, $1.5 million)"
+      },
+      "dateFormat": "Month Day, Year",
+      "measurementConventions": "US customary units",
+      "financialTerminology": {
+        "style": "Standard American",
+        "examples": {
+          "currency": "dollars",
+          "fuel": "gas / gasoline",
+          "housing": "apartment",
+          "phone": "cellphone",
+          "payment": "check",
+          "timeOff": "vacation",
+          "payRecord": "pay stub",
+          "verticalTransit": "elevator",
+          "retirementPlans": ["401(k)", "Roth IRA", "Traditional IRA"],
+          "institutions": [
+            "Federal Reserve (Fed)",
+            "Bureau of Labor Statistics (BLS)",
+            "Consumer Financial Protection Bureau (CFPB)",
+            "Securities and Exchange Commission (SEC)",
+            "Internal Revenue Service (IRS)",
+            "US Department of the Treasury",
+            "Federal Reserve Economic Data (FRED)"
+          ],
+          "accounts": [
+            "checking account",
+            "high-yield savings account (HYSA)",
+            "brokerage account"
+          ]
+        }
+      },
+      "narrationVoice": {
+        "voiceId": "PmelHiOxd6s1PUEdOmwF",
+        "voiceName": "Buster — Conversational, Original Eric",
+        "modelId": "eleven_multilingual_v2",
+        "locale": "en-US",
+        "stability": 0.50,
+        "similarityBoost": 0.75
+      },
+      "geminiTts": {
+        "enabled": true,
+        "provider": "gemini-tts",
+        "modelId": "gemini-3.8-flash-tts",
+        "voiceId": "en-us-mako",
+        "voiceName": "Mako — Energetic and colorful, Low pitch",
+        "style": "Intense dramatic",
+        "languageCode": "en-US"
+      },
+      "youtubeMetadata": {
+        "defaultLanguage": "en",
+        "defaultAudioLanguage": "en-US",
+        "categoryId": "27",
+        "defaultTimezone": "America/New_York"
+      }
+    }
+  }
+}

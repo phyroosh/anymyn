@@ -1,0 +1,86 @@
+{
+  "project": "money-management-part-9",
+  "series": "Money Management Skills You Need to Know",
+  "part_number": 9,
+  "title": "The Silent 1% Fee Leak",
+  "parameters": {
+    "monthly_deposit_usd": 500.0,
+    "annual_deposit_usd": 6000.0,
+    "gross_annual_return": 0.08,
+    "low_cost_expense_ratio": 0.0003,
+    "high_cost_annual_fee": 0.01,
+    "primary_career_horizon_years": 40,
+    "age_window": "25 to 65"
+  },
+  "annual_cost_per_10000_usd": {
+    "low_cost_0_03_pct_usd": 3.0,
+    "high_cost_1_00_pct_usd": 100.0,
+    "fee_multiple": 33.33
+  },
+  "career_40_year_comparison": {
+    "years": 40,
+    "principal_invested_usd": 240000.0,
+    "gross_balance_0_fee_usd": 1745503.92,
+    "low_fee_0_03_pct_balance_usd": 1730420.19,
+    "high_fee_1_00_pct_balance_usd": 1312406.7,
+    "wealth_lost_to_1_pct_fee_usd": 418013.49,
+    "percent_of_ending_portfolio_lost": 24.16,
+    "percent_of_investment_growth_lost": 28.05,
+    "low_fee_0_03_total_drag_usd": 15083.73
+  },
+  "milestones": {
+    "year_10": {
+      "years": 10,
+      "principal_invested_usd": 60000.0,
+      "gross_balance_0_fee_usd": 91473.02,
+      "low_fee_0_03_pct_balance_usd": 91320.09,
+      "high_fee_1_00_pct_balance_usd": 86542.4,
+      "wealth_lost_to_1_pct_fee_usd": 4777.69,
+      "percent_of_ending_portfolio_lost": 5.23,
+      "percent_of_investment_growth_lost": 15.25,
+      "low_fee_0_03_total_drag_usd": 152.93
+    },
+    "year_20": {
+      "years": 20,
+      "principal_invested_usd": 120000.0,
+      "gross_balance_0_fee_usd": 294510.21,
+      "low_fee_0_03_pct_balance_usd": 293414.66,
+      "high_fee_1_00_pct_balance_usd": 260463.33,
+      "wealth_lost_to_1_pct_fee_usd": 32951.33,
+      "percent_of_ending_portfolio_lost": 11.23,
+      "percent_of_investment_growth_lost": 19.0,
+      "low_fee_0_03_total_drag_usd": 1095.55
+    },
+    "year_30": {
+      "years": 30,
+      "principal_invested_usd": 180000.0,
+      "gross_balance_0_fee_usd": 745179.72,
+      "low_fee_0_03_pct_balance_usd": 740657.05,
+      "high_fee_1_00_pct_balance_usd": 609985.5,
+      "wealth_lost_to_1_pct_fee_usd": 130671.55,
+      "percent_of_ending_portfolio_lost": 17.64,
+      "percent_of_investment_growth_lost": 23.31,
+      "low_fee_0_03_total_drag_usd": 4522.67
+    },
+    "year_40": {
+      "years": 40,
+      "principal_invested_usd": 240000.0,
+      "gross_balance_0_fee_usd": 1745503.92,
+      "low_fee_0_03_pct_balance_usd": 1730420.19,
+      "high_fee_1_00_pct_balance_usd": 1312406.7,
+      "wealth_lost_to_1_pct_fee_usd": 418013.49,
+      "percent_of_ending_portfolio_lost": 24.16,
+      "percent_of_investment_growth_lost": 28.05,
+      "low_fee_0_03_total_drag_usd": 15083.73
+    }
+  },
+  "sec_investor_bulletin_20yr_lump_sum_verification": {
+    "initial_investment_usd": 100000.0,
+    "gross_return": 0.04,
+    "years": 20,
+    "fee_0_25_pct_balance_usd": 208815.2,
+    "fee_0_50_pct_balance_usd": 198978.89,
+    "fee_1_00_pct_balance_usd": 180611.12,
+    "sec_gap_025_vs_100_usd": 28204.08
+  }
+}

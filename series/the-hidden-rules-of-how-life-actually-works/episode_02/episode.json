@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_951b2db673fb",
+  "seriesSlug": "the-hidden-rules-of-how-life-actually-works",
+  "seriesTitle": "The Hidden Rules of How Life Actually Works",
+  "episodeId": "ep_2d0ae41ab0c5",
+  "partNumber": 2,
+  "projectSlug": "lifethings-part-2",
+  "episodeTitle": "The Spotlight Effect: Why Nobody Is Watching Your Mistakes",
+  "centralTopic": "The Spotlight Effect (Gilovich, Medvec & Savitsky 2000; Savitsky, Epley & Gilovich 2001), egocentric anchoring bias, and social harshness overestimation",
+  "uniqueAngle": "The Stage Spotlight vs. Tiny Pocket Flashlight: your brain puts a massive theater spotlight on your tiny flaw, so you guess ~50% of the room notices when only 23% even register it—because everyone else is standing inside their own spotlight.",
+  "hook": "Ever spill coffee on your shirt and feel like everyone in the room is staring right at it?",
+  "mainTakeaway": "People notice roughly half as much as you fear—and judge even less harshly—because everyone else is too busy starring in their own mental spotlight.",
+  "topicsCovered": [],
+  "episodeSummary": "",
+  "projectDir": "videos/lifethings-part-2",
+  "artifacts": {
+    "scriptPath": "videos/lifethings-part-2/script/script.md",
+    "storyboardPath": "videos/lifethings-part-2/storyboard/storyboard.md",
+    "retentionMapPath": "videos/lifethings-part-2/retention_map.md",
+    "researchRecords": [
+      "videos/lifethings-part-2/research/research_notes.md",
+      "videos/lifethings-part-2/research/verified_calculations.json",
+      "videos/lifethings-part-2/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/lifethings-part-2/research/verified_calculations.json",
+    "voiceoverPath": "videos/lifethings-part-2/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-arlo",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/lifethings-part-2/renders/lifethings_part_2_master.mp4",
+    "youtubeMetadataPath": "videos/lifethings-part-2/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "JnhxC-tXWY4",
+    "url": "https://youtu.be/JnhxC-tXWY4",
+    "publicationStatus": "scheduled",
+    "playlistId": null
+  },
+  "status": "scheduled",
+  "statusLabel": "Scheduled",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-04T15:46:42.685Z",
+  "updatedAt": "2026-12-04T20:04:13.607Z",
+  "completedAt": "2026-12-04T16:16:58.575Z"
+}

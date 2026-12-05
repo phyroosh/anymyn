@@ -1,0 +1,1080 @@
+{
+  "source": "openai-whisper-small-word-timestamps",
+  "language": "en",
+  "transcript": "Getting a 20,000 rupee raise might be the most expensive mistake you ever make. When your pay jumps from 60,000 to 80,000 rupees, you don't feel richer. Nicer dinners and a bigger apartment silently expand until every single new rupee is gone. Worse, your 90,000 rupee emergency buffer from part 3 now covers barely two months of higher bills. You make more money, but you are actually less safe. To stop the leak, apply the 50% raise rule. The day your hike arrives, send exactly half into future you, and use the other half to upgrade your lifestyle. 10,000 rupees boosts your everyday fun completely guilt-free. The other 10,000 pushes your savings to 22,000 a month, building an extra 8 lakh rupees in five years. Never let your expenses race your income. Split every raise in half and let your future grow with you.",
+  "total_words": 153,
+  "speech_end_sec": 54.2,
+  "words": [
+    {
+      "word": "Getting",
+      "start_sec": 0.0,
+      "end_sec": 0.28,
+      "duration_sec": 0.28,
+      "probability": 0.938
+    },
+    {
+      "word": "a",
+      "start_sec": 0.28,
+      "end_sec": 0.48,
+      "duration_sec": 0.2,
+      "probability": 0.978
+    },
+    {
+      "word": "20",
+      "start_sec": 0.48,
+      "end_sec": 0.74,
+      "duration_sec": 0.26,
+      "probability": 0.74
+    },
+    {
+      "word": ",000",
+      "start_sec": 0.74,
+      "end_sec": 1.2,
+      "duration_sec": 0.46,
+      "probability": 0.964
+    },
+    {
+      "word": "rupee",
+      "start_sec": 1.2,
+      "end_sec": 1.52,
+      "duration_sec": 0.32,
+      "probability": 0.762
+    },
+    {
+      "word": "raise",
+      "start_sec": 1.52,
+      "end_sec": 1.86,
+      "duration_sec": 0.34,
+      "probability": 0.995
+    },
+    {
+      "word": "might",
+      "start_sec": 1.86,
+      "end_sec": 2.22,
+      "duration_sec": 0.36,
+      "probability": 0.979
+    },
+    {
+      "word": "be",
+      "start_sec": 2.22,
+      "end_sec": 2.42,
+      "duration_sec": 0.2,
+      "probability": 0.998
+    },
+    {
+      "word": "the",
+      "start_sec": 2.42,
+      "end_sec": 2.52,
+      "duration_sec": 0.1,
+      "probability": 0.997
+    },
+    {
+      "word": "most",
+      "start_sec": 2.52,
+      "end_sec": 2.7,
+      "duration_sec": 0.18,
+      "probability": 0.998
+    },
+    {
+      "word": "expensive",
+      "start_sec": 2.7,
+      "end_sec": 3.34,
+      "duration_sec": 0.64,
+      "probability": 0.994
+    },
+    {
+      "word": "mistake",
+      "start_sec": 3.34,
+      "end_sec": 3.84,
+      "duration_sec": 0.5,
+      "probability": 0.995
+    },
+    {
+      "word": "you",
+      "start_sec": 3.84,
+      "end_sec": 4.08,
+      "duration_sec": 0.24,
+      "probability": 0.994
+    },
+    {
+      "word": "ever",
+      "start_sec": 4.08,
+      "end_sec": 4.46,
+      "duration_sec": 0.38,
+      "probability": 0.975
+    },
+    {
+      "word": "make.",
+      "start_sec": 4.46,
+      "end_sec": 4.8,
+      "duration_sec": 0.34,
+      "probability": 0.998
+    },
+    {
+      "word": "When",
+      "start_sec": 5.38,
+      "end_sec": 5.52,
+      "duration_sec": 0.14,
+      "probability": 0.991
+    },
+    {
+      "word": "your",
+      "start_sec": 5.52,
+      "end_sec": 5.64,
+      "duration_sec": 0.12,
+      "probability": 0.94
+    },
+    {
+      "word": "pay",
+      "start_sec": 5.64,
+      "end_sec": 5.86,
+      "duration_sec": 0.22,
+      "probability": 0.986
+    },
+    {
+      "word": "jumps",
+      "start_sec": 5.86,
+      "end_sec": 6.12,
+      "duration_sec": 0.26,
+      "probability": 0.905
+    },
+    {
+      "word": "from",
+      "start_sec": 6.12,
+      "end_sec": 6.36,
+      "duration_sec": 0.24,
+      "probability": 0.992
+    },
+    {
+      "word": "60",
+      "start_sec": 6.36,
+      "end_sec": 6.82,
+      "duration_sec": 0.46,
+      "probability": 0.791
+    },
+    {
+      "word": ",000",
+      "start_sec": 6.82,
+      "end_sec": 7.34,
+      "duration_sec": 0.52,
+      "probability": 0.99
+    },
+    {
+      "word": "to",
+      "start_sec": 7.34,
+      "end_sec": 7.46,
+      "duration_sec": 0.12,
+      "probability": 0.93
+    },
+    {
+      "word": "80",
+      "start_sec": 7.46,
+      "end_sec": 7.76,
+      "duration_sec": 0.3,
+      "probability": 0.994
+    },
+    {
+      "word": ",000",
+      "start_sec": 7.76,
+      "end_sec": 8.18,
+      "duration_sec": 0.42,
+      "probability": 0.997
+    },
+    {
+      "word": "rupees,",
+      "start_sec": 8.18,
+      "end_sec": 8.54,
+      "duration_sec": 0.36,
+      "probability": 0.89
+    },
+    {
+      "word": "you",
+      "start_sec": 8.92,
+      "end_sec": 9.02,
+      "duration_sec": 0.1,
+      "probability": 0.994
+    },
+    {
+      "word": "don't",
+      "start_sec": 9.02,
+      "end_sec": 9.16,
+      "duration_sec": 0.14,
+      "probability": 0.998
+    },
+    {
+      "word": "feel",
+      "start_sec": 9.16,
+      "end_sec": 9.44,
+      "duration_sec": 0.28,
+      "probability": 0.997
+    },
+    {
+      "word": "richer.",
+      "start_sec": 9.44,
+      "end_sec": 9.84,
+      "duration_sec": 0.4,
+      "probability": 0.972
+    },
+    {
+      "word": "Nicer",
+      "start_sec": 10.4,
+      "end_sec": 10.8,
+      "duration_sec": 0.4,
+      "probability": 0.922
+    },
+    {
+      "word": "dinners",
+      "start_sec": 10.8,
+      "end_sec": 11.26,
+      "duration_sec": 0.46,
+      "probability": 0.996
+    },
+    {
+      "word": "and",
+      "start_sec": 11.26,
+      "end_sec": 11.42,
+      "duration_sec": 0.16,
+      "probability": 0.969
+    },
+    {
+      "word": "a",
+      "start_sec": 11.42,
+      "end_sec": 11.52,
+      "duration_sec": 0.1,
+      "probability": 0.815
+    },
+    {
+      "word": "bigger",
+      "start_sec": 11.52,
+      "end_sec": 11.7,
+      "duration_sec": 0.18,
+      "probability": 0.999
+    },
+    {
+      "word": "apartment",
+      "start_sec": 11.7,
+      "end_sec": 12.2,
+      "duration_sec": 0.5,
+      "probability": 0.976
+    },
+    {
+      "word": "silently",
+      "start_sec": 12.2,
+      "end_sec": 12.82,
+      "duration_sec": 0.62,
+      "probability": 0.984
+    },
+    {
+      "word": "expand",
+      "start_sec": 12.82,
+      "end_sec": 13.54,
+      "duration_sec": 0.72,
+      "probability": 0.998
+    },
+    {
+      "word": "until",
+      "start_sec": 13.54,
+      "end_sec": 14.02,
+      "duration_sec": 0.48,
+      "probability": 0.949
+    },
+    {
+      "word": "every",
+      "start_sec": 14.02,
+      "end_sec": 14.5,
+      "duration_sec": 0.48,
+      "probability": 0.995
+    },
+    {
+      "word": "single",
+      "start_sec": 14.5,
+      "end_sec": 14.88,
+      "duration_sec": 0.38,
+      "probability": 0.97
+    },
+    {
+      "word": "new",
+      "start_sec": 14.88,
+      "end_sec": 15.12,
+      "duration_sec": 0.24,
+      "probability": 0.986
+    },
+    {
+      "word": "rupee",
+      "start_sec": 15.12,
+      "end_sec": 15.5,
+      "duration_sec": 0.38,
+      "probability": 0.998
+    },
+    {
+      "word": "is",
+      "start_sec": 15.5,
+      "end_sec": 15.76,
+      "duration_sec": 0.26,
+      "probability": 0.999
+    },
+    {
+      "word": "gone.",
+      "start_sec": 15.76,
+      "end_sec": 16.1,
+      "duration_sec": 0.34,
+      "probability": 0.997
+    },
+    {
+      "word": "Worse,",
+      "start_sec": 16.7,
+      "end_sec": 16.98,
+      "duration_sec": 0.28,
+      "probability": 0.981
+    },
+    {
+      "word": "your",
+      "start_sec": 17.4,
+      "end_sec": 17.5,
+      "duration_sec": 0.1,
+      "probability": 0.992
+    },
+    {
+      "word": "90",
+      "start_sec": 17.5,
+      "end_sec": 17.88,
+      "duration_sec": 0.38,
+      "probability": 0.951
+    },
+    {
+      "word": ",000",
+      "start_sec": 17.88,
+      "end_sec": 18.26,
+      "duration_sec": 0.38,
+      "probability": 0.996
+    },
+    {
+      "word": "rupee",
+      "start_sec": 18.26,
+      "end_sec": 18.58,
+      "duration_sec": 0.32,
+      "probability": 0.986
+    },
+    {
+      "word": "emergency",
+      "start_sec": 18.58,
+      "end_sec": 18.94,
+      "duration_sec": 0.36,
+      "probability": 0.972
+    },
+    {
+      "word": "buffer",
+      "start_sec": 18.94,
+      "end_sec": 19.44,
+      "duration_sec": 0.5,
+      "probability": 0.987
+    },
+    {
+      "word": "from",
+      "start_sec": 19.44,
+      "end_sec": 19.72,
+      "duration_sec": 0.28,
+      "probability": 0.981
+    },
+    {
+      "word": "part",
+      "start_sec": 19.72,
+      "end_sec": 19.92,
+      "duration_sec": 0.2,
+      "probability": 0.312
+    },
+    {
+      "word": "3",
+      "start_sec": 19.92,
+      "end_sec": 20.32,
+      "duration_sec": 0.4,
+      "probability": 0.503
+    },
+    {
+      "word": "now",
+      "start_sec": 20.32,
+      "end_sec": 20.88,
+      "duration_sec": 0.56,
+      "probability": 0.97
+    },
+    {
+      "word": "covers",
+      "start_sec": 20.88,
+      "end_sec": 21.2,
+      "duration_sec": 0.32,
+      "probability": 0.997
+    },
+    {
+      "word": "barely",
+      "start_sec": 21.2,
+      "end_sec": 21.58,
+      "duration_sec": 0.38,
+      "probability": 0.991
+    },
+    {
+      "word": "two",
+      "start_sec": 21.58,
+      "end_sec": 21.94,
+      "duration_sec": 0.36,
+      "probability": 0.606
+    },
+    {
+      "word": "months",
+      "start_sec": 21.94,
+      "end_sec": 22.26,
+      "duration_sec": 0.32,
+      "probability": 0.995
+    },
+    {
+      "word": "of",
+      "start_sec": 22.26,
+      "end_sec": 22.46,
+      "duration_sec": 0.2,
+      "probability": 0.998
+    },
+    {
+      "word": "higher",
+      "start_sec": 22.46,
+      "end_sec": 22.68,
+      "duration_sec": 0.22,
+      "probability": 0.981
+    },
+    {
+      "word": "bills.",
+      "start_sec": 22.68,
+      "end_sec": 23.06,
+      "duration_sec": 0.38,
+      "probability": 0.998
+    },
+    {
+      "word": "You",
+      "start_sec": 23.62,
+      "end_sec": 23.78,
+      "duration_sec": 0.16,
+      "probability": 0.995
+    },
+    {
+      "word": "make",
+      "start_sec": 23.78,
+      "end_sec": 23.92,
+      "duration_sec": 0.14,
+      "probability": 0.998
+    },
+    {
+      "word": "more",
+      "start_sec": 23.92,
+      "end_sec": 24.12,
+      "duration_sec": 0.2,
+      "probability": 0.998
+    },
+    {
+      "word": "money,",
+      "start_sec": 24.12,
+      "end_sec": 24.44,
+      "duration_sec": 0.32,
+      "probability": 0.999
+    },
+    {
+      "word": "but",
+      "start_sec": 24.72,
+      "end_sec": 24.9,
+      "duration_sec": 0.18,
+      "probability": 0.999
+    },
+    {
+      "word": "you",
+      "start_sec": 24.9,
+      "end_sec": 25.02,
+      "duration_sec": 0.12,
+      "probability": 0.996
+    },
+    {
+      "word": "are",
+      "start_sec": 25.02,
+      "end_sec": 25.14,
+      "duration_sec": 0.12,
+      "probability": 0.833
+    },
+    {
+      "word": "actually",
+      "start_sec": 25.14,
+      "end_sec": 25.62,
+      "duration_sec": 0.48,
+      "probability": 0.984
+    },
+    {
+      "word": "less",
+      "start_sec": 25.62,
+      "end_sec": 25.98,
+      "duration_sec": 0.36,
+      "probability": 0.997
+    },
+    {
+      "word": "safe.",
+      "start_sec": 25.98,
+      "end_sec": 26.4,
+      "duration_sec": 0.42,
+      "probability": 0.996
+    },
+    {
+      "word": "To",
+      "start_sec": 26.92,
+      "end_sec": 27.22,
+      "duration_sec": 0.3,
+      "probability": 0.768
+    },
+    {
+      "word": "stop",
+      "start_sec": 27.22,
+      "end_sec": 27.52,
+      "duration_sec": 0.3,
+      "probability": 0.988
+    },
+    {
+      "word": "the",
+      "start_sec": 27.52,
+      "end_sec": 27.7,
+      "duration_sec": 0.18,
+      "probability": 0.994
+    },
+    {
+      "word": "leak,",
+      "start_sec": 27.7,
+      "end_sec": 27.94,
+      "duration_sec": 0.24,
+      "probability": 0.99
+    },
+    {
+      "word": "apply",
+      "start_sec": 28.22,
+      "end_sec": 28.54,
+      "duration_sec": 0.32,
+      "probability": 0.991
+    },
+    {
+      "word": "the",
+      "start_sec": 28.54,
+      "end_sec": 28.74,
+      "duration_sec": 0.2,
+      "probability": 0.992
+    },
+    {
+      "word": "50",
+      "start_sec": 28.74,
+      "end_sec": 29.1,
+      "duration_sec": 0.36,
+      "probability": 0.916
+    },
+    {
+      "word": "%",
+      "start_sec": 29.1,
+      "end_sec": 29.54,
+      "duration_sec": 0.44,
+      "probability": 0.977
+    },
+    {
+      "word": "raise",
+      "start_sec": 29.54,
+      "end_sec": 29.84,
+      "duration_sec": 0.3,
+      "probability": 0.886
+    },
+    {
+      "word": "rule.",
+      "start_sec": 29.84,
+      "end_sec": 30.16,
+      "duration_sec": 0.32,
+      "probability": 0.995
+    },
+    {
+      "word": "The",
+      "start_sec": 30.7,
+      "end_sec": 30.8,
+      "duration_sec": 0.1,
+      "probability": 0.994
+    },
+    {
+      "word": "day",
+      "start_sec": 30.8,
+      "end_sec": 31.02,
+      "duration_sec": 0.22,
+      "probability": 0.998
+    },
+    {
+      "word": "your",
+      "start_sec": 31.02,
+      "end_sec": 31.12,
+      "duration_sec": 0.1,
+      "probability": 0.991
+    },
+    {
+      "word": "hike",
+      "start_sec": 31.12,
+      "end_sec": 31.34,
+      "duration_sec": 0.22,
+      "probability": 0.996
+    },
+    {
+      "word": "arrives,",
+      "start_sec": 31.34,
+      "end_sec": 31.74,
+      "duration_sec": 0.4,
+      "probability": 0.995
+    },
+    {
+      "word": "send",
+      "start_sec": 32.04,
+      "end_sec": 32.18,
+      "duration_sec": 0.14,
+      "probability": 0.991
+    },
+    {
+      "word": "exactly",
+      "start_sec": 32.18,
+      "end_sec": 32.7,
+      "duration_sec": 0.52,
+      "probability": 0.997
+    },
+    {
+      "word": "half",
+      "start_sec": 32.7,
+      "end_sec": 33.12,
+      "duration_sec": 0.42,
+      "probability": 0.944
+    },
+    {
+      "word": "into",
+      "start_sec": 33.12,
+      "end_sec": 33.44,
+      "duration_sec": 0.32,
+      "probability": 0.984
+    },
+    {
+      "word": "future",
+      "start_sec": 33.44,
+      "end_sec": 33.88,
+      "duration_sec": 0.44,
+      "probability": 0.353
+    },
+    {
+      "word": "you,",
+      "start_sec": 33.88,
+      "end_sec": 34.16,
+      "duration_sec": 0.28,
+      "probability": 0.923
+    },
+    {
+      "word": "and",
+      "start_sec": 34.36,
+      "end_sec": 34.54,
+      "duration_sec": 0.18,
+      "probability": 0.995
+    },
+    {
+      "word": "use",
+      "start_sec": 34.54,
+      "end_sec": 34.7,
+      "duration_sec": 0.16,
+      "probability": 0.998
+    },
+    {
+      "word": "the",
+      "start_sec": 34.7,
+      "end_sec": 34.84,
+      "duration_sec": 0.14,
+      "probability": 0.998
+    },
+    {
+      "word": "other",
+      "start_sec": 34.84,
+      "end_sec": 35.02,
+      "duration_sec": 0.18,
+      "probability": 0.999
+    },
+    {
+      "word": "half",
+      "start_sec": 35.02,
+      "end_sec": 35.3,
+      "duration_sec": 0.28,
+      "probability": 0.997
+    },
+    {
+      "word": "to",
+      "start_sec": 35.3,
+      "end_sec": 35.46,
+      "duration_sec": 0.16,
+      "probability": 0.998
+    },
+    {
+      "word": "upgrade",
+      "start_sec": 35.46,
+      "end_sec": 35.78,
+      "duration_sec": 0.32,
+      "probability": 0.999
+    },
+    {
+      "word": "your",
+      "start_sec": 35.78,
+      "end_sec": 35.96,
+      "duration_sec": 0.18,
+      "probability": 0.997
+    },
+    {
+      "word": "lifestyle.",
+      "start_sec": 35.96,
+      "end_sec": 36.34,
+      "duration_sec": 0.38,
+      "probability": 0.994
+    },
+    {
+      "word": "10",
+      "start_sec": 36.96,
+      "end_sec": 37.12,
+      "duration_sec": 0.16,
+      "probability": 0.657
+    },
+    {
+      "word": ",000",
+      "start_sec": 37.12,
+      "end_sec": 37.52,
+      "duration_sec": 0.4,
+      "probability": 0.983
+    },
+    {
+      "word": "rupees",
+      "start_sec": 37.52,
+      "end_sec": 37.8,
+      "duration_sec": 0.28,
+      "probability": 0.633
+    },
+    {
+      "word": "boosts",
+      "start_sec": 37.8,
+      "end_sec": 38.4,
+      "duration_sec": 0.6,
+      "probability": 0.989
+    },
+    {
+      "word": "your",
+      "start_sec": 38.4,
+      "end_sec": 38.48,
+      "duration_sec": 0.08,
+      "probability": 0.998
+    },
+    {
+      "word": "everyday",
+      "start_sec": 38.48,
+      "end_sec": 38.86,
+      "duration_sec": 0.38,
+      "probability": 0.883
+    },
+    {
+      "word": "fun",
+      "start_sec": 38.86,
+      "end_sec": 39.3,
+      "duration_sec": 0.44,
+      "probability": 0.656
+    },
+    {
+      "word": "completely",
+      "start_sec": 39.3,
+      "end_sec": 39.88,
+      "duration_sec": 0.58,
+      "probability": 0.96
+    },
+    {
+      "word": "guilt",
+      "start_sec": 39.88,
+      "end_sec": 40.32,
+      "duration_sec": 0.44,
+      "probability": 0.982
+    },
+    {
+      "word": "-free.",
+      "start_sec": 40.32,
+      "end_sec": 40.6,
+      "duration_sec": 0.28,
+      "probability": 0.888
+    },
+    {
+      "word": "The",
+      "start_sec": 41.14,
+      "end_sec": 41.26,
+      "duration_sec": 0.12,
+      "probability": 0.996
+    },
+    {
+      "word": "other",
+      "start_sec": 41.26,
+      "end_sec": 41.44,
+      "duration_sec": 0.18,
+      "probability": 0.999
+    },
+    {
+      "word": "10",
+      "start_sec": 41.44,
+      "end_sec": 41.7,
+      "duration_sec": 0.26,
+      "probability": 0.988
+    },
+    {
+      "word": ",000",
+      "start_sec": 41.7,
+      "end_sec": 42.08,
+      "duration_sec": 0.38,
+      "probability": 0.998
+    },
+    {
+      "word": "pushes",
+      "start_sec": 42.08,
+      "end_sec": 42.38,
+      "duration_sec": 0.3,
+      "probability": 0.974
+    },
+    {
+      "word": "your",
+      "start_sec": 42.38,
+      "end_sec": 42.66,
+      "duration_sec": 0.28,
+      "probability": 0.996
+    },
+    {
+      "word": "savings",
+      "start_sec": 42.66,
+      "end_sec": 43.0,
+      "duration_sec": 0.34,
+      "probability": 0.998
+    },
+    {
+      "word": "to",
+      "start_sec": 43.0,
+      "end_sec": 43.26,
+      "duration_sec": 0.26,
+      "probability": 0.994
+    },
+    {
+      "word": "22",
+      "start_sec": 43.26,
+      "end_sec": 43.72,
+      "duration_sec": 0.46,
+      "probability": 0.897
+    },
+    {
+      "word": ",000",
+      "start_sec": 43.72,
+      "end_sec": 44.2,
+      "duration_sec": 0.48,
+      "probability": 0.995
+    },
+    {
+      "word": "a",
+      "start_sec": 44.2,
+      "end_sec": 44.32,
+      "duration_sec": 0.12,
+      "probability": 0.988
+    },
+    {
+      "word": "month,",
+      "start_sec": 44.32,
+      "end_sec": 44.56,
+      "duration_sec": 0.24,
+      "probability": 0.999
+    },
+    {
+      "word": "building",
+      "start_sec": 44.96,
+      "end_sec": 45.24,
+      "duration_sec": 0.28,
+      "probability": 0.995
+    },
+    {
+      "word": "an",
+      "start_sec": 45.24,
+      "end_sec": 45.4,
+      "duration_sec": 0.16,
+      "probability": 0.985
+    },
+    {
+      "word": "extra",
+      "start_sec": 45.4,
+      "end_sec": 45.68,
+      "duration_sec": 0.28,
+      "probability": 0.999
+    },
+    {
+      "word": "8",
+      "start_sec": 45.68,
+      "end_sec": 46.0,
+      "duration_sec": 0.32,
+      "probability": 0.834
+    },
+    {
+      "word": "lakh",
+      "start_sec": 46.0,
+      "end_sec": 46.18,
+      "duration_sec": 0.18,
+      "probability": 0.417
+    },
+    {
+      "word": "rupees",
+      "start_sec": 46.18,
+      "end_sec": 46.62,
+      "duration_sec": 0.44,
+      "probability": 0.988
+    },
+    {
+      "word": "in",
+      "start_sec": 46.62,
+      "end_sec": 46.88,
+      "duration_sec": 0.26,
+      "probability": 0.998
+    },
+    {
+      "word": "five",
+      "start_sec": 46.88,
+      "end_sec": 47.24,
+      "duration_sec": 0.36,
+      "probability": 0.643
+    },
+    {
+      "word": "years.",
+      "start_sec": 47.24,
+      "end_sec": 47.6,
+      "duration_sec": 0.36,
+      "probability": 0.999
+    },
+    {
+      "word": "Never",
+      "start_sec": 48.24,
+      "end_sec": 48.6,
+      "duration_sec": 0.36,
+      "probability": 0.99
+    },
+    {
+      "word": "let",
+      "start_sec": 48.6,
+      "end_sec": 48.84,
+      "duration_sec": 0.24,
+      "probability": 0.998
+    },
+    {
+      "word": "your",
+      "start_sec": 48.84,
+      "end_sec": 49.0,
+      "duration_sec": 0.16,
+      "probability": 0.998
+    },
+    {
+      "word": "expenses",
+      "start_sec": 49.0,
+      "end_sec": 49.46,
+      "duration_sec": 0.46,
+      "probability": 0.998
+    },
+    {
+      "word": "race",
+      "start_sec": 49.46,
+      "end_sec": 49.86,
+      "duration_sec": 0.4,
+      "probability": 0.719
+    },
+    {
+      "word": "your",
+      "start_sec": 49.86,
+      "end_sec": 50.08,
+      "duration_sec": 0.22,
+      "probability": 0.998
+    },
+    {
+      "word": "income.",
+      "start_sec": 50.08,
+      "end_sec": 50.42,
+      "duration_sec": 0.34,
+      "probability": 1.0
+    },
+    {
+      "word": "Split",
+      "start_sec": 50.96,
+      "end_sec": 51.2,
+      "duration_sec": 0.24,
+      "probability": 0.992
+    },
+    {
+      "word": "every",
+      "start_sec": 51.2,
+      "end_sec": 51.6,
+      "duration_sec": 0.4,
+      "probability": 0.998
+    },
+    {
+      "word": "raise",
+      "start_sec": 51.6,
+      "end_sec": 51.9,
+      "duration_sec": 0.3,
+      "probability": 0.995
+    },
+    {
+      "word": "in",
+      "start_sec": 51.9,
+      "end_sec": 52.04,
+      "duration_sec": 0.14,
+      "probability": 0.995
+    },
+    {
+      "word": "half",
+      "start_sec": 52.04,
+      "end_sec": 52.36,
+      "duration_sec": 0.32,
+      "probability": 0.999
+    },
+    {
+      "word": "and",
+      "start_sec": 52.36,
+      "end_sec": 52.74,
+      "duration_sec": 0.38,
+      "probability": 0.507
+    },
+    {
+      "word": "let",
+      "start_sec": 52.74,
+      "end_sec": 52.88,
+      "duration_sec": 0.14,
+      "probability": 0.999
+    },
+    {
+      "word": "your",
+      "start_sec": 52.88,
+      "end_sec": 53.02,
+      "duration_sec": 0.14,
+      "probability": 0.998
+    },
+    {
+      "word": "future",
+      "start_sec": 53.02,
+      "end_sec": 53.38,
+      "duration_sec": 0.36,
+      "probability": 0.999
+    },
+    {
+      "word": "grow",
+      "start_sec": 53.38,
+      "end_sec": 53.7,
+      "duration_sec": 0.32,
+      "probability": 0.998
+    },
+    {
+      "word": "with",
+      "start_sec": 53.7,
+      "end_sec": 53.98,
+      "duration_sec": 0.28,
+      "probability": 1.0
+    },
+    {
+      "word": "you.",
+      "start_sec": 53.98,
+      "end_sec": 54.2,
+      "duration_sec": 0.22,
+      "probability": 1.0
+    }
+  ]
+}

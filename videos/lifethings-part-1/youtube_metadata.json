@@ -1,0 +1,106 @@
+{
+  "slug": "lifethings-part-1",
+  "channelKey": "lifethingsxd",
+  "version": "1.0",
+  "stage": "STAGE_B_FINAL",
+  "status": "ai_generated",
+  "isApproved": false,
+  "isEditedByHuman": false,
+  "generatedAt": "2026-12-03T08:36:25.170Z",
+  "updatedAt": "2026-12-03T08:36:25.170Z",
+  "title": "The Hidden Rules of How Life Actually Works — Part 1",
+  "recommendedTitle": "The Hidden Rules of How Life Actually Works — Part 1",
+  "alternativeTitles": [
+    "The Hidden Rules of How Life Actually Works — Part 1",
+    "The Effort Paradox: Why Trying Harder Backfires (The Hidden Rules of How Life Actually Works Part 1)"
+  ],
+  "description": "Have you ever noticed that the harder you force yourself to fall asleep, the wider awake you get?\n\nBeyond the optimal sweet spot, over-effort triggers your brain's failure monitor—relaxing your grip unlocks your best performance.\n\nSERIES: The Hidden Rules of How Life Actually Works — Part 1\nUp Next: Part 2 in the The Hidden Rules of How Life Actually Works series\n\nTIMESTAMPS:\n00:00 S01_Sleep_Hook\n00:05 S02_Finger_Trap\n00:12 S03_Microphone_Stakes\n00:19 S04_Yerkes_Dodson_1908\n00:28 S05_Peak_Vs_Crash\n00:35 S06_Brain_Splits\n00:41 S07_Failure_Scanner\n00:48 S08_Guitar_String\n00:55 S09_Calm_Calibration\n01:02 S10_Relax_Grip\n\nRESEARCH & DATA SOURCES:\n• Peer-Reviewed Behavioral Science & Psychology Studies\n\nDISCLAIMER:\nThis video is for educational and personal development purposes only and does not replace professional psychological or medical advice.\n\n#TheHiddenRulesofHowLifeActuallyWorks #Part1 #SelfImprovement #Mindset #Habits",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "S01_Sleep_Hook",
+      "sec": 0
+    },
+    {
+      "time": "00:05",
+      "title": "S02_Finger_Trap",
+      "sec": 5.75
+    },
+    {
+      "time": "00:12",
+      "title": "S03_Microphone_Stakes",
+      "sec": 12.933
+    },
+    {
+      "time": "00:19",
+      "title": "S04_Yerkes_Dodson_1908",
+      "sec": 19.867
+    },
+    {
+      "time": "00:28",
+      "title": "S05_Peak_Vs_Crash",
+      "sec": 28.05
+    },
+    {
+      "time": "00:35",
+      "title": "S06_Brain_Splits",
+      "sec": 35.333
+    },
+    {
+      "time": "00:41",
+      "title": "S07_Failure_Scanner",
+      "sec": 41.883
+    },
+    {
+      "time": "00:48",
+      "title": "S08_Guitar_String",
+      "sec": 48.733
+    },
+    {
+      "time": "00:55",
+      "title": "S09_Calm_Calibration",
+      "sec": 55.167
+    },
+    {
+      "time": "01:02",
+      "title": "S10_Relax_Grip",
+      "sec": 62.417
+    }
+  ],
+  "tags": [
+    "the hidden rules of how life actually works",
+    "the hidden rules of how life actually works part 1",
+    "yerkes-dodson inverted-u arousal curve, wegner's ironic process theory, and calibrated effort",
+    "self improvement",
+    "habits",
+    "psychology",
+    "personal growth"
+  ],
+  "category": "27",
+  "language": "en",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en-US",
+  "targetMarket": "United States",
+  "currency": "USD",
+  "localizationProfile": "usa",
+  "hashtags": [
+    "#TheHiddenRulesofHowLifeActuallyWorks",
+    "#Part1",
+    "#SelfImprovement",
+    "#Mindset",
+    "#Habits"
+  ],
+  "sources": [
+    "Peer-Reviewed Behavioral Science & Psychology Studies"
+  ],
+  "disclaimer": "This video is for educational and personal development purposes only and does not replace professional psychological or medical advice.",
+  "isSynthetic": true,
+  "series": {
+    "seriesId": "ser_951b2db673fb",
+    "seriesSlug": "the-hidden-rules-of-how-life-actually-works",
+    "seriesTitle": "The Hidden Rules of How Life Actually Works",
+    "episodeId": "ep_ad2d4ecd2c27",
+    "partNumber": 1,
+    "youtubePlaylistId": null
+  }
+}

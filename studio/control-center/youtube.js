@@ -1,91 +1,348 @@
 const fs = require('fs');
 const path = require('path');
 const { google } = require('googleapis');
-const { YouTubeAuth, UploadLedger, ActivityLog, ProjectMeta, YouTubeVideos, YouTubeSyncState } = require('./db');
+const { YouTubeAuth, YouTubeOAuthApps, ChannelsDAO, UploadLedger, ActivityLog, ProjectMeta, YouTubeVideos, YouTubeSyncState, YouTubePlaylistItems, DEFAULT_SCHEDULE_TIMEZONE } = require('./db');
 
-const { SCOPES, getRedirectUri, getOAuthClient, getAuthUrl } = require('./youtube_client');
+const { SCOPES, getRedirectUri, decodeOAuthState, getOAuthClient, getAuthUrl } = require('./youtube_client');
+const { syncEpisodeWithYouTubeState, getEpisodeByProjectSlug } = require('./series_manager');
+const { getLocalizationConfig } = require('./localization_manager');
 
 let activeUploads = new Map(); // uploadId -> { progress, bytesUploaded, totalBytes, status, error }
+const pendingOAuthSelections = new Map(); // pendingId -> { tokens, resolvedAppId, stateObj, channels, expiresAt }
+const completedOAuthNonces = new Map(); // nonce -> { channelKey, channel, expiresAt }
 
-async function handleOAuthCallback(code, port = 4242) {
-  const authRecord = YouTubeAuth.get();
-  if (!authRecord || !authRecord.client_id || !authRecord.client_secret) {
+const NICHE_CHANNEL_DEFAULTS = {
+  finance: {
+    accentColor: '#085B3A',
+    voicePresetId: 'mako_finance',
+    defaultCategoryId: '27',
+    defaultHashtags: ['#PersonalFinance', '#FinancialLiteracy', '#MoneyManagement'],
+    defaultTags: ['personal finance', 'financial literacy', 'money management'],
+    disclaimerText: 'This video is produced for educational and informational purposes only. It does not constitute individual financial, investment, or tax advice.',
+    defaultSourcesLabel: 'Official Economic and Financial Data Archives'
+  },
+  self_improvement: {
+    accentColor: '#1E4E79',
+    voicePresetId: 'arlo_self_improvement',
+    defaultCategoryId: '27',
+    defaultHashtags: ['#SelfImprovement', '#Mindset', '#Habits'],
+    defaultTags: ['self improvement', 'habits', 'psychology', 'personal growth'],
+    disclaimerText: 'This video is for educational and personal development purposes only and does not replace professional psychological or medical advice.',
+    defaultSourcesLabel: 'Peer-Reviewed Behavioral Science & Psychology Studies'
+  },
+  health: {
+    accentColor: '#0B5D69',
+    voicePresetId: 'arlo_self_improvement',
+    defaultCategoryId: '27',
+    defaultHashtags: ['#Health', '#Wellness', '#HealthScience'],
+    defaultTags: ['health', 'wellness', 'nutrition', 'sleep science'],
+    disclaimerText: 'This video is for educational and informational purposes only and is not medical advice. Always consult a qualified healthcare professional.',
+    defaultSourcesLabel: 'NIH, CDC, WHO & Peer-Reviewed Medical Literature'
+  },
+  tech: {
+    accentColor: '#102A6B',
+    voicePresetId: 'arlo_self_improvement',
+    defaultCategoryId: '28',
+    defaultHashtags: ['#Science', '#Technology', '#Explained'],
+    defaultTags: ['science', 'technology', 'explained'],
+    disclaimerText: 'This video is produced for educational and informational purposes only.',
+    defaultSourcesLabel: 'Published Technical Documentation & Scientific Literature'
+  },
+  general: {
+    accentColor: '#4A3B32',
+    voicePresetId: 'arlo_self_improvement',
+    defaultCategoryId: '27',
+    defaultHashtags: ['#Education', '#Explained', '#Shorts'],
+    defaultTags: ['education', 'explained'],
+    disclaimerText: 'This video is produced for educational and informational purposes only.',
+    defaultSourcesLabel: 'Verified Primary Research & Published Literature'
+  }
+};
+
+function slugifyChannelKey(input) {
+  return String(input || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || `channel-${Date.now().toString(36)}`;
+}
+
+function buildChannelRecordFromDefaults({
+  id,
+  name,
+  niche = 'self_improvement',
+  voicePresetId = null,
+  oauthAppId = 'default',
+  youtubeChannelId = null
+}) {
+  const tpl = NICHE_CHANNEL_DEFAULTS[niche] || NICHE_CHANNEL_DEFAULTS.general;
+  const locCfg = getLocalizationConfig();
+  const presets = locCfg.voicePresets || {};
+  const presetKey = voicePresetId || tpl.voicePresetId;
+  const preset = presets[presetKey] || presets.arlo_self_improvement || presets.mako_finance || null;
+
+  return {
+    id,
+    name,
+    niche,
+    accent_color: tpl.accentColor,
+    target_audience: 'Curious general learners with zero assumed background',
+    localization_profile: 'usa',
+    default_category_id: tpl.defaultCategoryId,
+    default_hashtags_json: JSON.stringify(tpl.defaultHashtags),
+    default_tags_json: JSON.stringify(tpl.defaultTags),
+    disclaimer_text: tpl.disclaimerText,
+    default_sources_label: tpl.defaultSourcesLabel,
+    tts_provider: preset?.provider || 'gemini-tts',
+    tts_model: preset?.modelId || 'gemini-3.8-flash-tts',
+    tts_voice_id: preset?.voiceId || 'en-us-arlo',
+    tts_voice_name: preset?.voiceName || 'Arlo — Confident and clear, Deep pitch',
+    tts_style: preset?.style || '',
+    tts_temperature: preset?.temperature ?? null,
+    tts_language: preset?.languageCode || 'en-US',
+    voice_preset_id: preset?.id || presetKey || null,
+    default_publish_time: '00:00',
+    default_timezone: DEFAULT_SCHEDULE_TIMEZONE,
+    oauth_app_id: oauthAppId || 'default',
+    youtube_channel_id: youtubeChannelId || null
+  };
+}
+
+function cleanupOAuthTempStores() {
+  const now = Date.now();
+  for (const [k, v] of pendingOAuthSelections.entries()) {
+    if (v.expiresAt <= now) pendingOAuthSelections.delete(k);
+  }
+  for (const [k, v] of completedOAuthNonces.entries()) {
+    if (v.expiresAt <= now) completedOAuthNonces.delete(k);
+  }
+}
+
+function finalizeChannelConnection({ tokens, channelInfo, stateObj = {}, resolvedAppId = 'default' }) {
+  const isAddMode = stateObj.mode === 'add_channel' || stateObj.channelKey === '__new__';
+  let targetChannelKey = !isAddMode && stateObj.channelKey
+    ? stateObj.channelKey
+    : null;
+
+  if (isAddMode || !targetChannelKey) {
+    const allChannels = ChannelsDAO.getAll({ status: 'all' });
+    const existingByYt = channelInfo?.id
+      ? allChannels.find(c => c.youtube_channel_id && c.youtube_channel_id === channelInfo.id)
+      : null;
+
+    if (existingByYt) {
+      targetChannelKey = existingByYt.id;
+      ChannelsDAO.upsert({
+        ...existingByYt,
+        ...(stateObj.channelName ? { name: stateObj.channelName.trim() } : {}),
+        ...(stateObj.niche ? { niche: stateObj.niche } : {}),
+        oauth_app_id: resolvedAppId,
+        youtube_channel_id: channelInfo.id
+      });
+    } else {
+      const displayName = (stateObj.channelName || '').trim() || channelInfo?.title || 'New Channel';
+      let baseSlug = slugifyChannelKey(displayName);
+      let candidate = baseSlug;
+      const existingSameSlug = ChannelsDAO.get(candidate);
+      if (existingSameSlug && !existingSameSlug.youtube_channel_id) {
+        // Reuse unconnected matching channel shell
+        targetChannelKey = existingSameSlug.id;
+        ChannelsDAO.upsert({
+          ...existingSameSlug,
+          oauth_app_id: resolvedAppId,
+          youtube_channel_id: channelInfo?.id || null
+        });
+      } else {
+        let counter = 2;
+        while (ChannelsDAO.get(candidate)) {
+          candidate = `${baseSlug}-${counter++}`;
+        }
+        targetChannelKey = candidate;
+        ChannelsDAO.upsert(buildChannelRecordFromDefaults({
+          id: targetChannelKey,
+          name: displayName,
+          niche: stateObj.niche || 'self_improvement',
+          voicePresetId: stateObj.voicePresetId || null,
+          oauthAppId: resolvedAppId,
+          youtubeChannelId: channelInfo?.id || null
+        }));
+      }
+    }
+  } else {
+    const existingChannel = ChannelsDAO.get(targetChannelKey);
+    if (existingChannel) {
+      ChannelsDAO.upsert({
+        ...existingChannel,
+        oauth_app_id: resolvedAppId,
+        youtube_channel_id: channelInfo?.id || existingChannel.youtube_channel_id || null
+      });
+    }
+  }
+
+  YouTubeAuth.saveTokens(tokens, channelInfo || {}, targetChannelKey, resolvedAppId);
+  ActivityLog.add(
+    'YOUTUBE_CONNECTED',
+    null,
+    'YouTube Account Connected',
+    `Connected channel: ${channelInfo?.title || 'YouTube Channel'} (${targetChannelKey})`
+  );
+
+  if (stateObj.nonce) {
+    cleanupOAuthTempStores();
+    completedOAuthNonces.set(stateObj.nonce, {
+      channelKey: targetChannelKey,
+      channel: channelInfo || {},
+      expiresAt: Date.now() + 10 * 60 * 1000
+    });
+  }
+
+  return {
+    success: true,
+    channelKey: targetChannelKey,
+    channel: channelInfo || {},
+    studioChannel: ChannelsDAO.get(targetChannelKey)
+  };
+}
+
+function getCompletedOAuthNonce(nonce) {
+  if (!nonce) return null;
+  cleanupOAuthTempStores();
+  return completedOAuthNonces.get(nonce) || null;
+}
+
+function completePendingOAuthSelection(pendingId, selectedYoutubeChannelId) {
+  cleanupOAuthTempStores();
+  const pending = pendingOAuthSelections.get(pendingId);
+  if (!pending) {
+    throw new Error('This Google authorization session expired. Please click Connect again.');
+  }
+  const picked = pending.channels.find(c => c.id === selectedYoutubeChannelId) || pending.channels[0];
+  pendingOAuthSelections.delete(pendingId);
+  return finalizeChannelConnection({
+    tokens: pending.tokens,
+    channelInfo: picked,
+    stateObj: pending.stateObj,
+    resolvedAppId: pending.resolvedAppId
+  });
+}
+
+async function handleOAuthCallback(code, port = 4242, stateRaw = null) {
+  const stateObj = decodeOAuthState(stateRaw);
+  const channelKey = stateObj.channelKey || null;
+  const oauthAppId = stateObj.oauthAppId || null;
+
+  const authRecord = channelKey && channelKey !== '__new__' ? YouTubeAuth.get(channelKey) : null;
+  const appCreds =
+    (oauthAppId && YouTubeOAuthApps.get(oauthAppId)) ||
+    (authRecord?.oauth_app_id && YouTubeOAuthApps.get(authRecord.oauth_app_id)) ||
+    YouTubeOAuthApps.get('default');
+
+  const clientId = appCreds?.client_id || authRecord?.client_id;
+  const clientSecret = appCreds?.client_secret || authRecord?.client_secret;
+  if (!clientId || !clientSecret) {
     throw new Error('Google Cloud OAuth credentials not found. Please provide Client ID and Secret first.');
   }
 
   const oauth2Client = new google.auth.OAuth2(
-    authRecord.client_id,
-    authRecord.client_secret,
+    clientId,
+    clientSecret,
     getRedirectUri(port)
   );
 
   const { tokens } = await oauth2Client.getToken(code);
   oauth2Client.setCredentials(tokens);
 
-  // Fetch channel info
-  let channelInfo = { id: null, title: null, thumbnail: null };
+  // Fetch all YouTube channels accessible by this Google sign-in
+  let channelsList = [];
   try {
     const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
     const response = await youtube.channels.list({
       part: ['snippet', 'statistics'],
-      mine: true
+      mine: true,
+      maxResults: 50
     });
 
     if (response.data.items && response.data.items.length > 0) {
-      const ch = response.data.items[0];
-      channelInfo = {
+      channelsList = response.data.items.map(ch => ({
         id: ch.id,
-        title: ch.snippet.title,
-        thumbnail: ch.snippet.thumbnails?.default?.url || null
-      };
+        title: ch.snippet?.title || 'YouTube Channel',
+        thumbnail: ch.snippet?.thumbnails?.default?.url || null,
+        customUrl: ch.snippet?.customUrl || null,
+        subscriberCount: ch.statistics?.subscriberCount || '0'
+      }));
     }
   } catch (err) {
     console.warn('[YouTube Auth] Could not fetch channel profile:', err.message);
   }
 
-  YouTubeAuth.saveTokens(tokens, channelInfo);
-  ActivityLog.add(
-    'YOUTUBE_CONNECTED',
-    null,
-    'YouTube Account Connected',
-    `Connected channel: ${channelInfo.title || 'YouTube Channel'}`
-  );
-
-  return {
-    success: true,
-    channel: channelInfo
-  };
-}
-
-async function getChannelProfile(port = 4242) {
-  const authRecord = YouTubeAuth.get();
-  if (!authRecord || !authRecord.client_id) {
+  const resolvedAppId = appCreds?.id || oauthAppId || 'default';
+  if (channelsList.length > 1) {
+    cleanupOAuthTempStores();
+    const pendingId = `oauth_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    pendingOAuthSelections.set(pendingId, {
+      tokens,
+      resolvedAppId,
+      stateObj,
+      channels: channelsList,
+      expiresAt: Date.now() + 10 * 60 * 1000
+    });
     return {
-      configured: false,
-      connected: false,
-      hasClientId: false
+      success: true,
+      needsChannelSelection: true,
+      pendingId,
+      channels: channelsList,
+      nonce: stateObj.nonce || null
     };
   }
 
-  const hasCredentials = !!(authRecord.client_id && authRecord.client_secret);
-  const isAuthorized = !!(authRecord.access_token || authRecord.refresh_token);
+  return finalizeChannelConnection({
+    tokens,
+    channelInfo: channelsList[0] || { id: null, title: null, thumbnail: null },
+    stateObj,
+    resolvedAppId
+  });
+}
+
+async function getChannelProfile(port = 4242, channelKey = null) {
+  const authRecord = YouTubeAuth.get(channelKey);
+  const chMeta = channelKey && channelKey !== 'all' ? ChannelsDAO.get(channelKey) : null;
+  const appCreds = (chMeta?.oauth_app_id && YouTubeOAuthApps.get(chMeta.oauth_app_id)) ||
+    (authRecord?.oauth_app_id && YouTubeOAuthApps.get(authRecord.oauth_app_id)) ||
+    YouTubeOAuthApps.get('default');
+
+  const clientId = authRecord?.client_id || appCreds?.client_id || null;
+  const clientSecret = authRecord?.client_secret || appCreds?.client_secret || null;
+
+  if (!clientId) {
+    return {
+      configured: false,
+      connected: false,
+      hasClientId: false,
+      channelKey: channelKey || null
+    };
+  }
+
+  const hasCredentials = !!(clientId && clientSecret);
+  const isAuthorized = !!(authRecord && (authRecord.access_token || authRecord.refresh_token));
 
   if (!isAuthorized) {
     return {
       configured: hasCredentials,
       connected: false,
-      clientId: authRecord.client_id ? `${authRecord.client_id.slice(0, 12)}...` : null
+      channelKey: channelKey || null,
+      clientId: `${clientId.slice(0, 12)}...`
     };
   }
 
   const { getGrantedPermissions } = require('./youtube_manage');
-  const syncState = YouTubeSyncState.get() || {};
-  const summaryStats = YouTubeVideos.getSummaryStats();
-  const permissions = getGrantedPermissions();
+  const syncState = YouTubeSyncState.get(authRecord.channel_id || channelKey) || {};
+  const summaryStats = YouTubeVideos.getSummaryStats({ channelId: authRecord.channel_id, channelKey });
+  const permissions = getGrantedPermissions(channelKey);
 
   return {
     configured: true,
     connected: true,
+    channelKey: authRecord.channel_key || channelKey || null,
+    oauthAppId: authRecord.oauth_app_id || 'default',
     id: authRecord.channel_id,
     channelId: authRecord.channel_id,
     title: syncState.channel_title || authRecord.channel_title || 'Connected Channel',
@@ -106,6 +363,7 @@ async function getChannelProfile(port = 4242) {
 
 async function uploadVideo({
   projectSlug,
+  channelKey = null,
   videoFilePath,
   thumbnailPath = null,
   title,
@@ -115,7 +373,7 @@ async function uploadVideo({
   defaultLanguage = 'en',
   privacyStatus = 'private',
   scheduledPublishTime = null,
-  timezone = 'Asia/Kolkata',
+  timezone = DEFAULT_SCHEDULE_TIMEZONE,
   isSyntheticMedia = false,
   isMock = false,
   port = 4242
@@ -126,6 +384,35 @@ async function uploadVideo({
     throw new Error(`Video file not found at ${videoFilePath}`);
   }
 
+  const projMeta = ProjectMeta.get(projectSlug);
+  const resolvedChannelKey = channelKey || projMeta?.channel_key || ChannelsDAO.getDefault()?.id || 'anymyn-finance';
+
+  // Real YouTube Data API v3 Resumable Upload — verify OAuth client for this channel before writing ledger
+  const oauth2Client = getOAuthClient(port, resolvedChannelKey);
+  if (!oauth2Client) {
+    throw new Error(`YouTube channel for "${resolvedChannelKey}" is not connected. Please connect its Google account in Settings first.`);
+  }
+
+  const normalizedPrivacy = (privacyStatus || 'private').toLowerCase();
+  const isScheduledMode = normalizedPrivacy === 'scheduled' || Boolean(scheduledPublishTime);
+  let isoPublishAt = null;
+  if (isScheduledMode) {
+    if (!scheduledPublishTime) {
+      throw new Error('A future publication date and time is required for scheduling.');
+    }
+    const pubDate = new Date(scheduledPublishTime);
+    if (isNaN(pubDate.getTime()) || pubDate.getTime() <= Date.now()) {
+      throw new Error('Scheduled publication time must be in the future.');
+    }
+    isoPublishAt = pubDate.toISOString();
+  }
+
+  // YouTube API requires privacyStatus='private' when publishAt is specified
+  const apiPrivacyStatus = isScheduledMode
+    ? 'private'
+    : (['private', 'unlisted', 'public'].includes(normalizedPrivacy) ? normalizedPrivacy : 'private');
+  const ledgerPrivacyStatus = isScheduledMode ? 'scheduled' : apiPrivacyStatus;
+
   const fileStats = fs.statSync(videoFilePath);
   const totalBytes = fileStats.size;
 
@@ -133,19 +420,24 @@ async function uploadVideo({
   UploadLedger.create({
     id: uploadId,
     project_slug: projectSlug,
+    channel_key: resolvedChannelKey,
     title: title,
-    privacy_status: privacyStatus,
+    privacy_status: ledgerPrivacyStatus,
     status: 'uploading',
     bytes_uploaded: 0,
     total_bytes: totalBytes,
-    scheduled_publish_time: scheduledPublishTime || null,
-    scheduling_timezone: timezone || 'Asia/Kolkata'
+    scheduled_publish_time: isoPublishAt,
+    scheduling_timezone: timezone || DEFAULT_SCHEDULE_TIMEZONE
   });
 
   activeUploads.set(uploadId, {
     uploadId,
     projectSlug,
+    channelKey: resolvedChannelKey,
     status: 'uploading',
+    privacyStatus: ledgerPrivacyStatus,
+    scheduledPublishTime: isoPublishAt,
+    schedulingTimezone: timezone || DEFAULT_SCHEDULE_TIMEZONE,
     bytesUploaded: 0,
     totalBytes: totalBytes,
     progress: 0,
@@ -153,14 +445,6 @@ async function uploadVideo({
     youtubeUrl: null,
     youtubeVideoId: null
   });
-
-  // Real YouTube Data API v3 Resumable Upload
-  const oauth2Client = getOAuthClient(port);
-  if (!oauth2Client) {
-    const errMsg = 'YouTube channel is not connected. Please connect your Google account in YouTube Studio Hub before uploading.';
-    UploadLedger.update(uploadId, { status: 'failed', error_message: errMsg });
-    throw new Error(errMsg);
-  }
 
   const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
 
@@ -178,17 +462,17 @@ async function uploadVideo({
       defaultLanguage: defaultLanguage || 'en'
     },
     status: {
-      privacyStatus: privacyStatus || 'private', // NON-NEGOTIABLE SAFETY: default private
+      privacyStatus: apiPrivacyStatus, // NON-NEGOTIABLE SAFETY: default private
       selfDeclaredMadeForKids: false
     }
   };
 
-  // If scheduled publication is set and privacy is private
-  if (scheduledPublishTime && privacyStatus === 'private') {
-    resource.status.publishAt = new Date(scheduledPublishTime).toISOString();
+  // If scheduled publication is set, transmit publishAt alongside private privacyStatus
+  if (isScheduledMode && isoPublishAt) {
+    resource.status.publishAt = isoPublishAt;
   }
 
-  console.log(`[YouTube Upload] Starting upload of ${videoFilePath} to YouTube...`);
+  console.log(`[YouTube Upload] Starting upload of ${videoFilePath} to YouTube (${ledgerPrivacyStatus})...`);
 
   // Asynchronous upload execution
   (async () => {
@@ -208,7 +492,11 @@ async function uploadVideo({
             activeUploads.set(uploadId, {
               uploadId,
               projectSlug,
+              channelKey: resolvedChannelKey,
               status: 'uploading',
+              privacyStatus: ledgerPrivacyStatus,
+              scheduledPublishTime: isoPublishAt,
+              schedulingTimezone: timezone || 'America/New_York',
               bytesUploaded,
               totalBytes,
               progress,
@@ -221,28 +509,40 @@ async function uploadVideo({
 
       const videoId = response.data.id;
       const videoUrl = `https://youtu.be/${videoId}`;
+      const apiReturnedPrivacy = response.data?.status?.privacyStatus || apiPrivacyStatus;
+      const apiReturnedPublishAt = response.data?.status?.publishAt || isoPublishAt;
 
-      // Upload custom thumbnail if provided
+      // Upload custom thumbnail if provided and within YouTube's 2MB thumbnail limit
       if (thumbnailPath && fs.existsSync(thumbnailPath)) {
         try {
-          console.log(`[YouTube Upload] Setting custom thumbnail from ${thumbnailPath}...`);
-          await youtube.thumbnails.set({
-            videoId: videoId,
-            media: {
-              body: fs.createReadStream(thumbnailPath)
-            }
-          });
+          const thumbSize = fs.statSync(thumbnailPath).size;
+          if (thumbSize <= 2 * 1024 * 1024) {
+            console.log(`[YouTube Upload] Setting thumbnail from ${thumbnailPath}...`);
+            await youtube.thumbnails.set({
+              videoId: videoId,
+              media: {
+                body: fs.createReadStream(thumbnailPath)
+              }
+            });
+          } else {
+            console.warn(`[YouTube Upload] Skipping thumbnail upload (${(thumbSize / (1024 * 1024)).toFixed(2)} MB exceeds 2 MB limit).`);
+          }
         } catch (thumbErr) {
           console.warn('[YouTube Upload] Thumbnail set warning:', thumbErr.message);
         }
       }
 
-      const finalStatus = scheduledPublishTime ? 'scheduled' : 'success';
+      const finalStatus = apiReturnedPublishAt ? 'scheduled' : 'success';
+      const finalPrivacy = apiReturnedPublishAt ? 'scheduled' : apiReturnedPrivacy;
 
       activeUploads.set(uploadId, {
         uploadId,
         projectSlug,
+        channelKey: resolvedChannelKey,
         status: finalStatus,
+        privacyStatus: finalPrivacy,
+        scheduledPublishTime: apiReturnedPublishAt || null,
+        schedulingTimezone: timezone || 'America/New_York',
         bytesUploaded: totalBytes,
         totalBytes,
         progress: 100,
@@ -254,29 +554,58 @@ async function uploadVideo({
       UploadLedger.update(uploadId, {
         youtube_video_id: videoId,
         youtube_url: videoUrl,
+        privacy_status: apiReturnedPrivacy,
         status: finalStatus,
         bytes_uploaded: totalBytes,
-        scheduled_publish_time: scheduledPublishTime || null,
-        scheduling_timezone: timezone || 'Asia/Kolkata',
-        scheduling_confirmed_at: scheduledPublishTime ? new Date().toISOString() : null
+        scheduled_publish_time: apiReturnedPublishAt || null,
+        scheduling_timezone: timezone || 'America/New_York',
+        scheduling_confirmed_at: apiReturnedPublishAt ? new Date().toISOString() : null
       });
 
       ProjectMeta.save(projectSlug, {
-        youtube_video_id: videoId,
-        youtube_url: videoUrl,
-        scheduled_publish_time: scheduledPublishTime || null,
-        scheduling_timezone: timezone || 'Asia/Kolkata',
-        youtube_status: finalStatus
+        channel_key: resolvedChannelKey,
+        privacy_status: finalPrivacy,
+        scheduled_publish_time: apiReturnedPublishAt || null,
+        scheduling_timezone: timezone || 'America/New_York',
+        youtube_status: apiReturnedPublishAt ? 'scheduled' : (apiReturnedPrivacy === 'public' ? 'published' : apiReturnedPrivacy),
+        youtube_published_at: apiReturnedPrivacy === 'public' ? new Date().toISOString() : null
       });
+
+      // Sync linked series episode & verified YouTube playlist (if explicitly linked)
+      try {
+        const serInfo = getEpisodeByProjectSlug(projectSlug);
+        let linkedPlaylistId = serInfo?.episode?.youtube?.playlistId || serInfo?.series?.youtubePlaylistId || null;
+
+        if (linkedPlaylistId) {
+          const existingItems = YouTubePlaylistItems.getByPlaylist(linkedPlaylistId);
+          const alreadyInPlaylist = existingItems.some(it => it.video_id === videoId);
+          if (!alreadyInPlaylist) {
+            const { addVideoToPlaylist } = require('./youtube_manage');
+            const plRes = await addVideoToPlaylist({ playlistId: linkedPlaylistId, videoId, port, channelKey: resolvedChannelKey });
+            if (plRes?.requiresPermissionUpgrade) {
+              console.warn('[YouTube Upload] Skipped playlist auto-association: permission upgrade needed.');
+            }
+          }
+        }
+
+        syncEpisodeWithYouTubeState(projectSlug, {
+          videoId,
+          privacyStatus: apiReturnedPrivacy || 'private',
+          publishAt: apiReturnedPublishAt || null,
+          playlistId: linkedPlaylistId
+        });
+      } catch (serErr) {
+        console.warn('[YouTube Upload] Series sync warning:', serErr.message);
+      }
 
       ActivityLog.add(
         'YOUTUBE_UPLOAD',
         projectSlug,
-        scheduledPublishTime ? `Video Scheduled for YouTube Release (${timezone})` : `Video Uploaded to YouTube (${privacyStatus.toUpperCase()})`,
-        scheduledPublishTime ? `Scheduled for: ${scheduledPublishTime}` : `Video URL: ${videoUrl}`
+        apiReturnedPublishAt ? `Video Scheduled for YouTube Release (${timezone})` : `Video Uploaded to YouTube (${apiReturnedPrivacy.toUpperCase()})`,
+        apiReturnedPublishAt ? `Scheduled for: ${apiReturnedPublishAt} (${videoUrl})` : `Video URL: ${videoUrl}`
       );
 
-      console.log(`[YouTube Upload] Success! Video ID: ${videoId} (${videoUrl}) [Status: ${finalStatus}]`);
+      console.log(`[YouTube Upload] Success! Video ID: ${videoId} (${videoUrl}) [Status: ${finalStatus}, Privacy: ${apiReturnedPrivacy}]`);
     } catch (uploadError) {
       console.error('[YouTube Upload Error]:', uploadError.message);
       const errMsg = uploadError.message || 'YouTube upload failed';
@@ -284,6 +613,7 @@ async function uploadVideo({
         uploadId,
         projectSlug,
         status: 'failed',
+        privacyStatus: ledgerPrivacyStatus,
         error: errMsg,
         progress: 0
       });
@@ -337,7 +667,7 @@ function getUploadProgress(uploadId) {
  * Uses the official YouTube Data API v3 (status.publishAt with privacyStatus: private).
  * Carefully preserves all existing snippet properties (title, description, tags, etc.)
  */
-async function scheduleExistingVideo({ projectSlug, videoId, scheduledPublishTime, timezone = 'Asia/Kolkata', port = 4242 }) {
+async function scheduleExistingVideo({ projectSlug, videoId, scheduledPublishTime, timezone = DEFAULT_SCHEDULE_TIMEZONE, port = 4242, channelKey = null }) {
   if (!scheduledPublishTime) {
     throw new Error('A future publication date and time is required for scheduling.');
   }
@@ -349,7 +679,8 @@ async function scheduleExistingVideo({ projectSlug, videoId, scheduledPublishTim
 
   const isoPublishAt = pubDate.toISOString();
 
-  const oauth2Client = getOAuthClient(port);
+  const resolvedChannelKey = channelKey || ProjectMeta.get(projectSlug)?.channel_key || null;
+  const oauth2Client = getOAuthClient(port, resolvedChannelKey);
   if (!oauth2Client) {
     throw new Error('YouTube channel is not connected. Please authorize your channel in YouTube Studio Hub first.');
   }
@@ -403,6 +734,14 @@ async function scheduleExistingVideo({ projectSlug, videoId, scheduledPublishTim
     youtube_status: 'scheduled'
   });
 
+  try {
+    syncEpisodeWithYouTubeState(projectSlug, {
+      videoId,
+      privacyStatus: 'private',
+      publishAt: confirmedPublishAt
+    });
+  } catch (_) {}
+
   const existingUploads = UploadLedger.getByProject(projectSlug);
   if (existingUploads.length > 0) {
     UploadLedger.update(existingUploads[0].id, {
@@ -432,8 +771,9 @@ async function scheduleExistingVideo({ projectSlug, videoId, scheduledPublishTim
 /**
  * Cancels a scheduled publication on YouTube, returning video to standard private status.
  */
-async function cancelScheduledVideo({ projectSlug, videoId, port = 4242 }) {
-  const oauth2Client = getOAuthClient(port);
+async function cancelScheduledVideo({ projectSlug, videoId, port = 4242, channelKey = null }) {
+  const resolvedChannelKey = channelKey || ProjectMeta.get(projectSlug)?.channel_key || null;
+  const oauth2Client = getOAuthClient(port, resolvedChannelKey);
   if (!oauth2Client) {
     throw new Error('YouTube channel is not connected. Please connect in YouTube Studio Hub.');
   }
@@ -476,6 +816,14 @@ async function cancelScheduledVideo({ projectSlug, videoId, port = 4242 }) {
     youtube_status: 'private'
   });
 
+  try {
+    syncEpisodeWithYouTubeState(projectSlug, {
+      videoId,
+      privacyStatus: 'private',
+      publishAt: null
+    });
+  } catch (_) {}
+
   const existingUploads = UploadLedger.getByProject(projectSlug);
   if (existingUploads.length > 0) {
     UploadLedger.update(existingUploads[0].id, {
@@ -498,9 +846,12 @@ async function cancelScheduledVideo({ projectSlug, videoId, port = 4242 }) {
 /**
  * Returns list of upcoming scheduled releases across all projects.
  */
-async function getScheduleList(port = 4242) {
+async function getScheduleList(port = 4242, channelKey = null) {
   const { scanAllProjects } = require('./scanner');
-  const projects = scanAllProjects();
+  let projects = scanAllProjects();
+  if (channelKey && channelKey !== 'all') {
+    projects = projects.filter(p => p.channelKey === channelKey);
+  }
   const scheduledItems = [];
 
   for (const p of projects) {
@@ -513,10 +864,11 @@ async function getScheduleList(port = 4242) {
       const isPast = pubDate.getTime() <= Date.now();
       scheduledItems.push({
         projectSlug: p.slug,
+        channelKey: p.channelKey,
         title: meta.youtubeTitle || p.title,
         thumbnail: p.contactSheetPath ? `/api/media/contact-sheet/${p.slug}` : null,
         scheduledPublishTime: scheduledTime,
-        schedulingTimezone: meta.schedulingTimezone || 'Asia/Kolkata',
+        schedulingTimezone: meta.schedulingTimezone || DEFAULT_SCHEDULE_TIMEZONE,
         youtubeVideoId: meta.youtubeVideoId,
         youtubeUrl: meta.youtubeUrl,
         status: isPast ? 'published' : 'scheduled',
@@ -554,6 +906,9 @@ module.exports = {
   getOAuthClient,
   getAuthUrl,
   handleOAuthCallback,
+  completePendingOAuthSelection,
+  getCompletedOAuthNonce,
+  buildChannelRecordFromDefaults,
   getChannelProfile,
   uploadVideo,
   getUploadProgress,

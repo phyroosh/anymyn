@@ -1,0 +1,15 @@
+# ANYMYN Scene-Narration Map (Locked to Real Buster Audio)
+## Project: Money Management Skills You Need to Know Part 2
+**Video Slug:** `money-management-part-2`  
+**Final Locked Duration:** `57.900s` (`1,737 frames` @ 30 FPS) — Locked to ElevenLabs `Buster - Conversational, Original Eric` (`56.764s` file / `56.460s` speech end)
+
+---
+
+| Shot / Beat | Locked Timing | Locked Frames | Spoken Script Segment | Visual Anchor Concept | Key Emphasis Words |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| **Shot 1** | `0.000s – 4.400s` | `0 – 132` | *"The worst thing you can do for your budget is track every single rupee you spend."* | Daily Receipt & Micro-Ledger Stack fracturing across a crimson hairline seam (`MICRO-TRACKING FAILS`). | *worst thing*, *track every single rupee* |
+| **Shot 2** | `4.400s – 18.500s` | `132 – 555` | *"Logging three hundred tiny expenses a month drains your willpower until you quit. Worse, when rent, groceries, and fun share one bank account, your balance lies to you. One casual dinner quietly steals from your bills."* | `300` Mechanical Tally & Willpower Drain Gauge ➔ Unpartitioned `1 Single Bank Account (₹60,000)` where `CASUAL DINNER` drains `RENT & BILLS`. | *three hundred*, *drains your willpower*, *one bank account*, *lies to you*, *quietly steals* |
+| **Shot 3** | `18.500s – 30.667s` | `555 – 920` | *"Instead of tracking every purchase, split your paycheck into three simple buckets the moment it arrives. Fifty percent for your needs. Thirty percent for your wants. And twenty percent for future you."* | `100% Paycheck` Hub & 3-Channel Brass Aqueduct feeding calibrated `50% NEEDS`, `30% WANTS`, `20% FUTURE` glass vessels. | *three simple buckets*, *Fifty percent*, *Thirty percent*, *twenty percent* |
+| **Shot 4** | `30.667s – 43.667s` | `920 – 1310` | *"On sixty thousand rupees a month, thirty thousand covers your rent and food. Eighteen thousand fills your wants bucket to spend completely guilt-free, without logging a single coffee. And twelve thousand locks away for your future."* | Calibrated `₹60,000` Monthly Plinths: `₹30,000 Needs`, `₹18,000 Guilt-Free Wants` (coffee cup + zero logging), `₹12,000 Future Vault` (`₹144,000 / YEAR`). | *sixty thousand*, *thirty thousand*, *Eighteen thousand*, *guilt-free*, *twelve thousand* |
+| **Shot 5** | `43.667s – 50.400s` | `1310 – 1512` | *"Best of all, if essential bills ever creep past fifty percent, you spot the warning light before debt can start."* | `50% Ceiling` Brass Collar Gauge rising to `70%` (`₹42,000`), triggering illuminated `WARNING: NEEDS > 50%` beacon while showing squeezed Wants & Future funds. | *creep past fifty percent*, *warning light*, *before debt can start* |
+| **Shot 6** | `50.400s – 57.900s` | `1512 – 1737` | *"Stop chasing every receipt. Build three clear walls for your money, and let the buckets do the budgeting."* | Three locking partition pills (`50% NEEDS | 30% WANTS | 20% FUTURE`) + Monumental Gold `#2` Crest Stamp (`LET THE BUCKETS DO THE BUDGETING`). | *Stop chasing*, *three clear walls*, *buckets do the budgeting* |

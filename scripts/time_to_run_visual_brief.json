@@ -1,0 +1,226 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "impossible-math",
+    "narration": "How can someone who invests for 10 years and stops, beat someone who invests for 30 years straight?",
+    "visual_intent": "Pure dark void typographic hook restraint with subtle focus reticle",
+    "luminance": "dark",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 2,
+    "slug": "identical-starting-line",
+    "narration": "Picture two savers putting $500 a month into the same index fund.",
+    "visual_intent": "Strapped bundle of crisp $100 US bills representing $500 monthly deposit",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "strapped cash bundle",
+        "context_keywords": ["cash", "bundle", "dollar"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 600,
+        "min_height": 400,
+        "callouts": [
+          {
+            "id": "monthly_deposit",
+            "label": "$500 / MO",
+            "sublabel": "Identical monthly input",
+            "trigger_frame_offset": 84,
+            "anchor_x": 0.50,
+            "anchor_y": 0.45,
+            "dx": 195,
+            "dy": -80,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 3,
+    "slug": "maya-ten-year-sprint",
+    "narration": "Maya starts at 25, invests for 10 years, and stops forever at 35. That is $60,000 out of pocket.",
+    "visual_intent": "Anodized matte black titanium chronograph watch bezel marking 10 years",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "product",
+        "query": "titanium chronograph watch",
+        "context_keywords": ["watch", "chronograph"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 500,
+        "min_height": 450,
+        "callouts": [
+          {
+            "id": "maya_window",
+            "label": "10 YRS ONLY",
+            "sublabel": "Age 25 -> 35 • $60K total",
+            "trigger_frame_offset": 178,
+            "anchor_x": 0.56,
+            "anchor_y": 0.36,
+            "dx": 185,
+            "dy": -65,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 4,
+    "slug": "leo-thirty-year-weight",
+    "narration": "Leo waits until 35, then puts in $500 every single month until 65. He invests $180,000, three times as much cash.",
+    "visual_intent": "Mechanical brass pyramid metronome beside three thick stacks of $100 cash bills",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "mechanical brass metronome",
+        "context_keywords": ["metronome", "brass", "cash"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 600,
+        "min_height": 450,
+        "callouts": [
+          {
+            "id": "leo_grind",
+            "label": "3× CASH INPUT",
+            "sublabel": "$180,000 over 30 years",
+            "trigger_frame_offset": 433,
+            "anchor_x": 0.62,
+            "anchor_y": 0.52,
+            "dx": 175,
+            "dy": -75,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 5,
+    "slug": "the-verdict",
+    "narration": "Here is why Leo still loses.",
+    "visual_intent": "Minimal dark punctuation frame highlighting crimson friction",
+    "luminance": "dark",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 6,
+    "slug": "non-linear-thesis",
+    "narration": "Money invested early does not grow in a straight line.",
+    "visual_intent": "Clean emerald canvas with white rule bending upward into exponential curve",
+    "luminance": "accent",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 7,
+    "slug": "top-of-the-hill",
+    "narration": "At normal market returns, dollars double roughly every 9 years, so Maya's early money sits at the top of the hill longest.",
+    "visual_intent": "Sculpted geometric exponential terrace and doubling steps with polished brass sphere at summit",
+    "luminance": "light",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 8,
+    "slug": "million-dollar-gap",
+    "narration": "At 65, Leo has over $745,000. Maya? Over $1 million.",
+    "visual_intent": "Twin neon-rim architectural vector monoliths comparing $745K vs $1M",
+    "luminance": "dark",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 9,
+    "slug": "one-dime-richer",
+    "narration": "She put in three times less cash, stopped adding a dime at 35, and ended up over $255,000 richer.",
+    "visual_intent": "Real circulated silver United States dime coin paired with a crystal prism",
+    "luminance": "light",
+    "composition_mode": "split_compare",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "United States dime coin",
+        "specific_entity": "Dime (United States coin)",
+        "context_keywords": ["dime", "coin"],
+        "needs_cutout": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 450
+      }
+    ]
+  },
+  {
+    "scene_id": 10,
+    "slug": "irreversible-yesterday",
+    "narration": "You cannot buy back yesterday,",
+    "visual_intent": "Vintage mechanical pocket watch dial frozen in dark void",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "vintage pocket watch clock dial",
+        "context_keywords": ["watch", "clock", "dial"],
+        "needs_cutout": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 600,
+        "min_height": 450
+      }
+    ]
+  },
+  {
+    "scene_id": 11,
+    "slug": "earliest-day-left",
+    "narration": "but today is the earliest day you have left.",
+    "visual_intent": "Pure deep emerald manifesto typographic spike",
+    "luminance": "accent",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 12,
+    "slug": "time-to-run",
+    "narration": "Start now, even small, and give your money time to run.",
+    "visual_intent": "Athlete on running track starting blocks ready to sprint",
+    "luminance": "dark",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "running track starting blocks sprinter",
+        "context_keywords": ["running", "track", "start"],
+        "needs_cutout": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.45
+      }
+    ]
+  }
+]

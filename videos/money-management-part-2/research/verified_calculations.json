@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "topic": "Money Management Skills You Need to Know Part 2",
+    "skill_name": "The 3-Bucket Cashflow Split (50/30/20)",
+    "currency": "INR (\u20b9)",
+    "verification_engine": "Python 3 standard library Decimal (exact high-precision arithmetic)",
+    "status": "VERIFIED_ACCURATE"
+  },
+  "monthly_income": {
+    "amount": 60000.0,
+    "spoken": "sixty thousand rupees",
+    "annual_amount": 720000.0,
+    "annual_spoken": "seven hundred twenty thousand rupees"
+  },
+  "single_pot_and_micro_tracking_failure": {
+    "monthly_tracking_decisions": 300,
+    "monthly_tracking_decisions_spoken": "three hundred",
+    "annual_tracking_decisions": 3600,
+    "mixed_needs_monthly": 30000.0,
+    "mixed_drifted_wants_monthly": 27000.0,
+    "mixed_remaining_savings_monthly": 3000.0,
+    "mixed_savings_rate_percent": 5.0,
+    "mixed_annual_savings": 36000.0
+  },
+  "three_bucket_system": {
+    "needs_bucket": {
+      "label": "Needs",
+      "percentage": 50.0,
+      "percentage_spoken": "fifty percent",
+      "monthly_amount": 30000.0,
+      "monthly_spoken": "thirty thousand rupees",
+      "annual_amount": 360000.0
+    },
+    "wants_bucket": {
+      "label": "Wants",
+      "percentage": 30.0,
+      "percentage_spoken": "thirty percent",
+      "monthly_amount": 18000.0,
+      "monthly_spoken": "eighteen thousand rupees",
+      "annual_amount": 216000.0
+    },
+    "future_you_bucket": {
+      "label": "Future You",
+      "percentage": 20.0,
+      "percentage_spoken": "twenty percent",
+      "monthly_amount": 12000.0,
+      "monthly_spoken": "twelve thousand rupees",
+      "annual_amount": 144000.0,
+      "annual_spoken": "one hundred forty-four thousand rupees",
+      "five_year_principal": 720000.0
+    }
+  },
+  "needs_cap_diagnostic": {
+    "safe_ceiling_percent": 50.0,
+    "danger_creep_percent": 70.0,
+    "danger_creep_monthly": 42000.0,
+    "remaining_for_wants_and_future": 18000.0,
+    "squeezed_wants_if_future_protected": 6000.0
+  },
+  "system_efficiency": {
+    "automated_splits_per_month": 3,
+    "decision_reduction_percent": 99.0,
+    "annual_savings_advantage": 108000.0
+  },
+  "behavioral_axioms": [
+    "Decision Fatigue & Choice-Induced Depletion (Vohs, Baumeister et al., Journal of Personality and Social Psychology, 2008): Making hundreds of tiny purchase-tracking choices depletes self-control until people abandon budgets.",
+    "Earmarking & Partitioning (Soman & Cheema, Journal of Marketing Research, 2011): Dividing cash into labeled separate containers creates natural cognitive boundaries that curb unplanned spending.",
+    "Balanced Money Formula (Warren & Tyagi, All Your Worth, 2005): Capping essential Needs at 50% preserves household resilience while guaranteeing 30% guilt-free wants and 20% future wealth."
+  ]
+}

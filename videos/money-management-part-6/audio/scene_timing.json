@@ -1,0 +1,56 @@
+[
+  {
+    "id": "scene1",
+    "name": "The Wall Street Paradox Hook",
+    "start_sec": 0.0,
+    "end_sec": 7.3,
+    "start_frame": 0,
+    "duration_frames": 438,
+    "text": "The highest guaranteed return in the financial world isn't a secret stock or real estate. It's paying off your credit card."
+  },
+  {
+    "id": "scene2",
+    "name": "The Iron Anchor on Your Sprint",
+    "start_sec": 7.3,
+    "end_sec": 20.0,
+    "start_frame": 438,
+    "duration_frames": 762,
+    "text": "When you start investing, buying index funds feels exciting. But if you carry a credit card balance charging twenty-four percent interest, you're trying to sprint with a heavy iron anchor tied to your waist."
+  },
+  {
+    "id": "scene3",
+    "name": "The Leaking Balance Scale",
+    "start_sec": 20.0,
+    "end_sec": 36.5,
+    "start_frame": 1200,
+    "duration_frames": 990,
+    "text": "Here is the math. Put five thousand dollars into an index fund, and you might earn five hundred dollars this year. But leave five thousand dollars on a credit card, and you lose twelve hundred dollars to interest. You are net losing seven hundred dollars every single year."
+  },
+  {
+    "id": "scene4",
+    "name": "The Seventeen-Year Trap",
+    "start_sec": 36.5,
+    "end_sec": 43.0,
+    "start_frame": 2190,
+    "duration_frames": 390,
+    "text": "And if you only pay the minimum, that debt drags on for seventeen years, costing over twelve thousand dollars."
+  },
+  {
+    "id": "scene5",
+    "name": "The Guaranteed 24% Shield",
+    "start_sec": 43.0,
+    "end_sec": 50.0,
+    "start_frame": 2580,
+    "duration_frames": 420,
+    "text": "Paying off that card gives you an instant, risk-free twenty-four percent return. No investment on Earth can guarantee that."
+  },
+  {
+    "id": "scene6",
+    "name": "Cutting the Anchor Takeaway",
+    "start_sec": 50.0,
+    "end_sec": 59.0,
+    "start_frame": 3000,
+    "duration_frames": 540,
+    "text": "Before you start your compound engine, cut the anchor. Destroy high-interest debt first, and let your wealth fly."
+  }
+]

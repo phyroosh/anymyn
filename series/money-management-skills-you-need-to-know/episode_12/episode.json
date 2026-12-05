@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_02f72394fce2",
+  "partNumber": 12,
+  "projectSlug": "money-management-part-12",
+  "episodeTitle": "The Car Payment Trap: The 20/3/8 Rule",
+  "centralTopic": "Why the average US car payment ($770+/mo on 6-year loans) creates a double wealth drain through depreciation and lost retirement compounding, and how to use the 20/3/8 car buying rule",
+  "uniqueAngle": "The Double Wealth Bleed: paying $60,000+ in loan + interest on a $50,000 car that loses 55% of its value in 5 years, plus losing $1.14M+ in 35-year retirement compounding vs keeping a reliable used car via the 20/3/8 rule",
+  "hook": "The average American spends nearly eight hundred dollars a month on a box of metal that loses half its value.",
+  "mainTakeaway": "Follow the 20/3/8 car rule: put 20% down, finance for 3 years or less, keep payments under 8% of gross income, and invest the $500/month savings into index funds.",
+  "topicsCovered": [
+    "Auto Loan Debt",
+    "Vehicle Depreciation",
+    "Opportunity Cost",
+    "20/3/8 Car Buying Rule",
+    "Wealth Compounding"
+  ],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-12",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-12/script/script.md",
+    "storyboardPath": "videos/money-management-part-12/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-12/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-12/research/research_notes.md",
+      "videos/money-management-part-12/research/verified_calculations.json",
+      "videos/money-management-part-12/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-12/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-12/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-mako",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/money-management-part-12/renders/money_management_part_12_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-12/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "wVxdKcbU-6g",
+    "url": "https://youtu.be/wVxdKcbU-6g",
+    "publicationStatus": "published",
+    "playlistId": null
+  },
+  "status": "published",
+  "statusLabel": "Published",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-03T05:32:38.644Z",
+  "updatedAt": "2026-12-04T20:04:13.128Z",
+  "completedAt": "2026-12-03T05:57:41.135Z"
+}

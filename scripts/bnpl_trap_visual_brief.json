@@ -1,0 +1,243 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "split-harmless-hook",
+    "narration": "Four payments of $50 feels harmless,",
+    "visual_intent": "Sleek modern smartphone on clean studio background symbolizing one-tap Pay-in-4 checkout",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "modern smartphone dark screen",
+        "context_keywords": ["smartphone", "mobile", "phone", "screen"],
+        "needs_cutout": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 500,
+        "min_height": 420,
+        "callouts": [
+          {
+            "id": "pay_in_4_tag",
+            "label": "4 × $50",
+            "sublabel": "0% Pay-in-4 Checkout",
+            "trigger_frame_offset": 83,
+            "anchor_x": 0.54,
+            "anchor_y": 0.44,
+            "dx": 175,
+            "dy": -75,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 2,
+    "slug": "four-plans-collide",
+    "narration": "until four harmless plans hit your bank account in the same week.",
+    "visual_intent": "Four separate $50 payment rails colliding into one 7-day calendar week",
+    "luminance": "light",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 3,
+    "slug": "zero-interest-illusion",
+    "narration": "Buy Now, Pay Later charges zero interest, so it feels free.",
+    "visual_intent": "Person holding smartphone and credit card shopping online at home",
+    "luminance": "accent",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "person holding credit card smartphone online shopping",
+        "context_keywords": ["shopping", "smartphone", "card", "online"],
+        "needs_cutout": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.42,
+        "callouts": [
+          {
+            "id": "zero_apr_hook",
+            "label": "0% APR",
+            "sublabel": "Feels Free at Checkout",
+            "trigger_frame_offset": 106,
+            "anchor_x": 0.54,
+            "anchor_y": 0.45,
+            "dx": 175,
+            "dy": -70,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 4,
+    "slug": "pain-of-paying-brake",
+    "narration": "But behavioral economists call your brain's spending brake the pain of paying.",
+    "visual_intent": "Dark void precision mechanical brake caliper clamping onto spending wheel",
+    "luminance": "dark",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 5,
+    "slug": "seventy-five-numbed",
+    "narration": "Handing over $200 today hurts. Paying $50 today numbs 75% of that pain.",
+    "visual_intent": "Crisp US hundred dollar bills stack representing upfront cash pain vs split anesthesia",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "hundred dollar bills stack cash",
+        "context_keywords": ["dollar", "cash", "money", "bills"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 550,
+        "min_height": 380,
+        "callouts": [
+          {
+            "id": "pain_numbed_75",
+            "label": "-75% PAIN",
+            "sublabel": "$50 vs $200 Upfront",
+            "trigger_frame_offset": 293,
+            "anchor_x": 0.55,
+            "anchor_y": 0.44,
+            "dx": 175,
+            "dy": -75,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 6,
+    "slug": "twenty-percent-overspend",
+    "narration": "Which is why studies show split checkouts push shoppers to spend 20% more.",
+    "visual_intent": "Retail shopping bags and boutique packages symbolizing inflated checkout baskets",
+    "luminance": "dark",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "shopping bags retail store boutique",
+        "context_keywords": ["shopping", "bags", "retail", "store"],
+        "needs_cutout": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.42,
+        "callouts": [
+          {
+            "id": "nber_spend_lift",
+            "label": "+20% SPEND",
+            "sublabel": "NBER / HBS Checkout Studies",
+            "trigger_frame_offset": 214,
+            "anchor_x": 0.54,
+            "anchor_y": 0.45,
+            "dx": 175,
+            "dy": -70,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 7,
+    "slug": "sixty-three-stacking",
+    "narration": "Because each click feels tiny, 63% of borrowers stack multiple plans at once.",
+    "visual_intent": "Light studio 63% radial gauge with stacking BNPL installment cards",
+    "luminance": "light",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 8,
+    "slug": "week-six-collision",
+    "narration": "Buy four $200 items, two weeks apart, and by week six, four $50 drafts collide into $200 every two weeks, $400 a month.",
+    "visual_intent": "Dark void 4-lane bi-weekly payment schedule colliding at Week 6 into $400 per month",
+    "luminance": "dark",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 9,
+    "slug": "overdraft-penalty-shock",
+    "narration": "One mistimed paycheck triggers a $35 bank overdraft fee, a 70% penalty on a $50 bill.",
+    "visual_intent": "Matte black bank debit card symbolizing automated checking account overdraft trigger",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "black debit credit card studio",
+        "context_keywords": ["card", "debit", "bank", "payment"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 550,
+        "min_height": 380,
+        "callouts": [
+          {
+            "id": "overdraft_70_pct",
+            "label": "$35 FEE",
+            "sublabel": "70% Penalty on $50 Draft",
+            "trigger_frame_offset": 284,
+            "anchor_x": 0.55,
+            "anchor_y": 0.44,
+            "dx": 175,
+            "dy": -75,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 10,
+    "slug": "index-fund-reversal",
+    "narration": "Redirect just $200 a month of impulse stacking into an index fund instead. In over 30 years at 8%, that quiet habit grows to nearly $300,000.",
+    "visual_intent": "Deep emerald 30-year compounding staircase growing $200/month to $298,072",
+    "luminance": "accent",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 11,
+    "slug": "full-price-rule",
+    "narration": "Zero interest is not free if it tricks you into spending more. Follow the full price rule. If you would not happily pay the full price in cash today, never split it into four.",
+    "visual_intent": "Clean crisp US cash wallet and dollar bills representing the Full-Price Rule",
+    "luminance": "dark",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "person holding cash wallet dollar bills",
+        "context_keywords": ["cash", "wallet", "dollar", "money"],
+        "needs_cutout": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.42
+      }
+    ]
+  }
+]

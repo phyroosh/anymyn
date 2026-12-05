@@ -1,0 +1,145 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "s01_giant_menu_hook",
+    "narration": "Ever stare at a giant menu, and walk out hungry?",
+    "visual_intent": "Person standing in front of an overwhelming giant cafe or diner menu board looking undecided",
+    "luminance": "dark",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "person looking at giant restaurant menu board cafe",
+        "context_keywords": ["menu", "cafe", "restaurant", "board"],
+        "needs_cutout": false,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.4,
+        "callouts": [
+          {
+            "id": "menu_freeze_tag",
+            "label": "TOO MANY?",
+            "sublabel": "Walk Out Hungry",
+            "trigger_frame_offset": 130,
+            "anchor_x": 0.52,
+            "anchor_y": 0.45,
+            "dx": 170,
+            "dy": -70,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 3,
+    "slug": "s03_jam_table_24",
+    "narration": "Scientists set up a jam table at a grocery store. First, they put out 24 yummy flavors. Tons of people stopped to taste.",
+    "visual_intent": "Colorful rows of gourmet glass jam jars displayed on a grocery market shelf",
+    "luminance": "accent",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "colorful glass jam jars rows grocery store market",
+        "context_keywords": ["jam", "jars", "grocery", "flavors"],
+        "needs_cutout": false,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.4,
+        "callouts": [
+          {
+            "id": "jam_24_tag",
+            "label": "24 FLAVORS",
+            "sublabel": "Tons Stopped To Taste",
+            "trigger_frame_offset": 296,
+            "anchor_x": 0.5,
+            "anchor_y": 0.44,
+            "dx": 165,
+            "dy": -70,
+            "accent_color": "#FFF0BD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 5,
+    "slug": "s05_six_flavors_10x",
+    "narration": "Next day, they shrank the table down to six flavors. Same shoppers, same jam. Now, 30 out of a hundred bought a jar. That's ten times more people, just from cutting choices down.",
+    "visual_intent": "Single artisan glass jar of red berry fruit jam isolated cleanly on a studio surface",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "glass jar strawberry fruit jam isolated",
+        "context_keywords": ["jam", "jar", "glass", "strawberry"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 480,
+        "min_height": 420,
+        "callouts": [
+          {
+            "id": "ten_x_tag",
+            "label": "10X MORE",
+            "sublabel": "6 Flavors Won",
+            "trigger_frame_offset": 584,
+            "anchor_x": 0.44,
+            "anchor_y": 0.22,
+            "dx": -175,
+            "dy": -45,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "s08_cheat_code",
+    "narration": "Stuck on a giant menu or a chore? Try this cheat code.",
+    "visual_intent": "Clean wooden desk with a simple open notebook and pen ready to narrow down three tasks",
+    "luminance": "light",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "minimalist open notebook pen wooden desk coffee",
+        "context_keywords": ["notebook", "pen", "desk", "checklist"],
+        "needs_cutout": false,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.4,
+        "callouts": [
+          {
+            "id": "cheat_code_tag",
+            "label": "CHEAT CODE",
+            "sublabel": "Shrink The Menu",
+            "trigger_frame_offset": 198,
+            "anchor_x": 0.52,
+            "anchor_y": 0.46,
+            "dx": 165,
+            "dy": -65,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  }
+]

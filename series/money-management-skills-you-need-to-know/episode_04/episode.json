@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_f4e252c6ae96",
+  "partNumber": 4,
+  "projectSlug": "money-management-part-4",
+  "episodeTitle": "The Silent Thief: Lifestyle Creep",
+  "centralTopic": "Defeating Lifestyle Inflation and the Hedonic Treadmill via the 50% Raise Rule",
+  "uniqueAngle": "The Upward Ratchet Gear vs The Proportional Splitter Valve: Splitting every salary raise 50/50 to build ₹8 Lakhs in extra wealth while upgrading lifestyle guilt-free",
+  "hook": "Getting a twenty thousand rupee raise might be the most expensive mistake you ever make.",
+  "mainTakeaway": "Split every salary increase in half on Day 1 — 50% to Future You, 50% to lifestyle upgrades — building ₹8 Lakhs extra in 5 years while keeping your emergency runway secure.",
+  "topicsCovered": [
+    "Lifestyle Creep",
+    "Hedonic Treadmill",
+    "The 50% Raise Rule",
+    "Ratchet Effect",
+    "Emergency Buffer Protection"
+  ],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-4",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-4/script/script.md",
+    "storyboardPath": "videos/money-management-part-4/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-4/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-4/research/research_notes.md",
+      "videos/money-management-part-4/research/verified_calculations.json",
+      "videos/money-management-part-4/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-4/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-4/audio/voiceover_elevenlabs_original.mp3",
+    "voiceId": "PmelHiOxd6s1PUEdOmwF",
+    "voiceModel": "eleven_multilingual_v2",
+    "finalVideoPath": "videos/money-management-part-4/renders/money_management_part_4_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-4/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": null,
+    "url": null,
+    "publicationStatus": "not_uploaded",
+    "playlistId": null
+  },
+  "status": "produced",
+  "statusLabel": "Produced",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-11-16T06:48:17.849Z",
+  "updatedAt": "2026-12-04T20:04:11.934Z",
+  "completedAt": "2026-11-16T07:16:42.909Z"
+}

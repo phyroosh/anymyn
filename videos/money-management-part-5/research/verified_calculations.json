@@ -1,0 +1,92 @@
+{
+  "version": "2.0-usa",
+  "target_market": "United States",
+  "currency": "USD",
+  "currency_symbol": "$",
+  "monthly_contribution_usd": 500,
+  "assumptions": {
+    "index_fund_cagr_annual": 0.1,
+    "bank_savings_apy_annual": 0.005,
+    "long_run_us_inflation_annual": 0.03,
+    "compounding_frequency": "monthly",
+    "spiva_active_manager_underperformance_pct": 90.0,
+    "milestone_one_million_month": 346,
+    "milestone_one_million_years": 28.8
+  },
+  "key_10_year_milestone": {
+    "total_contributed": 60000,
+    "bank_cash_balance": 61538,
+    "bank_real_purchasing_loss": 14210,
+    "index_fund_balance": 103276,
+    "pure_compound_growth": 43276,
+    "wealth_advantage_over_bank": 41738,
+    "spoken_script_anchor": "one hundred three thousand dollars"
+  },
+  "horizons": {
+    "5_years": {
+      "months": 60,
+      "years": 5,
+      "total_principal_deposited": 30000,
+      "bank_savings_nominal": 30384,
+      "bank_real_purchasing_power": 26210,
+      "bank_real_loss_vs_principal": 3790,
+      "index_fund_nominal": 39041,
+      "index_real_purchasing_power": 33677,
+      "nominal_wealth_advantage": 8657,
+      "pure_compound_interest_earned": 9041,
+      "growth_multiplier_vs_principal": 1.3
+    },
+    "10_years": {
+      "months": 120,
+      "years": 10,
+      "total_principal_deposited": 60000,
+      "bank_savings_nominal": 61538,
+      "bank_real_purchasing_power": 45790,
+      "bank_real_loss_vs_principal": 14210,
+      "index_fund_nominal": 103276,
+      "index_real_purchasing_power": 76847,
+      "nominal_wealth_advantage": 41738,
+      "pure_compound_interest_earned": 43276,
+      "growth_multiplier_vs_principal": 1.72
+    },
+    "15_years": {
+      "months": 180,
+      "years": 15,
+      "total_principal_deposited": 90000,
+      "bank_savings_nominal": 93480,
+      "bank_real_purchasing_power": 60001,
+      "bank_real_loss_vs_principal": 29999,
+      "index_fund_nominal": 208962,
+      "index_real_purchasing_power": 134125,
+      "nominal_wealth_advantage": 115482,
+      "pure_compound_interest_earned": 118962,
+      "growth_multiplier_vs_principal": 2.32
+    },
+    "20_years": {
+      "months": 240,
+      "years": 20,
+      "total_principal_deposited": 120000,
+      "bank_savings_nominal": 126230,
+      "bank_real_purchasing_power": 69891,
+      "bank_real_loss_vs_principal": 50109,
+      "index_fund_nominal": 382848,
+      "index_real_purchasing_power": 211974,
+      "nominal_wealth_advantage": 256618,
+      "pure_compound_interest_earned": 262848,
+      "growth_multiplier_vs_principal": 3.19
+    },
+    "30_years": {
+      "months": 360,
+      "years": 30,
+      "total_principal_deposited": 180000,
+      "bank_savings_nominal": 194238,
+      "bank_real_purchasing_power": 80024,
+      "bank_real_loss_vs_principal": 99976,
+      "index_fund_nominal": 1139663,
+      "index_real_purchasing_power": 469526,
+      "nominal_wealth_advantage": 945424,
+      "pure_compound_interest_earned": 959663,
+      "growth_multiplier_vs_principal": 6.33
+    }
+  }
+}

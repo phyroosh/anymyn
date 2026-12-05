@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_951b2db673fb",
+  "seriesSlug": "the-hidden-rules-of-how-life-actually-works",
+  "seriesTitle": "The Hidden Rules of How Life Actually Works",
+  "episodeId": "ep_ad2d4ecd2c27",
+  "partNumber": 1,
+  "projectSlug": "lifethings-part-1",
+  "episodeTitle": "The Effort Paradox: Why Trying Harder Backfires",
+  "centralTopic": "Yerkes-Dodson inverted-U arousal curve, Wegner's Ironic Process Theory, and calibrated effort",
+  "uniqueAngle": "The Chinese finger trap & overtensioned guitar string: forcing harder narrows working memory and triggers self-monitoring interference; optimal performance lives in calm, calibrated effort.",
+  "hook": "Have you ever noticed that the harder you force yourself to fall asleep, the wider awake you get?",
+  "mainTakeaway": "Beyond the optimal sweet spot, over-effort triggers your brain's failure monitor—relaxing your grip unlocks your best performance.",
+  "topicsCovered": [
+    "Yerkes-Dodson Law",
+    "Ironic Process Theory",
+    "Calibrated Effort",
+    "Focus Under Pressure"
+  ],
+  "episodeSummary": "",
+  "projectDir": "videos/lifethings-part-1",
+  "artifacts": {
+    "scriptPath": "videos/lifethings-part-1/script/script.md",
+    "storyboardPath": "videos/lifethings-part-1/storyboard/storyboard.md",
+    "retentionMapPath": "videos/lifethings-part-1/retention_map.md",
+    "researchRecords": [
+      "videos/lifethings-part-1/research/research_notes.md",
+      "videos/lifethings-part-1/research/verified_calculations.json",
+      "videos/lifethings-part-1/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/lifethings-part-1/research/verified_calculations.json",
+    "voiceoverPath": "videos/lifethings-part-1/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-arlo",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/lifethings-part-1/renders/lifethings_part_1_master.mp4",
+    "youtubeMetadataPath": "videos/lifethings-part-1/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "piDy4uvFebc",
+    "url": "https://youtu.be/piDy4uvFebc",
+    "publicationStatus": "scheduled",
+    "playlistId": null
+  },
+  "status": "scheduled",
+  "statusLabel": "Scheduled",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-03T08:22:01.035Z",
+  "updatedAt": "2026-12-04T20:04:13.461Z",
+  "completedAt": "2026-12-03T08:36:25.555Z"
+}

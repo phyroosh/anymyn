@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_3cd6993822a7",
+  "partNumber": 8,
+  "projectSlug": "money-management-part-8",
+  "episodeTitle": "The Roth IRA Tax Shield",
+  "centralTopic": "The Roth IRA and Tax-Free Compound Growth",
+  "uniqueAngle": "Paying tax on the seed today rather than the entire compound orchard at retirement",
+  "hook": "What if you could invest money today, let it grow for thirty years, and never pay a single cent of tax when you withdraw it?",
+  "mainTakeaway": "After securing your 401(k) match, funding a Roth IRA protects decades of compound interest from taxes. Pay tax on the small seed today, harvest the entire orchard tax-free tomorrow.",
+  "topicsCovered": [],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-8",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-8/script/script.md",
+    "storyboardPath": "videos/money-management-part-8/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-8/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-8/research/research_notes.md",
+      "videos/money-management-part-8/research/verified_calculations.json",
+      "videos/money-management-part-8/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-8/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-8/audio/voiceover_elevenlabs_original.mp3",
+    "voiceId": null,
+    "voiceModel": null,
+    "finalVideoPath": "videos/money-management-part-8/renders/money_management_part_8_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-8/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "Kneolo8hlno",
+    "url": "https://youtu.be/Kneolo8hlno",
+    "publicationStatus": "published",
+    "playlistId": null
+  },
+  "status": "published",
+  "statusLabel": "Published",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-11-22T11:07:36.648Z",
+  "updatedAt": "2026-12-04T20:04:12.532Z",
+  "completedAt": "2026-11-23T17:21:39.949Z"
+}

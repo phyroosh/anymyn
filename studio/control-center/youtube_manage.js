@@ -3,6 +3,7 @@ const path = require('path');
 const { google } = require('googleapis');
 const { 
   YouTubeAuth, 
+  YouTubeOAuthApps,
   YouTubeVideos, 
   YouTubeAuditLog, 
   YouTubePlaylists, 
@@ -12,11 +13,38 @@ const {
 } = require('./db');
 const { getOAuthClient, getAuthUrl } = require('./youtube_client');
 
+function resolveChannelKey({ channelKey = null, videoId = null, playlistId = null } = {}) {
+  if (channelKey && channelKey !== 'all') return channelKey;
+  if (videoId) {
+    const vid = YouTubeVideos.get(videoId);
+    if (vid?.channel_key) return vid.channel_key;
+    if (vid?.channel_id) return vid.channel_id;
+  }
+  if (playlistId) {
+    const pl = YouTubePlaylists.get(playlistId);
+    if (pl?.channel_key) return pl.channel_key;
+    if (pl?.channel_id) return pl.channel_id;
+  }
+  return null;
+}
+
+function buildUpgradeUrl(channelKey, port) {
+  const authRecord = YouTubeAuth.get(channelKey);
+  const appCreds = authRecord?.oauth_app_id ? YouTubeOAuthApps.get(authRecord.oauth_app_id) : null;
+  const clientId = authRecord?.client_id || appCreds?.client_id;
+  const clientSecret = authRecord?.client_secret || appCreds?.client_secret;
+  if (!clientId || !clientSecret) return null;
+  return getAuthUrl(clientId, clientSecret, port, null, {
+    channelKey: authRecord?.channel_key || channelKey || undefined,
+    oauthAppId: authRecord?.oauth_app_id || 'default'
+  });
+}
+
 /**
  * Checks currently granted scopes for the authorized account.
  */
-function getGrantedPermissions() {
-  const authRecord = YouTubeAuth.get();
+function getGrantedPermissions(channelKey = null) {
+  const authRecord = YouTubeAuth.get(channelKey);
   if (!authRecord || !authRecord.access_token) {
     return {
       connected: false,
@@ -31,6 +59,7 @@ function getGrantedPermissions() {
   const granted = (authRecord.scope || '').split(' ').filter(Boolean);
   return {
     connected: true,
+    channelKey: authRecord.channel_key || channelKey || null,
     channelId: authRecord.channel_id,
     channelTitle: authRecord.channel_title,
     canUpload: granted.some(s => s.includes('youtube.upload') || s === 'https://www.googleapis.com/auth/youtube'),
@@ -46,7 +75,7 @@ function getGrantedPermissions() {
  * Validates permitted transitions, handles scheduled publication interaction,
  * sends genuine API request, verifies resulting status, and records audit history.
  */
-async function updateVideoVisibility({ videoId, privacyStatus, confirmPublic = false, port = 4242 }) {
+async function updateVideoVisibility({ videoId, privacyStatus, confirmPublic = false, port = 4242, channelKey = null }) {
   if (!videoId) throw new Error('Video ID is required');
 
   const normalizedPrivacy = (privacyStatus || '').toLowerCase();
@@ -62,19 +91,17 @@ async function updateVideoVisibility({ videoId, privacyStatus, confirmPublic = f
     };
   }
 
-  const oauth2Client = getOAuthClient(port);
+  const resolvedKey = resolveChannelKey({ channelKey, videoId });
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) {
     throw new Error('YouTube channel is not connected.');
   }
 
-  const permissions = getGrantedPermissions();
+  const permissions = getGrantedPermissions(resolvedKey);
   if (!permissions.canManage) {
-    const { getAuthUrl } = require('./youtube_client');
-    const authRecord = YouTubeAuth.get();
-    const authUrl = getAuthUrl(authRecord.client_id, authRecord.client_secret, port);
     return {
       requiresPermissionUpgrade: true,
-      authUrl,
+      authUrl: buildUpgradeUrl(resolvedKey, port),
       message: 'Channel management permission (youtube.force-ssl) is required to change video visibility on YouTube. Please authorize permissions.'
     };
   }
@@ -145,6 +172,14 @@ async function updateVideoVisibility({ videoId, privacyStatus, confirmPublic = f
       youtube_status: verifiedStatus.publishAt ? 'scheduled' : verifiedStatus.privacyStatus,
       scheduled_publish_time: verifiedStatus.publishAt || null
     });
+    try {
+      const { syncEpisodeWithYouTubeState } = require('./series_manager');
+      syncEpisodeWithYouTubeState(localVideo.local_project_slug, {
+        videoId,
+        privacyStatus: verifiedStatus.privacyStatus,
+        publishAt: verifiedStatus.publishAt || null
+      });
+    } catch (_) {}
   }
 
   // 5. Record in audit history
@@ -179,22 +214,20 @@ async function updateVideoVisibility({ videoId, privacyStatus, confirmPublic = f
  * STRICT SAFETY REQUIREMENT: Preserves all existing mutable properties in snippet.
  * Never sends partial bodies that overwrite descriptions or tags.
  */
-async function updateVideoMetadata({ videoId, title, description, tags, categoryId, defaultLanguage, port = 4242 }) {
+async function updateVideoMetadata({ videoId, title, description, tags, categoryId, defaultLanguage, port = 4242, channelKey = null }) {
   if (!videoId) throw new Error('Video ID is required');
 
-  const permissions = getGrantedPermissions();
+  const resolvedKey = resolveChannelKey({ channelKey, videoId });
+  const permissions = getGrantedPermissions(resolvedKey);
   if (!permissions.canManage) {
-    const { getAuthUrl } = require('./youtube_client');
-    const authRecord = YouTubeAuth.get();
-    const authUrl = getAuthUrl(authRecord.client_id, authRecord.client_secret, port);
     return {
       requiresPermissionUpgrade: true,
-      authUrl,
+      authUrl: buildUpgradeUrl(resolvedKey, port),
       message: 'Channel management permission (youtube.force-ssl) is required to edit video metadata on YouTube.'
     };
   }
 
-  const oauth2Client = getOAuthClient(port);
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
@@ -326,20 +359,18 @@ async function updateVideoMetadata({ videoId, title, description, tags, category
  * Replaces or uploads custom thumbnail for a video via YouTube thumbnails.set API.
  * Validates file size (max 2MB), formats (JPG, PNG, WebP), and processing status.
  */
-async function updateVideoThumbnail({ videoId, filePath, port = 4242 }) {
+async function updateVideoThumbnail({ videoId, filePath, port = 4242, channelKey = null }) {
   if (!videoId) throw new Error('Video ID is required');
   if (!filePath || !fs.existsSync(filePath)) {
     throw new Error(`Thumbnail image file not found at ${filePath}`);
   }
 
-  const permissions = getGrantedPermissions();
+  const resolvedKey = resolveChannelKey({ channelKey, videoId });
+  const permissions = getGrantedPermissions(resolvedKey);
   if (!permissions.canManage) {
-    const { getAuthUrl } = require('./youtube_client');
-    const authRecord = YouTubeAuth.get();
-    const authUrl = getAuthUrl(authRecord.client_id, authRecord.client_secret, port);
     return {
       requiresPermissionUpgrade: true,
-      authUrl,
+      authUrl: buildUpgradeUrl(resolvedKey, port),
       message: 'Channel management permission (youtube.force-ssl) is required to set custom thumbnails on YouTube.'
     };
   }
@@ -358,7 +389,7 @@ async function updateVideoThumbnail({ videoId, filePath, port = 4242 }) {
     throw new Error('Unsupported thumbnail format. Must be JPEG, PNG, or WebP.');
   }
 
-  const oauth2Client = getOAuthClient(port);
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
@@ -438,8 +469,9 @@ async function updateVideoThumbnail({ videoId, filePath, port = 4242 }) {
 /**
  * Retrieves and synchronizes channel playlists.
  */
-async function syncPlaylists({ port = 4242, force = false } = {}) {
-  const oauth2Client = getOAuthClient(port);
+async function syncPlaylists({ port = 4242, force = false, channelKey = null } = {}) {
+  const resolvedKey = resolveChannelKey({ channelKey });
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
@@ -461,6 +493,7 @@ async function syncPlaylists({ port = 4242, force = false } = {}) {
     const record = {
       playlist_id: item.id,
       channel_id: s.channelId,
+      channel_key: resolvedKey,
       title: s.title || '',
       description: s.description || '',
       privacy_status: st.privacyStatus || 'public',
@@ -480,21 +513,20 @@ async function syncPlaylists({ port = 4242, force = false } = {}) {
 /**
  * Creates a new playlist on the channel.
  */
-async function createPlaylist({ title, description = '', privacyStatus = 'public', port = 4242 }) {
+async function createPlaylist({ title, description = '', privacyStatus = 'public', port = 4242, channelKey = null }) {
   if (!title || !title.trim()) throw new Error('Playlist title is required');
 
-  const permissions = getGrantedPermissions();
+  const resolvedKey = resolveChannelKey({ channelKey });
+  const permissions = getGrantedPermissions(resolvedKey);
   if (!permissions.canManage) {
-    const { getAuthUrl } = require('./youtube_client');
-    const authRecord = YouTubeAuth.get();
     return {
       requiresPermissionUpgrade: true,
-      authUrl: getAuthUrl(authRecord.client_id, authRecord.client_secret, port),
+      authUrl: buildUpgradeUrl(resolvedKey, port),
       message: 'Channel management permission (youtube.force-ssl) is required to create playlists.'
     };
   }
 
-  const oauth2Client = getOAuthClient(port);
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
@@ -542,10 +574,11 @@ async function createPlaylist({ title, description = '', privacyStatus = 'public
 /**
  * Fetches items belonging to a playlist.
  */
-async function getPlaylistVideos({ playlistId, port = 4242 }) {
+async function getPlaylistVideos({ playlistId, port = 4242, channelKey = null }) {
   if (!playlistId) throw new Error('Playlist ID is required');
 
-  const oauth2Client = getOAuthClient(port);
+  const resolvedKey = resolveChannelKey({ channelKey, playlistId });
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
@@ -586,21 +619,20 @@ async function getPlaylistVideos({ playlistId, port = 4242 }) {
 /**
  * Adds an existing channel video to a playlist.
  */
-async function addVideoToPlaylist({ playlistId, videoId, position = null, port = 4242 }) {
+async function addVideoToPlaylist({ playlistId, videoId, position = null, port = 4242, channelKey = null }) {
   if (!playlistId || !videoId) throw new Error('Both playlistId and videoId are required');
 
-  const permissions = getGrantedPermissions();
+  const resolvedKey = resolveChannelKey({ channelKey, playlistId, videoId });
+  const permissions = getGrantedPermissions(resolvedKey);
   if (!permissions.canManage) {
-    const { getAuthUrl } = require('./youtube_client');
-    const authRecord = YouTubeAuth.get();
     return {
       requiresPermissionUpgrade: true,
-      authUrl: getAuthUrl(authRecord.client_id, authRecord.client_secret, port),
+      authUrl: buildUpgradeUrl(resolvedKey, port),
       message: 'Channel management permission is required to add videos to playlists.'
     };
   }
 
-  const oauth2Client = getOAuthClient(port);
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
@@ -654,21 +686,20 @@ async function addVideoToPlaylist({ playlistId, videoId, position = null, port =
  * Removes a video from a playlist.
  * Invariant: Does NOT delete the underlying video from the channel!
  */
-async function removeVideoFromPlaylist({ playlistItemId, playlistId, videoId, port = 4242 }) {
+async function removeVideoFromPlaylist({ playlistItemId, playlistId, videoId, port = 4242, channelKey = null }) {
   if (!playlistItemId) throw new Error('Playlist item ID is required');
 
-  const permissions = getGrantedPermissions();
+  const resolvedKey = resolveChannelKey({ channelKey, playlistId, videoId });
+  const permissions = getGrantedPermissions(resolvedKey);
   if (!permissions.canManage) {
-    const { getAuthUrl } = require('./youtube_client');
-    const authRecord = YouTubeAuth.get();
     return {
       requiresPermissionUpgrade: true,
-      authUrl: getAuthUrl(authRecord.client_id, authRecord.client_secret, port),
+      authUrl: buildUpgradeUrl(resolvedKey, port),
       message: 'Channel management permission is required to remove videos from playlists.'
     };
   }
 
-  const oauth2Client = getOAuthClient(port);
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
@@ -692,6 +723,8 @@ async function removeVideoFromPlaylist({ playlistItemId, playlistId, videoId, po
 }
 
 module.exports = {
+  resolveChannelKey,
+  buildUpgradeUrl,
   getGrantedPermissions,
   updateVideoVisibility,
   updateVideoMetadata,

@@ -1,0 +1,90 @@
+{
+  "slug": "money-management-part-5",
+  "version": "1.0",
+  "stage": "STAGE_B_FINAL",
+  "status": "ai_generated",
+  "isApproved": false,
+  "isEditedByHuman": false,
+  "generatedAt": "2026-11-17T13:33:44.793Z",
+  "updatedAt": "2026-11-17T13:33:44.793Z",
+  "title": "The Compound Engine: Put Your Savings to Work (Part 5)",
+  "recommendedTitle": "The Compound Engine: Put Your Savings to Work (Part 5)",
+  "alternativeTitles": [
+    "Why Cash in the Bank Silently Loses Money (And Where to Put It)",
+    "The S&P 500 Index Fund Compound Engine Explained"
+  ],
+  "description": "The safest place you keep your money might be the exact reason you never build wealth. Once your emergency fund is full, cash sits like an ice block melting in the sun.\n\nIn Part 5, we break down why uninvested cash loses real purchasing power to inflation, why 90% of active stock pickers underperform, and how automating $500 a month into a low-cost S&P 500 index fund builds over $100,000 in 10 years with zero stock picking.\n\nSERIES: Money Management Skills You Need to Know — Part 5\nPrevious Episode (Part 4): The Silent Thief: Lifestyle Creep\nUp Next: Part 6 in the Money Management Skills You Need to Know series\n\nTIMESTAMPS:\n00:00 The Safe Decay Hook\n00:05 The Melting Ice Block\n00:16 The Stock Picking Casino\n00:26 The Compound Engine\n00:38 The Hundred-Thousand Dollar Payoff\n00:49 The Unstoppable Flywheel\n\nRESEARCH & DATA SOURCES:\n• S&P Dow Jones Indices: SPIVA U.S. Scorecard (15-Year Active vs. Passive Outperformance)\n• Federal Reserve Economic Data (FRED): Historical CPI vs. M2 Money Supply\n• John C. Bogle: The Little Book of Common Sense Investing (2017)\n\nDISCLAIMER:\nThis video is produced for educational and informational purposes only and does not constitute individual financial or investment advice.\n\n#CompoundInterest #IndexFunds #PersonalFinance #MoneyManagement #ANYMYN",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "The Safe Decay Hook",
+      "sec": 0
+    },
+    {
+      "time": "00:05",
+      "title": "The Melting Ice Block",
+      "sec": 5.5
+    },
+    {
+      "time": "00:16",
+      "title": "The Stock Picking Casino",
+      "sec": 16
+    },
+    {
+      "time": "00:26",
+      "title": "The Compound Engine",
+      "sec": 26.5
+    },
+    {
+      "time": "00:38",
+      "title": "The Hundred-Thousand Dollar Payoff",
+      "sec": 38
+    },
+    {
+      "time": "00:49",
+      "title": "The Unstoppable Flywheel",
+      "sec": 49.5
+    }
+  ],
+  "tags": [
+    "compound interest",
+    "index funds",
+    "s&p 500 investing",
+    "how to invest money",
+    "money management skills",
+    "personal finance tips",
+    "financial literacy",
+    "wealth building",
+    "emergency fund full",
+    "investing for beginners"
+  ],
+  "category": "27",
+  "language": "en",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en-US",
+  "targetMarket": "United States",
+  "currency": "USD",
+  "localizationProfile": "usa",
+  "hashtags": [
+    "#CompoundInterest",
+    "#IndexFunds",
+    "#PersonalFinance",
+    "#MoneyManagement",
+    "#ANYMYN"
+  ],
+  "sources": [
+    "S&P Dow Jones Indices: SPIVA U.S. Scorecard (15-Year Active vs. Passive Outperformance)",
+    "Federal Reserve Economic Data (FRED): Historical CPI vs. M2 Money Supply",
+    "John C. Bogle: The Little Book of Common Sense Investing (2017)"
+  ],
+  "disclaimer": "This video is produced for educational and informational purposes only and does not constitute individual financial or investment advice.",
+  "isSynthetic": true,
+  "series": {
+    "seriesId": "ser_a5ed2045a057",
+    "seriesSlug": "money-management-skills-you-need-to-know",
+    "seriesTitle": "Money Management Skills You Need to Know",
+    "episodeId": "ep_9834ce1c4a07",
+    "partNumber": 5,
+    "youtubePlaylistId": null
+  }
+}

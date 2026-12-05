@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_e45f46643626",
+  "partNumber": 13,
+  "projectSlug": "money-management-part-13",
+  "episodeTitle": "The Buy-Now-Pay-Later Trap: The Split-Payment Illusion",
+  "centralTopic": "How zero-interest Buy Now, Pay Later split payments numb the brain's pain of paying, drive overspending and loan stacking, and collide into overlapping bank overdrafts",
+  "uniqueAngle": "The Pain-of-Paying Anesthesia & Overlapping Conveyor Belt: splitting 00 into 4 payments of 0 shrinks upfront pain by 75%, leading 63% of borrowers to stack loans until bi-weekly auto-drafts collide",
+  "hook": "Four payments of fifty dollars feels harmless. Until four harmless plans hit your bank account in the same week.",
+  "mainTakeaway": "Follow the Full-Price Rule: if you would not happily pay the full price in cash today, never split it into four. Redirecting $200/month of impulse stacking into an index fund builds $298,072 over 30 years.",
+  "topicsCovered": [],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-13",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-13/script/script.md",
+    "storyboardPath": "videos/money-management-part-13/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-13/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-13/research/research_notes.md",
+      "videos/money-management-part-13/research/verified_calculations.json",
+      "videos/money-management-part-13/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-13/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-13/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-mako",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/money-management-part-13/renders/money_management_part_13_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-13/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "KvQLSysfqd0",
+    "url": "https://youtu.be/KvQLSysfqd0",
+    "publicationStatus": "published",
+    "playlistId": null
+  },
+  "status": "published",
+  "statusLabel": "Published",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-04T14:06:28.564Z",
+  "updatedAt": "2026-12-04T20:04:13.280Z",
+  "completedAt": "2026-12-04T15:33:09.483Z"
+}

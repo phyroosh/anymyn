@@ -1,14 +1,15 @@
 const { google } = require('googleapis');
 const { YouTubeAuth, YouTubeAuditLog, ActivityLog } = require('./db');
-const { getOAuthClient, getAuthUrl } = require('./youtube_client');
-const { getGrantedPermissions } = require('./youtube_manage');
+const { getOAuthClient } = require('./youtube_client');
+const { getGrantedPermissions, resolveChannelKey, buildUpgradeUrl } = require('./youtube_manage');
 
 /**
  * Retrieves comment threads for the channel.
  */
-async function getChannelComments({ videoId = null, moderationStatus = 'published', maxResults = 50, port = 4242 } = {}) {
-  const permissions = getGrantedPermissions();
-  const authRecord = YouTubeAuth.get();
+async function getChannelComments({ videoId = null, moderationStatus = 'published', maxResults = 50, port = 4242, channelKey = null } = {}) {
+  const resolvedKey = resolveChannelKey({ channelKey, videoId });
+  const permissions = getGrantedPermissions(resolvedKey);
+  const authRecord = YouTubeAuth.get(resolvedKey);
 
   if (!permissions.canManage) {
     return {
@@ -16,12 +17,12 @@ async function getChannelComments({ videoId = null, moderationStatus = 'publishe
       count: 0,
       threads: [],
       requiresPermissionUpgrade: true,
-      authUrl: getAuthUrl(authRecord?.client_id, authRecord?.client_secret, port),
+      authUrl: buildUpgradeUrl(resolvedKey, port),
       message: 'Viewing and moderating channel comments requires channel management permission (youtube.force-ssl). Click Connect to upgrade permissions.'
     };
   }
 
-  const oauth2Client = getOAuthClient(port);
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const channelId = authRecord?.channel_id;
@@ -94,7 +95,7 @@ async function getChannelComments({ videoId = null, moderationStatus = 'publishe
         count: 0,
         threads: [],
         requiresPermissionUpgrade: true,
-        authUrl: getAuthUrl(authRecord?.client_id, authRecord?.client_secret, port),
+        authUrl: buildUpgradeUrl(resolvedKey, port),
         message: 'Viewing and moderating channel comments requires channel management permission (youtube.force-ssl). Click Connect to upgrade permissions.'
       };
     }
@@ -114,23 +115,22 @@ async function getChannelComments({ videoId = null, moderationStatus = 'publishe
 /**
  * Replies to a comment thread.
  */
-async function replyToComment({ parentId, text, port = 4242 }) {
+async function replyToComment({ parentId, text, port = 4242, channelKey = null }) {
   if (!parentId || !text || !text.trim()) {
     throw new Error('Comment parentId and non-empty reply text are required.');
   }
 
-  const permissions = getGrantedPermissions();
+  const resolvedKey = resolveChannelKey({ channelKey });
+  const permissions = getGrantedPermissions(resolvedKey);
   if (!permissions.canManage) {
-    const { getAuthUrl } = require('./youtube_client');
-    const authRecord = YouTubeAuth.get();
     return {
       requiresPermissionUpgrade: true,
-      authUrl: getAuthUrl(authRecord?.client_id, authRecord?.client_secret, port),
+      authUrl: buildUpgradeUrl(resolvedKey, port),
       message: 'Channel management permission is required to reply to comments.'
     };
   }
 
-  const oauth2Client = getOAuthClient(port);
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
@@ -164,18 +164,19 @@ async function replyToComment({ parentId, text, port = 4242 }) {
 /**
  * Sets moderation status for comments (published or rejected, optional banAuthor).
  */
-async function moderateComment({ commentId, moderationStatus, banAuthor = false, port = 4242 }) {
+async function moderateComment({ commentId, moderationStatus, banAuthor = false, port = 4242, channelKey = null }) {
   if (!commentId) throw new Error('Comment ID is required');
   if (!['published', 'rejected'].includes(moderationStatus)) {
     throw new Error('moderationStatus must be "published" or "rejected".');
   }
 
-  const permissions = getGrantedPermissions();
+  const resolvedKey = resolveChannelKey({ channelKey });
+  const permissions = getGrantedPermissions(resolvedKey);
   if (!permissions.canManage) {
     throw new Error('Channel management permission is required to moderate comments.');
   }
 
-  const oauth2Client = getOAuthClient(port);
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
@@ -204,15 +205,16 @@ async function moderateComment({ commentId, moderationStatus, banAuthor = false,
 /**
  * Lists caption tracks for a video.
  */
-async function listVideoCaptions({ videoId, port = 4242 }) {
+async function listVideoCaptions({ videoId, port = 4242, channelKey = null }) {
   if (!videoId) throw new Error('Video ID is required');
 
-  const permissions = getGrantedPermissions();
+  const resolvedKey = resolveChannelKey({ channelKey, videoId });
+  const permissions = getGrantedPermissions(resolvedKey);
   if (!permissions.canManage && !permissions.canRead) {
     throw new Error('Permission required to access caption tracks.');
   }
 
-  const oauth2Client = getOAuthClient(port);
+  const oauth2Client = getOAuthClient(port, resolvedKey);
   if (!oauth2Client) throw new Error('YouTube channel is not connected.');
 
   const youtube = google.youtube({ version: 'v3', auth: oauth2Client });

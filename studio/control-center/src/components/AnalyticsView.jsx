@@ -1,43 +1,51 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  BarChart3, 
-  TrendingUp, 
-  Clock, 
-  Users, 
-  ThumbsUp, 
-  MessageSquare, 
-  Share2, 
-  Download, 
-  RotateCw, 
-  ExternalLink,
-  ShieldAlert,
-  Info,
-  Calendar,
-  Eye,
-  Percent
-} from 'lucide-react';
+import { BarChart3, Download, RefreshCw } from 'lucide-react';
+import {
+  ResponsiveContainer,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid
+} from 'recharts';
+import { getStudioTokens } from './ui/StudioPrimitives.jsx';
 
-export default function AnalyticsView({ 
-  youtubeAuth, 
+export default function AnalyticsView({
+  activeChannelKey = 'anymyn-finance',
+  initialRange = '28d',
+  onRangeChange,
   onOpenYouTubeSettings,
-  showToast 
+  showToast,
+  dark = true
 }) {
-  const [range, setRange] = useState('28d'); // '7d' | '28d' | '90d' | '365d' | 'lifetime'
+  const [range, setRangeState] = useState(initialRange || '28d');
   const [report, setReport] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  const { surface, btnPrimary, btnSecondary } = getStudioTokens(dark);
+  const chParam =
+    activeChannelKey && activeChannelKey !== 'all'
+      ? `&channelKey=${encodeURIComponent(activeChannelKey)}`
+      : '';
+
+  const setRange = (r) => {
+    setRangeState(r);
+    onRangeChange?.(r);
+  };
 
   const fetchAnalytics = async (selectedRange = range) => {
     setIsLoading(true);
     try {
-      const res = await fetch(`/api/youtube/analytics?range=${selectedRange}`);
+      const res = await fetch(`/api/youtube/analytics?range=${selectedRange}${chParam}`);
       const data = await res.json();
       if (data.success && data.report) {
         setReport(data.report);
       } else {
-        if (showToast) showToast(data.error || 'Failed to fetch analytics', 'error');
+        showToast?.(data.error || 'Failed to fetch analytics', 'error');
       }
     } catch (err) {
-      if (showToast) showToast(err.message, 'error');
+      showToast?.(err.message, 'error');
     } finally {
       setIsLoading(false);
     }
@@ -45,82 +53,11 @@ export default function AnalyticsView({
 
   useEffect(() => {
     fetchAnalytics(range);
-  }, [range]);
+  }, [range, activeChannelKey]);
 
   const handleExportCSV = () => {
-    window.location.href = `/api/youtube/analytics/export?range=${range}`;
+    window.location.href = `/api/youtube/analytics/export?range=${range}${chParam}`;
   };
-
-  const formatDuration = (seconds) => {
-    if (!seconds) return '0:00';
-    const m = Math.floor(seconds / 60);
-    const s = Math.floor(seconds % 60);
-    return `${m}:${s.toString().padStart(2, '0')}`;
-  };
-
-  const formatHours = (minutes) => {
-    if (!minutes) return '0.0 hrs';
-    return `${(minutes / 60).toFixed(1)} hrs`;
-  };
-
-  // If Analytics permission is not yet authorized
-  if (report && !report.available && report.requiresPermissionUpgrade) {
-    return (
-      <div style={{ maxWidth: 900, margin: '60px auto', padding: '0 24px' }}>
-        <div className="anymyn-card" style={{ padding: '40px 32px', textAlign: 'center', background: 'var(--bg-surface)' }}>
-          <div style={{
-            width: 56,
-            height: 56,
-            borderRadius: '50%',
-            background: 'var(--accent-gold-light)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            margin: '0 auto 16px',
-            color: 'var(--accent-gold)'
-          }}>
-            <BarChart3 size={28} />
-          </div>
-          <h2 className="font-cinzel" style={{ fontSize: 22, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 8 }}>
-            YouTube Analytics Authorization
-          </h2>
-          <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', maxWidth: 540, margin: '0 auto 20px', lineHeight: 1.5 }}>
-            To inspect views, watch time, audience retention metrics, and subscriber growth directly inside ANYMYN Studio, 
-            Google requires the <code className="font-mono">yt-analytics.readonly</code> permission scope.
-          </p>
-
-          <div style={{
-            padding: '14px 18px',
-            borderRadius: 8,
-            background: 'var(--bg-panel)',
-            border: '1px solid var(--border-delicate)',
-            maxWidth: 520,
-            margin: '0 auto 24px',
-            fontSize: 12,
-            textAlign: 'left',
-            color: 'var(--text-muted)'
-          }}>
-            <div style={{ fontWeight: 600, color: 'var(--text-primary)', marginBottom: 4 }}>
-              Principle of Least Privilege:
-            </div>
-            • Read-only access to channel performance reports.<br />
-            • No access to financial, monetization, or revenue data.<br />
-            • Tokens remain strictly stored on your local machine.
-          </div>
-
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 12 }}>
-            <button
-              onClick={onOpenYouTubeSettings}
-              className="btn-primary"
-              style={{ fontSize: 13, padding: '10px 22px' }}
-            >
-              Authorize YouTube Analytics
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   const totals = report?.totals || {
     views: 0,
@@ -132,273 +69,224 @@ export default function AnalyticsView({
     comments: 0,
     shares: 0
   };
+  const dailyPoints = Array.isArray(report?.daily) ? report.daily : [];
+  const topVideos = Array.isArray(report?.topVideos) ? report.topVideos : [];
 
-  const topVideos = report?.topVideos || [];
+  const formatHours = (minutes) => {
+    if (!minutes) return '0.0';
+    return (Number(minutes) / 60).toFixed(1);
+  };
+
+  const formatDuration = (sec) => {
+    if (!sec) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s.toString().padStart(2, '0')}`;
+  };
 
   return (
-    <div style={{ maxWidth: 1400, margin: '0 auto', padding: '32px 24px' }}>
-      {/* Header */}
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        gap: 16,
-        marginBottom: 28,
-        paddingBottom: 20,
-        borderBottom: '1px solid var(--border-delicate)'
-      }}>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-cinzel" style={{ fontSize: 24, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 4 }}>
-            Channel Analytics
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
-            Official YouTube Analytics API reports for <strong>{youtubeAuth?.channel?.channelTitle || 'Finance Sensei'}</strong>.
+          <h1 className="text-xl font-semibold tracking-tight">Analytics</h1>
+          <p className="text-xs opacity-60 mt-0.5">
+            Channel performance and per-video retention metrics
           </p>
         </div>
-
-        {/* Date Range Selector & Actions */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <div style={{
-            display: 'inline-flex',
-            background: 'var(--bg-panel)',
-            border: '1px solid var(--border-delicate)',
-            borderRadius: 6,
-            padding: 2
-          }}>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className={`inline-flex p-1 rounded-xl ${dark ? 'bg-zinc-900' : 'bg-zinc-100'}`}>
             {[
               { id: '7d', label: '7 Days' },
               { id: '28d', label: '28 Days' },
               { id: '90d', label: '90 Days' },
               { id: '365d', label: '365 Days' }
-            ].map(r => (
+            ].map((r) => (
               <button
                 key={r.id}
+                type="button"
                 onClick={() => setRange(r.id)}
-                style={{
-                  padding: '5px 12px',
-                  borderRadius: 4,
-                  fontSize: 12,
-                  fontWeight: 600,
-                  border: 'none',
-                  cursor: 'pointer',
-                  background: range === r.id ? 'var(--bg-surface)' : 'transparent',
-                  color: range === r.id ? 'var(--accent-gold)' : 'var(--text-muted)',
-                  boxShadow: range === r.id ? 'var(--shadow-subtle)' : 'none'
-                }}
+                className={`px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer ${
+                  range === r.id
+                    ? dark
+                      ? 'bg-zinc-100 text-zinc-950'
+                      : 'bg-white text-zinc-900 shadow-sm'
+                    : 'opacity-65 hover:opacity-100'
+                }`}
               >
                 {r.label}
               </button>
             ))}
           </div>
-
           <button
+            type="button"
             onClick={() => fetchAnalytics(range)}
             disabled={isLoading}
-            className="btn-outline"
-            style={{ padding: '6px 10px', fontSize: 12 }}
-            title="Refresh analytics data"
+            className={`px-3 py-1.5 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer ${btnSecondary}`}
           >
-            <RotateCw size={13} className={isLoading ? 'spin-anim' : ''} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+            Refresh
           </button>
-
           <button
+            type="button"
             onClick={handleExportCSV}
-            disabled={!report?.available || topVideos.length === 0}
-            className="btn-outline"
-            style={{ padding: '6px 12px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 6 }}
+            disabled={!report?.available}
+            className={`px-3 py-1.5 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40 ${btnSecondary}`}
           >
-            <Download size={13} />
-            <span>Export CSV</span>
+            <Download className="w-3.5 h-3.5" />
+            Export CSV
           </button>
         </div>
       </div>
 
-      {/* KPI Cards Grid */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-        gap: 14,
-        marginBottom: 28
-      }}>
-        {/* Total Views */}
-        <div className="anymyn-card" style={{ padding: '18px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Views
-            </span>
-            <div style={{ padding: 5, borderRadius: 6, background: 'var(--bg-wall)', color: 'var(--text-secondary)' }}>
-              <Eye size={15} />
+      {report && !report.available && report.requiresPermissionUpgrade ? (
+        <div className={`rounded-2xl p-10 text-center space-y-4 ${surface}`}>
+          <BarChart3 className="w-9 h-9 mx-auto text-amber-500 opacity-80" />
+          <div>
+            <h2 className="text-base font-semibold">YouTube Analytics Scope Required</h2>
+            <p className="text-xs opacity-60 mt-1 max-w-md mx-auto leading-relaxed">
+              {report.message ||
+                'Grant read-only YouTube Analytics access (yt-analytics.readonly) to pull views, watch time, and audience retention.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenYouTubeSettings}
+            className={`px-4 py-2.5 rounded-xl text-xs cursor-pointer ${btnPrimary}`}
+          >
+            Authorize YouTube Analytics
+          </button>
+        </div>
+      ) : (
+        <>
+          {/* KPI Cards */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { label: `Views (${range})`, value: Number(totals.views || 0).toLocaleString() },
+              {
+                label: 'Watch Time (hrs)',
+                value: formatHours(totals.estimatedMinutesWatched)
+              },
+              {
+                label: 'Avg % Viewed',
+                value: `${Number(totals.averageViewPercentage || 0).toFixed(1)}%`
+              },
+              {
+                label: 'Subscribers Gained',
+                value: `+${Number(totals.subscribersGained || 0).toLocaleString()}`
+              }
+            ].map((kpi) => (
+              <div key={kpi.label} className={`rounded-2xl p-4 ${surface}`}>
+                <div className="text-xs opacity-55">{kpi.label}</div>
+                <div className="text-2xl font-semibold tracking-tight mt-1 font-mono">
+                  {kpi.value}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Views Velocity Chart */}
+          <div className={`rounded-2xl p-5 ${surface}`}>
+            <div className="flex items-center justify-between mb-4">
+              <div className="text-xs font-semibold uppercase tracking-wider opacity-55">
+                Views Velocity
+              </div>
+              {report?.startDate && report?.endDate && (
+                <div className="text-[11px] font-mono opacity-50">
+                  {report.startDate} → {report.endDate}
+                </div>
+              )}
             </div>
+            {dailyPoints.length === 0 ? (
+              <div className="h-52 flex items-center justify-center text-xs opacity-55">
+                {isLoading ? 'Loading daily metrics…' : 'No daily time-series points returned for this window.'}
+              </div>
+            ) : (
+              <div className="h-64 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={dailyPoints}>
+                    <defs>
+                      <linearGradient id="viewsFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#F59E0B" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="#F59E0B" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke={dark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}
+                    />
+                    <XAxis dataKey="day" stroke="#71717A" fontSize={11} />
+                    <YAxis stroke="#71717A" fontSize={11} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: dark ? '#18181B' : '#FFFFFF',
+                        border: dark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #E4E4E7',
+                        borderRadius: 10,
+                        fontSize: 12
+                      }}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="views"
+                      stroke="#F59E0B"
+                      strokeWidth={2}
+                      fill="url(#viewsFill)"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            )}
           </div>
-          <div className="tabular-nums" style={{ fontSize: 26, fontWeight: 700, color: 'var(--text-primary)' }}>
-            {totals.views.toLocaleString()}
-          </div>
-          <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>
-            In selected {range}
-          </div>
-        </div>
 
-        {/* Watch Time */}
-        <div className="anymyn-card" style={{ padding: '18px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-gold)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Watch Time
-            </span>
-            <div style={{ padding: 5, borderRadius: 6, background: 'var(--accent-gold-light)', color: 'var(--accent-gold)' }}>
-              <Clock size={15} />
+          {/* Per-Video Breakdown */}
+          <div className={`rounded-2xl overflow-hidden ${surface}`}>
+            <div className="px-5 py-3.5 border-b border-current/10 text-xs font-semibold uppercase tracking-wider opacity-55">
+              Per-Video Breakdown
             </div>
+            {topVideos.length === 0 ? (
+              <div className="p-8 text-center text-xs opacity-55">
+                No per-video analytics rows available for this period.
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="opacity-55 border-b border-current/10">
+                    <tr>
+                      <th className="py-3 px-5 font-medium">Video</th>
+                      <th className="py-3 px-4 font-medium text-right">Views</th>
+                      <th className="py-3 px-4 font-medium text-right">Watch Hrs</th>
+                      <th className="py-3 px-4 font-medium text-right">Avg Dur</th>
+                      <th className="py-3 px-4 font-medium text-right">Avg %</th>
+                      <th className="py-3 px-5 font-medium text-right">Likes</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-current/5">
+                    {topVideos.map((v) => (
+                      <tr key={v.video} className="hover:bg-current/[0.02]">
+                        <td className="py-3 px-5 font-medium max-w-xs truncate">{v.title}</td>
+                        <td className="py-3 px-4 text-right font-mono">
+                          {Number(v.views || 0).toLocaleString()}
+                        </td>
+                        <td className="py-3 px-4 text-right font-mono">
+                          {formatHours(v.estimatedMinutesWatched)}
+                        </td>
+                        <td className="py-3 px-4 text-right font-mono">
+                          {formatDuration(v.averageViewDuration)}
+                        </td>
+                        <td className="py-3 px-4 text-right font-mono">
+                          {v.averageViewPercentage ? `${Number(v.averageViewPercentage).toFixed(1)}%` : '—'}
+                        </td>
+                        <td className="py-3 px-5 text-right font-mono">
+                          {Number(v.likes || 0).toLocaleString()}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
-          <div className="tabular-nums" style={{ fontSize: 26, fontWeight: 700, color: 'var(--accent-gold)' }}>
-            {formatHours(totals.estimatedMinutesWatched)}
-          </div>
-          <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>
-            {(totals.estimatedMinutesWatched || 0).toFixed(0)} total minutes
-          </div>
-        </div>
-
-        {/* Average View Duration */}
-        <div className="anymyn-card" style={{ padding: '18px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-emerald)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Avg View Duration
-            </span>
-            <div style={{ padding: 5, borderRadius: 6, background: 'var(--accent-emerald-light)', color: 'var(--accent-emerald)' }}>
-              <TrendingUp size={15} />
-            </div>
-          </div>
-          <div className="tabular-nums" style={{ fontSize: 26, fontWeight: 700, color: 'var(--accent-emerald)' }}>
-            {formatDuration(totals.averageViewDurationSeconds)}
-          </div>
-          <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>
-            Retention anchor
-          </div>
-        </div>
-
-        {/* Average View Percentage */}
-        <div className="anymyn-card" style={{ padding: '18px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Avg Percentage Viewed
-            </span>
-            <div style={{ padding: 5, borderRadius: 6, background: 'var(--bg-wall)', color: 'var(--text-secondary)' }}>
-              <Percent size={15} />
-            </div>
-          </div>
-          <div className="tabular-nums" style={{ fontSize: 26, fontWeight: 700, color: 'var(--text-primary)' }}>
-            {(totals.averageViewPercentage || 0).toFixed(1)}%
-          </div>
-          <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>
-            Relative completion rate
-          </div>
-        </div>
-
-        {/* Subscribers Gained */}
-        <div className="anymyn-card" style={{ padding: '18px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-gold)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Subscribers Gained
-            </span>
-            <div style={{ padding: 5, borderRadius: 6, background: 'var(--accent-gold-light)', color: 'var(--accent-gold)' }}>
-              <Users size={15} />
-            </div>
-          </div>
-          <div className="tabular-nums" style={{ fontSize: 26, fontWeight: 700, color: 'var(--accent-gold)' }}>
-            +{totals.subscribersGained}
-          </div>
-          <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>
-            Net growth
-          </div>
-        </div>
-      </div>
-
-      {/* Video Performance Table */}
-      <div className="anymyn-card" style={{ padding: '24px', marginBottom: 24 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <h2 className="font-cinzel" style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-primary)' }}>
-            Video Performance Breakdown
-          </h2>
-          <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
-            Showing {topVideos.length} videos
-          </span>
-        </div>
-
-        {topVideos.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '36px 12px', color: 'var(--text-muted)' }}>
-            <BarChart3 size={36} style={{ margin: '0 auto 8px', opacity: 0.3 }} />
-            <p style={{ fontSize: 13, marginBottom: 4 }}>No video viewership recorded for this period yet.</p>
-            <p style={{ fontSize: 11.5 }}>YouTube Analytics updates daily with approximately 24-48 hours latency.</p>
-          </div>
-        ) : (
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: 13 }}>
-            <thead>
-              <tr style={{ background: 'var(--bg-panel)', borderBottom: '1px solid var(--border-delicate)', color: 'var(--text-muted)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                <th style={{ padding: '10px 14px' }}>Video</th>
-                <th style={{ padding: '10px 14px' }}>Views</th>
-                <th style={{ padding: '10px 14px' }}>Watch Time (hrs)</th>
-                <th style={{ padding: '10px 14px' }}>Avg Duration</th>
-                <th style={{ padding: '10px 14px' }}>Avg View %</th>
-                <th style={{ padding: '10px 14px' }}>Likes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {topVideos.map(v => (
-                <tr key={v.video} style={{ borderBottom: '1px solid var(--border-delicate)' }}>
-                  <td style={{ padding: '10px 14px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <div style={{
-                        width: 50,
-                        height: 32,
-                        borderRadius: 4,
-                        background: '#000',
-                        overflow: 'hidden',
-                        flexShrink: 0
-                      }}>
-                        {v.thumbnail ? (
-                          <img src={v.thumbnail} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        ) : (
-                          <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <Film size={12} color="#666" />
-                          </div>
-                        )}
-                      </div>
-                      <div>
-                        <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{v.title}</div>
-                        <div className="font-mono" style={{ fontSize: 10, color: 'var(--text-muted)' }}>{v.video}</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td style={{ padding: '10px 14px', fontFamily: 'monospace' }}>{(v.views || 0).toLocaleString()}</td>
-                  <td style={{ padding: '10px 14px', fontFamily: 'monospace' }}>{((v.estimatedMinutesWatched || 0) / 60).toFixed(1)}</td>
-                  <td style={{ padding: '10px 14px', fontFamily: 'monospace' }}>{formatDuration(v.averageViewDuration)}</td>
-                  <td style={{ padding: '10px 14px', fontFamily: 'monospace', color: 'var(--accent-emerald)', fontWeight: 600 }}>
-                    {(v.averageViewPercentage || 0).toFixed(1)}%
-                  </td>
-                  <td style={{ padding: '10px 14px', fontFamily: 'monospace' }}>{v.likes || 0}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
-
-      {/* API Honesty & Transparency Notice */}
-      <div style={{
-        padding: '14px 18px',
-        borderRadius: 8,
-        background: 'var(--bg-panel)',
-        border: '1px solid var(--border-delicate)',
-        fontSize: 12,
-        color: 'var(--text-muted)',
-        display: 'flex',
-        alignItems: 'flex-start',
-        gap: 12
-      }}>
-        <Info size={16} color="var(--accent-gold)" style={{ flexShrink: 0, marginTop: 2 }} />
-        <div>
-          <strong style={{ color: 'var(--text-secondary)' }}>YouTube Analytics API Scope Note:</strong> The public YouTube Analytics API exposes official aggregate metrics (views, watch time, average view duration, average view percentage, and subscriber changes). Continuous second-by-second drop-off curve visualizations remain proprietary to the internal YouTube Studio web console.
-        </div>
-      </div>
+        </>
+      )}
     </div>
   );
 }

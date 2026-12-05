@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_12d7a7ee238e",
+  "partNumber": 2,
+  "projectSlug": "money-management-part-2",
+  "episodeTitle": "The 3-Bucket Cashflow Split",
+  "centralTopic": "Separating income into three purpose-built buckets (50% Needs, 30% Wants, 20% Future You) instead of tracking every rupee in one mixed account",
+  "uniqueAngle": "Decision Fatigue & Earmarking Partitioning (3-Channel Brass Aqueduct analogy) using the 50/30/20 split",
+  "hook": "The worst thing you can do for your budget is track every single rupee you spend.",
+  "mainTakeaway": "Split every paycheck into three buckets — 50% Needs, 30% Wants, and 20% Future You — to eliminate tracking spreadsheets, protect bills, and spend guilt-free.",
+  "topicsCovered": [
+    "50/30/20 Rule",
+    "Decision Fatigue",
+    "Earmarking and Partitioning",
+    "Single-Account Illusion",
+    "Needs Cap Diagnostic"
+  ],
+  "episodeSummary": "Part 2 replaces tedious micro-budgeting and risky single-account mixing with the 3-Bucket Cashflow Split (50% Needs, 30% Wants, 20% Future You).",
+  "projectDir": "videos/money-management-part-2",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-2/script/script.md",
+    "storyboardPath": "videos/money-management-part-2/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-2/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-2/research/research_notes.md",
+      "videos/money-management-part-2/research/verified_calculations.json",
+      "videos/money-management-part-2/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-2/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-2/audio/voiceover_elevenlabs_original.mp3",
+    "voiceId": "PmelHiOxd6s1PUEdOmwF",
+    "voiceModel": "eleven_multilingual_v2",
+    "finalVideoPath": "videos/money-management-part-2/renders/money_management_part_2_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-2/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "n7UcdsFMAyg",
+    "url": "https://youtu.be/n7UcdsFMAyg",
+    "publicationStatus": "published",
+    "playlistId": null
+  },
+  "status": "published",
+  "statusLabel": "Published",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-11-12T03:34:19.794Z",
+  "updatedAt": "2026-12-04T20:04:11.627Z",
+  "completedAt": "2026-11-12T04:04:16.725Z"
+}

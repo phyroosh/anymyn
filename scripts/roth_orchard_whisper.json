@@ -1,0 +1,1612 @@
+{
+  "text": " Two people can invest the exact same $500 a month into the exact same index fund, yet one walks away with over $100,000 more cash at retirement. The difference isn't what they bought. It's the account they put it in. Once you claim your company's 401k match, the most powerful tool in personal finance is a Roth IRA. Think of it like an Apple orchard. In a normal account, you pay taxes on every single Apple you pick 30 years from now. With a Roth IRA, you pay your taxes upfront on the seed today. And when that seed grows, every Apple in the orchard is completely tax-free. Here's the math. If you invest $500 a month for 30 years, you put in $180,000 of your own money. But compounding turns that into over $745,000. In a standard account, taxes can easily take over $113,000 of your profit. In a Roth IRA, you keep every single penny. That is $0 in taxes. Pay the tax on the seed today. Keep the entire orchard tomorrow.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 6.04,
+      "text": " Two people can invest the exact same $500 a month into the exact same index fund, yet",
+      "tokens": [
+        50364,
+        4453,
+        561,
+        393,
+        1963,
+        264,
+        1900,
+        912,
+        1848,
+        7526,
+        257,
+        1618,
+        666,
+        264,
+        1900,
+        912,
+        8186,
+        2374,
+        11,
+        1939,
+        50668
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.15695384397345075,
+      "compression_ratio": 1.5571428571428572,
+      "no_speech_prob": 0.007458214648067951,
+      "words": [
+        {
+          "word": " Two",
+          "start": 0.0,
+          "end": 0.22,
+          "probability": 0.5466067790985107
+        },
+        {
+          "word": " people",
+          "start": 0.22,
+          "end": 0.52,
+          "probability": 0.99455726146698
+        },
+        {
+          "word": " can",
+          "start": 0.52,
+          "end": 0.74,
+          "probability": 0.998626708984375
+        },
+        {
+          "word": " invest",
+          "start": 0.74,
+          "end": 1.02,
+          "probability": 0.9959057569503784
+        },
+        {
+          "word": " the",
+          "start": 1.02,
+          "end": 1.28,
+          "probability": 0.9904534816741943
+        },
+        {
+          "word": " exact",
+          "start": 1.28,
+          "end": 1.7,
+          "probability": 0.9945079684257507
+        },
+        {
+          "word": " same",
+          "start": 1.7,
+          "end": 2.06,
+          "probability": 0.9943971633911133
+        },
+        {
+          "word": " $500",
+          "start": 2.06,
+          "end": 2.74,
+          "probability": 0.9498503804206848
+        },
+        {
+          "word": " a",
+          "start": 2.74,
+          "end": 3.18,
+          "probability": 0.967607319355011
+        },
+        {
+          "word": " month",
+          "start": 3.18,
+          "end": 3.38,
+          "probability": 0.998989999294281
+        },
+        {
+          "word": " into",
+          "start": 3.38,
+          "end": 3.7,
+          "probability": 0.9667123556137085
+        },
+        {
+          "word": " the",
+          "start": 3.7,
+          "end": 3.88,
+          "probability": 0.9969655871391296
+        },
+        {
+          "word": " exact",
+          "start": 3.88,
+          "end": 4.3,
+          "probability": 0.9935058355331421
+        },
+        {
+          "word": " same",
+          "start": 4.3,
+          "end": 4.74,
+          "probability": 0.9965846538543701
+        },
+        {
+          "word": " index",
+          "start": 4.74,
+          "end": 5.06,
+          "probability": 0.9506003260612488
+        },
+        {
+          "word": " fund,",
+          "start": 5.06,
+          "end": 5.48,
+          "probability": 0.9952865839004517
+        },
+        {
+          "word": " yet",
+          "start": 5.74,
+          "end": 6.04,
+          "probability": 0.9810460805892944
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 6.04,
+      "end": 10.3,
+      "text": " one walks away with over $100,000 more cash at retirement.",
+      "tokens": [
+        50668,
+        472,
+        12896,
+        1314,
+        365,
+        670,
+        1848,
+        6879,
+        11,
+        1360,
+        544,
+        6388,
+        412,
+        15189,
+        13,
+        50914
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.15695384397345075,
+      "compression_ratio": 1.5571428571428572,
+      "no_speech_prob": 0.007458214648067951,
+      "words": [
+        {
+          "word": " one",
+          "start": 6.04,
+          "end": 6.36,
+          "probability": 0.9493051171302795
+        },
+        {
+          "word": " walks",
+          "start": 6.36,
+          "end": 6.68,
+          "probability": 0.9930800795555115
+        },
+        {
+          "word": " away",
+          "start": 6.68,
+          "end": 6.94,
+          "probability": 0.997174859046936
+        },
+        {
+          "word": " with",
+          "start": 6.94,
+          "end": 7.14,
+          "probability": 0.9841481447219849
+        },
+        {
+          "word": " over",
+          "start": 7.14,
+          "end": 7.38,
+          "probability": 0.9970144033432007
+        },
+        {
+          "word": " $100",
+          "start": 7.38,
+          "end": 7.94,
+          "probability": 0.9493673741817474
+        },
+        {
+          "word": ",000",
+          "start": 7.94,
+          "end": 8.82,
+          "probability": 0.9752145409584045
+        },
+        {
+          "word": " more",
+          "start": 8.82,
+          "end": 9.2,
+          "probability": 0.9858344197273254
+        },
+        {
+          "word": " cash",
+          "start": 9.2,
+          "end": 9.64,
+          "probability": 0.9961434006690979
+        },
+        {
+          "word": " at",
+          "start": 9.64,
+          "end": 9.82,
+          "probability": 0.9925975799560547
+        },
+        {
+          "word": " retirement.",
+          "start": 9.82,
+          "end": 10.3,
+          "probability": 0.9973700046539307
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 10.84,
+      "end": 12.5,
+      "text": " The difference isn't what they bought.",
+      "tokens": [
+        50914,
+        440,
+        2649,
+        1943,
+        380,
+        437,
+        436,
+        4243,
+        13,
+        51018
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.15695384397345075,
+      "compression_ratio": 1.5571428571428572,
+      "no_speech_prob": 0.007458214648067951,
+      "words": [
+        {
+          "word": " The",
+          "start": 10.84,
+          "end": 11.04,
+          "probability": 0.9949905276298523
+        },
+        {
+          "word": " difference",
+          "start": 11.04,
+          "end": 11.34,
+          "probability": 0.9988467693328857
+        },
+        {
+          "word": " isn't",
+          "start": 11.34,
+          "end": 11.78,
+          "probability": 0.9973610937595367
+        },
+        {
+          "word": " what",
+          "start": 11.78,
+          "end": 12.06,
+          "probability": 0.9978413581848145
+        },
+        {
+          "word": " they",
+          "start": 12.06,
+          "end": 12.28,
+          "probability": 0.9973207116127014
+        },
+        {
+          "word": " bought.",
+          "start": 12.28,
+          "end": 12.5,
+          "probability": 0.9966940879821777
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 13.0,
+      "end": 14.44,
+      "text": " It's the account they put it in.",
+      "tokens": [
+        51018,
+        467,
+        311,
+        264,
+        2696,
+        436,
+        829,
+        309,
+        294,
+        13,
+        51124
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.15695384397345075,
+      "compression_ratio": 1.5571428571428572,
+      "no_speech_prob": 0.007458214648067951,
+      "words": [
+        {
+          "word": " It's",
+          "start": 13.0,
+          "end": 13.16,
+          "probability": 0.996638149023056
+        },
+        {
+          "word": " the",
+          "start": 13.16,
+          "end": 13.28,
+          "probability": 0.9988932013511658
+        },
+        {
+          "word": " account",
+          "start": 13.28,
+          "end": 13.64,
+          "probability": 0.9945382475852966
+        },
+        {
+          "word": " they",
+          "start": 13.64,
+          "end": 13.86,
+          "probability": 0.9858119487762451
+        },
+        {
+          "word": " put",
+          "start": 13.86,
+          "end": 14.1,
+          "probability": 0.9974212646484375
+        },
+        {
+          "word": " it",
+          "start": 14.1,
+          "end": 14.24,
+          "probability": 0.9943247437477112
+        },
+        {
+          "word": " in.",
+          "start": 14.24,
+          "end": 14.44,
+          "probability": 0.9946334362030029
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 14.98,
+      "end": 20.04,
+      "text": " Once you claim your company's 401k match, the most powerful tool in personal finance is",
+      "tokens": [
+        51124,
+        3443,
+        291,
+        3932,
+        428,
+        2237,
+        311,
+        37510,
+        74,
+        2995,
+        11,
+        264,
+        881,
+        4005,
+        2290,
+        294,
+        2973,
+        10719,
+        307,
+        51364
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.15695384397345075,
+      "compression_ratio": 1.5571428571428572,
+      "no_speech_prob": 0.007458214648067951,
+      "words": [
+        {
+          "word": " Once",
+          "start": 14.98,
+          "end": 15.22,
+          "probability": 0.989523708820343
+        },
+        {
+          "word": " you",
+          "start": 15.22,
+          "end": 15.34,
+          "probability": 0.9991357922554016
+        },
+        {
+          "word": " claim",
+          "start": 15.34,
+          "end": 15.56,
+          "probability": 0.9981293082237244
+        },
+        {
+          "word": " your",
+          "start": 15.56,
+          "end": 15.74,
+          "probability": 0.9848999977111816
+        },
+        {
+          "word": " company's",
+          "start": 15.74,
+          "end": 16.24,
+          "probability": 0.9865308403968811
+        },
+        {
+          "word": " 401k",
+          "start": 16.24,
+          "end": 16.9,
+          "probability": 0.7334183007478714
+        },
+        {
+          "word": " match,",
+          "start": 16.9,
+          "end": 17.16,
+          "probability": 0.9694854021072388
+        },
+        {
+          "word": " the",
+          "start": 17.58,
+          "end": 17.64,
+          "probability": 0.9874706864356995
+        },
+        {
+          "word": " most",
+          "start": 17.64,
+          "end": 17.82,
+          "probability": 0.9960642457008362
+        },
+        {
+          "word": " powerful",
+          "start": 17.82,
+          "end": 18.32,
+          "probability": 0.9977401494979858
+        },
+        {
+          "word": " tool",
+          "start": 18.32,
+          "end": 18.68,
+          "probability": 0.9858369827270508
+        },
+        {
+          "word": " in",
+          "start": 18.68,
+          "end": 18.82,
+          "probability": 0.8885043859481812
+        },
+        {
+          "word": " personal",
+          "start": 18.82,
+          "end": 19.16,
+          "probability": 0.9671726822853088
+        },
+        {
+          "word": " finance",
+          "start": 19.16,
+          "end": 19.64,
+          "probability": 0.9904907941818237
+        },
+        {
+          "word": " is",
+          "start": 19.64,
+          "end": 20.04,
+          "probability": 0.9795310497283936
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "seek": 0,
+      "start": 20.04,
+      "end": 21.08,
+      "text": " a Roth IRA.",
+      "tokens": [
+        51364,
+        257,
+        28089,
+        37993,
+        13,
+        51462
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.15695384397345075,
+      "compression_ratio": 1.5571428571428572,
+      "no_speech_prob": 0.007458214648067951,
+      "words": [
+        {
+          "word": " a",
+          "start": 20.04,
+          "end": 20.16,
+          "probability": 0.9939910769462585
+        },
+        {
+          "word": " Roth",
+          "start": 20.16,
+          "end": 20.44,
+          "probability": 0.9799102544784546
+        },
+        {
+          "word": " IRA.",
+          "start": 20.44,
+          "end": 21.08,
+          "probability": 0.9982349872589111
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "seek": 0,
+      "start": 21.84,
+      "end": 23.38,
+      "text": " Think of it like an Apple orchard.",
+      "tokens": [
+        51462,
+        6557,
+        295,
+        309,
+        411,
+        364,
+        6373,
+        34850,
+        515,
+        13,
+        51560
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.15695384397345075,
+      "compression_ratio": 1.5571428571428572,
+      "no_speech_prob": 0.007458214648067951,
+      "words": [
+        {
+          "word": " Think",
+          "start": 21.84,
+          "end": 21.96,
+          "probability": 0.9882500171661377
+        },
+        {
+          "word": " of",
+          "start": 21.96,
+          "end": 22.1,
+          "probability": 0.996501088142395
+        },
+        {
+          "word": " it",
+          "start": 22.1,
+          "end": 22.18,
+          "probability": 0.9990416169166565
+        },
+        {
+          "word": " like",
+          "start": 22.18,
+          "end": 22.42,
+          "probability": 0.9941654205322266
+        },
+        {
+          "word": " an",
+          "start": 22.42,
+          "end": 22.66,
+          "probability": 0.9851937890052795
+        },
+        {
+          "word": " Apple",
+          "start": 22.66,
+          "end": 22.98,
+          "probability": 0.6754772663116455
+        },
+        {
+          "word": " orchard.",
+          "start": 22.98,
+          "end": 23.38,
+          "probability": 0.932466059923172
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "seek": 0,
+      "start": 23.64,
+      "end": 28.62,
+      "text": " In a normal account, you pay taxes on every single Apple you pick 30 years from now.",
+      "tokens": [
+        51560,
+        682,
+        257,
+        2710,
+        2696,
+        11,
+        291,
+        1689,
+        10041,
+        322,
+        633,
+        2167,
+        6373,
+        291,
+        1888,
+        2217,
+        924,
+        490,
+        586,
+        13,
+        51826
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.15695384397345075,
+      "compression_ratio": 1.5571428571428572,
+      "no_speech_prob": 0.007458214648067951,
+      "words": [
+        {
+          "word": " In",
+          "start": 23.64,
+          "end": 23.94,
+          "probability": 0.99413001537323
+        },
+        {
+          "word": " a",
+          "start": 23.94,
+          "end": 24.04,
+          "probability": 0.9909741282463074
+        },
+        {
+          "word": " normal",
+          "start": 24.04,
+          "end": 24.28,
+          "probability": 0.9949855804443359
+        },
+        {
+          "word": " account,",
+          "start": 24.28,
+          "end": 24.72,
+          "probability": 0.9981411695480347
+        },
+        {
+          "word": " you",
+          "start": 24.98,
+          "end": 25.04,
+          "probability": 0.9294760823249817
+        },
+        {
+          "word": " pay",
+          "start": 25.04,
+          "end": 25.22,
+          "probability": 0.9973338842391968
+        },
+        {
+          "word": " taxes",
+          "start": 25.22,
+          "end": 25.6,
+          "probability": 0.9977445602416992
+        },
+        {
+          "word": " on",
+          "start": 25.6,
+          "end": 25.8,
+          "probability": 0.9967349171638489
+        },
+        {
+          "word": " every",
+          "start": 25.8,
+          "end": 26.24,
+          "probability": 0.9984752535820007
+        },
+        {
+          "word": " single",
+          "start": 26.24,
+          "end": 26.64,
+          "probability": 0.9990584254264832
+        },
+        {
+          "word": " Apple",
+          "start": 26.64,
+          "end": 26.96,
+          "probability": 0.7320312857627869
+        },
+        {
+          "word": " you",
+          "start": 26.96,
+          "end": 27.14,
+          "probability": 0.8220970630645752
+        },
+        {
+          "word": " pick",
+          "start": 27.14,
+          "end": 27.4,
+          "probability": 0.9943032264709473
+        },
+        {
+          "word": " 30",
+          "start": 27.4,
+          "end": 27.88,
+          "probability": 0.9202349781990051
+        },
+        {
+          "word": " years",
+          "start": 27.88,
+          "end": 28.18,
+          "probability": 0.9976540207862854
+        },
+        {
+          "word": " from",
+          "start": 28.18,
+          "end": 28.38,
+          "probability": 0.9574175477027893
+        },
+        {
+          "word": " now.",
+          "start": 28.38,
+          "end": 28.62,
+          "probability": 0.9996585845947266
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "seek": 2862,
+      "start": 29.18,
+      "end": 33.24,
+      "text": " With a Roth IRA, you pay your taxes upfront on the seed today.",
+      "tokens": [
+        50392,
+        2022,
+        257,
+        28089,
+        37993,
+        11,
+        291,
+        1689,
+        428,
+        10041,
+        30264,
+        322,
+        264,
+        8871,
+        965,
+        13,
+        50626
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1271733613771813,
+      "compression_ratio": 1.5169491525423728,
+      "no_speech_prob": 0.008187013678252697,
+      "words": [
+        {
+          "word": " With",
+          "start": 28.939999999999998,
+          "end": 29.24,
+          "probability": 0.5440149307250977
+        },
+        {
+          "word": " a",
+          "start": 29.24,
+          "end": 29.4,
+          "probability": 0.9588523507118225
+        },
+        {
+          "word": " Roth",
+          "start": 29.4,
+          "end": 29.66,
+          "probability": 0.9624349474906921
+        },
+        {
+          "word": " IRA,",
+          "start": 29.66,
+          "end": 30.14,
+          "probability": 0.9989726543426514
+        },
+        {
+          "word": " you",
+          "start": 30.56,
+          "end": 30.62,
+          "probability": 0.9870298504829407
+        },
+        {
+          "word": " pay",
+          "start": 30.62,
+          "end": 30.78,
+          "probability": 0.9965750575065613
+        },
+        {
+          "word": " your",
+          "start": 30.78,
+          "end": 30.94,
+          "probability": 0.9945468902587891
+        },
+        {
+          "word": " taxes",
+          "start": 30.94,
+          "end": 31.24,
+          "probability": 0.996501088142395
+        },
+        {
+          "word": " upfront",
+          "start": 31.24,
+          "end": 31.86,
+          "probability": 0.6637499928474426
+        },
+        {
+          "word": " on",
+          "start": 31.86,
+          "end": 32.24,
+          "probability": 0.9893686175346375
+        },
+        {
+          "word": " the",
+          "start": 32.24,
+          "end": 32.38,
+          "probability": 0.994817316532135
+        },
+        {
+          "word": " seed",
+          "start": 32.38,
+          "end": 32.68,
+          "probability": 0.8565030694007874
+        },
+        {
+          "word": " today.",
+          "start": 32.68,
+          "end": 33.24,
+          "probability": 0.9840949177742004
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "seek": 2862,
+      "start": 33.78,
+      "end": 38.0,
+      "text": " And when that seed grows, every Apple in the orchard is completely tax-free.",
+      "tokens": [
+        50626,
+        400,
+        562,
+        300,
+        8871,
+        13156,
+        11,
+        633,
+        6373,
+        294,
+        264,
+        34850,
+        515,
+        307,
+        2584,
+        3366,
+        12,
+        10792,
+        13,
+        50870
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1271733613771813,
+      "compression_ratio": 1.5169491525423728,
+      "no_speech_prob": 0.008187013678252697,
+      "words": [
+        {
+          "word": " And",
+          "start": 33.78,
+          "end": 33.88,
+          "probability": 0.9655139446258545
+        },
+        {
+          "word": " when",
+          "start": 33.88,
+          "end": 33.98,
+          "probability": 0.988303005695343
+        },
+        {
+          "word": " that",
+          "start": 33.98,
+          "end": 34.14,
+          "probability": 0.9976845979690552
+        },
+        {
+          "word": " seed",
+          "start": 34.14,
+          "end": 34.38,
+          "probability": 0.9938110709190369
+        },
+        {
+          "word": " grows,",
+          "start": 34.38,
+          "end": 34.72,
+          "probability": 0.9981328845024109
+        },
+        {
+          "word": " every",
+          "start": 35.08,
+          "end": 35.52,
+          "probability": 0.9961723685264587
+        },
+        {
+          "word": " Apple",
+          "start": 35.52,
+          "end": 35.86,
+          "probability": 0.0812666043639183
+        },
+        {
+          "word": " in",
+          "start": 35.86,
+          "end": 36.02,
+          "probability": 0.9963397979736328
+        },
+        {
+          "word": " the",
+          "start": 36.02,
+          "end": 36.12,
+          "probability": 0.9924061894416809
+        },
+        {
+          "word": " orchard",
+          "start": 36.12,
+          "end": 36.52,
+          "probability": 0.9899356663227081
+        },
+        {
+          "word": " is",
+          "start": 36.52,
+          "end": 36.7,
+          "probability": 0.9962230920791626
+        },
+        {
+          "word": " completely",
+          "start": 36.7,
+          "end": 37.24,
+          "probability": 0.9907513856887817
+        },
+        {
+          "word": " tax",
+          "start": 37.24,
+          "end": 37.7,
+          "probability": 0.9985750913619995
+        },
+        {
+          "word": "-free.",
+          "start": 37.7,
+          "end": 38.0,
+          "probability": 0.8983899652957916
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "seek": 2862,
+      "start": 38.6,
+      "end": 39.3,
+      "text": " Here's the math.",
+      "tokens": [
+        50870,
+        1692,
+        311,
+        264,
+        5221,
+        13,
+        50932
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1271733613771813,
+      "compression_ratio": 1.5169491525423728,
+      "no_speech_prob": 0.008187013678252697,
+      "words": [
+        {
+          "word": " Here's",
+          "start": 38.6,
+          "end": 39.02,
+          "probability": 0.9140287935733795
+        },
+        {
+          "word": " the",
+          "start": 39.02,
+          "end": 39.12,
+          "probability": 0.9963194131851196
+        },
+        {
+          "word": " math.",
+          "start": 39.12,
+          "end": 39.3,
+          "probability": 0.9935010075569153
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "seek": 2862,
+      "start": 39.98,
+      "end": 46.22,
+      "text": " If you invest $500 a month for 30 years, you put in $180,000 of your own money.",
+      "tokens": [
+        50932,
+        759,
+        291,
+        1963,
+        1848,
+        7526,
+        257,
+        1618,
+        337,
+        2217,
+        924,
+        11,
+        291,
+        829,
+        294,
+        1848,
+        37078,
+        11,
+        1360,
+        295,
+        428,
+        1065,
+        1460,
+        13,
+        51268
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1271733613771813,
+      "compression_ratio": 1.5169491525423728,
+      "no_speech_prob": 0.008187013678252697,
+      "words": [
+        {
+          "word": " If",
+          "start": 39.98,
+          "end": 40.06,
+          "probability": 0.9883219599723816
+        },
+        {
+          "word": " you",
+          "start": 40.06,
+          "end": 40.18,
+          "probability": 0.9994792342185974
+        },
+        {
+          "word": " invest",
+          "start": 40.18,
+          "end": 40.46,
+          "probability": 0.9975295662879944
+        },
+        {
+          "word": " $500",
+          "start": 40.46,
+          "end": 41.1,
+          "probability": 0.976317971944809
+        },
+        {
+          "word": " a",
+          "start": 41.1,
+          "end": 41.54,
+          "probability": 0.9830848574638367
+        },
+        {
+          "word": " month",
+          "start": 41.54,
+          "end": 41.72,
+          "probability": 0.9993962049484253
+        },
+        {
+          "word": " for",
+          "start": 41.72,
+          "end": 41.96,
+          "probability": 0.9950986504554749
+        },
+        {
+          "word": " 30",
+          "start": 41.96,
+          "end": 42.36,
+          "probability": 0.9783468246459961
+        },
+        {
+          "word": " years,",
+          "start": 42.36,
+          "end": 42.74,
+          "probability": 0.9977293610572815
+        },
+        {
+          "word": " you",
+          "start": 43.02,
+          "end": 43.18,
+          "probability": 0.997765302658081
+        },
+        {
+          "word": " put",
+          "start": 43.18,
+          "end": 43.38,
+          "probability": 0.9944062232971191
+        },
+        {
+          "word": " in",
+          "start": 43.38,
+          "end": 43.5,
+          "probability": 0.9976932406425476
+        },
+        {
+          "word": " $180",
+          "start": 43.5,
+          "end": 44.38,
+          "probability": 0.9629549086093903
+        },
+        {
+          "word": ",000",
+          "start": 44.38,
+          "end": 45.28,
+          "probability": 0.9867554605007172
+        },
+        {
+          "word": " of",
+          "start": 45.28,
+          "end": 45.46,
+          "probability": 0.9903593063354492
+        },
+        {
+          "word": " your",
+          "start": 45.46,
+          "end": 45.6,
+          "probability": 0.998914361000061
+        },
+        {
+          "word": " own",
+          "start": 45.6,
+          "end": 45.86,
+          "probability": 0.9942487478256226
+        },
+        {
+          "word": " money.",
+          "start": 45.86,
+          "end": 46.22,
+          "probability": 0.9995406866073608
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "seek": 2862,
+      "start": 46.56,
+      "end": 50.82,
+      "text": " But compounding turns that into over $745,000.",
+      "tokens": [
+        51268,
+        583,
+        14154,
+        278,
+        4523,
+        300,
+        666,
+        670,
+        1848,
+        22,
+        8465,
+        11,
+        1360,
+        13,
+        51512
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1271733613771813,
+      "compression_ratio": 1.5169491525423728,
+      "no_speech_prob": 0.008187013678252697,
+      "words": [
+        {
+          "word": " But",
+          "start": 46.56,
+          "end": 46.74,
+          "probability": 0.9969479441642761
+        },
+        {
+          "word": " compounding",
+          "start": 46.74,
+          "end": 47.46,
+          "probability": 0.9891625940799713
+        },
+        {
+          "word": " turns",
+          "start": 47.46,
+          "end": 47.7,
+          "probability": 0.9958398342132568
+        },
+        {
+          "word": " that",
+          "start": 47.7,
+          "end": 47.96,
+          "probability": 0.9983951449394226
+        },
+        {
+          "word": " into",
+          "start": 47.96,
+          "end": 48.24,
+          "probability": 0.9897393584251404
+        },
+        {
+          "word": " over",
+          "start": 48.24,
+          "end": 48.52,
+          "probability": 0.9925656318664551
+        },
+        {
+          "word": " $745",
+          "start": 48.52,
+          "end": 49.9,
+          "probability": 0.9844563603401184
+        },
+        {
+          "word": ",000.",
+          "start": 49.9,
+          "end": 50.82,
+          "probability": 0.9962542951107025
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "seek": 2862,
+      "start": 51.14,
+      "end": 56.98,
+      "text": " In a standard account, taxes can easily take over $113,000 of your profit.",
+      "tokens": [
+        51512,
+        682,
+        257,
+        3832,
+        2696,
+        11,
+        10041,
+        393,
+        3612,
+        747,
+        670,
+        1848,
+        5348,
+        18,
+        11,
+        1360,
+        295,
+        428,
+        7475,
+        13,
+        51810
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1271733613771813,
+      "compression_ratio": 1.5169491525423728,
+      "no_speech_prob": 0.008187013678252697,
+      "words": [
+        {
+          "word": " In",
+          "start": 51.14,
+          "end": 51.62,
+          "probability": 0.9974090456962585
+        },
+        {
+          "word": " a",
+          "start": 51.62,
+          "end": 51.72,
+          "probability": 0.9993454813957214
+        },
+        {
+          "word": " standard",
+          "start": 51.72,
+          "end": 52.04,
+          "probability": 0.9575566649436951
+        },
+        {
+          "word": " account,",
+          "start": 52.04,
+          "end": 52.46,
+          "probability": 0.9985997080802917
+        },
+        {
+          "word": " taxes",
+          "start": 52.8,
+          "end": 53.04,
+          "probability": 0.9992156028747559
+        },
+        {
+          "word": " can",
+          "start": 53.04,
+          "end": 53.24,
+          "probability": 0.9985781908035278
+        },
+        {
+          "word": " easily",
+          "start": 53.24,
+          "end": 53.72,
+          "probability": 0.9962038397789001
+        },
+        {
+          "word": " take",
+          "start": 53.72,
+          "end": 53.98,
+          "probability": 0.9987928867340088
+        },
+        {
+          "word": " over",
+          "start": 53.98,
+          "end": 54.26,
+          "probability": 0.9984354376792908
+        },
+        {
+          "word": " $113",
+          "start": 54.26,
+          "end": 55.18,
+          "probability": 0.8639366626739502
+        },
+        {
+          "word": ",000",
+          "start": 55.18,
+          "end": 56.0,
+          "probability": 0.9981934130191803
+        },
+        {
+          "word": " of",
+          "start": 56.0,
+          "end": 56.48,
+          "probability": 0.9916828870773315
+        },
+        {
+          "word": " your",
+          "start": 56.48,
+          "end": 56.6,
+          "probability": 0.9974876642227173
+        },
+        {
+          "word": " profit.",
+          "start": 56.6,
+          "end": 56.98,
+          "probability": 0.9963780045509338
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "seek": 5698,
+      "start": 56.98,
+      "end": 60.38,
+      "text": " In a Roth IRA, you keep every single penny.",
+      "tokens": [
+        50364,
+        682,
+        257,
+        28089,
+        37993,
+        11,
+        291,
+        1066,
+        633,
+        2167,
+        24178,
+        13,
+        50562
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.29253376097906203,
+      "compression_ratio": 1.162162162162162,
+      "no_speech_prob": 0.11585187911987305,
+      "words": [
+        {
+          "word": " In",
+          "start": 56.98,
+          "end": 57.56,
+          "probability": 0.5909789204597473
+        },
+        {
+          "word": " a",
+          "start": 57.56,
+          "end": 57.68,
+          "probability": 0.9804192185401917
+        },
+        {
+          "word": " Roth",
+          "start": 57.68,
+          "end": 57.94,
+          "probability": 0.963111400604248
+        },
+        {
+          "word": " IRA,",
+          "start": 57.94,
+          "end": 58.36,
+          "probability": 0.9993057250976562
+        },
+        {
+          "word": " you",
+          "start": 58.8,
+          "end": 58.86,
+          "probability": 0.9950796365737915
+        },
+        {
+          "word": " keep",
+          "start": 58.86,
+          "end": 59.08,
+          "probability": 0.9939455389976501
+        },
+        {
+          "word": " every",
+          "start": 59.08,
+          "end": 59.6,
+          "probability": 0.9857245087623596
+        },
+        {
+          "word": " single",
+          "start": 59.6,
+          "end": 60.02,
+          "probability": 0.986568808555603
+        },
+        {
+          "word": " penny.",
+          "start": 60.02,
+          "end": 60.38,
+          "probability": 0.9983831644058228
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "seek": 5698,
+      "start": 60.82,
+      "end": 62.6,
+      "text": " That is $0 in taxes.",
+      "tokens": [
+        50562,
+        663,
+        307,
+        1848,
+        15,
+        294,
+        10041,
+        13,
+        50686
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.29253376097906203,
+      "compression_ratio": 1.162162162162162,
+      "no_speech_prob": 0.11585187911987305,
+      "words": [
+        {
+          "word": " That",
+          "start": 60.82,
+          "end": 60.96,
+          "probability": 0.9869821667671204
+        },
+        {
+          "word": " is",
+          "start": 60.96,
+          "end": 61.12,
+          "probability": 0.9814596176147461
+        },
+        {
+          "word": " $0",
+          "start": 61.12,
+          "end": 61.74,
+          "probability": 0.6906066387891769
+        },
+        {
+          "word": " in",
+          "start": 61.74,
+          "end": 62.24,
+          "probability": 0.8546426296234131
+        },
+        {
+          "word": " taxes.",
+          "start": 62.24,
+          "end": 62.6,
+          "probability": 0.9962432384490967
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "seek": 5698,
+      "start": 63.34,
+      "end": 64.9,
+      "text": " Pay the tax on the seed today.",
+      "tokens": [
+        50686,
+        11431,
+        264,
+        3366,
+        322,
+        264,
+        8871,
+        965,
+        13,
+        50792
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.29253376097906203,
+      "compression_ratio": 1.162162162162162,
+      "no_speech_prob": 0.11585187911987305,
+      "words": [
+        {
+          "word": " Pay",
+          "start": 63.34,
+          "end": 63.5,
+          "probability": 0.17370262742042542
+        },
+        {
+          "word": " the",
+          "start": 63.5,
+          "end": 63.6,
+          "probability": 0.7913306951522827
+        },
+        {
+          "word": " tax",
+          "start": 63.6,
+          "end": 63.88,
+          "probability": 0.9682782292366028
+        },
+        {
+          "word": " on",
+          "start": 63.88,
+          "end": 64.08,
+          "probability": 0.9949186444282532
+        },
+        {
+          "word": " the",
+          "start": 64.08,
+          "end": 64.22,
+          "probability": 0.9913109540939331
+        },
+        {
+          "word": " seed",
+          "start": 64.22,
+          "end": 64.5,
+          "probability": 0.8624858260154724
+        },
+        {
+          "word": " today.",
+          "start": 64.5,
+          "end": 64.9,
+          "probability": 0.9931997656822205
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "seek": 5698,
+      "start": 65.4,
+      "end": 67.1,
+      "text": " Keep the entire orchard tomorrow.",
+      "tokens": [
+        50792,
+        5527,
+        264,
+        2302,
+        34850,
+        515,
+        4153,
+        13,
+        50882
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.29253376097906203,
+      "compression_ratio": 1.162162162162162,
+      "no_speech_prob": 0.11585187911987305,
+      "words": [
+        {
+          "word": " Keep",
+          "start": 65.4,
+          "end": 65.52,
+          "probability": 0.9910003542900085
+        },
+        {
+          "word": " the",
+          "start": 65.52,
+          "end": 65.72,
+          "probability": 0.9962494969367981
+        },
+        {
+          "word": " entire",
+          "start": 65.72,
+          "end": 66.22,
+          "probability": 0.98512864112854
+        },
+        {
+          "word": " orchard",
+          "start": 66.22,
+          "end": 66.72,
+          "probability": 0.9867950081825256
+        },
+        {
+          "word": " tomorrow.",
+          "start": 66.72,
+          "end": 67.1,
+          "probability": 0.987661600112915
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

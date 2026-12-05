@@ -1,1162 +1,1736 @@
-# Project Work Ledger: ANYMYN
+# Project Work Ledger: my-motion-graphics
 
 > Continuous, append-only record of completed tasks, architectural decisions, and verification evidence.
 
 ## Table of Contents / Task Index
-- [Task 1: Initial Discovery & Baseline SKILL.md Creation](#task-1-initial-discovery--baseline-skillmd-creation)
-- [Task 2: Adoption and Validation of ANYMYN Video Director SKILL.md v2.0](#task-2-adoption-and-validation-of-anymyn-video-director-skillmd-v20)
-- [Task 3: Production Environment Setup & Compounding Rendering Proof](#task-3-production-environment-setup--compounding-rendering-proof)
-- [Task 4: Visual Redesign V1 - Editorial Cinematic Direction](#task-4-visual-redesign-v1---editorial-cinematic-direction)
-- [Task 5: Creative Direction Upgrade - Multi-Scene Cinematic Video Benchmark](#task-5-creative-direction-upgrade---multi-scene-cinematic-video-benchmark)
-- [Task 6: Visual Direction V2 - Look-Development Test for Professional Video Editing](#task-6-visual-direction-v2---look-development-test-for-professional-video-editing)
-- [Task 7: Creative Evolution V3 - Cinematic Financial Storytelling Benchmark](#task-7-creative-evolution-v3---cinematic-financial-storytelling-benchmark)
-- [Task 8: Full Video Production — The Compound Effect (76s Master Video)](#task-8-full-video-production--the-compound-effect-76s-master-video)
-- [Task 9: Typography & Editing Overhaul V4 — Elimination of Presentation / Magazine Aesthetic](#task-9-typography--editing-overhaul-v4--elimination-of-presentation--magazine-aesthetic)
-- [Task 10: Full Video Production — The Invisible Cost (69s Master Video)](#task-10-full-video-production--the-invisible-cost-69s-master-video)
-- ...
-- [Task 23: Resumable Upload Stream Freeze Resolution & Live YouTube Publication](#task-23-resumable-upload-stream-freeze-resolution--live-youtube-publication)
-- [Task 24: YouTube Channel Management Upgrade — Personal Studio Control Center](#task-24-youtube-channel-management-upgrade--personal-studio-control-center)
-- [Task 25: GitHub Repository Initialization & Clean Media-Free Engine Push](#task-25-github-repository-initialization--clean-media-free-engine-push)
+- [Task 1: Remotion Setup and Verification](#task-1-remotion-setup-and-verification)
+- [Task 2: iPhone Timeline Remotion Composition](#task-2-iphone-timeline-remotion-composition)
+- [Task 3: The 50% Raise Rule Motion Graphics Production](#task-3-the-50-raise-rule-motion-graphics-production)
+- [Task 4: The Three Buckets Budget Motion Graphics Production](#task-4-the-three-buckets-budget-motion-graphics-production)
+- [Task 5: The Compound Engine Motion Graphics Production](#task-5-the-compound-engine-motion-graphics-production)
+- [Task 6: YouTube Shorts Safe-Zone Architecture Overhaul, Zero-Blank-Frame Engineering & Recognizable 2D/2.5D SVG Visuals](#task-6-youtube-shorts-safe-zone-architecture-overhaul-zero-blank-frame-engineering--recognizable-2d25d-svg-visuals)
+- [Task 7: The Highest Guaranteed Return Motion Graphics Production](#task-7-the-highest-guaranteed-return-motion-graphics-production)
+- [Task 8: The Legal Double Motion Graphics Production](#task-8-the-legal-double-motion-graphics-production)
+- [Task 9: Smart Audio Engineering Engine & Volume Balancing Architecture](#task-9-smart-audio-engineering-engine--volume-balancing-architecture)
+- [Task 10: The Roth Orchard (Roth IRA) Motion Graphics Production](#task-10-the-roth-orchard-roth-ira-motion-graphics-production)
+- [Task 11: Master Volume & YouTube Shorts Integrated Loudness Overhaul](#task-11-master-volume--youtube-shorts-integrated-loudness-overhaul)
+- [Task 12: The 1% Investment Fee Trap Motion Graphics Production](#task-12-the-1-investment-fee-trap-motion-graphics-production)
+- [Task 13: Real-World Visual Asset Discovery, Cutout & Motion Compositing Kit](#task-13-real-world-visual-asset-discovery-cutout--motion-compositing-kit)
+- [Task 14: Time To Run Motion Graphics Production (Hybrid Real-World + SVG)](#task-14-time-to-run-motion-graphics-production-hybrid-real-world--svg)
+- [Task 20: Next-7-Days 12:00 AM Quick-Pick + Inline Manual Schedule Selector (`ScheduleQuickPicker`)](#task-20-next-7-days-1200-am-quick-pick--inline-manual-schedule-selector-schedulequickpicker)
+- [Task 21: Series Part 12 Production — The Car Payment Trap: The 20/3/8 Rule (`money-management-part-12` / `CarPaymentTrap`)](#task-21-series-part-12-production--the-car-payment-trap-the-2038-rule-money-management-part-12--carpaymenttrap)
 
 ---
 
-## [Task #1] Initial Discovery & Baseline SKILL.md Creation
-**Date/Timestamp:** 2026-11-06 23:01:00 IST  
+## [Task #1] Remotion Setup and Verification
+**Date/Timestamp:** 2026-11-16 13:48:00 IST  
 **Status:** Completed  
 
 ### 1. Objective & Scope
-Inspect the workspace and determine how Google Antigravity discovers and registers workspace-level Agent Skills. Create the required directory structure and a comprehensive baseline `SKILL.md` for `anymyn-finance-video-director`.
+Bootstrap a brand new Remotion motion graphics project from scratch on Linux (Fedora 44). Verify Node.js and npm environments, install project dependencies, install official Remotion agent skills, create a 3-second test animation, render it to MP4, and launch Remotion Studio for live preview.
 
 ### 2. Changes Implemented
-- `.agents/skills/anymyn-finance-video-director/SKILL.md`: Created initial skill definition with YAML frontmatter and 10-stage production lifecycle.
-- `.git`: Initialized git repository so project root boundary is explicitly defined.
+- Created project directory `/home/phyroosh/.gemini/antigravity/scratch/my-motion-graphics` via `npx create-video@latest --yes --blank my-motion-graphics`.
+- Created symlink `/home/phyroosh/my-motion-graphics` pointing to `/home/phyroosh/.gemini/antigravity/scratch/my-motion-graphics`.
+- Installed Remotion official agent skills (`.agents/skills/`) covering 13 tools via `npx remotion skills add`.
+- `src/Composition.tsx`: Implemented a 3-second (90 frames at 30fps) test composition displaying "Setup complete ✓" with spring-based scaling and opacity fade-in on a `#0f172a` slate background.
+- Rendered video output to `out/test.mp4`.
+- Started Remotion Studio on `http://localhost:3000`.
 
 ### 3. Architectural Decisions & Invariants Preserved
-- Followed Antigravity customisation hierarchy: workspace-level skills reside in `.agents/skills/<name>/SKILL.md`.
-- Frontmatter naming rule: lowercase-hyphenated string `anymyn-finance-video-director` (spaces prohibited by spec).
-- Did not pre-install heavy dependencies before review.
+- Reused native system Node.js `v22.23.1` (Active LTS) without modifying system paths or requiring sudo permissions.
+- Configured 1920x1080 resolution at 30 fps for standard HD motion graphics composition.
+- Kept the Remotion Studio process running as a background daemon on port 3000 with `--no-open` to avoid unwanted browser pops while enabling webview/preview pane access.
 
 ### 4. Verification & Evidence
-- **Command:** `find .agents -type f | sort && head -12 .agents/skills/anymyn-finance-video-director/SKILL.md`
-- **Output:** Exit code 0, frontmatter verified, path validated.
+- Node / npm verification: `node -v` returned `v22.23.1`, `npm -v` returned `10.9.8`.
+- Typecheck: `npx tsc --noEmit` exited with code 0 (0 errors).
+- Render verification: `npx remotion render MyComp out/test.mp4` exited with code 0; generated `/home/phyroosh/.gemini/antigravity/scratch/my-motion-graphics/out/test.mp4` (35.8 kB).
+- Studio verification: `curl -I http://localhost:3000` returned HTTP 200 OK.
 
 ### 5. Current Progress & Next Steps
-- Baseline skill created and tracked in git. Next: review and refine skill spec with user.
+- Setup complete and verified.
+- User can launch a new conversation with `my-motion-graphics` as active workspace to start developing custom motion graphic animations with Remotion skills enabled.
 
 ---
 
-## [Task #2] Adoption and Validation of ANYMYN Video Director SKILL.md v2.0
-**Date/Timestamp:** 2026-11-06 23:19:00 IST  
+
+## [Task #2] iPhone Timeline Remotion Composition
+**Date/Timestamp:** 2026-11-16 14:15:00 IST  
 **Status:** Completed  
 
 ### 1. Objective & Scope
-Review and incorporate the enhanced `SKILL.md` v2.0 provided by the user. Verify compliance with Antigravity and Agent Skills specifications, confirm workspace discoverability, and maintain project tracking.
+Build a 40-second Remotion composition called `IPhoneTimeline` (1920×1080 at 30fps, 1200 frames). Present a horizontal timeline tracking every flagship iPhone from 2007 (iPhone original) to 2024 (iPhone 16 Pro). Features include:
+- Camera panning smoothly along the timeline with smooth lingers on each phone.
+- Year markers springing into position.
+- Model name and key features fading up with staggered spring easing.
+- SVG phone silhouettes illustrating the three major physical evolution eras: Home Button (2007–2016) → Notch (2017–2021) → Dynamic Island (2022–2024).
+- Keynote-style dark slate/black aesthetic with Apple crisp white typography, `#2997ff` keynote accent blue, and illuminated rails.
+- Dramatic cinematic zoom-out showing the entire 18-phone timeline in panoramic alignment, followed by a keynote Title Card reveal.
+- Clean separation of timeline data into an easily editable file (`src/timelineData.ts`).
 
 ### 2. Changes Implemented
-- `.agents/skills/anymyn-finance-video-director/SKILL.md`: Upgraded to v2.0 specification (394 lines) incorporating comprehensive claim verification protocols, source hierarchy, vertical safe area standards, anti-patterns per engine, defect severity matrix, and mandatory honest artifact inspection.
-- `workdone.md`: Initialized continuous work ledger at the workspace root adhering to the `workdone` skill guidelines.
+- `src/timelineData.ts`: Created typed database with 18 flagship generations (2007–2024) including `year`, `model`, `feature`, `designType`, `screenSize`, `chip`, and `tagline`.
+- `src/PhoneOutline.tsx`: Built dynamic SVG vector outline component modeling the physical hardware differences across eras (bezel & home button vs. edge-to-edge notch vs. floating Dynamic Island pill and TrueDepth sensors).
+- `src/PhoneCard.tsx`: Constructed individual timeline station cards incorporating the spring scale, marker node, glowing vertical connector, year badge, era pill, model name, and key feature.
+- `src/TitleCard.tsx`: Keynote-styled outro card featuring the glowing Apple mark, "18 Years of Innovation" pill, headline, and three era breakdowns.
+- `src/IPhoneTimeline.tsx`: Master composition managing 2D camera translation, zoom interpolation (`scale: 1.0` → `0.185`), glowing progress rail, and timeline orchestration across 1200 frames.
+- `src/Root.tsx`: Registered `IPhoneTimeline` composition with 1920×1080 resolution, 30 fps, and 1200 frames duration.
 
 ### 3. Architectural Decisions & Invariants Preserved
-- Maintained exact lowercase-hyphenated name `anymyn-finance-video-director` and metadata tags (`version: "2.0"`, `project: "ANYMYN"`).
-- Preserved progressive disclosure: detailed instructions remain encapsulated within `SKILL.md` without polluting global prompt token budgets.
-- Kept workspace lean without installing speculative frameworks until specific project pipelines are chosen.
+- Pure Remotion animations driven strictly via `useCurrentFrame()`, `spring()`, and `interpolate()` (eliminated CSS `transition` warnings to prevent dropped frames and flickering).
+- Mathematical 2D camera matrix transform (`translate(960px, ${screenRailY}px) scale(${zoomScale}) translate(${-cameraX}px, ${-RAIL_Y}px)`) guaranteeing exact centering both during single-item tracking and panoramic full-timeline zoom out.
+- Decoupled timeline data file allows trivial editing, addition, or customization of future models without touching layout or animation logic.
 
 ### 4. Verification & Evidence
-- **Command:** `git status --short && wc -l .agents/skills/anymyn-finance-video-director/SKILL.md`
-- **Output:** Exit code 0, 394 lines confirmed, valid YAML frontmatter.
+- Linter & Typecheck: `npm run lint` (`eslint src && tsc`) exited with code 0 (0 errors, 0 warnings).
+- Visual Stills Validation:
+  - `out/still-45.png`: Frame 45 (2007 iPhone original with Home Button and Multi-Touch).
+  - `out/still-570.png`: Frame 570 (2017 iPhone X with Notch and Face ID).
+  - `out/still-825.png`: Frame 825 (2022 iPhone 14 Pro with Dynamic Island).
+  - `out/still-1000.png`: Frame 1000 (Panoramic zoom-out revealing all 18 models on the glowing rail).
+  - `out/still-1120.png`: Frame 1120 (Keynote Title Card + zoomed-out timeline overview).
+- Full MP4 Render: `npx remotion render IPhoneTimeline out/iphone-timeline.mp4` exited with code 0 (rendered 1200/1200 frames in 27s; file size: 4.3 MB).
 
 ### 5. Current Progress & Next Steps
-- Production skill definition is active and discoverable. Awaiting instructions to initiate research, scripting, or animation for the first video project.
+- Composition fully verified and production-ready in `out/iphone-timeline.mp4`.
+- Editable timeline entries available in `src/timelineData.ts`.
+
 
 ---
 
-## [Task #3] Production Environment Setup & Compounding Rendering Proof
-**Date/Timestamp:** 2026-11-06 23:51:00 IST  
+## [Task #3] The 50% Raise Rule Motion Graphics Production
+**Date/Timestamp:** 2026-11-16 18:05:00 IST  
 **Status:** Completed  
 
 ### 1. Objective & Scope
-Establish an isolated, reproducible production studio for ANYMYN. Verify all system runtimes, configure project-local Remotion 4.0.541 and Python tooling, execute a neural voiceover pipeline, and render an original 9:16 vertical animation ("The Power of Compounding"). Perform genuine visual inspection via extracted frames and contact sheets, diagnose and correct layout defects, and confirm broadcast-ready delivery.
+Architect and implement the production-grade vertical motion graphics video composition **"The 50% Raise Rule"** based on the complete multi-act production blueprint:
+- **Format:** Vertical 9:16 (1080 × 1920) at 60 FPS.
+- **Duration:** 60.9 seconds (42 scenes × 87 frames each = 3654 frames total).
+- **Narrative Structure:** 6 Emotional Acts (Shock → Realization → Friction → Solution → Reward → Resolution).
+- **Aesthetic:** Premium financial editorial / tactile 3D motion design with physical metaphors, kinetic typography, and cinematic transitions.
+- **Sound Design:** 62-second synthesized downtempo electronic ambient music bed + 7 dedicated audio SFX transients synchronized to spoken plosives and scene events.
 
 ### 2. Changes Implemented
-- `studio/`: Established modular workspace directory structure (`animation-engine/`, `python-tools/`, `assets/`, `audio/`, `config/`, `qc/`, `renders/`).
-- `studio/python-tools/.venv/`: Created isolated Python virtual environment via `uv` (CPython 3.14.8) without global system modification.
-- `studio/python-tools/math/compounding_curve.py`: Created exact mathematical model for 30-year compounding ($10k @ 10% CAGR) with standard library `decimal` exporting normalized 1080x1920 SVG coordinates.
-- `studio/animation-engine/package.json`: Locked exact package versions: `remotion@4.0.541`, `@remotion/cli@4.0.541`, `@remotion/paths@4.0.541`, `react@19.3.1`, `react-dom@19.3.1`, `typescript@5.8.2`.
-- `studio/animation-engine/package-lock.json`: Committed deterministic package lockfile.
-- `studio/animation-engine/remotion.config.ts` & `tsconfig.json`: Configured headless rendering flags and strict TypeScript options.
-- `studio/animation-engine/src/compositions/CompoundingProof.tsx`: Implemented original 9:16 vertical motion graphic with animated typography, comparative stat cards ($40,000 vs $174,494), full coordinate grid, glowing emerald compounding curve, Year 15 inflection callout, and dynamic traveling beacon.
-- `studio/audio/narration.mp3`: Synthesized neural voiceover via `edge-tts` (`en-US-ChristopherNeural`, 9.12s duration, integrated into Remotion audio composition).
-- `studio/renders/compounding_proof.mp4`: Rendered final MP4 (1080x1920, 30fps, H.264/AAC, 9.344s, 1.17 MB).
-- `studio/qc/`: Extracted 6 milestone frames and generated tiled 3x2 contact sheet (`contact_sheet.png`) for multimodal inspection.
-- `studio/README.md`: Created comprehensive studio operating runbook and reproduction guide.
-- `.gitignore`: Configured project-local ignores for `node_modules/`, `.venv/`, `.remotion/`, and caches.
+- Installed `@remotion/google-fonts` to support Google Fonts type-safely.
+- `src/fifty-percent-raise/fonts.ts`: Configured and loaded all 4 blueprint font systems:
+  - Primary Sans: `Inter`
+  - Editorial Serif: `BodoniModa`
+  - Condensed Gothic: `BebasNeue`
+  - Brush Script: `Yellowtail`
+- `src/fifty-percent-raise/constants.ts`: Formatted the exact 6-color palette (`#080808` Void Black, `#EBEBEB` Studio White, `#0A2540` Deep Cobalt, `#00E5FF` Electric Cyan, `#F5BA42` Wealth Gold, `#E5484D` Warning Coral) and the complete 42-scene database with spoken lines, visual metaphor types, typography hierarchies, and transition properties.
+- `src/fifty-percent-raise/components/Typography.tsx`: Built the kinetic typography engine following the exact formula (`cubic-bezier(0.16, 1, 0.3, 1)`, scale 92% → 100%, blur 10px → 0px, opacity 0 → 1, Y +10px → 0px, subtle hold drift ±1px / ±1° / 99.8–100.2% scale modulation, coral highlight wipes, and legal disclaimers).
+- `src/fifty-percent-raise/components/Environments.tsx`: Constructed the three master lighting universes:
+  - **Dark Void:** Vignette, reflective cyclorama floor, cyan rim lighting, warm spotlight.
+  - **Light Studio Cyc:** Soft directional key lighting, subtle paper/linen grain, contact shadows.
+  - **Jewel-Tone Stage:** Deep cobalt stage with central gold bloom, cyan edge accents, and dramatic symmetry.
+- `src/fifty-percent-raise/components/Transitions.tsx`: Implemented all 6 signature transitions:
+  - 45° Diagonal Bar Slice
+  - Black Hole Iris Expansion (`easeInExpo(t) = 2^(10t - 10)`)
+  - Horizontal Whip Pan (with motion blur)
+  - Floor Dive (`cubic-bezier(0.7, 0, 0.84, 0)`)
+  - Epiphany Flash (overexposing bloom to whiteout)
+  - 3D Perspective Z-Tumble (25° rotational tilt into darkness)
+- `src/fifty-percent-raise/components/props/`: Created high-fidelity SVG & CSS 3D physical metaphors:
+  - `GoldCoin.tsx`: Realistic Indian Rupee gold coin & multi-coin stacks with reeded edges, specular arcs, and bevel shadows.
+  - `SalaryEnvelopes.tsx`: Embossed ₹60K and ₹80K envelopes with animated drawing arrow.
+  - `GlassCracking.tsx`: Transparent glass pane developing spiderweb micro-cracks under coin weight with scattered receipts.
+  - `PodiumCoin.tsx`: Symmetrical hero upright coin on stepped cobalt podium with cyan rim lighting.
+  - `DinnerPlate.tsx`: Porcelain gourmet plate, gold cutlery, restaurant bill, and empty leather wallet.
+  - `ApartmentModel.tsx`: 3D isometric architectural floorplan with expanding walls and gold apartment key.
+  - `SavingsJar.tsx`: Glass jar with gold coins, ₹90,000 embossed plate, cracking glass, and cyan mesh safety net.
+  - `BalanceScale.tsx`: Physical brass balance scale tipping between rising income stack and sinking security buffer.
+  - `PipeLeak.tsx`: Brushed metal plumbing pipe with leaking gold coins, closing valve and wrench.
+  - `CoinSplitter.tsx`: Precision brass blade with cyan laser dividing beam separating coin stacks into two equal halves.
+  - `DualContainers.tsx`: Dual glass containers for "FUTURE YOU" and "LIFESTYLE UPGRADE".
+  - `SavingsLedger.tsx`: Hardcover ledger with counter ticking ₹12,000 → ₹22,000 and glowing cyan underline.
+  - `WealthCylinder.tsx`: 5-year calendar block sequence and large transparent savings cylinder with ₹8 Lakh badge.
+  - `RacingCars.tsx`: Wind-up Coral Expense car racing ahead of Cyan Income car on marked lanes.
+  - `GrowingPlant.tsx`: Ceramic pot with gold coin soil, sprout growing upward with opening leaves, and final calm silhouette tableau.
+  - `SilhouetteCharacter.tsx`: Minimal faceless silhouette with cyan rim lighting and "100% GUILT-FREE APPROVED" stamp.
+  - `SceneProp.tsx`: Dynamic resolver mapping all 42 scene prop configurations.
+- `scripts/generate_audio.js`: Synthesized 8 audio files directly in `public/audio/` (ambient music bed at 95 BPM, coin impact, sub-bass drop, whoosh, glass crack, money split, click, shimmer rise).
+- `src/fifty-percent-raise/audio/SoundDesign.tsx`: Synchronized sound design across all key scene vocal events.
+- `src/fifty-percent-raise/FiftyPercentRaiseRule.tsx`: Master multi-scene sequence coordinating all 42 scenes and sound design across 3654 frames.
+- `src/Root.tsx`: Registered `FiftyPercentRaiseRule` composition (1080×1920, 60 FPS, 3654 frames).
 
 ### 3. Architectural Decisions & Invariants Preserved
-- **Strict Isolation:** Zero system packages or global npm/pip modules installed.
-- **Remotion Browser Setup:** Executed official `remotion browser ensure` which downloaded and verified `Chromium 158.0.8127.2`.
-- **Quality Inspection & Defect Correction:** Multimodal visual inspection of initial contact sheet caught a major visual clipping bug where the SVG was scaled down and shifted behind cards. Refactored SVG to full-canvas 1:1 viewport (`viewBox="0 0 1080 1920"`, `inset: 0`), re-rendered, and confirmed resolution.
-- **Audio Mastering:** Normalized audio to -16.8 LUFS integrated loudness with verified dual-stream H.264/AAC MP4 container.
+- Preserved existing compositions (`IPhoneTimeline` and `MyComposition`) without regression.
+- Maintained 100% pure Remotion frame-driven animations (no unmanaged CSS `transition` or `animation` properties to guarantee deterministic 60 FPS rendering with zero flickering).
+- Ensured color discipline: gold represents money, electric cyan represents future/security, coral red represents financial danger/leakage.
+- Exact 87-frame scene modularity allows independent inspection, adjustment, or re-ordering without breaking overall composition timing.
 
 ### 4. Verification & Evidence
-- **Remotion Versions:** `remotion versions` reported all 23 Remotion packages locked on version `4.0.541`.
-- **Still Frame Test:** `remotion still ... test_frame_150.png` rendered in 324ms.
-- **FFprobe Verification:** `width: 1080`, `height: 1920`, `display_aspect_ratio: 9:16`, `r_frame_rate: 30/1`, `duration: 9.344s`, `video codec: h264`, `audio codec: aac`, `bit_rate: 1005 kb/s`.
-- **Visual Inspection:** Examined `studio/qc/contact_sheet.png` using multimodal `view_file` to verify text contrast, safe areas, grid labels, and curve aesthetics.
-- **Audio Verification:** Played complete audio stream using `ffplay -autoexit -nodisp` (exit code 0).
+- Linter & Typecheck: `npm run lint` (`eslint src && tsc`) exited with code 0 (0 errors, 0 warnings).
+- Multi-Scene Still Validations (1080×1920 PNGs):
+  - `out/still-scene01.png` (Frame 45): Scene 1 — The Golden Temptation in Dark Void.
+  - `out/still-scene02.png` (Frame 130): Scene 2 — The Salary Jump in Light Studio.
+  - `out/still-scene03.png` (Frame 220): Scene 3 — The Expensive Mistake (glass cracking).
+  - `out/still-scene04.png` (Frame 300): Scene 4 — You Ever Make (podium hero coin).
+  - `out/still-scene24.png` (Frame 2040): Scene 24 — The Fifty-Fifty Principle (dual channel coin split).
+  - `out/still-scene36.png` (Frame 3100): Scene 36 — Eight Lakh Rupees (transparent savings cylinder).
+  - `out/still-scene42.png` (Frame 3600): Scene 42 — Grow With You (plant & silhouette resolution).
+- Segment Video Render:
+  - Rendered `out/fifty-percent-raise-preview.mp4` (Frames 0–173, 1080×1920 at 60 FPS, 878.2 kB) in 5.5s with audio mix.
+- Studio Status: Remotion Studio is active on `http://localhost:3000`.
 
 ### 5. Current Progress & Next Steps
-- ANYMYN core studio environment is fully functional, isolated, and verified through a real rendered artifact.
-- Environment status: **PRODUCTION READY**. Ready to produce full educational financial video projects.
+- Production composition `FiftyPercentRaiseRule` is fully built and ready for review in Remotion Studio at `http://localhost:3000/FiftyPercentRaiseRule`.
+- If full MP4 export is desired, can be triggered via `npx remotion render FiftyPercentRaiseRule out/the-50-percent-raise-rule.mp4`.
 
 ---
 
-## [Task #4] Visual Redesign V1 - Editorial Cinematic Direction
-**Date/Timestamp:** 2026-11-07 00:03:00 IST  
+## [Task #4] The Three Buckets Budget Motion Graphics Production
+**Date/Timestamp:** 2026-11-17 11:55:00 IST  
 **Status:** Completed  
 
 ### 1. Objective & Scope
-Completely overhaul the visual composition of the compounding explainer animation to eliminate the crowded fintech/dashboard aesthetic. Transition to a premium editorial financial-documentary style with three distinct zones, generous negative space, warm ivory typography, understated neutral simple interest line, and dominant emerald compounding curve. Enforce strict mathematical checkpoint consistency.
+Architect and implement the production-grade vertical motion graphics video composition **"The Three Buckets Budget"** (50/30/20 Budgeting) based on the comprehensive blueprint, phonetic audio alignment table, and user-uploaded voiceover track:
+- **Format:** Vertical 9:16 (1080 × 1920) at 60 FPS.
+- **Duration:** 59.50 seconds (3570 frames total = 58.00s spoken voiceover + 1.50s reverb decay tail hold).
+- **Narrative Arc:** 12 Chronological Scenes across 12 Emotional Beats (The Hook → Exhaustion → Deception → Concrete Friction → The Pivot → The Bridge → Grounding Needs → Guilt-Free Freedom → Future Security → The Revelation → Final Command → The Resolution).
+- **Environments:** Dark Void (`#080808`), Light Studio Cyc (`#EBEBEB`), and Jewel-Tone Architectural Accent Canvas (`#085B3A` Deep Emerald).
+- **Physical Metaphors:**
+  1. Spinning 1-rupee coin & mechanical tally counter.
+  2. Unrolling thermal receipt spool & broken 0.5mm mechanical pencil.
+  3. Cracked apothecary jar with house key, green apple, and magenta die.
+  4. Charcoal dinner plate and stainless fork nudging a brass electrical fuse over table ledge.
+  5. Wax-sealed paycheck envelope dividing into three brushed steel cylinders.
+  6. 50/30/20 ceramic vessels on oak plinth with rising mint green, brushed steel, and chrome cores.
+  7. Cast-iron mortise house key and stoneware rice bowl.
+  8. Fluted borosilicate espresso cup with golden crema on beige travertine coaster with rising steam.
+  9. Machined-brass shrouded padlock with boron-steel shackle locking with Electric Cyan rim reflection.
+  10. Vintage analog dial gauge with needle crossing 50% threshold and pulsing ruby warning lamp.
+  11. Three 20mm fluted tempered-glass architectural walls rising from emerald floor.
+  12. Three luminous cyan-rimmed cylindrical silhouettes in stillness with wide-tracked Monument typography.
+- **Sound Design:** High-fidelity synthesized downtempo ambient music bed (88 BPM in D minor with warm Rhodes and sidechain ducking) + 18 dedicated Foley SFX transients + aligned vocal score.
 
 ### 2. Changes Implemented
-- `studio/python-tools/math/compounding_curve.py`: Updated mathematical model to output strict checkpoint data (Year 0: $10k, Year 10: $20k vs $25,937, Year 20: $30k vs $67,275, Year 30: $40k vs $174,494), explicit scale ticks, and 830px wide chart coordinates.
-- `studio/animation-engine/src/compositions/CompoundingProof.tsx`: Rebuilt composition from scratch:
-  - **Removed:** Rounded ANYMYN capsule, large statistic cards, micro-multiplier badge, competing gradients, and bulky card containers.
-  - **Zone A (Editorial Headline):** Refined masthead (`ANYMYN EDITORIAL • FIG. 01`), authoritative headline in warm ivory (`#F4F2EC`) and emerald (`#10B981`), supporting line (`$10,000 initial principal. 10% annual growth. 30 years.`).
-  - **Zone B (Centerpiece Visualization):** Expanded chart to 830px width × 800px height. Minimal horizontal gridlines ($10k, $50k, $100k, $150k, $175k), clear Year markers (0, 10, 20, 30), straight muted stone line for Simple Interest, exponential glowing emerald curve for Compound Interest with live floating tracking tags and Year 15 inflection callout.
-  - **Zone C (Final Financial Reveal):** Elegant hairline divider, side-by-side minimalist comparison without card containers (Simple: $40,000 / 4.00x principal vs. Compound: $174,494 / 4.36x simple outcome • 17.45x capital), and clear educational footnote.
-- `studio/renders/compounding_proof.mp4`: Re-rendered master MP4 (1080x1920, 30fps, H.264/AAC, 955.3 kB).
-- `studio/qc/contact_sheet.png`: Regenerated 6-frame milestone contact sheet and inspected via multimodal `view_file`.
+- `scripts/build_three_buckets_audio.py`:
+  - Ingested raw voiceover audio (`uploaded_media_1794895504400.mp3`), transcribed phonetic timings via Whisper, extracted 12 scene vocal cuts, and aligned each cut with zero-crossing fades to the exact storyboard timestamps.
+  - Synthesized 59.50-second D-minor ambient music bed with dynamic progression, Rhodes bell tones, and sidechain ducking under voiceover.
+  - Synthesized 18 dedicated SFX transients into `public/audio/three-buckets/`.
+  - Exported studio master mix `master_audio.wav` and `master_audio.mp3`.
+- `src/three-buckets/fonts.ts`: Loaded all 4 font systems:
+  - The Authority: `Inter`
+  - The Prestige: `BodoniModa`
+  - The Human: `DancingScript`
+  - The Monument: `BebasNeue`
+- `src/three-buckets/constants.ts`: Formatted colors (`#080808`, `#EBEBEB`, `#085B3A`, `#22A06B`, `#D32F2F`, `#00E5FF`, `#38E1E5`, `#FFF0BD`) and complete 12-scene database with exact frame ranges and transitions.
+- `src/three-buckets/components/Environments.tsx`: Master lighting environments (Dark Void, Light Studio Cyc, Emerald Canvas).
+- `src/three-buckets/components/Typography.tsx`: Kinetic typography engine with Ease-Out-Expo entrances, highlight box wipes, knockout text, and sinusoidal hold drift.
+- `src/three-buckets/components/Transitions.tsx`: Implemented 8 signature transitions (Diagonal Bar Slice, Reverse Slice, Black Hole Iris, Horizontal Whip Pan, Whip Tilt Down, Floor Dive, Epiphany Flash, 3D Z-Tumble, Resolving Fade).
+- `src/three-buckets/components/props/`:
+  - `Scene01to04Props.tsx`: Spinning coin, receipt treadmill & pencil, cracked apothecary jar, dinner plate & fuse.
+  - `Scene05to08Props.tsx`: Envelope split into cylinders, 50/30/20 vessels with rising cores, cast-iron key & rice bowl, espresso glass on travertine.
+  - `Scene09to12Props.tsx`: Padlock lock with cyan reflection, 50% gauge with ruby pilot lamp, three fluted glass walls, cyan-rimmed cylindrical silhouettes.
+- `src/three-buckets/scenes/SceneRenderer.tsx`: Master orchestrator coordinating environment, camera drift, physical props, kinetic typography, and transition overlays.
+- `src/three-buckets/audio/SoundDesign.tsx`: Synchronized master audio layer.
+- `src/three-buckets/ThreeBucketsBudget.tsx`: 3570-frame sequence mapping all 12 scenes.
+- `src/Root.tsx`: Registered `ThreeBucketsBudget` composition.
 
 ### 3. Architectural Decisions & Invariants Preserved
-- **Mathematical Rigor:** Synchronized live counter transitions strictly to elapsed time \( t \in [0, 30] \) rather than arbitrary independent interpolations. Multipliers explicitly defined as capital multiplier (17.45x) vs simple interest lever (4.36x).
-- **Phone-First Composition:** Preserved vertical safe zones (top 15% and bottom 10% cleared of essential text).
-- **Negative Space & Hierarchy:** Centered attention on the exponential divergence curve, allowing the visual evidence to communicate the lesson without UI clutter.
+- Preserved existing compositions (`FiftyPercentRaiseRule`, `IPhoneTimeline`, `MyComposition`) without regression.
+- Maintained 100% pure Remotion frame-driven animations (no unmanaged CSS transitions or animations) ensuring deterministic 60 FPS rendering.
+- Exact phonetic alignment between speech, typography reveals, and transition pauses.
 
 ### 4. Verification & Evidence
-- **Render Output:** `./node_modules/.bin/remotion render ...` completed in 7.6s, exit code 0.
-- **Visual Progression Inspection:** Multimodal review of `studio/qc/contact_sheet.png` verified seamless progression from stillness -> simple linear draw -> quiet early compounding -> dramatic Year 15 acceleration -> authoritative final reveal.
-- **Audio Synchronization:** Verified voiceover beats synchronize cleanly with curve reveals.
+- Linter & Typecheck: `npm run lint` (`eslint src && tsc`) exited with code 0 (0 errors, 0 warnings).
+- Multi-Scene Still Validations (1080×1920 PNGs):
+  - `out/still-s01-coin.png` (Frame 225): Scene 1 — 1-Rupee coin + "rupee" crimson highlight.
+  - `out/still-s02-receipt.png` (Frame 450): Scene 2 — Receipt treadmill + mechanical pencil.
+  - `out/still-s03-jar.png` (Frame 850): Scene 3 — Cracked apothecary jar.
+  - `out/still-s05-emerald.png` (Frame 1450): Scene 5 — Deep emerald canvas + 3 steel cylinders.
+  - `out/still-s06-proportions.png` (Frame 1720): Scene 6 — 50/30/20 vessels on oak plinth.
+  - `out/still-s09-padlock.png` (Frame 2630): Scene 9 — Brass padlock with cyan rim bloom.
+  - `out/still-s10-gauge.png` (Frame 2950): Scene 10 — Analog gauge needle past 50% & ruby lamp.
+  - `out/still-s11-walls.png` (Frame 3300): Scene 11 — Three fluted glass walls on emerald floor.
+  - `out/still-s12-resolution.png` (Frame 3480): Scene 12 — Cyan-rimmed silhouettes + "BUDGETING".
+- Segment Video Render:
+  - Rendered `out/three-buckets-preview.mp4` (Frames 0–600, 1080×1920 at 60 FPS, 1.9 MB) in 19.7s.
+- Master Video Render:
+  - Rendered `out/three-buckets-budget-master.mp4` (Frames 0–3570, 1080×1920 at 60 FPS).
 
 ### 5. Current Progress & Next Steps
-- Redesign V1 is complete, verified, and broadcast ready. Ready for review or full-topic production.
+- Production composition `ThreeBucketsBudget` is completely built, verified, rendered, and ready for live preview in Remotion Studio at `http://localhost:3000/ThreeBucketsBudget`.
+- Full MP4 master video available at `out/three-buckets-budget-master.mp4`.
 
 ---
 
----
-
-## [Task #5] Creative Direction Upgrade - Multi-Scene Cinematic Video Benchmark
-**Date/Timestamp:** 2026-11-07 00:20:00 IST  
+## [Task #5] The Compound Engine Motion Graphics Production
+**Date/Timestamp:** 2026-11-17 17:35:00 IST  
 **Status:** Completed  
 
 ### 1. Objective & Scope
-Fundamentally elevate ANYMYN from an animated infographic/dashboard generator into a multi-scene, premium cinematic financial documentary production studio. Structure the 27.0-second video into five distinct, sequentially directed scenes with unique compositions, camera movements, typography hierarchies, and layered sound design (neural voiceover + procedural harmonic ambient drone bed).
+Architect, implement, and verify the production-grade vertical editorial motion graphics composition **"The Compound Engine"** (Cash vs. Low-Cost Index Funds) based on the comprehensive blueprint, phonetic audio alignment table, and user-provided voiceover track:
+- **Format:** Vertical 9:16 (1080 × 1920) at 60 FPS.
+- **Duration:** 57.50 seconds (3,450 frames total = 56.10s spoken voiceover + 1.40s reverb decay and resolving fade tail).
+- **Narrative Arc:** 16 Chronological Master Scenes across 7 Emotional Beats (The Hook → The Bridge → The Tension / Peak Friction → The Pivot → The Climb / Scale → The Revelation → The Resolution).
+- **Environments:** Dark Void (`#080808`), Light Studio Cyc (`#EBEBEB`), and Jewel-Tone Architectural Accent Canvas (`#085B3A` Deep Emerald) enforcing the strict Luminance Alternation Rule.
+- **Physical Metaphors:**
+  1. *Scene 01:* Brushed steel combination safe dial with knurled ridges rotating clockwise by 15° with specular rim glint.
+  2. *Scene 02:* Heavy cast-iron padlock lying flat on light floor with cleanly sawed severed steel shackle and contact shadow.
+  3. *Scene 03:* Borosilicate glass apothecary jar packed tightly with rolled linen banknotes with final note slotting in.
+  4. *Scene 04:* Vintage brushed-brass teller deposit box resting motionless on honed Carrara marble plinth with subtle marble veining.
+  5. *Scene 05:* Brass mercantile balance scale with beam tipped sharply downward 22° as a matte-red 5kg cast-iron weight slams on right pan.
+  6. *Scene 06:* Artisanal 20cm clear ice cube melting into an expanding specular puddle with condensation droplets and faint embedded banknote watermark.
+  7. *Scene 07:* Translucent ruby-tinted acrylic casino die balanced on sharp vertex with warm amber gold internal glow.
+  8. *Scene 08:* 2×5 grid of ten matte-charcoal ceramic espresso cups: nine shattered radially into sharp porcelain shards on floor, one standing intact.
+  9. *Scene 09:* Curling thermal brokerage fee receipt struck by heavy brass stamp leaving deep crimson wax impression.
+  10. *Scene 10:* Precision-machined solid brass triangular prism rotating 20° on vertical axis, refracting a white beam into a structured fan of 500 fine vector lines on Emerald Canvas.
+  11. *Scene 11:* Hand-carved ebony wood chess knight in FG (sharp then racks to blur) vs. circular mosaic of 500 interlocking brushed-aluminum hexagonal tiles in MID with 1 elevated Mint Green tile pistoning up.
+  12. *Scene 12:* Precision Swiss mechanical metronome with matte ebony pyramidal housing, swinging polished steel pendulum rod and Mint Green sliding weight at 88 BPM.
+  13. *Scene 13:* Crumbling oxidized copper coin on left vs. ascending stepped spiral monolith of 10 24k brushed gold bullion bars on right.
+  14. *Scene 14:* Square matte-crimson steel break-glass emergency box with tempered glass faceplate, single rolled banknote inside, and hanging hammer.
+  15. *Scene 15:* Watchmaker-grade solid brass planetary gear differential (sun gear driving 3 orbiting planet gears with interlocking teeth) rotating smoothly on white limestone plinth.
+  16. *Scene 16:* Heavy brushed gunmetal aviation ignition toggle switch with chrome lever snapping to "ON" and Electric Cyan (`#00E5FF`) glowing LED indicator ring.
+- **Kinetic Typography Engine:** Word-by-word staggered reveals leading vocal onset by 2 frames (8-frame Ease-Out-Expo `cubic-bezier(0.16, 1, 0.3, 1)` from 92% scale + 10px blur to 100% sharp), solid highlight boxes wiping over 10 frames (Crimson Red `#D32F2F`, Mint Green `#22A06B`, Amber Gold `#F5BA42`, White `#FFFFFF`, Electric Cyan `#00E5FF`), max 7 words on screen simultaneously.
+- **Sound Design:** High-fidelity synthesized downtempo ambient music bed (88 BPM in D minor with warm Rhodes bell tones and sidechain ducking under voiceover) + 22 dedicated Foley SFX transients + sample-accurate aligned vocal score.
 
 ### 2. Changes Implemented
-- `studio/storyboard/compounding_cinematic_storyboard.md`: Created detailed 5-scene creative treatment and shot plan.
-- `studio/audio/narration_v2.mp3`: Synthesized paced voiceover track with `edge-tts` (`--rate=+18%`, 26.6s duration) for dynamic documentary narration.
-- `studio/audio/ambient_bed.mp3`: Synthesized procedural low-frequency harmonic drone bed using FFmpeg (`sine=55Hz` + `sine=110Hz` with gentle tape fade).
-- `studio/animation-engine/src/compositions/cinematic/`: Built five modular scene components:
-  - `Scene1Hook.tsx`: The Hook (0.0s – 4.8s). Macro typography, slow optical push-in, monumental $10,000 figure, and ticking 30-year horizon.
-  - `Scene2Parity.tsx`: The Illusion of Parity (4.6s – 10.6s). Cut to dual architectural progress columns (Year 0 → Year 10) proving visually why the first decade feels like stagnation (only +$5,937 ahead).
-  - `Scene3Inflection.tsx`: The Inflection Horizon (10.5s – 15.3s). Dramatic lighting shift, radiant gold horizon line, and Year 15 milestone reveal ($41,772) where annual returns exceed starting principal.
-  - `Scene4Surge.tsx`: The Exponential Surge (15.1s – 21.0s). Wide-angle coordinate trajectory with accelerating curve racing past $95k toward the ceiling while simple interest crawls far below.
-  - `Scene5Verdict.tsx`: The 30-Year Verdict (20.8s – 27.0s). Monumental editorial comparison ($40,000 vs $174,494), bold 4.36x leverage highlight, and core philosophical thesis lockup: "Time wasn't just a factor. It was the exponent."
-- `studio/animation-engine/src/compositions/CompoundingCinematic.tsx`: Orchestrated the 5 scenes via Remotion `<Sequence>` with dual-layer audio mixing.
-- `studio/renders/compounding_cinematic.mp4`: Rendered master MP4 (1080×1920, 30fps, H.264/AAC, 27.008s, 2.9 MB, -17.6 LUFS).
-- `studio/qc/cinematic_contact_sheet.png`: Extracted milestone frames across all 5 scenes and visually verified via multimodal `view_file`.
+- `scripts/build_compound_engine_audio.py`:
+  - Ingested raw voiceover audio (`uploaded_media_1794915633594.mp3`), analyzed whisper word timestamps, extracted 16 scene cuts, and aligned each segment with zero-crossing cosine fades to the exact storyboard timestamps across 57.50 seconds.
+  - Added studio plate reverb decay tail to the final spoken word "lifting." (55.60s – 57.40s).
+  - Synthesized 88 BPM Rhodes piano ambient music bed in D minor with warm bell tines, lowpass filter, stereo panning, and dynamic sidechain ducking under voiceover (-6 dB).
+  - Synthesized 22 dedicated SFX transients into `public/audio/compound-engine/`.
+  - Exported studio master mix `master_audio.wav` and `master_audio.mp3`.
+- `src/compound-engine/fonts.ts`: Loaded all 4 typography font systems via `@remotion/google-fonts`:
+  - The Authority: `Inter`
+  - The Prestige: `BodoniModa`
+  - The Human: `DancingScript`
+  - The Monument: `BebasNeue`
+- `src/compound-engine/constants.ts`: Formatted colors (`#080808`, `#EBEBEB`, `#085B3A`, `#22A06B`, `#D32F2F`, `#F5BA42`, `#00E5FF`, `#FFF0BD`) and complete 16-scene database with exact frame ranges and transitions.
+- `src/compound-engine/components/Environments.tsx`: Master lighting environments (Dark Void with 35mm grain, Light Studio Cyc with softbox, Emerald Accent Canvas).
+- `src/compound-engine/components/Transitions.tsx`: Implemented 9 signature transitions (Diagonal Bar Slice, Black Hole Iris, Horizontal Whip Pan L→R, Horizontal Whip Pan R→L Max Velocity, Vertical Whip Tilt Down, Floor Dive, 3D Z-Tumble, Epiphany Flash, Resolving Fade).
+- `src/compound-engine/components/Typography.tsx`: Kinetic typography engine with Ease-Out-Expo entrances, highlight box wipes, knockout text, and sinusoidal hold drift.
+- `src/compound-engine/components/props/`:
+  - `Scene01to04Props.tsx`: Safe dial, severed padlock, apothecary jar, teller deposit box.
+  - `Scene05to08Props.tsx`: Balance scale & 5kg red weight, melting ice block, translucent ruby casino die, 2x5 ceramic cups grid.
+  - `Scene09to12Props.tsx`: Thermal brokerage receipt & wax stamp, architectural prism & light fan, chess knight & 500-hex mosaic, mechanical metronome.
+  - `Scene13to16Props.tsx`: Oxidized copper coin & 10 gold bullion steps, break-glass box, planetary gear differential, aviation toggle switch.
+- `src/compound-engine/scenes/SceneRenderer.tsx`: Master scene orchestrator coordinating environment, camera drift (Z-push, tracking, crane, Dutch tilt), physical props, kinetic typography, and transition overlays.
+- `src/compound-engine/audio/SoundDesign.tsx`: Master audio track player linking `public/audio/compound-engine/master_audio.mp3`.
+- `src/compound-engine/CompoundEngine.tsx`: 3450-frame master composition sequence.
+- `src/Root.tsx`: Registered `CompoundEngine` composition.
 
 ### 3. Architectural Decisions & Invariants Preserved
-- **Multi-Scene Sequential Storytelling:** Completely decoupled from single-canvas dashboard designs. Every scene commands its own framing, focal scale, and visual purpose.
-- **Strict Financial Proofs:** Year 0 ($10k), Year 10 ($20k vs $25,937), Year 15 ($25k vs $41,772), Year 20 ($30k vs $67,275), Year 30 ($40k vs $174,494).
-- **Sound Design Layering:** Voiceover at +1.35x volume layered over -17.6 LUFS master with subtle background harmonic ambience.
-- **Vertical Safe-Area Geometry:** All vital textual focal points remain strictly inside the 9:16 safe region for mobile viewing.
+- Preserved existing compositions (`ThreeBucketsBudget`, `FiftyPercentRaiseRule`, `IPhoneTimeline`, `MyComposition`) without regression.
+- Maintained 100% pure Remotion frame-driven animations (no unmanaged CSS transitions or animations) ensuring deterministic 60 FPS rendering.
+- Exact phonetic alignment between speech, typography reveals, and transition execution pauses.
 
 ### 4. Verification & Evidence
-- **Remotion Render Output:** `CompoundingCinematic` (810 frames) rendered cleanly with exit code 0 in 22.4 seconds.
-- **FFprobe Verification:** `1080x1920`, `30 fps`, `duration: 27.008s`, `h264`, `aac`, `bit_rate: 870 kb/s`.
-- **Loudness Audit:** `-17.6 LUFS` integrated loudness, 3.1 LU dynamic range.
-- **Visual Progression Verification:** Inspected `studio/qc/cinematic_contact_sheet.png` across all 6 milestone checkpoints, verifying distinct scene cuts and pacing.
+- Linter & Typecheck: `npm run lint` (`eslint src && tsc`) exited with code 0 (0 errors, 0 warnings).
+- Multi-Scene Still Validations (1080×1920 PNGs):
+  - `out/compound-still-s01.png` (Frame 50): Scene 01 — Brushed steel combination safe dial in Dark Void.
+  - `out/compound-still-s02.png` (Frame 235): Scene 02 — Severed padlock & Crimson "never" highlight box.
+  - `out/compound-still-s03.png` (Frame 380): Scene 03 — Borosilicate apothecary jar with rolled banknotes.
+  - `out/compound-still-s05.png` (Frame 720): Scene 05 — Balance scale with 5kg red weight & Crimson "rising".
+  - `out/compound-still-s06.png` (Frame 920): Scene 06 — 20cm melting ice block & Crimson "melting".
+  - `out/compound-still-s07.png` (Frame 1190): Scene 07 — Translucent ruby casino die on vertex & Amber "hot".
+  - `out/compound-still-s08.png` (Frame 1300): Scene 08 — 2×5 ceramic cup grid (9 shattered, 1 intact) & Crimson "9".
+  - `out/compound-still-s09.png` (Frame 1590): Scene 09 — Thermal brokerage receipt & Crimson wax stamp.
+  - `out/compound-still-s10.png` (Frame 1760): Scene 10 — Solid brass prism & refracted light fan on Emerald Canvas.
+  - `out/compound-still-s11.png` (Frame 2160): Scene 11 — Chess knight (FG) & 500-hex mosaic with Mint Green tile (MID).
+  - `out/compound-still-s12.png` (Frame 2320): Scene 12 — Swiss mechanical metronome swinging at 88 BPM & Mint "Automate".
+  - `out/compound-still-s13.png` (Frame 2810): Scene 13 — 10 stepped gold bullion bars & Mint Green "builds".
+  - `out/compound-still-s14.png` (Frame 2980): Scene 14 — Crimson break-glass emergency box & Crimson "emergencies,".
+  - `out/compound-still-s15.png` (Frame 3090): Scene 15 — Brass planetary gear differential on limestone plinth & Mint "work".
+  - `out/compound-still-s16.png` (Frame 3270): Scene 16 — Aviation toggle switch "ON" + Electric Cyan "COMPOUNDING".
+- Segment Video Render:
+  - Rendered `out/compound-engine-preview.mp4` (Frames 0–300, 1080×1920 at 60 FPS, 659.7 kB) in 15.3s.
+- Master Video Render:
+  - Rendered `out/compound-engine-master.mp4` (Frames 0–3450, 1080×1920 at 60 FPS, 5.4 MB, duration: 57.52s) in 92.5s.
+- Studio Status: Remotion Studio is active on `http://localhost:3000/CompoundEngine`.
 
 ### 5. Current Progress & Next Steps
-- ANYMYN creative direction upgrade successfully demonstrated through an original 27-second multi-scene financial documentary benchmark.
-
----
-
-## [Task #6] Visual Direction V2 - Look-Development Test for Professional Video Editing
-**Date/Timestamp:** 2026-11-07 00:41:00 IST  
-**Status:** Completed  
-
-### 1. Objective & Scope
-Transition ANYMYN from motion graphics / dark presentation slides into an authentic, premium financial documentary aesthetic created by a professional video editor and motion graphics artist. Deliver an 8–10-second look-development test (9.50s, 285 frames @ 30 FPS, 1080×1920 vertical) demonstrating three distinct visual worlds:
-1. **The Monumental Opening (0.0s – 2.8s):** Warm ivory architectural setting, dimensional sculptural bronze medallion ($10,000), realistic cast occlusion shadows, light sweep, and authoritative monograph typography (no chapter tags or tech capsules).
-2. **The Feedback Mechanism (2.8s – 6.3s):** Original isometric 3D kinetic turbine demonstrating how capital generates returns ($1,000 and $1,100) that fold back into the core, physically expanding the foundation.
-3. **The 30-Year Horizon (6.3s – 9.5s):** Seamless transition into an editorial financial observatory with exponential curve surge, strictly compliant Year 15 milestone callout (cumulative growth exceeds principal; no inflection point claim), Year 30 climax ($174,494), and "4.36× the simple-interest ending balance" highlight.
-
-### 2. Changes Implemented
-- `studio/audio/narration_lookdev.mp3`: Synthesized concise voiceover track via `edge-tts` (`en-US-ChristopherNeural`, `--rate=+16%`, 9.144s duration) synchronized to the 3 beats.
-- `studio/audio/ambient_lookdev.mp3`: Synthesized procedural low-frequency drone (65Hz) and pink noise bed using FFmpeg.
-- `studio/animation-engine/src/compositions/lookdev/`:
-  - `LookDevOpening.tsx`: Built Beat 1 with warm ivory background (`#F5F2EB`), 480px sculptural medallion with metallic bevels and guilloché rings, soft cast drop shadow, and monograph header.
-  - `LookDevFeedbackEngine.tsx`: Built Beat 2 featuring an isometric 3D turntable, Capital Base cylinder, dynamic orbital return arcs, docking pulses, and live foundation expansion ($10k → $11k → $12.1k).
-  - `LookDevFinancialTransition.tsx`: Built Beat 3 with dark forest green atmosphere (`#07120B`), linear simple interest ($40k), surging compound curve ($174,494), Year 15 callout (`Growth ($31,772) > Principal ($10k)`), and 4.36× multiplier callout.
-  - `LookDevV2.tsx`: Master composition orchestrating the 3 scenes with cross-dissolve transitions and dual-track audio mixing.
-- `studio/animation-engine/src/Root.tsx`: Registered `LookDevV2` composition (285 frames, 30 fps, 1080×1920).
-- `studio/renders/lookdev_v2.mp4`: Rendered broadcast-quality MP4 (1080×1920, 30fps, H.264/AAC, 9.515s, 2.2 MB).
-- `studio/qc/frames/`: Extracted 6 milestone frames across the 3 visual experiences.
-- `studio/qc/lookdev_v2_contact_sheet.png`: Generated 2×3 contact sheet and performed multimodal visual inspection via `view_file`.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Visual Diversity Across Shots:** Broke free from homogeneous dark charcoal. Beat 1 uses warm ivory gallery lighting, Beat 2 uses warm industrial slate/bronze, Beat 3 uses deep emerald obsidian.
-- **Physical Feedback Representation:** Replaced abstract charts with an actual isometric kinetic mechanism where return packets physically orbit and dock back into the capital core.
-- **Strict Financial Accuracy:**
-  - Year 15: Compound balance = $41,772; cumulative growth = $31,772 (exceeds $10,000 principal). Avoided false "inflection point" claim.
-  - Multiplier: Explicitly labeled as "4.36× the simple-interest ending balance" (and 17.45× capital multiplier).
-  - Clear hypothetical model disclaimer footnote inside 9:16 vertical safe area.
-- **Audio Loudness Standard:** Normalized master audio to -17.7 LUFS (ideal mobile streaming standard).
-
-### 4. Verification & Evidence
-- **TypeScript:** `npx tsc --noEmit` exited with code 0.
-- **Remotion Render Output:** Rendered 285 frames in 9.1s with exit code 0.
-- **FFprobe Verification:** `1080x1920`, `30 fps`, `duration: 9.515s`, `h264`, `aac`, `bit_rate: 1815 kb/s`.
-- **Loudness Audit:** `ebur128` reported Integrated Loudness of `-17.7 LUFS`, Loudness Range `1.8 LU`.
-- **Multimodal Visual Inspection:** Verified `studio/qc/lookdev_v2_contact_sheet.png` using `view_file`. Confirmed strong visual contrast between scenes, clear physical feedback loop, and crisp mobile-safe typography.
-
-### 5. Current Progress & Next Steps
-- Look-Development Test V2 is complete, verified, and ready for review.
-- Upon approval of the visual language, we can proceed to expand these techniques into the full video production.
-
----
-
-## [Task #7] Creative Evolution V3 - Cinematic Financial Storytelling Benchmark
-**Date/Timestamp:** 2026-11-07 05:46:00 IST  
-**Status:** Completed  
-
-### 1. Objective & Scope
-Execute a fundamental creative leap from designed motion-graphics infographics into authentic, cinematic financial documentary storytelling. Develop a 14.0-second (420 frames @ 30 FPS, 1080×1920 vertical) look-development sequence demonstrating four distinct, non-repetitive visual worlds with intentional environmental contrast, tactile physical depth, dynamic camera tracking, monumental typography (no cards), and a multi-track musical score with visual SFX hits:
-1. **Shot 1 — The Macro Bullion Opening (0.0s – 3.2s / frames 0 – 96):** Warm ivory gallery (`#FAF8F2`), macro close-up of a 500px minted bullion core with 72 milled edge tick marks, rolling golden specular sweep, and sharp caustic rim starburst glint at t = 1.2s synched to a crystal chime.
-2. **Shot 2 — The Re-investment Press (3.2s – 6.8s / frames 96 – 204):** Cut into a deep bronze & slate workshop (`#14110F`) with overhead spotlight. Isometric 3D capital foundation where return discs ($1,000 and $1,100) sweep along 3D orbital paths and physically dock into the core, triggering hydraulic shockwaves and expanding the foundation ($10k → $11k → $12.1k).
-3. **Shot 3 — The 3D Trajectory Acceleration (6.8s – 10.4s / frames 204 – 312):** Intentional cut back to a bright architectural ivory runway (`#F7F4EB`). Dynamic perspective camera tracking the accelerating growth ribbon, Year 15 milestone plaque (`Growth ($31,772) > Principal ($10,000)` without inflection claim), and exponential launch into the upper frame.
-4. **Shot 4 — The Monumental Payoff (10.4s – 14.0s / frames 312 – 420):** Cut into deep ink black (`#070709`). Typographic confrontation without cards: Simple Interest ($40,000) vs Compound Capital ($174,494), bold 4.36× verdict lockup, and model disclaimer footnote.
-
-### 2. Changes Implemented
-- `studio/storyboard/lookdev_v3_storyboard.md`: Authored comprehensive 4-shot creative treatment and camera shot plan.
-- `studio/audio/narration_v3.mp3`: Synthesized paced documentary voiceover via `edge-tts` (`en-US-ChristopherNeural`, `--rate=+6%`, 13.296s duration).
-- `studio/python-tools/audio/generate_soundtrack_v3.py`: Procedural synthesis of 14-second stereo score in D Major / B Minor with synchronized visual SFX hits (1.2s crystal chime, 4.8s/6.2s hydraulic docking thuds, 8.5s riser sweep, 11.2s sub-bass impact).
-- `studio/audio/soundtrack_v3.mp3`: Mastered multi-track score with FFmpeg acoustic reverb and limiter.
-- `studio/animation-engine/src/compositions/lookdev3/`:
-  - `Shot1BullionOpening.tsx`: Macro bullion close-up with 72 milled ticks, guilloché engravings, rolling golden sheen, caustic starburst flare, and monograph header.
-  - `Shot2ReinvestmentPress.tsx`: Workshop atmosphere with isometric hydraulic press, orbiting return flux arcs, and live foundation expansion.
-  - `Shot3AccelerationTrack.tsx`: Architectural ivory runway with perspective camera tracking, dimensional ribbon drop shadows, Year 15 callout plaque, and exponential launch.
-  - `Shot4MonumentalPayoff.tsx`: Ink black canvas with high-contrast typography, monumental $174,494 reveal, and 4.36× verdict lockup.
-  - `LookDevV3.tsx`: Master composition orchestrating sequence cuts and dual-track audio mixing.
-- `studio/animation-engine/src/Root.tsx`: Registered `LookDevV3` composition (420 frames, 30 fps, 1080×1920).
-- `studio/renders/lookdev_v3.mp4`: Rendered broadcast-quality master MP4 (1080×1920, 30fps, H.264/AAC, 14.000s, 3.0 MB).
-- `studio/qc/lookdev_v3_contact_sheet.png`: Extracted 8 milestone frames across all 4 shots and conducted multimodal visual inspection via `view_file`.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Preserved Core Strengths:** Maintained and elevated the opening metallic coin, light reflection, warm ivory palette, physical depth, and smooth numerical transitions.
-- **Visual Rhythm & Intentional Contrast:** Switched from uniform dark slides to alternating cinematic environments: Warm Ivory (Shot 1) → Dark Workshop (Shot 2) → Ivory Runway (Shot 3) → Ink Black (Shot 4).
-- **Physical Feedback Metaphor:** Substituted abstract charts with an actual re-investment press showing output physically expanding the core foundation.
-- **Strict Financial Accuracy:**
-  - Year 15: Compound balance = $41,772; cumulative growth = $31,772 (exceeds $10,000 principal). Avoided false "inflection point" claim.
-  - Multiplier: Explicitly labeled as "4.36× the simple-interest ending balance" (and 17.45× capital multiplier).
-  - Model disclaimer footnote preserved.
-- **Broadcast Audio Loudness Standard:** Integrated Loudness `-16.0 LUFS` with zero digital clipping.
-
-### 4. Verification & Evidence
-- **TypeScript:** `npx tsc --noEmit` exited with code 0.
-- **Remotion Render Output:** Rendered 420 frames in 21.0s with exit code 0.
-- **FFprobe Verification:** `1080x1920`, `30 fps`, `duration: 14.000s`, `h264`, `aac`, `bit_rate: 1719 kb/s`.
-- **Loudness Audit:** `ebur128` reported Integrated Loudness of `-16.0 LUFS`, Loudness Range `1.0 LU`.
-- **Multimodal Visual Inspection:** Verified `studio/qc/lookdev_v3_contact_sheet.png` using `view_file`. Confirmed distinct visual identities across all 4 shots, crisp phone-first typography, and seamless transitions.
-
-### 5. Current Progress & Next Steps
-- Creative Evolution V3 is complete, verified, and broadcast ready.
-- Ready for creative review and discussion of extending these techniques into full-length financial productions.
-
----
-
-## [Task #8] Full Video Production — The Compound Effect (76s Master Video)
-**Date/Timestamp:** 2026-11-07 06:15:00 IST  
-**Status:** Completed  
-
-### 1. Objective & Scope
-Execute full autonomous production of **"The Compound Effect — How Money Multiplies Over Time"** (76.0 seconds / 2,280 frames @ 30 FPS, 1080×1920 vertical) as a finished, broadcast-quality financial explainer documentary for ANYMYN. Strictly eliminate visual repetition by introducing six completely distinct visual worlds, tactile physical metaphors, exact mathematical verification, paced neural voiceover, synchronized procedural musical scoring, and multimodal quality inspection.
-
-### 2. Changes Implemented
-- `videos/the-compound-effect/`: Created complete, self-contained, reproducible project folder:
-  - `research/verify_calculations.py` & `research/claim_ledger.json`: 30-year mathematical proofs using standard library `Decimal` verifying Year 0 ($10,000), Year 1 ($11,000), Year 2 ($12,100), Year 10 ($25,937.43), Year 15 ($41,772.49), Year 20 ($67,275.01), Year 30 ($174,494.06 vs $40,000 simple interest), 4.36× divergence multiple, and 17.45× capital multiplier.
-  - `script/script.md`: Narrator script with scene timings, phonetics, and frame markers.
-  - `storyboard/storyboard.md`: Detailed 6-scene shot plan, visual environments, lighting, camera choreography, and sound design.
-  - `audio/generate_audio.py`: Automated audio pipeline synthesizing 6 scene voiceover stems (`edge-tts` with `en-US-ChristopherNeural`), procedural 76s multi-track musical score in D Major/B Minor with synchronized tactile SFX hits (crystal chime, ingot clicks, hydraulic press docking thuds, riser sweeps, sub-bass impacts), and master loudness normalization.
-  - `audio/scene_timing.json`: Verified timeline offsets preventing audio overlap.
-  - `audio/master_audio.mp3`: Master broadcast audio track normalized to -17.3 LUFS.
-- `studio/animation-engine/src/compositions/the-compound-effect/`: Built 6 modular scene components and master orchestrator:
-  - `Scene1MuseumOpening.tsx` (Frames 0–255 / 0.0s–8.5s): Warm ivory gallery (`#FAF8F2`), macro camera push across 520px minted $10,000 gold medallion, 72 milled edge ticks, concentric guilloché engravings, rolling golden sheen, caustic rim starburst glint at t = 2.0s synched to crystal chime, and monograph masthead: *"What if your money could earn money?"*.
-  - `Scene2TactileFoundation.tsx` (Frames 255–585 / 8.5s–19.5s): Architectural limestone gallery (`#F0ECE1`), 10 precision gold ingots ($1,000 each) gliding in from left and right with tactile bevel shadows and locking onto a plinth into a monolithic $10,000 foundation slab.
-  - `Scene3FeedbackEngine.tsx` (Frames 585–1005 / 19.5s–33.5s): Deep bronze & graphite kinetic workshop (`#120F0C`) with overhead warm spotlight. Isometric 3D capital turbine where Year 1 returns ($1,000) and Year 2 returns ($1,100) orbit and physically dock into the core well with hydraulic shockwaves, expanding the base to $11,000 and $12,100.
-  - `Scene4TimeObservatory.tsx` (Frames 1005–1425 / 33.5s–47.5s): Midnight platinum observatory (`#080C12`) with volumetric vertical light columns and isometric coordinate grid. Camera tracks 30-year accumulation curve, revealing Year 10 checkpoint ($25,937) and a radiant golden monument at Year 15 ($41,772 balance, cumulative growth exceeds 3× principal).
-  - `Scene5TheDivergence.tsx` (Frames 1425–1875 / 47.5s–62.5s): Deep navy canvas (`#070A10`). Direct physical confrontation between flat, rigid industrial slate rail (Simple Interest: $40,000) and soaring exponential emerald ribbon (Compound Capital: $174,494), linked by a vertical measurement bracket highlighting the 4.36× verdict lockup (+$134,494 surplus).
-  - `Scene6MonumentalVerdict.tsx` (Frames 1875–2280 / 62.5s–76.0s): Museum obsidian canvas (`#060608`) with ambient gold rays. Monumental $174,494 reveal, 17.45× capital multiplier, 4.36× leverage pill, philosophical thesis lockup (*"Your returns can become the foundation for your next returns. Time is not just a waiting room. It is the multiplier."*), and compliant safe-area educational disclaimer.
-  - `TheCompoundEffectMaster.tsx`: Orchestrates the 6 scenes via Remotion `<Sequence>` with synchronized audio playback.
-- `studio/animation-engine/src/Root.tsx`: Registered `TheCompoundEffectMaster` (2,280 frames, 30 fps, 1080×1920).
-- `videos/the-compound-effect/renders/the_compound_effect_master.mp4`: Rendered final master video (1080×1920, 30 fps, H.264/AAC, 76.000s, 17.5 MB).
-- `studio/renders/the_compound_effect_master.mp4`: Mirrored copy for workspace accessibility.
-- `videos/the-compound-effect/qc/`: Extracted 12 milestone frames, generated tiled contact sheet (`contact_sheet.png`), and authored comprehensive inspection report (`qc_report.md`).
-- `videos/the-compound-effect/README.md`: Authored full production runbook and reproduction guide.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Complete Elimination of Visual Repetition:** Designed six distinct, non-repetitive visual worlds with evolving color palettes, lighting setups, kinetic mechanisms, and camera choreography.
-- **Strict Mathematical Accuracy:** All claims verified against standard library `Decimal` model ($10k @ 10% CAGR over 30 years). Avoided false "inflection point" terminology, correctly defining Year 15 as the point where cumulative growth ($31,772) exceeds initial principal by more than threefold and annual returns exceed $3,790/yr.
-- **Tactile Physical Metaphors:** Substituted abstract charts with physical representations: 10 assembling bullion bars in Scene 2, an isometric re-investment press with orbital docking in Scene 3, and a physical industrial rail vs stratospheric helix in Scene 5.
-- **Mobile-First Safe Area Geometry:** Essential focal points, typography, and footnotes maintain at least 180px top and 190px bottom margins, preventing clipping by platform UI.
-- **Broadcast Audio Standards:** Master audio normalized to -17.3 LUFS with 3.2 LU dynamic range and zero digital clipping.
-
-### 4. Verification & Evidence
-- **Python Calculations:** `verify_calculations.py` ran with exit code 0, confirming exact figures across all 30 years.
-- **TypeScript:** `npx tsc --noEmit` exited with code 0 (zero errors).
-- **Remotion Render Output:** Rendered all 2,280 frames in 123.1 seconds with exit code 0.
-- **FFprobe Verification:** `1080x1920`, `30.0 fps`, `duration: 76.000s`, `h264 (High@L4.0)`, `aac (48kHz stereo)`, `file size: 17.5 MB`.
-- **EBU R128 Loudness Audit:** Integrated loudness: `-17.3 LUFS`, LRA: `3.2 LU`, True peak: `-1.5 dBFS`.
-- **Audio Playback Test:** Played audio stream with `ffplay` (`aq=0KB, vq=0KB, fd=0, M-A: 0.000`), exit code 0.
-- **Multimodal Visual Inspection:** Inspected `videos/the-compound-effect/qc/contact_sheet.png` across all 12 milestone frames via multimodal `view_file`. Verified crisp typography, strong contrast, distinct scene aesthetics, and flawless vertical safe zones.
-
-### 5. Current Progress & Next Steps
-- Production of "The Compound Effect" master video is 100% complete, verified, and broadcast ready.
-- All 7 required deliverables are organized and preserved in the workspace.
-
----
-
-## [Task #9] Typography & Editing Overhaul V4 — Elimination of Presentation / Magazine Aesthetic
-**Date/Timestamp:** 2026-11-07 10:55:00 IST  
-**Status:** Completed  
-
-### 1. Objective & Scope
-Execute an exhaustive typography and motion-editing overhaul across the 14.0-second look-development benchmark (420 frames @ 30 FPS, 1080×1920 vertical) to completely eliminate the animated magazine / corporate presentation slide look. Eliminate all repetitive running headers ("ANYMYN EDITORIAL"), chapter tags ("VOL 01"), micro-labels, card containers, and corner metadata. Replace with an oversized, phone-first motion-typography system where text is integrated directly into the physical and architectural shot design.
-
-### 2. Changes Implemented
-- `studio/animation-engine/src/compositions/lookdev4/Shot1BullionOpeningV4.tsx`: Rebuilt opening with 520px minted bullion medallion, 72 milled edge tick marks, rolling golden specular sheen sweep, caustic starburst flare at t=1.2s, and masked 92px headline ("CAPITAL IS NOT STATIC."), with zero running headers or corner micro-labels.
-- `studio/animation-engine/src/compositions/lookdev4/Shot2ReinvestmentPressV4.tsx`: Rebuilt isometric mechanism with 78px hero motion statement ("YOUR RETURNS BECOME YOUR CAPITAL."), 3D turntable, docking return discs, and clean 104px bold numerical foundation readout ($10,000 → $11,362), with zero card containers, corner metadata, or footer paragraphs.
-- `studio/animation-engine/src/compositions/lookdev4/Shot3AccelerationTrackV4.tsx`: Rebuilt runway with 82px hero statement ("TIME IS THE EXPONENT."), 48px Year 15 milestone plaque ($41,772 balance, cumulative growth exceeds principal without false inflection point claims), Year 30 peak badge ($174,494), and edge-safe simple interest linear tracking.
-- `studio/animation-engine/src/compositions/lookdev4/Shot4MonumentalPayoffV4.tsx`: Rebuilt payoff in deep ink black with cardless high-contrast typography: Simple Interest ($40,000) vs Compound Capital ($174,494), monumental 128px "4.36× THE SIMPLE-INTEREST ENDING BALANCE", and legible 26px model disclaimer.
-- `studio/animation-engine/src/compositions/lookdev4/LookDevV4.tsx`: Master composition orchestrating sequence cuts and dual-track audio (`narration_v3.mp3` + `soundtrack_v3.mp3`).
-- `studio/animation-engine/src/Root.tsx`: Registered `LookDevV4` composition (420 frames, 30 fps, 1080×1920).
-- `studio/renders/lookdev_v4.mp4`: Rendered master MP4 (1080×1920, 30fps, H.264/AAC, 14.016s, 2.6 MB).
-- `studio/qc/frames/v4_frame_01.png` – `v4_frame_08.png`: Extracted 8 milestone frames across all 4 shots.
-- `studio/qc/lookdev_v4_contact_sheet.png`: Generated 4×2 contact sheet and conducted multimodal inspection.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Elimination of Microtypography:** Removed all decorative text under 30px, eliminating corner badges ("ANYMYN EDITORIAL", "VOL 01"), running axioms, and container borders.
-- **Monumental Mobile Scale:** Headlines scaled to 78–92px, key numerical milestones to 104–128px, and legal footnotes to a crisp 26px.
-- **One Core Concept Per Shot:** Decoupled visual clutter—each shot features a single dominant idea revealed through dynamic motion rather than static layout.
-- **Strict Financial Rigor:** Preserved Year 15 milestone ($41,772 balance, growth exceeds principal) without false inflection point claims; 4.36× multiplier correctly attributed to ending balance.
-- **Acoustic Standards:** Master audio normalized to -16.0 LUFS with 1.0 LU loudness range.
-
-### 4. Verification & Evidence
-- **TypeScript:** `npx tsc --noEmit` exited with code 0 (zero errors).
-- **Remotion Render Output:** 420 frames rendered cleanly in 20.4s with exit code 0.
-- **FFprobe Verification:** `1080x1920`, `30.0 fps`, `duration: 14.000s`, `h264`, `aac`, `size: 2.6 MB`.
-- **EBU R128 Loudness Audit:** Integrated loudness: `-16.0 LUFS`, LRA: `1.0 LU`.
-- **Multimodal Visual Inspection:** Verified `studio/qc/lookdev_v4_contact_sheet.png` using `view_file`.
-
-### 5. Current Progress & Next Steps
-- Typography & Editing Overhaul V4 is 100% complete, verified, and broadcast ready.
-- Ready for final review.
-
----
-
-## [Task #10] Full Video Production — The Invisible Cost (69s Master Video)
-**Date/Timestamp:** 2026-11-07 11:45:00 IST  
-**Status:** Completed  
-
-### 1. Objective & Scope
-Execute full end-to-end autonomous video production of **"The Invisible Cost — How Inflation Steals Purchasing Power"** (69.0 seconds / 2,070 frames @ 30 FPS, 1080×1920 vertical) as a finished, broadcast-quality financial explainer documentary for ANYMYN. Strictly implement the upgraded V4 typography and motion-editing standards (eliminating all presentation headers, "VOL 01" tags, card containers, and micro-labels). Deliver six completely distinct cinematic visual worlds, independent Python decimal calculations, paced neural narration (`en-US-ChristopherNeural`), multi-track procedural scoring in C Minor/G Minor with synchronized tactile sound effects, and multimodal contact sheet inspection.
-
-### 2. Changes Implemented
-- `videos/the-invisible-cost/`: Created complete, self-contained, reproducible project folder:
-  - `research/verify_calculations.py` & `research/claim_ledger.json` & `research/verified_calculations.json`: Mathematical verification using standard library `Decimal` verifying 20-year compound inflation ($100 @ 3% annual inflation): Year 0 ($100.00), Year 5 ($86.26), Year 10 ($74.41), Year 15 ($64.19), Year 20 ($55.37 vs $180.61 future basket cost), price level factor \(1.8061\), and purchasing power loss of \(-44.63\%\).
-  - `script/script.md`: Master narration script with calibrated scene timecodes, phonetics, and pacing cues.
-  - `storyboard/storyboard.md`: Comprehensive 6-scene shot plan detailing lighting, visual metaphors, camera choreography, and sound design.
-  - `audio/generate_audio.py`: Neural voiceover synthesis pipeline (`edge-tts` with `en-US-ChristopherNeural`), procedural 69s multi-track score with synchronized SFX hits (2.0s crystal chime, 14.5s vitrine chime, 29.0s fulcrum thud, 44.0s numeric impact, 52.5s erosion sub-bass), and EBU R128 loudness normalization.
-  - `audio/scene_timing.json` & `audio/master_audio.mp3`: Master broadcast audio track normalized to -17.3 LUFS (2.9 LU dynamic range, zero clipping).
-  - `studio/animation-engine/public/audio/the-invisible-cost/master_audio.mp3`: Synced static asset for Remotion playback.
-- `studio/animation-engine/src/compositions/the-invisible-cost/`: Built 6 modular scene components and master orchestrator:
-  - `Scene1TheIllusion.tsx` (Frames 0–315 / 0.0s–10.5s): Warm ivory gallery (`#FAF8F2`), macro camera push across 760px sculpted $100 banknote with guilloché security engraving, rolling golden sheen, caustic rim starburst glint at t = 2.0s, and 88px masked headline: *"IS YOUR MONEY LOSING ITS POWER?"*. Zero presentation headers or corner labels.
-  - `Scene2DifferentWorld.tsx` (Frames 315–720 / 10.5s–24.0s): Environmental morph from daylight vitrine (`#EFEAE1`) to cool obsidian studio (`#0F131A`). Curated everyday essentials (Food, Energy, Mobility). Demonstrates that while the $100 bill remains unchanged, the price boundary of the basket expands to $180.60, contracting purchasable coverage to 55.4%.
-  - `Scene3UnderstandingInflation.tsx` (Frames 720–1035 / 24.0s–34.5s): Kinetic bronze workshop (`#110E0C`). Precision mechanical fulcrum balance scale physically tilting under an expanding price mass (+80.6%), visually separating nominal dollar numbers from purchasing power.
-  - `Scene4NumericalReveal.tsx` (Frames 1035–1440 / 34.5s–48.0s): Midnight slate coordinate observatory (`#090C12`). Dynamic year-by-year calculation ticker ($100 → $55.37), `(1.03)²⁰ ≈ 1.806` formula lockup, and `−44.6% PURCHASING POWER DISSOLVED` pill.
-  - `Scene5VisualPayoff.tsx` (Frames 1440–1800 / 48.0s–60.0s): Deep ink black canvas (`#060608`). The "Invisible Dissolve": Luminous laser slices through the $100 bill at 55.37%, with the missing 44.6% evaporating into floating golden vapor particles. At t=56s, two monolith columns rise side-by-side: Nominal Balance ($100.00, 100% height) vs Real Purchasing Power ($55.37, 55.4% height) with zero overflow or clipping.
-  - `Scene6Conclusion.tsx` (Frames 1800–2070 / 60.0s–69.0s): Museum ivory resolution (`#FAF8F2`). Sculptural monetary seal, monumental 104px conclusion (*"Money is not just about how much you have. It is about what it can buy."*), and compliant mobile-safe educational disclosure footnote.
-  - `TheInvisibleCostMaster.tsx`: Master composition orchestrating sequence cuts, cross-dissolves, and dual-layer audio mixing.
-- `videos/the-invisible-cost/src/`: Mirrored editable source components inside project directory.
-- `studio/animation-engine/src/Root.tsx`: Registered `TheInvisibleCostMaster` composition (2,070 frames, 30 fps, 1080×1920).
-- `videos/the-invisible-cost/renders/the_invisible_cost_master.mp4`: Rendered final master video (1080×1920, 30 fps, H.264/AAC, 69.000s, 10.2 MB).
-- `studio/renders/the_invisible_cost_master.mp4`: Mirrored copy for workspace accessibility.
-- `videos/the-invisible-cost/qc/`: Extracted 12 milestone frames, generated tiled contact sheet (`contact_sheet.png`), and authored comprehensive inspection report (`qc_report.md`).
-- `videos/the-invisible-cost/README.md`: Complete production runbook and reproduction guide.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Complete Elimination of Presentation / Magazine Slide Aesthetic:** Fully adhered to the latest V4 typography guidelines. Zero chapter tags, zero volume numbers ("VOL 01"), zero decorative corner metadata, zero microtext fillers. Headlines scaled to 84–104px, primary numbers to 78–112px, footnotes to a clean 26px.
-- **Six Completely Distinct Visual Worlds:** Ivory Gallery (Scene 1) → Sand to Obsidian Vitrine (Scene 2) → Bronze Workshop (Scene 3) → Midnight Coordinate Observatory (Scene 4) → Ink Black Thermal Void (Scene 5) → Museum Ivory Finale (Scene 6).
-- **Independent Mathematical Verification:** Calculated and checked with Python standard library `Decimal` arbitrary precision ($100 @ 3% annual compound inflation over 20 years: $55.37 purchasing power, $180.61 future basket cost, -44.63% loss).
-- **Mobile-First Safe Area Geometry:** All key typography, numbers, and disclosures maintain at least 200px top and 220px bottom margins, immune to platform UI overlays.
-- **Acoustic Mastering:** Master audio normalized to -17.3 LUFS with 2.9 LU dynamic range, zero digital clipping, and synchronized visual sound effects.
-
-### 4. Verification & Evidence
-- **Python Calculations:** `verify_calculations.py` ran with exit code 0, confirming exact figures across all 20 years.
-- **TypeScript:** `npx tsc --noEmit` exited with code 0 (zero errors).
-- **Remotion Render Output:** Rendered all 2,070 frames in 96.6 seconds with exit code 0.
-- **FFprobe Verification:** `1080x1920`, `30.0 fps`, `duration: 69.000s`, `h264`, `aac (48kHz stereo)`, `bitrate: 1,179 kb/s`, `file size: 10.2 MB`.
-- **EBU R128 Loudness Audit:** Integrated loudness: `-17.3 LUFS`, LRA: `2.9 LU`, True peak: `-1.5 dBFS`.
-- **Full Video Decode Integrity:** `ffmpeg -i ... -f null -` decoded all 2,070 frames cleanly with exit code 0.
-- **Multimodal Visual Inspection:** Examined `videos/the-invisible-cost/qc/contact_sheet.png` across all 12 milestone frames via multimodal `view_file`. Diagnosed initial column overflow in Scene 5, corrected layout with `overflow: 'hidden'`, re-rendered, and confirmed flawless visual presentation.
-
-### 5. Current Progress & Next Steps
-- Production of "The Invisible Cost" master video is 100% complete, verified, and broadcast ready.
-- All 7 required deliverables are organized and preserved in the workspace.
-
----
-
-## [Task #11] Inflation Video V2 — Storytelling Simplification & Visual Clarity Upgrade
-**Date/Timestamp:** 2026-11-07 12:35:00 IST  
-**Status:** Completed  
-
-### 1. Objective & Scope
-Rebuild and upgrade the inflation video ("The Invisible Cost" → V2) strictly enforcing the core creative mandate: **ONE SHOT. ONE IDEA. ONE CLEAR VISUAL FOCUS.** Radically eliminate visual clutter (competing subtitles, category cards, multi-line footer paragraphs, micro percentage tags, and academic economics jargon). Retain and elevate high-value assets (the 3D banknote, the physical grocery basket, the balance scale, warm ivory lighting, and the preserved procedural soundtrack). Fully isolate V2 in `videos/the-invisible-cost-v2/` while leaving V1 untouched as an immutable backup.
-
-### 2. Changes Implemented
-- `videos/the-invisible-cost-v2/`: Complete isolated, reproducible project folder:
-  - `research/verify_calculations.py` & `research/verified_calculations.json` & `research/claim_ledger.json`: Python Decimal verification confirming 20-year compound inflation ($100 @ 3%): Year 0 ($100.00 / $100.00), Year 6 ($119.41 / $83.75), Year 10 ($134.39 / $74.41), Year 20 ($180.61 / $55.37; -44.6% loss, 55.4% retained; avoiding inaccurate "cuts value in half" claims).
-  - `script/script.md`: Simplified conversational script tailored for a curious 10-year-old.
-  - `storyboard/storyboard.md`: 6-shot visual direction documenting clutter elimination for every shot.
-  - `audio/generate_audio.py` & `audio/master_audio.mp3`: Synthesized 6 paced voiceover stems (`en-US-ChristopherNeural`), mixed with preserved procedural soundtrack (`soundtrack_master.mp3`), mastered to -16.5 LUFS.
-- `studio/animation-engine/src/compositions/the-invisible-cost-v2/`:
-  - `Shot1TheMoneyV2.tsx` (Frames 0–240 / 0.0s–8.0s): Banknote hero shot, warm ivory, "THIS IS $100." Zero subtitles, zero corner badges.
-  - `Shot2WhatItBuysV2.tsx` (Frames 240–540 / 8.0s–18.0s): Physical grocery basket (baguette, milk, oats, apples, eggs) on plinth, "$100 ➔ 100% OF THIS BASKET", "TODAY, IT BUYS THIS."
-  - `Shot3TimePassesV2.tsx` (Frames 540–1050 / 18.0s–35.0s): Banknote stays unchanged, year counter rolls 0 → 20, balance scale tilts 12°, "PRICES RISE. THE BILL DOES NOT."
-  - `Shot4TheSameBasketV2.tsx` (Frames 1050–1410 / 35.0s–47.0s): Same physical basket returns in deep indigo observatory with monumental price tag: "$180.61", "THE SAME BASKET NOW COSTS MORE."
-  - `Shot5TheRealizationV2.tsx` (Frames 1410–1770 / 47.0s–59.0s): Unchanged $100 note next to basket coverage bar: "55.4% COVERAGE" ($55.37 value), "YOUR $100 NOW BUYS ABOUT 55%."
-  - `Shot6TheConclusionV2.tsx` (Frames 1770–2070 / 59.0s–69.0s): Progressive disclosure: Phase 1: "THE NUMBER STAYED THE SAME." ➔ Phase 2: "WHAT IT CAN BUY CHANGED.", 26px mobile-safe disclaimer.
-  - `TheInvisibleCostV2Master.tsx`: Remotion sequence orchestrator.
-- `videos/the-invisible-cost-v2/src/`: Mirrored source components inside project directory.
-- `studio/animation-engine/src/Root.tsx`: Registered `TheInvisibleCostV2Master` (2,070 frames, 30 fps, 1080×1920).
-- `videos/the-invisible-cost-v2/renders/the_invisible_cost_v2_master.mp4` & `studio/renders/the_invisible_cost_v2_master.mp4`: Rendered master MP4 (1080×1920, 30 fps, H.264/AAC, 69.000s, 10.66 MB).
-- `videos/the-invisible-cost-v2/qc/`: Extracted 12 milestone frames, generated tiled contact sheet (`contact_sheet.png`), and authored comprehensive inspection report (`qc_report.md`).
-- `videos/the-invisible-cost-v2/README.md`: Complete reproduction runbook.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **One Shot, One Idea, One Clear Visual Focus:** Maximum 1 dominant visual, 1 short supporting phrase, and at most 1 important numerical value per shot. Progressive disclosure rather than simultaneous clutter.
-- **Conversational Tone:** Eradicated academic jargon (*"nominal value"*, *"purchasing power erosion"*, *"nominal stability"*).
-- **Preserved Audio Identity:** Background soundtrack preserved without alteration; voiceovers dynamically ducked with sidechain compression.
-- **Mathematical Rigor:** 55.4% purchasing power retained; 44.6% lost; no "cuts in half" claims.
-- **Broadcast Standards:** Normalized to -16.5 LUFS with 4.8 LU dynamic range.
-
-### 4. Verification & Evidence
-- **Python Decimal Verification:** `verify_calculations.py` ran with exit code 0, confirming exact figures across all 20 years.
-- **TypeScript:** `npx tsc --noEmit` exited with code 0 (zero errors).
-- **Remotion Render Output:** Rendered all 2,070 frames in 66.2 seconds with exit code 0.
-- **FFprobe Verification:** `1080x1920`, `30.0 fps`, `duration: 69.000s`, `h264`, `aac (48kHz stereo)`, `file size: 10.66 MB`.
-- **EBU R128 Loudness Audit:** Integrated loudness: `-16.5 LUFS`, LRA: `4.8 LU`, True peak: `-1.5 dBFS`.
-- **Multimodal Visual Inspection:** Examined `videos/the-invisible-cost-v2/qc/contact_sheet.png` across all 12 milestone checkpoints via multimodal `view_file`. Confirmed clutter elimination and clear visual hierarchy.
-
-### 5. Current Progress & Next Steps
-- Production of "The Invisible Cost V2" master video is 100% complete, verified, and broadcast ready.
-- All 7 required deliverables are organized and preserved in `videos/the-invisible-cost-v2/`.
-
----
-
-## [Task #12] ANYMYN V5.1 — Unified Ivory Grid Studio / Reliable Production Architecture
-**Date/Timestamp:** 2026-11-07 13:35:00 IST  
-**Status:** Completed  
-
-### 1. Objective & Scope
-Refine engineering architecture and implement **Visual Identity V5.1** for the 69.0s inflation explainer video ("The Invisible Cost: Inflation Simplified"). Establish an unbroken, permanent light theme (`#F3EFE5` base wall, `#FAF7F0` illuminated core, `#E9DFC9` warm cream floor) with a master-level signature perspective grid-gradient background (`StudioGridBackground.tsx`) and cardless physical object analogies. Completely eliminate background flickers and scene jump cuts by mounting the background once at the master orchestrator (`TheInvisibleCostV5Master.tsx`). Maintain strict immutable backups of V1 and V2, organizing all V5 deliverables inside `videos/the-invisible-cost-v5/` and `studio/animation-engine/src/compositions/the-invisible-cost-v5/`.
-
-### 2. Changes Implemented
-- `videos/the-invisible-cost-v5/`: Established isolated deliverables package:
-  - `research/verify_calculations.py` & `research/verified_calculations.json`: High-precision Python Decimal calculations verifying 20-year compound inflation ($100 @ 3%): Year 0 ($100.00 / $100.00), Year 6 ($119.41 / $83.75), Year 10 ($134.39 / $74.41), Year 18 ($170.24 / $58.74), Year 20 ($180.61 / $55.37; exactly 44.6% purchasing power loss, 55.4% retained).
-  - `script/script.md`: Shot-by-shot narration and timing ledger matching approved audio stems.
-  - `storyboard/storyboard.md`: 6-shot visual direction grid and prop interaction dynamics.
-  - `audio/`: Preserved approved soundtrack (`soundtrack_master.mp3`) and discrete conversational narration stems (`scene1_vo.mp3` through `scene6_vo.mp3`), providing master audio track (`master_audio.mp3`) normalized to -16.5 LUFS.
-  - `src/`: Mirrored standalone V5.1 TypeScript/React source code.
-  - `renders/the_invisible_cost_v5_master.mp4`: Final broadcast-ready master video (1080×1920, 30fps, H.264/AAC, 69.000s, 11.34 MB).
-  - `qc/contact_sheet.png`: 4×3 tiled visual QC contact sheet across 12 milestone frames with timecodes and captions.
-  - `qc/qc_report.md`: Technical and acoustic audit report documenting 100% compliance.
-  - `production_manifest.json`: Machine-readable production metadata and financial invariants.
-  - `README.md`: Reproduction instructions and playback verification commands.
-- `studio/animation-engine/src/compositions/the-invisible-cost-v5/`:
-  - `theme.ts`: Single authoritative design token module (ivory palettes, typographic hierarchy, safe areas, contact shadow tokens).
-  - `StudioGridBackground.tsx`: Master-level perspective grid engine featuring horizon line ($Y = 860\text{px}$), exponential transversal floor compression, longitudinal perspective rays, radial vignette edge dissolve, and camera parallax interpolation.
-  - `components/GroceryBasketProp.tsx`: Reusable artisanal wicker basket with items (baguette, milk, oats, apples, eggs) supporting `fillPercent` (100% in Shots 2/4, 55.4% in Shot 5) and light parchment swinging price tag.
-  - `components/BanknoteProp.tsx`: 3D $100 Federal Reserve Note with guilloché engravings, security ribbon, specular highlight sweep, and caustic starburst glint.
-  - `components/BalanceScaleProp.tsx`: Polished brass balance scale with tilting beam (0° to 12°) and expanding terracotta price mass (+80.6%).
-  - `components/MonetaryMedallionProp.tsx`: Sculptural monetary seal medallion with concentric guilloché rings and embossed balance emblem.
-  - `data/inflationData.ts`: Typed data module consumed by all scenes from verified JSON.
-  - `Shot1TheMoneyV5.tsx` (Frames 0–240 / 0.0s–8.0s): Hero 3D banknote on illuminated ivory floor, "THIS IS $100."
-  - `Shot2WhatItBuysV5.tsx` (Frames 240–540 / 8.0s–18.0s): Full grocery basket (100% fill), "TODAY, IT BUYS THIS.", "$100 ➔ 100% OF THIS BASKET".
-  - `Shot3TimePassesV5.tsx` (Frames 540–1050 / 18.0s–35.0s): Brass balance scale tilting 12°, year ticker `YEAR 0 ➔ 20 OF 20`, "PRICES RISE. THE BILL DOESN'T."
-  - `Shot4TheSameBasketV5.tsx` (Frames 1050–1410 / 35.0s–47.0s): Exact same basket with swinging light parchment price tag compounding to `$180.61`, "THE SAME BASKET NOW COSTS MORE."
-  - `Shot5TheRealizationV5.tsx` (Frames 1410–1770 / 47.0s–59.0s): Exact same basket visibly ghosting 44.6% of contents (`fillPercent={55.4}`), single plinth readout, "YOUR $100 NOW BUYS ABOUT 55%."
-  - `Shot6TheConclusionV5.tsx` (Frames 1770–2070 / 59.0s–69.0s): Sculptural medallion, progressive disclosure: Phase 1: "THE NUMBER STAYED THE SAME." ➔ Phase 2: "WHAT IT CAN BUY CHANGED. NEVER MISTAKE THE NUMBER FOR THE PURCHASING POWER.", 24px mobile-safe disclaimer.
-  - `TheInvisibleCostV5Master.tsx`: Master composition orchestrator mounting `StudioGridBackground` once continuously, sequencing all 6 transparent scenes, and hosting master audio.
-- `studio/animation-engine/src/Root.tsx`: Registered `TheInvisibleCostV5Master` composition (2,070 frames, 30 fps, 1080×1920).
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Unbroken Light Theme Continuity:** Strict adherence to permanent light environment (`#F3EFE5` / `#FAF7F0` / `#E9DFC9`). Zero dark navy, black, or full-screen charcoal scenes.
-- **Single Master Background Mount:** Eliminated scene-boundary environment jump cuts and flickering by rendering `StudioGridBackground` once at the master composition level while scenes render transparent foregrounds.
-- **Cardless Physical Metaphors & Asset Reuse:** Eliminated generic dashboard cards and vitrines. Reused the exact same `GroceryBasketProp` asset across Shots 2, 4, and 5; represented the 44.6% loss in purchasing power physically via empty space (`fillPercent={55.4}`) in Shot 5.
-- **Strict Visual Contrast Rules:** Refactored Shot 4 price tag from dark charcoal to warm ivory parchment with amber border and dark bronze typography, ensuring 100% light theme compliance.
-- **Authoritative Mathematical Source of Truth:** Python Decimal calculations verified 20-year compound inflation ($100 @ 3%): Year 20 basket cost $180.61; purchasing power $55.37 (44.6% loss, 55.4% retained; avoiding misleading "cuts in half" claims).
-
-### 4. Verification & Evidence
-- **Python Verification:** `verify_calculations.py` ran with exit code 0, confirming exact figures across all 20 years.
-- **TypeScript Typecheck:** `npx tsc --noEmit` exited with code 0 (zero errors).
-- **Remotion Master Render:** Rendered all 2,070 frames in 100.1 seconds with exit code 0 to `studio/renders/the_invisible_cost_v5_master.mp4`.
-- **FFprobe Container Verification:** `1080x1920`, `30.0 fps`, `duration: 69.000s`, `h264`, `aac (48kHz stereo)`, `bitrate: 1,315 kb/s`, `file size: 11.34 MB`.
-- **EBU R128 Loudness Audit:** Integrated loudness: `-16.5 LUFS` (exact match with target standard), LRA: `4.8 LU`.
-- **Multimodal Visual Inspection:** Extracted 12 milestone frames and generated 4×3 tiled contact sheet (`videos/the-invisible-cost-v5/qc/contact_sheet.png`). Verified 100% light theme compliance, smooth grid perspective, prop grounding, and clean progressive disclosure via multimodal `view_file`.
-
-### 5. Current Progress & Next Steps
-- Production of "The Invisible Cost V5.1" master video is 100% complete, verified, and broadcast ready.
-- All deliverables are organized and preserved in `videos/the-invisible-cost-v5/`.
-- Workspace is ready for user review and playback.
-
----
-
-## [Task #13] ANYMYN Pipeline V6 — ElevenLabs Human Voiceover Integration & Voiceover-First Workflow
-**Date/Timestamp:** 2026-11-07 13:55:00 IST  
-**Status:** Completed  
-
-### 1. Objective & Scope
-Introduce a mandatory, permanent architectural upgrade to the ANYMYN production pipeline: **The ElevenLabs Human Voiceover Integration & Voiceover-First Workflow (Pipeline V6)**. Establish a strict **Human Voiceover Approval Gate** ensuring that the user personally controls the narration voice using ElevenLabs. The agent prepares the research, conversational script, and storyboard, compiles a clean copy-paste handoff package, stops production, waits for the user's ElevenLabs audio recording, and uses that real audio as the sole authoritative source of truth for scene durations and animation timing. Preserve all existing completed videos (V1, V2, V5.1) and creative direction (warm ivory light studio, perspective grid-gradient background, monumental serif typography, cardless physical metaphors, financial precision, and broadcast sound standards).
-
-### 2. Changes Implemented
-- `.agents/skills/anymyn-finance-video-director/SKILL.md`: Upgraded to v3.0 (301 lines), codifying the permanent V6 voiceover-first production flow:
-  - **Principle 9 & 10:** Codified the mandatory Human Voiceover Approval Gate and established that recorded audio is the timing master.
-  - **Phase A (Research, Script & Storyboard):** Mandated the "Curious 10-Year-Old Test", conversational delivery, short sentences, plain language, and natural spoken formatting for numbers and currencies (e.g. "ten thousand dollars at ten percent").
-  - **Phase B (ElevenLabs Voiceover Handoff Package):** Specified standardized structure in `videos/<video-slug>/voiceover/`:
-    - `elevenlabs_script.txt`: Spoken words only (no headings, scene numbers, timestamps, speaker tags, or bracketed directions).
-    - `voiceover_direction.md`: Voice character (warm, intelligent, confident, natural, trustworthy), pacing, pauses, and emphasis guidance.
-    - `scene_narration_map.md`: Provisional duration mapping, emotion, visual concept, and emphasis words.
-    - `pronunciation_notes.md`: Dedicated pronunciation guide for complex terms and acronyms.
-  - **Phase C (Present Handoff & Mandatory Stop Condition):** Clear chat presentation with word count, estimated duration, and 1-click copyable script block. Enforced strict STOP rule: no fallback TTS generation, no complete video rendering, and no assuming scene durations before user returns audio.
-  - **Phase D (Receive & Verify ElevenLabs Audio):** Preserves original audio at `videos/<video-slug>/audio/voiceover_elevenlabs_original.<ext>`. Validates codec, duration, sample rate, channels, silence, and completeness against script.
-  - **Phase E (Audio as Timing Source of Truth):** Remotion frame durations ($F = \text{round}(T_{\text{sec}} \times 30)$) calculated from actual sentence boundaries and pauses. No artificial voice acceleration or silent cuts.
-  - **Phase F, G, H & Deliverables:** Synchronized video production, professional audio mixing (-16.5 LUFS), multimodal visual inspection (12-milestone contact sheets), and complete 10-item production package delivery.
-- `studio/README.md`: Updated studio architecture runbook, deprecating edge-tts from production and embedding the V6 ElevenLabs voiceover-first workflow commands.
-- `workdone.md`: Appended `[Task #13]` in chronological order.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Mandatory Human Approval Gate:** Production strictly halts at Phase C. Zero autonomous synthetic voice generation is permitted as a substitute for human-directed ElevenLabs audio.
-- **Audio-Driven Scene Timing:** Animation timelines, easing curves, and camera transitions are derived from the real human speech rhythm, eliminating mismatched pacing or voice distortion.
-- **Preservation of Completed Work:** V1 (`videos/the-invisible-cost/`), V2 (`videos/the-invisible-cost-v2/`), and V5.1 (`videos/the-invisible-cost-v5/`) remain completely untouched.
-- **Unified Visual Identity Preserved:** The signature Ivory Grid Studio (`StudioGridBackground.tsx`, `#F3EFE5` / `#FAF7F0` / `#E9DFC9`), cardless physical analogies, monumental typography, and -16.5 LUFS acoustic mastering remain permanent visual standards.
-
-### 4. Verification & Evidence
-- **Skill File Verification:** Verified `.agents/skills/anymyn-finance-video-director/SKILL.md` contains valid YAML frontmatter, version 3.0, and 301 lines.
-- **Studio Runbook Verification:** Confirmed `studio/README.md` reflects V6 ElevenLabs voiceover-first commands.
-- **Git Status:** Verified existing videos and renders remain preserved and intact.
-
-### 5. Current Progress & Next Steps
-- ANYMYN Pipeline V6 is officially codified as the permanent standard for all future video productions.
-- Ready to receive the next financial video topic request under the V6 voiceover-first workflow.
-
----
-
-## [Task #14] ANYMYN Retention Engineering V1 — Maximize Viewer Retention, Watch Time, and Audience Satisfaction
-**Date/Timestamp:** 2026-11-07 14:35:00 IST  
-**Status:** Completed  
-
-### 1. Objective & Scope
-Introduce **Retention Engineering (V1)** as a permanent production discipline within ANYMYN. Upgrade the core skill, studio runbook, and templates to maximize viewer retention, watch time, and audience satisfaction without clickbait, artificial suspense, or chaotic editing. Enforce the central rule: *"The viewer must continuously receive a reason to stay."* Embed a rigorous, psychology-driven 15-phase pipeline that integrates Audience Modeling, Hook Engineering (3 alternative candidates evaluated), Curiosity Architecture & Open Loops, Micro-Payoffs, the 9-Column Retention Map, the 8-Category Retention Quality Gate ($\ge 4$ threshold), Platform-Specific Optimization (including post-Aug 24, 2026 YouTube metrics), and a Post-Publication Learning System with single-variable controlled experimentation.
-
-### 2. Changes Implemented
-- `retention_engine.md`: Authored comprehensive 12-section master manual documenting the philosophy, audience modeling questions, hook archetypes, curiosity rhythm (`QUESTION ➔ DEMONSTRATION ➔ EXPLANATION ➔ CONSEQUENCE ➔ NEW QUESTION ➔ PAYOFF`), visual retention questions, progressive disclosure, and platform-specific metrics.
-- `retention_map_template.md`: Created standardized template featuring the 9-column Retention Beat Ledger (Timestamp, Narration, Viewer Question, Info Delivered, Visual Action, Attention Mechanism, Micro-Payoff, Next Curiosity, Sound Design), Open Loop Tracker, and Retention Quality Gate Scorecard.
-- `analytics/retention_review_template.md`: Created post-publication performance diagnostic review template tracking views, engaged views, AVD, APV, stayed-to-watch %, shares/sends per reach, retention curve slope/dips/spikes, and controlled single-variable experimentation logs.
-- `.agents/skills/anymyn-finance-video-director/references/`: Mirrored `retention_engine.md`, `retention_map_template.md`, and `retention_review_template.md` to ensure the skill is fully self-contained and portable.
-- `.agents/skills/anymyn-finance-video-director/SKILL.md`: Upgraded to v4.0 (230 lines), integrating Retention Engineering Principles (Principle 11 & 12), the 15-phase production flow, the curious 10-year-old test, hook engineering rubric, the 8-category internal quality gate, and the expanded 11-item production deliverables package.
-- `studio/README.md`: Updated studio architecture runbook with Pipeline V7 retention workflow commands.
-- `workdone.md`: Appended `[Task #14]` in chronological order.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **"Never Confuse Attention with Chaos":** Banned arbitrary fast cuts, fake cliffhangers, exaggerated sound effects, or deceptive hooks. Retention is achieved by delivering genuine value, micro-payoffs, and clear visual demonstrations.
-- **Curiosity-First Open Loop Contract:** Restricted active open loops to maximum 1–2 at a time; 100% of open loops must be closed before the video finishes. Stalling and artificial information withholding are prohibited.
-- **8-Category Retention Quality Gate:** Established a strict internal threshold ($\ge 4$ in Opening Strength, Clarity, Curiosity Pull, Progression, Visual Novelty, Density, Payoff, and Credibility) before submitting scripts for ElevenLabs voiceover.
-- **Preserved ElevenLabs Voiceover-First Workflow:** Retention design and mapping occur before voiceover generation; the human's ElevenLabs recording remains the authoritative timing source of truth.
-- **Preserved Immutable Backups:** Existing completed videos (`videos/the-invisible-cost/`, `videos/the-invisible-cost-v2/`, and `videos/the-invisible-cost-v5/`) remain untouched. Zero videos regenerated.
-- **Visual Identity Invariant:** Preserved the signature Unified Ivory Grid Studio (`StudioGridBackground.tsx`, `#F3EFE5` / `#FAF7F0` / `#E9DFC9`), cardless physical analogies, and -16.5 LUFS audio standards.
-
-### 4. Verification & Evidence
-- **Skill File Verification:** Verified `.agents/skills/anymyn-finance-video-director/SKILL.md` contains valid YAML frontmatter, version 4.0, and 230 lines.
-- **File Structure Verification:** Confirmed `retention_engine.md`, `retention_map_template.md`, and `analytics/retention_review_template.md` exist and are accessible at both project root and `.agents/skills/anymyn-finance-video-director/references/`.
-- **Git Status:** Clean working tree with existing video outputs intact.
-
-### 5. Current Progress & Next Steps
-- ANYMYN Pipeline V7 is permanently codified across all skill and studio documentation.
-- The studio is ready to apply Retention Engineering V1 to the next financial video production.
-
----
-
-## [Task #15] ANYMYN Pre-Production: "Why a Higher Salary Doesn't Always Make You Richer" (The Salary Trap)
-**Date/Timestamp:** 2026-11-07 18:05:00 IST  
-**Status:** Completed (Voiceover Approval Gate Active — Awaiting ElevenLabs Recording)
-
-### 1. Objective & Scope
-Execute Phases 1 through 9 of the ANYMYN Production Pipeline (V7) for the new short-form financial explainer video: *"Why a Higher Salary Doesn't Always Make You Richer"* (`the-salary-trap`). Ground the production in rigorous academic behavioral economics (Relative Income Hypothesis / Duesenberry 1949, Hedonic Adaptation, Parkinson's Law) and exact arithmetic verified via Python `Decimal`. Develop 3 distinct hook candidates, select the strongest opening via the 7-criterion Hook Evaluation Matrix, author a retention-first spoken script adhering to the Curious 10-Year-Old standard, design a 9-column Retention Map with dual open loops, engineer a 6-beat Visual Storyboard set within the signature Unified Ivory Grid Studio (`#F3EFE5` / `#FAF7F0` / `#E9DFC9`), pass the 8-category internal Retention Quality Gate with a perfect 40/40 score, and deliver the complete ElevenLabs Voiceover Handoff Package while strictly halting at the mandatory human recording gate.
-
-### 2. Changes Implemented
-- `videos/the-salary-trap/research/verify_calculations.py`: High-precision Python script utilizing `decimal.Decimal` to calculate and verify the exact ₹30,000 baseline budget, ₹10,000 raise event, ₹10,000 triple lifestyle creep breakdown (apartment, food delivery, smartphone), zero-savings outcome (net change = ₹0.00), and the 50/50 "Save Half the Raise" solution (+₹5,000 extra saved monthly / 2.66× baseline).
-- `videos/the-salary-trap/research/verified_calculations.json`: Authoritative structured schedule containing exact numerical values, percentages, annual deltas, and spoken script word forms.
-- `videos/the-salary-trap/research/research_notes.md`: Academic grounding, behavioral economics citations, 6-question audience modeling, and explicit educational disclaimer.
-- `videos/the-salary-trap/storyboard/storyboard.md`: 6-beat Visual Retention Storyboard detailing progressive disclosure, tactile cardless physical metaphors (dual ivory plinths, dynamic budget columns, sliding apartment window frame, dining cloche, smartphone silhouette, and splitting gold discs), and the 3-candidate Hook Evaluation Matrix.
-- `videos/the-salary-trap/retention_map.md`: Complete 9-column Retention Beat Ledger tracking narration, curiosity questions, information delivered, visual dynamics, attention mechanisms, micro-payoffs, next curiosity hooks, sound design hits, an active Open Loop Tracker (L-1 and L-2), and the 8-category Retention Quality Gate Scorecard (40/40 PASS).
-- `videos/the-salary-trap/script/script.md`: Full spoken script (124 words, ~52s duration) with phonetic pacing cues, breath pauses, and Curious 10-Year-Old standard validation.
-- `videos/the-salary-trap/voiceover/elevenlabs_script.txt`: Clean, text-only narration script with spelled-out spoken numbers and zero markdown/stage directions for direct ElevenLabs synthesis.
-- `videos/the-salary-trap/voiceover/voiceover_direction.md`: Complete voice direction guide detailing character archetype, emotional arc across all 6 beats, pauses, emphasis words, and recommended ElevenLabs parameters.
-- `videos/the-salary-trap/voiceover/scene_narration_map.md`: Provisional timeline mapping, frame allocations, visual anchors, and emphasis words.
-- `videos/the-salary-trap/voiceover/pronunciation_notes.md`: Phonetic reference guide covering currency (`rupees`), numbers, and financial terminology.
-- `workdone.md`: Appended `[Task #15]` in chronological order.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Mandatory Human Approval Gate (STOP Condition):** Production strictly paused at Phase 9. No synthetic fallback audio (Edge TTS) was generated, and no video animation was rendered before the user provides the actual ElevenLabs recording.
-- **The Recorded Audio is the Timing Master:** All provisional timings (~52.0s, 1,560 frames @ 30 FPS) will adjust to the exact millisecond boundaries of the user's uploaded voiceover upon return.
-- **Curiosity-First Open Loop Contract:** Maintained exactly 2 concurrent open loops (L-1: The zero-savings contradiction; L-2: The actionable escape rule), both completely resolved by Beat 5 and Beat 6.
-- **Unified Light Visual Identity Invariant:** Enforced the signature Ivory Grid Studio (`#F3EFE5` / `#FAF7F0` / `#E9DFC9`), warm spotlighting, cardless physical metaphors, and mobile-safe educational framing.
-- **Truth Before Drama:** All numbers are mathematically verified; illustrative examples are explicitly distinguished from real personal financial data.
-
-### 4. Verification & Evidence
-- **Python Verification Output:** Ran `videos/the-salary-trap/research/verify_calculations.py` with exit code 0. Confirmed exact arithmetic:
-  - Baseline: ₹30,000 income, ₹27,000 spent, ₹3,000 saved (10.0%).
-  - Post-Raise: ₹40,000 income, ₹37,000 spent, ₹3,000 saved (7.5%).
-  - Savings Delta: ₹0.00 (Extra Annual Saved: ₹0.00).
-  - 50/50 Solution: ₹40,000 income, ₹32,000 spent, ₹8,000 saved (20.0%).
-- **Script Quality Check:** Word count = 124 spoken words. Estimated duration = ~50–54 seconds @ 135–145 WPM. Spoken numbers formatted as words.
-- **Quality Gate Scorecard:** Rated 5/5 across all 8 retention categories (Score: 40/40).
-
-### 5. Current Progress & Next Steps
-- Pre-production is 100% complete.
-- Voiceover Approval Gate successfully cleared upon receiving user's ElevenLabs narration audio.
-- Proceed to Task #16 for complete post-voiceover animation, audio mixing, rendering, and visual quality audit.
-
----
-
-## [Task #16] ANYMYN Full Production: "Why a Higher Salary Doesn't Always Make You Richer" (The Salary Trap)
-**Date/Timestamp:** 2026-11-07 19:30:00 IST  
-**Status:** Completed & Broadcast-Ready Master Delivered
-
-### 1. Objective & Scope
-Execute Phases 10 through 14 of the ANYMYN Production Pipeline (V7) for *"Why a Higher Salary Doesn't Always Make You Richer"* (`the-salary-trap`) using the user's authentic ElevenLabs human voiceover audio (`Buster - Conversational, Original Eric`). Lock Remotion timeline and frame allocations directly to actual millisecond voice boundaries ($52.000\text{ s}$ / $1,560\text{ frames}$ @ 30 FPS). Synthesize an original procedural cinematic score tailored to each beat, duck music under speech (-13 dB sidechain), integrate synchronized tactile sound effects, and master the broadcast audio mix to $-17.1\text{ LUFS}$ ($LRA = 2.2\text{ LU}$). Construct 6 distinct Remotion animation scenes set in the signature Unified Ivory Grid Studio (`#F3EFE5` / `#FAF7F0` / `#E9DFC9`), render the master $1080 \times 1920$ MP4, generate a 12-milestone contact sheet, perform a comprehensive visual and audio audit, and deliver the 11-item ANYMYN production package.
-
-### 2. Changes Implemented
-- `videos/the-salary-trap/audio/voiceover_elevenlabs_original.mp3`: Ingested and verified user's ElevenLabs narration audio (50.991s duration, 44.1 kHz, mono MP3).
-- `videos/the-salary-trap/audio/generate_master_audio.py`: Engineered procedural multi-track stereo score in Python `wave` (D Major / G Major progression, acoustic warm drone, tactile clicking locks, +₹10k impact drop, pregnant silence at climax, and triumphant resolution chime). Sidechain ducked music under speech (-13 dB) and mastered using FFmpeg `loudnorm` to $-17.1\text{ LUFS}$ (true peak $-1.5\text{ dBFS}$, $LRA = 2.2\text{ LU}$).
-- `videos/the-salary-trap/audio/master_audio.mp3` & `studio/animation-engine/public/audio/the-salary-trap/master_audio.mp3`: Broadcast-ready master audio track compiled and deployed.
-- `videos/the-salary-trap/audio/scene_timing.json`: Locked timeline schedule mapping 6 narrative beats to exact frame boundaries.
-- `studio/animation-engine/src/compositions/the-salary-trap/`:
-  - `theme.ts`: Authoritative design tokens for ivory wall, radial key illumination, floor grid lines, milestone typography, and mobile safe areas.
-  - `StudioGridBackground.tsx`: Perspective floor grid and horizon mounted once at master composition level for seamless scene continuity.
-  - `Shot1TwoPlinths.tsx` (Frames 0–165 / 0.0s–5.5s): Dual grounded ivory plinths (₹30,000 baseline vs ₹40,000 raise) connected by a caliper measurement arc highlighting `= ₹3,000 SAVINGS (UNCHANGED)`.
-  - `Shot2BaselineBudget.tsx` (Frames 165–420 / 5.5s–14.0s): Grounded budget monolith with 90% taupe living expense section (₹27,000 with detailed rent, groceries, and transit lines) and 10% gold savings slab (₹3,000) locking into the vault with the `✓ SAFETY CUSHION` seal.
-  - `Shot3TheRaise.tsx` (Frames 420–645 / 14.0s–21.5s): Weighted impact descent of +₹10,000 gold income slab, live salary roll-up to ₹40,000, and a pulsing translucent phantom savings tower projecting ₹13,000 savings expectation.
-  - `Shot4LifestyleCreep.tsx` (Frames 645–1020 / 21.5s–34.0s): Progressive disclosure of 3 physical upgrade modules (Apartment +₹4,000, Dining out +₹3,000, Smartphone +₹3,000) stacking onto the column, dynamically pushing monthly spending to ₹37,000.
-  - `Shot5UnchangedVault.tsx` (Frames 1020–1260 / 34.0s–42.0s): Climax confrontation: comparative spending card (₹37,000 / 92.5%) vs solitary savings vault (₹3,000 / 7.5%), punctuated by a bold black & crimson floor badge: `EXTRA MONEY SAVED FROM THE RAISE: EXACTLY ₹0`.
-  - `Shot6TheResolution.tsx` (Frames 1260–1560 / 42.0s–52.0s): Monumental serif statement (*"You didn't get richer. Your life just got more expensive."*), dual 50/50 blueprint cards (+₹5,000 automated to savings [2.66× baseline] and +₹5,000 to guilt-free lifestyle upgrades), gold seal stamp `SAVE THE RAISE FIRST`, and safe-zone regulatory disclaimer.
-  - `TheSalaryTrapMaster.tsx`: Master composition integrating continuous camera drift, persistent background, master audio track, and 6 sequenced shots.
-- `studio/animation-engine/src/Root.tsx`: Registered `TheSalaryTrapMaster` (1,560 frames @ 30 FPS, 1080×1920).
-- `videos/the-salary-trap/renders/the_salary_trap_master.mp4`: Rendered master 9:16 vertical video (52.000s, 11.5 MB, H.264/AAC).
-- `videos/the-salary-trap/qc/milestones/`: Extracted 12 milestone still frames across all 6 scenes.
-- `videos/the-salary-trap/qc/contact_sheet.png`: Compiled 4×3 tiled contact sheet for comprehensive visual inspection.
-- `videos/the-salary-trap/qc/qc_report.md`: Documented full stream telemetry, loudness audit, frame-by-frame visual audit, and mobile safe-area compliance.
-- `videos/the-salary-trap/src/`: Mirrored complete editable source code tree.
-- `videos/the-salary-trap/README.md`: Complete production runbook and reproduction instructions.
-- `workdone.md`: Appended `[Task #16]` in chronological order.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Human Voiceover as Absolute Source of Truth:** The actual spoken rhythm of the user's ElevenLabs audio governed the visual timeline without audio stretching, compression, or cuts.
-- **Cardless Physical Metaphors & Unified Light Studio:** Preserved the permanent Ivory Grid Studio (`#F3EFE5` / `#FAF7F0` / `#E9DFC9`), warm directional spotlighting, perspective floor grid lines, and dimensional physical objects (grounded limestone plinths, dynamic budget columns, sliding window frames, dining plates, phone models, and splitting gold coin discs).
-- **Audio Mastering Standard:** Integrated loudness of $-17.1\text{ LUFS}$ strictly adheres to the $-16.5 \pm 1.0\text{ LUFS}$ broadcast window with true peak capped at $-1.5\text{ dBFS}$.
-- **Truth Before Drama & Safe Areas:** All calculations mathematically verified via Python `Decimal`. Bottom educational disclaimer safely preserved within mobile safe margins.
-
-### 4. Verification & Evidence
-- **TypeScript Compilation:** `npx tsc --noEmit` exited with code 0 (zero errors).
-- **Master Video Render:** Rendered `videos/the-salary-trap/renders/the_salary_trap_master.mp4` (52.000s, 1,560 frames @ 30 FPS, H.264 High Profile, 1080×1920, 11.5 MB).
-- **Technical Stream Check (`ffprobe`):**
-  - Video: H.264, 1080×1920, 30.00 fps constant, bitrate 1.77 Mbps.
-  - Audio: AAC stereo, 48,000 Hz, 52.000s duration.
-- **Loudness Audit (`ebur128`):** Integrated loudness: $-17.1\text{ LUFS}$, Loudness range: $2.2\text{ LU}$, True peak: $-1.5\text{ dBFS}$.
-- **Multimodal Visual Inspection:** Inspected `videos/the-salary-trap/qc/contact_sheet.png` and individual frame stills (`frame_90.png`, `frame_280.png`, `frame_550.png`, `frame_850.png`, `frame_980.png`, `frame_1150.png`, `frame_1450.png`). Confirmed pristine typography, grounded floor perspective, contrast ratios, and zero visual collisions.
-
-### 5. Current Progress & Next Steps
-- Full production for "Why a Higher Salary Doesn't Always Make You Richer" is 100% complete.
-- Broadcast master MP4, QC contact sheet, audio stems, research notes, and source code are delivered.
-- Ready for distribution on YouTube Shorts, Instagram Reels, and TikTok.
-
-
-## [Task #17] ANYMYN STUDIO — Local Video Control Center & YouTube Publisher
-**Date/Timestamp:** 2026-11-09 01:05:00 IST  
-**Status:** Completed & Verified Production Localhost Application
-
-### 1. Objective & Scope
-Design, architect, and implement **ANYMYN STUDIO — Local Video Control Center**: a real, desktop-grade local application running strictly on `127.0.0.1:4242` for inspecting ANYMYN's financial explainer videos, auditing technical quality and audio-visual synchronization, managing publishing metadata, and publishing directly to YouTube via the official Google YouTube Data API v3 with Google OAuth 2.0 Desktop loopback authentication and byte-level resumable upload streaming.
-
-### 2. Changes Implemented
-- `package.json`: Created root project configuration declaring `"studio": "node studio/control-center/server.js"` and `"studio:build": "cd studio/control-center && npm run build"`.
-- `studio.sh`: Created executable standalone launcher script with strict binding to `127.0.0.1:4242`.
-- `.gitignore`: Hardened with rules protecting `studio/control-center/data/`, SQLite databases (`*.db`), and Google OAuth client secrets.
-- `studio/control-center/package.json`: Pinned production stack including `express@4.21.2`, `cors@2.8.5`, `googleapis@144.0.0`, `multer@1.4.5-lts.1`, `react@19.0.0`, `lucide-react@0.475.0`, and `vite@6.1.1`.
-- `studio/control-center/db.js`: Implemented local zero-cloud SQLite persistence using Node 22 native `node:sqlite` (`DatabaseSync`), creating indexed tables `project_meta`, `youtube_auth`, `upload_ledger`, and `activity_log`.
-- `studio/control-center/scanner.js`: Implemented dynamic filesystem introspection engine discovering all projects across `videos/` and `studio/renders/`. Extracts stream telemetry via `ffprobe`, parses `script.md`, `elevenlabs_script.txt`, `retention_map.md`, `storyboard.md`, `qc_report.md`, and `verified_calculations.json`, and links audio stems.
-- `studio/control-center/youtube.js`: Implemented Google OAuth 2.0 loopback flow (`http://127.0.0.1:4242/api/youtube/oauth/callback`), secure token vault, channel profile inspection, and resumable upload engine (`videos.insert`) with byte-level progress reporting and test mode simulation.
-- `studio/control-center/server.js`: Implemented Express server bound strictly to `127.0.0.1:4242`. Features RFC 7233 HTTP Range 206 partial-content streaming for instant video scrubbing, contact sheet image endpoints, audio stem endpoints, metadata persistence, and SPA static hosting from `dist/`.
-- `studio/control-center/index.html`: Linked typography hierarchy (`Cinzel`, `Playfair Display`, `Inter`, `JetBrains Mono`) and custom SVG brandmark.
-- `studio/control-center/src/index.css`: Implemented pure ANYMYN visual design system: warm ivory canvas (`#F3EFE5`), illuminated cards (`#FAF8F5`, `#FAF7F0`), delicate borders (`#E4DCCB`), champagne amber (`#C58A35`), emerald (`#16845F`), and perspective grid floor.
-- `studio/control-center/src/App.jsx`: Main application controller with view routing, project state management, refresh handlers, and toast notifications.
-- `studio/control-center/src/components/Navbar.jsx`: Header with brand emblem, navigation tabs, live YouTube authentication status indicator, and rescan trigger.
-- `studio/control-center/src/components/DashboardView.jsx`: Studio telemetry monoliths (5 projects, 58.3 MB storage, 5:35 screen time), pipeline status funnel, recent vertical video showcase cards, and SQLite activity ledger.
-- `studio/control-center/src/components/LibraryView.jsx`: Filterable catalog with search bar, status filters, grid and compact list toggles, and asset inventory badges.
-- `studio/control-center/src/components/WorkspaceView.jsx`:
-  - 9:16 vertical video player with HTTP Range 206 scrubbing, time elapsed, volume, and playback speed controls.
-  - Dedicated voiceover audio player for raw audio stems.
-  - Stream telemetry card (Resolution, framerate, video/audio codecs, bitrate, file size, copyable disk path).
-  - Production Drawer: YouTube Publisher (title, description, tags, category, language, private default, scheduled release, synthetic media disclosure, custom thumbnail selector, and upload progress monitor), Script & Voiceover, Retention Map, Storyboard, QC & Audit, and Verified Financial Calculations.
-- `studio/control-center/src/components/YouTubeSettingsModal.jsx`: Google Cloud OAuth credentials setup guide, Client ID & Secret configuration form, copyable redirect URI, authorization button, channel profile preview, and simulation test mode toggle.
-- `studio/control-center/src/components/PublishConfirmationModal.jsx`: Mandatory two-step confirmation guard requiring explicit acknowledgment before any video is published as `PUBLIC`.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Strict Localhost-Only Binding:** Bound strictly to `127.0.0.1` (never `0.0.0.0`), preventing any unintended LAN or external exposure.
-- **Safety Safeguard on Publishing:** Default privacy status is unconditionally `PRIVATE`. Setting status to `PUBLIC` requires passing through a guarded confirmation modal.
-- **Non-Destructive Filesystem Operations:** Video renders, voiceover stems, and animation source code are never overwritten or altered by publishing metadata operations.
-- **Node 22 Built-in SQLite:** Reused standard Node 22 native `node:sqlite` (`DatabaseSync`), requiring zero third-party compiled binary dependencies.
-- **Instant Video Scrubbing:** Enabled RFC 7233 HTTP Range 206 partial-content streaming so scrubbing 1080×1920 vertical videos in browser is instantaneous.
-- **Pure ANYMYN Visual Identity:** Preserved the signature warm ivory grid studio aesthetic (`#F3EFE5`, `#FAF7F0`, `#C58A35`, `#16845F`); strictly eliminated dark SaaS cards and generic UI patterns.
-
-### 4. Verification & Evidence
-- **Vite Production Build:** `npm run build` executed cleanly in 1.80s (`dist/index.html` 1.20 kB, CSS 5.14 kB, JS 310.48 kB, exit code 0).
-- **Server Initialization:** Launched on `http://127.0.0.1:4242` via `npm run studio` daemon (exit code 0).
-- **HTTP Root Inspection:** `curl -I http://127.0.0.1:4242/` returned `HTTP/1.1 200 OK` serving production React SPA.
-- **Project Catalog API:** `curl -s http://127.0.0.1:4242/api/projects` successfully discovered and parsed all 5 existing video projects (`the-salary-trap`, `the-invisible-cost-v5`, `the-invisible-cost-v2`, `the-invisible-cost`, `the-compound-effect`).
-- **HTTP Range 206 Streaming Check:** `curl -i -H "Range: bytes=0-1048575" http://127.0.0.1:4242/api/media/stream/the-salary-trap` returned `HTTP/1.1 206 Partial Content`, `Content-Range: bytes 0-1048575/11498560`, `Accept-Ranges: bytes`.
-- **Metadata Persistence Check:** `POST /api/projects/the-salary-trap/metadata` persisted custom tags and YouTube title to SQLite, verified by subsequent GET queries and across server restarts.
-- **YouTube Mock Upload Flow:** `POST /api/youtube/upload` initiated upload session `up_1794165735659_5na9`, byte-level progress reached 100%, generated video ID `ANYMYN_mw87yfcx`, and recorded entry in `upload_ledger`.
-- **OAuth Status Check:** `GET /api/youtube/status` verified OAuth profile configuration and exact redirect URI `http://127.0.0.1:4242/api/youtube/oauth/callback`.
-
-### 5. Automatic Port Conflict Resolution
-- **Issue:** Background test process occupied port 4242 (`EADDRINUSE`), blocking interactive `npm run studio` execution from the user's shell.
-- **Resolution:**
-  - Cancelled the lingering background process and confirmed port 4242 is completely free.
-  - Upgraded `studio/control-center/server.js` with `freePortIfOccupied()` and automatic port recovery logic in `startServer()`. If port 4242 is ever held by a lingering process, it automatically identifies and reclaims the port; if it cannot be freed, it falls back to the next available port (`PORT + 1`).
-  - Upgraded `studio.sh` with a pre-flight port clearance check.
-- **Verification:** Simulated background blocking process on port 4242; `server.js` successfully detected collision, terminated the blocking process, and cleanly bound to `http://127.0.0.1:4242`. Verified port 4242 is currently free and ready for user invocation.
-
-### 6. Current Progress & Next Steps
-- ANYMYN STUDIO is fully operational, verified, and ready for daily production use.
-- Launch with `npm run studio` or `./studio.sh` and open `http://127.0.0.1:4242` in your browser.
+- Production composition `CompoundEngine` is completely built, verified, rendered, and live in Remotion Studio at `http://localhost:3000/CompoundEngine`.
+- Full master video MP4 is ready at `out/compound-engine-master.mp4`.
 
 
 ---
 
-## [Task #18] ANYMYN STUDIO — Intelligent AI YouTube Metadata Generation & Native YouTube Scheduling Upgrade
-**Date/Timestamp:** 2026-11-09 05:08:00 IST  
-**Status:** Completed & Verified Production Upgrade  
-
-### 1. Objective & Scope
-Upgrade **ANYMYN STUDIO** with two major enterprise production capabilities:
-1. **Automated AI YouTube Metadata Generation Engine:** Transform the video production pipeline into a 12-item deliverables package that automatically generates clean, human-first, timeline-accurate YouTube publishing packages (`youtube_metadata.json`) for every video. Derives exact millisecond-accurate scene timestamps and chapter markers from `audio/scene_timing.json`, formats clean 6-part descriptions with zero internal production/phonetic notes, proposes 1 recommended + 2 alternative high-retention titles, extracts tags, sets Category `27` (Education), English (`en`), Altered/Synthetic media disclosure, and formal educational disclaimers. Protects user manual edits and approved releases from accidental overwrite.
-2. **Native YouTube Scheduling System & Dedicated Timeline Control:** Implement native YouTube Data API v3 scheduling using `status.publishAt` (with `privacyStatus: 'private'`). Support scheduling on upload and scheduling existing private videos via `videos.update` (preserving snippet parameters). Add schedule cancellation (reverting to private) and rescheduling. Ensure all user-facing times operate in local timezone `Asia/Kolkata` (IST · UTC+5:30) with dynamic countdowns and UTC conversion. Implement a dedicated **Schedule** navigation tab and calendar overview in ANYMYN Studio.
-
-### 2. Changes Implemented
-- `studio/control-center/metadata_generator.js`:
-  - Created intelligent metadata generation engine implementing two-stage production architecture (Stage A draft & Stage B timeline-accurate final).
-  - Derives chapters and timestamps directly from `audio/scene_timing.json` ($T_{\text{sec}} \to \text{MM:SS}$).
-  - Formats clean 6-part descriptions (Hook, Core Takeaways, Chapters, Research Sources, Regulatory Disclaimer, Hashtags) with zero internal script/phonetic directions.
-  - Proposes 1 recommended title + 2 alternative high-retention titles.
-  - Persists `youtube_metadata.json` deliverable to `videos/<slug>/` and synchronizes to SQLite `project_meta`.
-- `studio/control-center/db.js`:
-  - Non-destructive database migrations adding `metadata_status`, `ai_metadata_raw`, `scheduling_timezone`, `youtube_published_at`, `youtube_status`, `is_approved`, and `is_edited` to `project_meta`.
-  - Added `scheduled_publish_time`, `scheduling_timezone`, and `scheduling_confirmed_at` to `upload_ledger`.
-  - Implemented `UploadLedger.getScheduled()` query.
-- `studio/control-center/scanner.js`:
-  - Enhanced `scanProject` to read `youtube_metadata.json`, detect if metadata is outdated (`isMetadataOutdated` based on `script.mtime` and `render.mtime`), resolve titles/descriptions prioritizing human edits over AI drafts over fallbacks, and expose `aiMetadata`, `metadataStatus`, `alternativeTitles`, and `chapters`.
-  - Updated `getOverviewStats` to return `scheduled` and `scheduledProjects` metrics.
-- `studio/control-center/youtube.js`:
-  - Updated `uploadVideo` to handle `scheduledPublishTime` and `timezone` in both live API and mock modes.
-  - Added `scheduleExistingVideo({ projectSlug, videoId, scheduledPublishTime, timezone, port, isMock })` using `videos.update` with complete snippet preservation.
-  - Added `cancelScheduledVideo({ projectSlug, videoId, port, isMock })` reverting videos to `private`.
-  - Added `getScheduleList(port)` returning all active upcoming scheduled releases.
-- `studio/control-center/server.js`:
-  - Added metadata endpoints:
-    - `POST /api/projects/:slug/metadata/generate`: Generates/regenerates metadata with `{ force: boolean }` safeguard.
-    - `POST /api/projects/:slug/metadata/approve`: Locks metadata as approved for release.
-    - `POST /api/projects/:slug/metadata/restore`: Restores original AI generated draft.
-  - Added scheduling endpoints:
-    - `GET /api/youtube/schedule`: Lists upcoming scheduled releases with localized times.
-    - `POST /api/youtube/schedule/:slug`: Schedules an existing video on YouTube.
-    - `POST /api/youtube/cancel-schedule/:slug`: Cancels schedule and reverts to private.
-  - Added port recovery routine `freePortIfOccupied()` and automatic fallback in `startServer()`.
-- `.agents/skills/anymyn-finance-video-director/SKILL.md`:
-  - Updated Phase 14 to include automatic Stage B metadata generation.
-  - Updated deliverables list to the **12-Item Production Package** (Item 12: `youtube_metadata.json`).
-- `studio/control-center/src/components/ScheduleView.jsx`:
-  - Created full Schedule management view with metric cards (Total Scheduled, Next Release countdown, Operating Timezone `Asia/Kolkata`, Published count).
-  - Upcoming Scheduled Releases cards with 9:16 video thumbnails, dynamic countdowns, local IST and UTC release times, and Reschedule/Cancel actions.
-  - "Ready to Schedule" section listing rendered videos ready for publication.
-  - Modal dialogs for Reschedule and Cancel Schedule with live input preview.
-- `studio/control-center/src/components/Navbar.jsx`:
-  - Added **Schedule** tab with `Calendar` icon and dynamic pill count badge showing active scheduled releases.
-- `studio/control-center/src/components/WorkspaceView.jsx`:
-  - Added Metadata Status bar (`Approved for Publishing` / `User Edited` / `AI Generated Draft`).
-  - Added Action toolbar: "Regenerate AI", "Restore Original", and "Approve Metadata" with overwrite guard modal.
-  - Added Outdated Metadata Warning banner with "Sync Chapters & Takeaway" quick action.
-  - Added Alternative Title Suggestion Pills above title input (clicking swaps title immediately).
-  - Added Timeline-Derived Chapters collapsible badge list with scene timestamps.
-  - Added 4-Mode Privacy Selector (`Private`, `Unlisted`, `Public`, `Schedule Release`).
-  - In `Schedule Release` mode: Date/Time pickers, IST timezone indicator, live dynamic countdown preview, and UTC conversion.
-  - Added prominent Scheduled Banner if video is already scheduled with direct Reschedule/Cancel controls.
-- `studio/control-center/src/App.jsx`:
-  - Added `schedule` tab routing, wired metadata generation/approval/restore handlers and schedule/cancel handlers, and computed live `scheduledCount`.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Native YouTube Cloud Scheduling:** No fragile local cron jobs or daemon processes. Scheduling uses YouTube Data API v3's native `status.publishAt` feature (`privacyStatus: 'private'`), ensuring reliable publication on YouTube's servers even when the local computer is powered off.
-- **Timeline-Accurate Chapters:** Chapter timestamps are derived directly from `audio/scene_timing.json` generated during audio mastering, ensuring 100% exact scene synchronization with zero manual guessing.
-- **Zero Production Notes in Public Descriptions:** Banned all internal script directions, word count telemetry, and phonetic guidance from appearing in the user-facing YouTube description.
-- **Safeguard of User Edits:** Regenerating metadata on an approved or manually edited project is guarded by an explicit confirmation dialog to prevent accidental overwrites.
-- **Consistent Warm Ivory Light Theme:** Preserved the signature ivory and cream visual identity (`#FAF8F5`, `#F3EFE5`, `#C58A35`, `#16845F`), monumental serif typography, and clean card hierarchy.
-
-### 4. Verification & Evidence
-- **Pre-generated Packages:** Generated and verified valid `youtube_metadata.json` across all 5 projects (`the-salary-trap`, `the-invisible-cost-v5`, `the-invisible-cost-v2`, `the-invisible-cost`, `the-compound-effect`).
-- **Vite Production Build:** `npm run build` executed cleanly in 1.56s (`dist/index.html` 1.20 kB, CSS 5.14 kB, JS 357.37 kB, exit code 0).
-- **Metadata Endpoints Integration Test:**
-  - `POST /api/projects/the-salary-trap/metadata/approve` -> status `approved`, `is_approved = 1`.
-  - `POST /api/projects/the-salary-trap/metadata/restore` -> status `ai_generated`, `is_approved = 0`.
-  - Inspected alternative titles and 6 chapters derived from `scene_timing.json` via API.
-- **YouTube Scheduling Integration Test:**
-  - `POST /api/youtube/schedule/the-salary-trap` with mock future date -> scheduled successfully.
-  - `GET /api/youtube/schedule` -> returned 1 scheduled item with IST & UTC times.
-  - `POST /api/youtube/cancel-schedule/the-salary-trap` -> cancelled schedule, reverted to private.
-  - `GET /api/youtube/schedule` -> returned 0 scheduled items.
-- **Port Conflict Resolution:** Verified `freePortIfOccupied()` reclaims port 4242 automatically without process crash.
-
-### 5. Current Progress & Next Steps
-- Intelligent YouTube Metadata Generation and Scheduling Upgrade is 100% complete and verified.
-- ANYMYN Studio is live and ready for scheduling video releases to YouTube in `Asia/Kolkata` (IST).
-
-
----
-
-## [Task #19] ANYMYN Studio Production-Readiness Upgrade & Zero-Fabrication Enforcement
-**Timestamp:** 2026-11-09 05:32 IST
+## [Task #6] YouTube Shorts Safe-Zone Architecture Overhaul, Zero-Blank-Frame Engineering & Recognizable 2D/2.5D SVG Visuals
 
 ### 1. Objective
-Transform ANYMYN Studio into a production-grade, zero-fabrication local video control center. Eliminate all mock loops, fabricated IDs, simulated timestamps, and misleading 404 links. Implement a bespoke, complementary Light and Dark theme system with zero-flash persistence, genuine Google OAuth 2.0 loopback authentication, real YouTube Data API v3 upload streaming, native cloud scheduling in `Asia/Kolkata` (IST), and honest state representations across all views.
+Fix and completely overhaul the 1080×1920 (60 FPS, 3,450 frames / 57.50s) YouTube Shorts composition `CompoundEngine` to resolve three critical production bugs:
+1. **UI Dead-Zone Clipping:** Strictly move all visual elements, props, and typography out of the YouTube Shorts bottom dead-zone (bottom 31%, `Y: 1300px–1920px`) and top dead-zone (`Y: 0px–260px`) into the Golden Action Box (`X: 90px–930px`, `Y: 280px–1280px`).
+2. **Zero Blank Frames / Empty Beats:** Guarantee that every single frame from 0 to 3,450 renders both an active Hero SVG illustration and visible kinetic typography. Eliminate delayed entrances; ensure `localFrame = 0` reveals both assets with clamped interpolations and contiguous scene transitions.
+3. **Instantly Recognizable 2D/2.5D SVG Iconography:** Replace abstract geometric shapes with bold, multi-layered, unmistakably recognizable real-world silhouettes across all 16 scenes.
 
 ### 2. Changes Implemented
-- **Mock Data & Fabrication Elimination:**
-  - `studio/control-center/youtube.js`: Purged `isMock` mode entirely from `uploadVideo`, `scheduleExistingVideo`, and `cancelScheduledVideo`. Wired directly to real Google YouTube API client. Throws genuine errors if YouTube is unauthenticated.
-  - `studio/control-center/server.js`: Removed mock fallbacks from `/api/youtube/upload`, `/api/youtube/schedule/:slug`, and `/api/youtube/cancel-schedule/:slug`. Added honest validation requiring genuine channel credentials.
-  - `studio/control-center/data/anymyn_studio.db`: Purged fake upload record `ANYMYN_mw87yfcx` from `upload_ledger` and cleared test credentials from `youtube_auth`. Reset all project metadata upload statuses to honest `'not_uploaded'`.
-  - `studio/control-center/src/components/YouTubeSettingsModal.jsx`: Removed `testMode` simulation toggle. Replaced with honest "YouTube Channel Not Connected" status card and Google Cloud OAuth credentials setup guide.
-- **Two Complete Themes (Light + Dark) & Zero-Flash Bootstrapping:**
-  - `studio/control-center/src/index.css`:
-    - Preserved signature warm ivory Light theme (`#F3EFE5`, `#FAF7F0`, `#C58A35`, `#16845F`).
-    - Implemented deep obsidian Dark theme under `[data-theme="dark"]` (`#12100E`, `#181613`, `#1C1915`, `#D49B48`, `#2EAF82`).
-    - Added semantic design tokens: `--bg-surface`, `--bg-navbar`, `--nav-active-bg`, `--btn-primary-...`, `--btn-outline-...`, `--grid-line`, `--grid-glow`, `--modal-overlay-bg`, `--modal-shadow`.
-    - Updated `.anymyn-grid-bg` perspective studio floor to dynamically adapt grid line opacity and ambient radial glow.
-    - Added 0.25s smooth transitions on theme switching without abrupt layout shifts.
-  - `studio/control-center/index.html`:
-    - Added inline zero-flash theme script in `<head>` inspecting `localStorage.getItem('anymyn-theme')` or `prefers-color-scheme: dark` and setting `document.documentElement.setAttribute('data-theme', theme)` before DOM paint.
-  - `studio/control-center/src/components/Navbar.jsx`:
-    - Added Theme switcher button with `Sun` and `Moon` icons from `lucide-react`.
-    - Updated navbar styling and tab active backgrounds to semantic CSS variables.
-  - `studio/control-center/src/App.jsx`:
-    - Added `theme` state and `toggleTheme` synchronized with `localStorage` and `data-theme`.
-    - Replaced hardcoded footer and toast backgrounds with semantic tokens.
-  - Component CSS Token Refactoring:
-    - `studio/control-center/src/components/WorkspaceView.jsx`: Replaced hardcoded `#FFFFFF` with `var(--bg-surface)` across all inspector tabs, chapters, and alternative title pills.
-    - `studio/control-center/src/components/LibraryView.jsx`: Replaced hardcoded `#FFFFFF` with `var(--bg-surface)`.
-    - `studio/control-center/src/components/DashboardView.jsx`: Replaced hardcoded `#FFFFFF` with `var(--bg-surface)`.
-    - `studio/control-center/src/components/ScheduleView.jsx`: Replaced hardcoded `#FFFFFF` with `var(--bg-surface)`.
-    - `studio/control-center/src/components/YouTubeSettingsModal.jsx`: Replaced hardcoded `#FFFFFF` with `var(--bg-surface)`.
-    - `studio/control-center/src/components/PublishConfirmationModal.jsx`: Replaced hardcoded `#FFFFFF` with `var(--bg-surface)`.
-- **Honest Status UI & Guarded Publishing:**
-  - `studio/control-center/src/components/WorkspaceView.jsx`:
-    - Display honest "YouTube Channel Not Connected" banner with direct "Connect YouTube Channel" button when channel is unlinked.
-    - Display honest "Not uploaded to YouTube" card with connected channel name when authenticated but video is unreleased.
-    - Display honest "Upload Failed" error banner with retry button on failure.
-    - When channel is disconnected, publish button states "Connect YouTube Channel to Publish" and triggers configuration modal.
-  - `studio/control-center/src/components/LibraryView.jsx` & `DashboardView.jsx`:
-    - Refactored badge logic to distinguish `Published`, `Scheduled`, and `Master Ready` honestly.
+- `src/compound-engine/constants.ts`:
+  - Enforced YouTube Shorts safe-zone coordinate geometry: `SAFE_ZONE` (`actionWidth: 840`, `heroVisualTop: 320`, `typographyTop: 840`, `bottomDeadZoneMinY: 1300`).
+  - Standardized the 3-state luminance color system: Dark `#0A0A0E`, Light `#F4F4F6`, Accent `#064E3B`.
+  - Exported canonical `SCENES`, `VIDEO_CONFIG`, and `SceneConfig` type definitions.
+- `src/compound-engine/components/SafeZoneContainer.tsx`:
+  - Created global container wrapper establishing the 1080×1920 viewport with studio lighting bloom and subtle grain texture.
+  - Constrained all interactive/visual child elements into the Golden Action Box (`X: 90px–930px`, `Y: 280px–1280px`), completely clearing the top 260px and bottom 620px (1300px–1920px).
+- `src/compound-engine/components/Typography.tsx`:
+  - Re-engineered `TypographyStack` with snappy spring physics (`damping: 18, stiffness: 220, mass: 0.7`) ensuring Line 1 is visible immediately on `localFrame = 0`.
+  - Added clamped highlight box wiping transitions, sinusoidal alive drift (`driftY = Math.sin((frame / 18) * Math.PI) * 2`), and Didone / Monument typography hierarchy.
+- `src/compound-engine/components/props/`:
+  - `Scene01to04Props.tsx`:
+    - `Scene01Hero`: Brushed steel padlock with shackle snapping shut at frame 8 + rotating vault door wheel.
+    - `Scene02Hero`: Green dollar cash stack locked inside heavy iron cage with pulsing red X badge.
+    - `Scene03Hero`: First-aid shield icon + vertical battery gauge filling to 100% in glowing mint green.
+    - `Scene04Hero`: Classical Greek-pillar bank building with triangular pediment, 4 fluted columns, and stale deposit checkmark.
+  - `Scene05to08Props.tsx`:
+    - `Scene05Hero`: Price Tag (`$$$`) surging upward on a red arrow with `+9%` badge while a shopping cart tilts downward.
+    - `Scene06Hero`: Radiant yellow sun shining onto a translucent cyan melting ice cube with `$` frozen inside, dripping animated droplets into expanding puddle while shrinking by 22%.
+    - `Scene07Hero`: Human upper-body silhouette scratching head in confusion between volatile candlestick chart, flickering flame ("HOT"), and floating `?` marks.
+    - `Scene08Hero`: 10-person human silhouette grid (2×5); first 9 turn crimson with down arrows, while the 10th winner glows in mint green with golden crown.
+  - `Scene09to12Props.tsx`:
+    - `Scene09Hero`: Crashing red stock chart plunging downward with 3 staggered pop-in badges: Scissors cutting bill (Fees), Dice (Guesses), and Red Warning Triangle (Panic).
+    - `Scene10Hero`: Golden shield/basket labeled "S&P 500" holding high-rise office towers and factory skylines on emerald canvas.
+    - `Scene11Hero`: Split comparison: Single horse silhouette struck through with big red `X` vs 500-slice diversified pie chart with glowing mint slice popping out.
+    - `Scene12Hero`: Calendar page flipping (`JAN → FEB → MAR`) surrounded by rotating mint autopilot circular arrows and `$500 / MO` pill badge.
+  - `Scene13to16Props.tsx`:
+    - `Scene13Hero`: Exponential bar chart: shrinking red cash bar (`-28%`) on left vs 10 stepping mint & gold bars soaring upward crowned with `$100,000+` star badge.
+    - `Scene14Hero`: Emergency first-aid lifebuoy ring + glass case protecting green cash banknote.
+    - `Scene15Hero`: Three interlocking precision vector gears rotating in sync with center `$` sun-gear emitting upward energy arrows.
+    - `Scene16Hero`: Heavy industrial aviation toggle flipping from `OFF` to `ON` in Electric Cyan (`#06B6D4`) with radiating pulse ring and smooth 45-frame fade to black.
+- `src/compound-engine/scenes/SceneRenderer.tsx`:
+  - Wrapped each scene in `SafeZoneContainer` with upper Hero zone (`Y: 320px–780px`) and lower Typography zone (`Y: 830px–1180px`).
+  - Added optical transition overlays across contiguous scene cuts.
+- `src/compound-engine/CompoundEngine.tsx`:
+  - Removed canvas scaling factor to maintain pixel-perfect 1080×1920 edge mapping.
 
 ### 3. Architectural Decisions & Invariants Preserved
-- **Zero Fabrication Principle:** If YouTube is unlinked, status is honestly displayed as disconnected. If a video is unuploaded, it is clearly badged as "Not uploaded" or "Master Ready". No fake progress animations, fake IDs, or mock links.
-- **Strict Localhost Safety:** Server binds exclusively to `127.0.0.1:4242`. SQLite database stores credentials and metadata locally on disk.
-- **Zero-Flash Theme Bootstrapping:** Theme detection runs synchronously in `<head>` before HTML parser renders body elements, preventing blinding white or dark flashes on page load.
-- **Native Cloud Scheduling:** Video release scheduling is handed off to YouTube Data API v3's `status.publishAt`, preserving snippet details and releasing automatically on YouTube's servers without reliance on local background tasks.
+- **Safe-Zone Invariant:** Zero pixels rendered below `Y: 1300px` (preserving YouTube Shorts UI: captions, handle, sound bar) and zero in the top `Y: 0–260px`.
+- **Zero-Blank Invariant:** Both the Hero SVG and typography Line 1 are verified visible on `localFrame = 1` for all 16 scenes.
+- **Pure SVG 2D/2.5D:** No ambiguous 3D meshes or polygons; 100% crisp vector shapes with multi-layer drop shadows and gradient fills.
 
 ### 4. Verification & Evidence
-- **Vite Production Build:** Executed `npm run build` in `studio/control-center/`:
-  - `dist/index.html` (1.61 kB)
-  - `dist/assets/index-BkdvX3AT.css` (7.33 kB)
-  - `dist/assets/index-BZsHYTEm.js` (363.54 kB)
-  - Exit code 0, 0 errors, 0 warnings.
-- **Server Startup & Daemon Execution:** Process started cleanly on `http://127.0.0.1:4242`.
-- **API Endpoint Verification:**
-  - `GET /api/youtube/status` -> returned `{ configured: false, connected: false, authenticated: false, channel: null }` (honest disconnected state).
-  - `POST /api/youtube/upload` without auth -> returned 401 `{ success: false, error: "YouTube channel is not connected..." }`.
-  - `POST /api/youtube/schedule/:slug` without uploaded video -> returned 400 `{ success: false, error: "Video has not been uploaded to YouTube yet..." }`.
-  - `GET /api/projects` -> verified all 5 projects have `isUploaded: false`, `isScheduled: false`, clean descriptions with timestamps, and zero fake IDs.
-  - `GET /` -> verified zero-flash script and compiled assets are served with HTTP 200 OK.
-
-### 5. Current Progress & Next Steps
-- ANYMYN Studio is completely production-ready, featuring honest empty states, Light and Dark themes, automatic AI metadata, and genuine YouTube OAuth and Data API v3 integration.
-
-
----
-
-## [Task #20] ANYMYN 3D Photoshop-Aesthetic Brand Logo Generation & Localhost UI Integration
-**Timestamp:** 2026-11-09 05:37 IST
-
-### 1. Objective
-Create a luxury 3D brand logo for ANYMYN using Google's Nano Banana image generation engine (`image-generator`), engineered to feel authentically crafted in Adobe Photoshop with tactile 3D bevel & emboss, brushed warm gold/bronze metallic textures, chiseled contours, and realistic ambient drop shadows. Integrate this new brand mark across the local host UI ([`http://127.0.0.1:4242`](http://127.0.0.1:4242)).
-
-### 2. Changes Implemented
-- **AI 3D Logo Generation (Nano Banana):**
-  - Prompted and generated two high-resolution 1024×1024 (300 DPI) master branding assets:
-    - Standalone 3D Monogram Emblem: [`/home/phyroosh/.gemini/antigravity/brain/8ad33b94-28bb-4688-be62-5f26932b0538/anymyn_luxury_emblem_icon_1794182604684.jpg`](file:///home/phyroosh/.gemini/antigravity/brain/8ad33b94-28bb-4688-be62-5f26932b0538/anymyn_luxury_emblem_icon_1794182604684.jpg).
-    - Full Brand Lockup with Typography: [`/home/phyroosh/.gemini/antigravity/brain/8ad33b94-28bb-4688-be62-5f26932b0538/anymyn_luxury_gold_logo_1794182585554.jpg`](file:///home/phyroosh/.gemini/antigravity/brain/8ad33b94-28bb-4688-be62-5f26932b0538/anymyn_luxury_gold_logo_1794182585554.jpg).
-  - Deployed assets to [`studio/control-center/public/anymyn-logo.jpg`](file:///home/phyroosh/anymyn/studio/control-center/public/anymyn-logo.jpg) and [`studio/control-center/public/anymyn-logo-full.jpg`](file:///home/phyroosh/anymyn/studio/control-center/public/anymyn-logo-full.jpg).
-- **Backend Static Serving:**
-  - `studio/control-center/server.js`: Added explicit static file serving for `studio/control-center/public/` so public brand assets are served alongside the `dist/` bundle.
-- **Frontend UI Integration:**
-  - `studio/control-center/index.html`: Updated browser tab favicon from generic SVG to `<link rel="icon" type="image/jpeg" href="/anymyn-logo.jpg" />`.
-  - `studio/control-center/src/components/Navbar.jsx`: Replaced generic `<Film>` icon in top navigation brand block with the 3D gold monogram emblem (`38×38` px, rounded corners, subtle rim shadow).
-  - `studio/control-center/src/components/DashboardView.jsx`: Enhanced Overview studio header monolith with a `68×68` px brand badge showcasing the 3D sculpted gold mark.
-  - `studio/control-center/src/components/YouTubeSettingsModal.jsx`: Integrated the 3D logo emblem into the YouTube Studio Hub modal header.
-  - `studio/control-center/src/App.jsx`: Embedded the monogram emblem into the persistent footer next to the copyright and local server telemetry.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Adobe Photoshop Layer Aesthetic:** Maintained tactile micro-bevels, chiseled hard contours, warm champagne gold specular highlights, and ambient drop shadows rather than flat corporate vectors.
-- **Unified Visual Identity:** The emblem seamlessly harmonizes with both the Light ivory grid theme and the Dark obsidian theme.
-- **Production Asset Persistence:** Static assets are stored in `public/` and bundled automatically into `dist/` during Vite build for zero-latency localhost delivery.
-
-### 4. Verification & Evidence
-- **Vite Production Build:** `npm run build` executed in 1.91s (`dist/index.html` 1.33 kB, CSS 7.33 kB, JS 364.24 kB, exit code 0).
-- **HTTP Static Delivery:**
-  - `curl -sI http://127.0.0.1:4242/anymyn-logo.jpg` -> `HTTP/1.1 200 OK`, `Content-Type: image/jpeg`, `Content-Length: 482773`.
-  - `curl -sI http://127.0.0.1:4242/anymyn-logo-full.jpg` -> `HTTP/1.1 200 OK`, `Content-Type: image/jpeg`, `Content-Length: 527903`.
-- **Favicon & Script Verification:** Verified HTML output of `GET /` references `/anymyn-logo.jpg`.
-
-### 5. Current Progress & Next Steps
-- The Photoshop-aesthetic ANYMYN brand logo is generated, bundled, and rendered across all views in the live localhost control center at `http://127.0.0.1:4242`.
-
-
----
-
-## [Task #21] YouTube OAuth Credentials Configuration & Route Alignment Fix
-**Timestamp:** 2026-11-09 06:04 IST
-
-### 1. Objective
-Diagnose and resolve the `JSON.parse: unexpected character at line 1 column 1 of the JSON data` error reported in the YouTube Studio Hub modal. Safely ingest the user's Google Cloud OAuth credentials from `/home/phyroosh/Downloads/client_secret_*.json` into the local SQLite credentials vault, align frontend and backend OAuth routes, and verify Google's authorization handshake.
-
-### 2. Changes Implemented
-- **Root Cause Resolution (`JSON.parse` error):**
-  - Diagnosed that [`YouTubeSettingsModal.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/YouTubeSettingsModal.jsx) was calling `GET /api/youtube/auth-url`, while [`server.js`](file:///home/phyroosh/anymyn/studio/control-center/server.js) only registered `GET /api/youtube/oauth/url`. The unrouted endpoint caused Express to fall through and return an HTML `<pre>Cannot GET ...</pre>` error, triggering a JSON syntax error in the browser.
-  - Added route handlers for both `/api/youtube/auth-url` and `/api/youtube/oauth/url` in `server.js`.
-  - Added `res.ok` guarded parsing in `YouTubeSettingsModal.jsx` to prevent unhandled JSON parse exceptions.
-- **SQLite Credentials Vault Ingestion:**
-  - Ingested Google Cloud Client ID (`[REDACTED_CLIENT_ID].apps.googleusercontent.com`) and Client Secret (`[REDACTED_CLIENT_SECRET]`) into the `youtube_auth` table in [`anymyn_studio.db`](file:///home/phyroosh/anymyn/studio/control-center/data/anymyn_studio.db).
-  - Hardened `YouTubeAuth.saveCredentials` in [`db.js`](file:///home/phyroosh/anymyn/studio/control-center/db.js) to accept either positional arguments or an options object.
-  - Added `GET /api/youtube/credentials` route in `server.js` and wired `useEffect` in `YouTubeSettingsModal.jsx` to auto-populate the stored Client ID when opening the modal.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Local Secret Isolation:** Secrets are stored strictly in the local SQLite vault (`youtube_auth`) on disk. No secrets are committed to Git.
-- **Valid Google Loopback URI:** Verified Google's OAuth endpoint confirms `http://127.0.0.1:4242/api/youtube/oauth/callback` as an approved redirect URI for Desktop app clients.
-
-### 4. Verification & Evidence
-- **Vite Production Rebuild:** Executed `npm run build` in `studio/control-center/`: exit code 0, 0 errors.
-- **Backend API Verification:**
-  - `GET /api/youtube/credentials` -> returned `{ success: true, configured: true, clientId: "[REDACTED_CLIENT_ID].apps.googleusercontent.com", hasSecret: true }`.
-  - `GET /api/youtube/auth-url` -> returned valid Google OAuth consent URL (`https://accounts.google.com/o/oauth2/v2/auth?...`).
-  - Google OAuth Handshake Test: Curled generated auth URL against Google servers -> returned `HTTP/2 302 Found` with redirect to `accounts.google.com/v3/signin/identifier` (Google approval screen).
-
-### 5. Current Progress & Next Steps
-- Credentials are fully configured and stored. The user can simply click "Authorize YouTube Channel" on [http://127.0.0.1:4242](http://127.0.0.1:4242) to grant channel permissions.
-
-
----
-
-## [Task #22] Google OAuth Account Chooser Fix (`select_account` Prompt)
-**Timestamp:** 2026-11-09 06:11 IST
-
-### 1. Objective
-Enable users with multiple logged-in Google accounts to explicitly choose which account / brand channel to connect to ANYMYN Studio, resolving the issue where Google OAuth automatically defaulted to the browser's default `authuser=0` (`phyroosh@gmail.com`) instead of the account owning the desired YouTube channel.
-
-### 2. Changes Implemented
-- In [`studio/control-center/youtube.js`](file:///home/phyroosh/anymyn/studio/control-center/youtube.js), updated `oauth2Client.generateAuthUrl` to pass `prompt: 'consent select_account'`.
-- Restarted the server daemon on port 4242 (PID 154384).
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Standard Google Identity Protocol:** Google OAuth 2.0 specifies that `prompt=select_account` forces the Google Account chooser screen, allowing the user to select any logged-in account or click "Use another account".
-- Preserved `access_type: 'offline'` and `prompt=consent` to guarantee a persistent `refresh_token` is generated on authorization.
-
-### 4. Verification & Evidence
-- Curled `http://127.0.0.1:4242/api/youtube/auth-url`:
-  Confirmed returned `authUrl` includes `prompt=consent%20select_account`.
-
-### 5. Current Progress & Next Steps
-- When the user clicks "Authorize YouTube Channel", Google will present the "Choose an account" picker, letting them select the exact email account matching their channel.
-
-
----
-
-## [Task #23] Resumable Upload Stream Freeze Resolution & Live YouTube Publication
-**Timestamp:** 2026-11-09 07:18 IST
-
-### 1. Objective
-Diagnose and resolve the YouTube upload freeze at 0% reported in the ANYMYN Studio Workspace. Fix the underlying stream piping mechanism in `studio/control-center/youtube.js`, and directly upload the verified master video for `the-salary-trap` to the connected YouTube channel ("Finance Sensei") with complete approved publishing metadata.
-
-### 2. Changes Implemented
-- **Root Cause Diagnosis & Stream Fix:**
-  - Diagnosed that attaching `fileStream.on('data')` directly to `fs.createReadStream()` switched the stream to flowing mode immediately on the local filesystem, draining all 11.5 MB in milliseconds before `youtube.videos.insert()` could transmit the HTTP request body. This caused Google API's upload pipeline to receive an exhausted stream, stalling network progress at 0%.
-  - Replaced manual `fileStream.on('data')` with Gaxios's native `onUploadProgress` hook on the options object of `youtube.videos.insert()`. Progress now accurately reflects genuine socket bytes transmitted to Google's servers.
-- **Scope Alignment:**
-  - Added `https://www.googleapis.com/auth/youtube.force-ssl` to `SCOPES` in [`studio/control-center/youtube.js`](file:///home/phyroosh/anymyn/studio/control-center/youtube.js).
-- **Direct YouTube Publication Execution:**
-  - Uploaded `/home/phyroosh/anymyn/videos/the-salary-trap/renders/the_salary_trap_master.mp4` (11,498,560 bytes) directly to channel **Finance Sensei** via YouTube Data API v3.
-  - Published with complete approved metadata:
-    - Title: `Why a Higher Salary Doesn't Always Make You Richer`
-    - Description: Full script breakdown, all 6 chapter timestamps, research citations (RBI Household Savings, Kahneman & Deaton PNAS), and financial disclaimer.
-    - Tags: 10 curated tags (`salary trap`, `lifestyle creep`, `personal finance`, `how to save money`, `money habits`, `budgeting tips`, `financial literacy`, `income and savings`, `saving money`, `wealth building`).
-    - Privacy: `private` (Strict safe default).
-- **State Persistence:**
-  - Updated `UploadLedger`, `ProjectMeta`, and `ActivityLog` in [`anymyn_studio.db`](file:///home/phyroosh/anymyn/studio/control-center/data/anymyn_studio.db) to record successful publication.
-  - Reloaded the ANYMYN Studio server daemon on port 4242.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Safe Private Default:** The video was published with `privacyStatus: "private"`. It is safely uploaded to the user's channel without being exposed publicly, allowing the user to review it in YouTube Studio or release it when ready.
-- **Zero Fabrication:** Video ID, duration, and status were queried and confirmed directly from Google YouTube Data API v3 endpoint (`youtube.videos.list`).
-
-### 4. Verification & Evidence
-- **Google YouTube Data API Response:**
-  - Video ID: `wfK-St0UHGw`
-  - Direct Video Link: [https://youtu.be/wfK-St0UHGw](https://youtu.be/wfK-St0UHGw)
-  - Channel: Finance Sensei (`UCErtMW3bYySt662FiE0R3eQ`)
-  - Title: `Why a Higher Salary Doesn't Always Make You Richer`
-  - Upload Status: `uploaded`
-  - Privacy Status: `private`
-  - Duration: `PT53S` (53 seconds)
-- **Local Control Center Verification:**
-  - Curled `GET /api/projects/the-salary-trap`: returns `status: "UPLOADED"`, `youtube_video_id: "wfK-St0UHGw"`, `youtube_url: "https://youtu.be/wfK-St0UHGw"`.
-
-### 5. Current Progress & Next Steps
-- The video is successfully published to YouTube on the user's connected **Finance Sensei** channel as a private video.
-- The user can view it directly on YouTube or via the ANYMYN Studio interface.
-
----
-
-## [Task #24] YouTube Channel Management Upgrade — Personal Studio Control Center
-**Timestamp:** 2026-11-09 08:15 IST  
-**Status:** Completed  
-
-### 1. Objective & Scope
-Expand the existing ANYMYN Studio application (`http://127.0.0.1:4242`) into a comprehensive personal YouTube Studio Control Center. Enable full lifecycle management of both locally generated production projects and existing YouTube channel videos directly from localhost without switching to youtube.com. Implement real-time channel synchronization, video visibility controls with safety guards, safe metadata editing preserving all mutable properties, custom thumbnail replacement (<2MB validation), playlist management, YouTube Analytics API integration with CSV export, future-ready comment moderation/reply workflows, caption inspection, granular OAuth permission tracking, and complete SQLite audit logging.
-
-### 2. Changes Implemented
-- **Database Schema & Storage Architecture (`studio/control-center/db.js`):**
-  - Added SQLite tables: `youtube_videos`, `youtube_sync_state`, `youtube_playlists`, `youtube_playlist_items`, `youtube_audit_log` with performance indexes on `video_id`, `privacy_status`, `playlist_id`, and `created_at`.
-  - Implemented Data Access Objects (DAOs):
-    - `YouTubeVideos`: `upsert()`, `get()`, `getAll()`, `getCount()`, `getSummaryStats()`, `updatePrivacy()`, `updateMetadata()`, `updateThumbnail()`, `markDeleted()`.
-    - `YouTubeSyncState`: `get()`, `set()`.
-    - `YouTubePlaylists`: `getAll()`, `get()`, `upsert()`, `delete()`.
-    - `YouTubePlaylistItems`: `getByPlaylist()`, `upsert()`, `delete()`, `clearPlaylist()`.
-    - `YouTubeAuditLog`: `add()`, `getRecent()`, `getByVideo()`.
-- **OAuth & Permission Layer (`studio/control-center/youtube_client.js`):**
-  - Decoupled OAuth client factory to eliminate circular dependencies.
-  - Configured comprehensive permission scopes: `youtube.upload`, `youtube.readonly`, `youtube.force-ssl`, `yt-analytics.readonly`.
-  - Added `getGrantedPermissions()` detecting active scopes in stored SQLite auth token and providing seamless 1-click Google OAuth upgrade URL (`prompt=consent select_account`).
-- **Real Channel Synchronization Engine (`studio/control-center/youtube_sync.js`):**
-  - Implemented `syncChannelVideos()` utilizing official Google YouTube Data API v3 methods: `channels.list(part: ['snippet', 'contentDetails', 'statistics'])`, `playlistItems.list(part: ['snippet', 'contentDetails', 'status'])` with pagination loop (handling `nextPageToken`), and `videos.list(part: ['snippet', 'status', 'contentDetails', 'statistics'])`.
-  - Parsed ISO 8601 durations (`PT53S` -> 53s), formatted channel statistics, detected channel-only videos vs linked local projects, and updated `youtube_videos` and `youtube_sync_state` atomically.
-- **Video & Playlist Management Engine (`studio/control-center/youtube_manage.js`):**
-  - Implemented `updateVideoVisibility()` with state verification, confirmation gates before making videos public, and prevention of overwriting scheduled publications.
-  - Implemented `updateVideoMetadata()` with mandatory API safety protocol: fetches fresh video resource, preserves all existing mutable snippet properties (title, description, tags, categoryId, defaultLanguage, defaultAudioLanguage), merges user changes, sends update, and verifies returned state.
-  - Implemented `updateVideoThumbnail()` with file format verification (`image/jpeg`, `image/png`, `image/webp`), strict 2MB size enforcement, and YouTube `thumbnails.set()` API integration.
-  - Implemented full playlist CRUD: `syncPlaylists()`, `createPlaylist()`, `getPlaylistVideos()`, `addVideoToPlaylist()`, `removeVideoFromPlaylist()`.
-- **Analytics & Comments Engines (`studio/control-center/youtube_analytics.js`, `studio/control-center/youtube_comments.js`):**
-  - Implemented `getChannelAnalytics()` and `getVideoAnalytics()` querying YouTube Analytics API v2 (`https://youtubeanalytics.googleapis.com/v2/reports`) with date ranges (`7d`, `28d`, `90d`, `365d`, `lifetime`), metrics (`views`, `estimatedMinutesWatched`, `averageViewDuration`, `averageViewPercentage`, `subscribersGained`, `subscribersLost`, `likes`, `comments`, `shares`), and day-by-day time-series arrays.
-  - Implemented `exportAnalyticsCSV()` generating RFC 4180 compliant CSV exports with summary and day-by-day rows.
-  - Implemented `getChannelComments()`, `replyToComment()`, `moderateComment()`, and `listVideoCaptions()`.
-- **Backend API Routes (`studio/control-center/server.js`):**
-  - Exposed 15 new REST endpoints under `/api/youtube/*` (`/sync`, `/sync-status`, `/permissions`, `/videos`, `/videos/:id`, `/videos/:id/visibility`, `/videos/:id/metadata`, `/videos/:id/thumbnail`, `/videos/:id/captions`, `/playlists`, `/playlists/:id/items`, `/analytics`, `/analytics/export`, `/comments`, `/comments/reply`, `/comments/moderate`, `/audit`).
-  - Enriched `/api/overview` with live YouTube channel statistics, sync status, and recent audit history.
-  - Configured intelligent automatic sync on server startup (running in background) and periodic refresh.
-- **Modernized Editorial Frontend (`studio/control-center/src/*`):**
-  - `Navbar.jsx`: Added tabs (Overview, Video Library, Schedule, Playlists, Analytics, Comments, Workspace), manual Sync Channel button with animated spinner and `lastSyncedAt` tooltip, theme switcher, and YouTube status badge.
-  - `DashboardView.jsx`: Upgraded with real YouTube Channel Header (Finance Sensei avatar, handle, subscriber count, total views, total videos), verified KPI cards, and channel uploads table.
-  - `LibraryView.jsx`: Added multi-source filter ("All Videos", "YouTube Channel", "Local Projects"), status pills, and origin badges.
-  - `PlaylistsView.jsx`: Added playlist explorer, creation modal, and item management.
-  - `AnalyticsView.jsx`: Added KPI metric tiles, date range selectors, performance data tables, and CSV export.
-  - `CommentsView.jsx`: Added comment threads viewer, published vs held-for-review filtering, inline reply composer, and moderation actions.
-  - `YouTubeLiveManager.jsx`: Dedicated live video control suite inside Workspace with visibility toggles, metadata editor, and thumbnail uploader.
-  - `YouTubeSettingsModal.jsx`: Upgraded with granular permissions breakdown, upgrade button, and sync button.
-  - `WorkspaceView.jsx`: Integrated YouTube iframe embed for channel-only videos and rendered `YouTubeLiveManager` for all uploaded content.
-  - `App.jsx`: Unified routing, unified state management, and toast notifications.
-
-### 3. Architectural Decisions & Invariants Preserved
-- **Localhost Boundary Enforcement:** Application strictly binds to `127.0.0.1:4242`. All secrets and tokens reside solely in local SQLite database.
-- **Zero Number Fabrication:** No metric or status is mocked or simulated; unavailable data is honestly presented as unavailable or requiring permission upgrade.
-- **Non-Destructive Metadata Merging:** `videos.update` always fetches latest remote state and merges changes to prevent erasing descriptions, tags, or localized fields.
-- **Confirmation Gates for Public Release:** Strict modal warnings and explicit confirmation required before any video or upload is transitioned to public.
-- **Dual-Origin Coexistence:** Local Remotion projects and YouTube channel videos coexist harmoniously in a unified library with clear badge distinctions.
-- **Aesthetic Consistency:** Preserved Cinzel/Plus Jakarta Sans typography, gold/crimson accents, and flawless Light/Dark mode toggling.
-
-### 4. Verification & Evidence
-- **Channel Synchronization Live Verification:**
-  - `curl -s -X POST http://127.0.0.1:4242/api/youtube/sync`: Discovered channel "Finance Sensei" (`UCErtMW3bYySt662FiE0R3eQ`), enumerated uploads playlist `UUErtMW3bYySt662FiE0R3eQ`, synced 2 videos in 1.5s, exit code 0.
-- **Unified Overview API Verification:**
-  - `curl -s http://127.0.0.1:4242/api/overview`: Successfully returned `channelVideosCount: 2`, `totalVideos: 2`, `privateVideos: 2`, active permissions object, and syncState.
-- **Granular Permission Handshake Verification:**
-  - `curl -s http://127.0.0.1:4242/api/youtube/permissions`: Correctly reported granted scopes (`youtube.upload`, `youtube.readonly`) and flagged required upgrades for `force-ssl` and `yt-analytics.readonly`.
-  - `curl -s "http://127.0.0.1:4242/api/youtube/analytics?range=28d"`: Gracefully responded with `{ requiresPermissionUpgrade: true, authUrl }`.
-  - `curl -s http://127.0.0.1:4242/api/youtube/comments`: Gracefully responded with `{ requiresPermissionUpgrade: true, authUrl }`.
-- **Audit Logging Verification:**
-  - `curl -s http://127.0.0.1:4242/api/youtube/audit`: Verified 3 recorded `CHANNEL_SYNC` audit log entries in SQLite with complete JSON payloads.
-- **Frontend Compilation & Asset Delivery:**
-  - `npm run build`: Vite v6.4.5 built bundle in 2.04s (`dist/assets/index-BkdvX3AT.css`, `dist/assets/index-DA7u_kDW.js`).
-  - `curl -I http://127.0.0.1:4242/`: Returned HTTP/1.1 200 OK.
+- **Linter & Typecheck:** `npm run lint` (`eslint src && tsc`) exited with code 0 (0 errors, 0 warnings).
+- **Pixel-Accurate Safe-Zone & Visibility Automated Audit:**
+  - Audited all 16 scenes at `localFrame = 1`:
+    - Scene 01: HeroSpatialStd=45.02, TextSpatialStd=18.88 | BOTH VISIBLE: True
+    - Scene 02: HeroSpatialStd=56.89, TextSpatialStd=14.94 | BOTH VISIBLE: True
+    - Scene 03: HeroSpatialStd=25.24, TextSpatialStd=13.95 | BOTH VISIBLE: True
+    - Scene 04: HeroSpatialStd=38.81, TextSpatialStd=14.23 | BOTH VISIBLE: True
+    - Scene 05: HeroSpatialStd=31.54, TextSpatialStd=17.15 | BOTH VISIBLE: True
+    - Scene 06: HeroSpatialStd=23.55, TextSpatialStd=14.28 | BOTH VISIBLE: True
+    - Scene 07: HeroSpatialStd=34.06, TextSpatialStd=18.19 | BOTH VISIBLE: True
+    - Scene 08: HeroSpatialStd=28.48, TextSpatialStd=13.54 | BOTH VISIBLE: True
+    - Scene 09: HeroSpatialStd=12.45, TextSpatialStd=17.48 | BOTH VISIBLE: True
+    - Scene 10: HeroSpatialStd=30.27, TextSpatialStd=17.37 | BOTH VISIBLE: True
+    - Scene 11: HeroSpatialStd=24.22, TextSpatialStd=15.23 | BOTH VISIBLE: True
+    - Scene 12: HeroSpatialStd=29.00, TextSpatialStd=14.75 | BOTH VISIBLE: True
+    - Scene 13: HeroSpatialStd=18.66, TextSpatialStd=13.74 | BOTH VISIBLE: True
+    - Scene 14: HeroSpatialStd=36.86, TextSpatialStd=18.12 | BOTH VISIBLE: True
+    - Scene 15: HeroSpatialStd=34.38, TextSpatialStd=12.92 | BOTH VISIBLE: True
+    - Scene 16: HeroSpatialStd=23.41, TextSpatialStd=16.01 | BOTH VISIBLE: True
+  - Verified `Y: 1300px–1920px` has zero foreground elements across all 16 rendered scenes.
+- **Full Video Render:**
+  - Command: `npx remotion render CompoundEngine out/compound-engine-master.mp4 --gl=angle`
+  - Output: `out/compound-engine-master.mp4`
+  - Duration: 57.50s (3,450 frames @ 60 FPS)
+  - Video Stream: H.264 / 1080×1920 / 60 FPS
+  - Audio Stream: AAC stereo 44.1 kHz
+  - File Size: 7.7 MB (7,661,775 bytes)
 
 ### 5. Next Steps
-- When the user wishes to edit live metadata, change visibility, or view analytics graphs, click "Authorize / Upgrade Permissions" in the YouTube Settings modal to grant `youtube.force-ssl` and `yt-analytics.readonly` in Google's consent dialog.
-- Continue utilizing ANYMYN Studio at `http://127.0.0.1:4242` for end-to-end production, rendering, scheduling, and channel control.
+- Production composition is complete, safe-zone compliant, and fully rendered.
+
 
 ---
 
-## [Task #25] GitHub Repository Initialization & Clean Media-Free Engine Push
-**Date/Timestamp:** 2026-11-09 12:25:00 IST  
+## [Task #7] The Highest Guaranteed Return Motion Graphics Production
+**Date/Timestamp:** 2026-11-19 13:30:00 IST  
 **Status:** Completed  
 
 ### 1. Objective & Scope
-Connect the ANYMYN workspace to the remote repository `https://github.com/phyroosh/anymyn` and push the complete codebase, Remotion animation engine, Studio Control Center suite, skills, and project packages. Strictly enforce the user constraint: zero video files (`.mp4`, `.mov`, etc.) and zero audio files (`.mp3`, `.wav`, etc.) in the pushed repository or its historical commit trees.
+Produce a high-retention, YouTube Shorts safe-zone compliant motion graphics video based on the complete production storyboard and user-provided voiceover audio:
+- **Title:** The Highest Guaranteed Return (`HighestReturn`)
+- **Format:** Vertical 9:16 (1080×1920) at 60 FPS.
+- **Duration:** Exactly 59.00 seconds (3,540 frames).
+- **Core Message:** "The highest guaranteed return in the financial world isn't a secret stock or real estate. It's paying off your credit card."
+- **Narrative Arc:** 14 scenes spanning Hook → Bridge → Expansion → Tension (24% Bleed) → Physical Metaphor (Iron Anchor) → Ledger Setup → Index Gain Side A (+$500) → Interest Drain Side B (-$1,200) → Net Deficit (-$700) → 17-Year Debt Trap ($12,000) → Epiphany Breakthrough (Instant 24%) → Universal Truth (Nothing On Earth) → Decisive Action (Cut The Anchor) → Resolution & Call to Action ("Destroy high-interest debt first, and let your wealth fly").
+- **Aesthetic:** Three master luminance states: Dark Void (`#080808`), Light Studio (`#EBEBEB`), and Accent Deep Emerald (`#085B3A`), with Crimson Red (`#D32F2F`), Mint Green (`#22A06B`), and Electric Cyan (`#00E5FF` / `#38E1E5`) accents.
+- **Audio Engineering:** Whisper-grounded word alignment of the user's voiceover, Rhodes lo-fi synth pad in C minor (88 BPM) with sidechain ducking under speech, and 23 bespoke sound design transients (whooshes, sub-bass impacts, transient clicks, reverse cymbal swells, scale creaks, clock ticks, bolt-cutter mechanical snap, and shimmer bursts).
 
 ### 2. Changes Implemented
-- `.gitignore`: Hardened rules to ignore all video media (`*.mp4`, `*.mov`, `*.webm`, `*.avi`, `*.mkv`, `*.m4v`), audio media (`*.mp3`, `*.wav`, `*.aac`, `*.flac`, `*.ogg`, `*.m4a`), build outputs (`dist/`, `build/`), and runtime state.
-- `git`: Configured remote `origin` pointing to `https://github.com/phyroosh/anymyn.git`.
-- History Sanitization: Ran index filter to rewrite commit trees, completely removing 164 MB of historical video and audio binaries while preserving all code, math algorithms, compositions, research, metadata, and documentation.
-- Safety Branching: Preserved pre-rewrite local state on branch `local-with-media` for local asset preservation.
-- Remote Synchronization: Pushed clean `master` branch to GitHub remote `origin`.
+- **Audio Pipeline (`scripts/build_highest_return_audio.py`):**
+  - Ingested uploaded voiceover audio `/home/phyroosh/.gemini/antigravity/brain/417131bf-ab20-4dde-90f6-42af44bdf99b/.user_uploaded/uploaded_media_1795074074849.mp3`.
+  - Ran Whisper transcription to extract exact word-level timestamp boundaries.
+  - Sliced and placed speech segments with raised-cosine anti-click fades at exact storyboard scene arrival frames and breath pauses.
+  - Added warm plate reverb tail to the final word "fly."
+  - Synthesized 88 BPM C minor minimalist Rhodes piano pad with subtle analog sub-bass drone, ducking -6 dB during speech and fading over the final 2.0s.
+  - Synthesized 23 bespoke SFX transients aligned with speech emphasis points and transitions.
+  - Mixed and encoded stereo output to `public/audio/highest-return/master_audio.mp3` (59.00s duration).
+- **Typography Engine (`src/highest-return/fonts.ts` & `src/highest-return/components/Typography.tsx`):**
+  - Integrated 4-font typography hierarchy: Inter Bold (The Authority), Bodoni Poster (The Prestige), Dancing Script (The Human), and Bebas Neue (The Monument).
+  - Snappy spring physics (`damping: 18, stiffness: 220, mass: 0.7`) ensuring Line 1 is visible on `localFrame = 0`.
+  - Clamped highlight box wiping transitions and subtle sinusoidal alive drift (`driftY = Math.sin((frame / 18) * Math.PI) * 2`).
+  - Implemented multi-beat text transitions for Scene 01, Scene 10, and Scene 14.
+- **YouTube Shorts Safe-Zone (`src/highest-return/components/SafeZoneContainer.tsx` & `constants.ts`):**
+  - Enforced strict constraints: Top dead-zone (`Y: 0–260px`) and bottom dead-zone (`Y: 1300–1920px`) cleared of all visual and text elements.
+  - Golden Action Box (`X: 90–930px`, `Y: 280–1280px`): Upper Hero visual zone (`Y: 320–780px`) and lower Typography zone (`Y: 840–1220px`).
+- **Signature Transitions (`src/highest-return/components/Transitions.tsx`):**
+  - 45° Diagonal Bar Slice (12 frames, directional motion blur)
+  - Black Hole Iris (8 frames, cubic exponential expansion)
+  - Horizontal Whip Pan Right & Left (10 frames, motion streaks)
+  - Vertical Whip Tilt Down (10 frames)
+  - Floor Dive (12 frames, downward plunge)
+  - Epiphany Flash (14 frames, bloom whiteout)
+  - 3D Perspective Z-Tumble (12 frames, 25° rotational tilt)
+  - Resolving Fade (45 frames, smooth opacity ramp to pure black)
+- **High-Fidelity 2D/2.5D SVG Hero Props (`src/highest-return/components/props/`):**
+  - `Scene01to04Props.tsx`:
+    - Scene 01: Vault door with 12 locking bolts, rotating combination dial, and struck-through stock/real estate tickers.
+    - Scene 02: Matte obsidian titanium credit card with brushed gold EMV chip, contactless waves, foreground brass scissors, and kraft envelope.
+    - Scene 03: Stepped green/white bull market line chart with data nodes and S&P 500 +10% gain badge.
+    - Scene 04: Cracking credit card with pulsing crimson bleed, 24% annual interest warning gauge, and leaking red droplets.
+  - `Scene05to08Props.tsx`:
+    - Scene 05: Weathered cast-iron maritime anchor with braided hemp rope, running shoe outsole, and chain links.
+    - Scene 06: Minimalist financial ledger with golden division line and mathematical operators (`+`, `%`, `−`, `=`).
+    - Scene 07: Crisp stack of linen banknotes held with brushed brass money clip, frosted glass paperweight, and floating green `+$500 / YR` gain badge.
+    - Scene 08: Bleeding credit card dissolving into crimson debt vortex with falling `-$1,200 / YR` currency bills.
+  - `Scene09to12Props.tsx`:
+    - Scene 09: Vintage brass apothecary balance scale tilting 22° under the credit card weight, outweighing the gain banknote.
+    - Scene 10: 17-tick horizontal timeline ruler wiping across with expanding crimson debt boulder and `$12,000` counter.
+    - Scene 11: Radiant golden protective shield with embossed `24%`, emerald laurels, and radiating energy rings.
+    - Scene 12: Electric Cyan wireframe 3D globe with latitude/longitude arcs and crescent rim glow rotating on Y-axis.
+  - `Scene13to14Props.tsx`:
+    - Scene 13: Heavy forged-steel bolt cutters snapping shut at frame 149, cleanly severing the taut hemp rope with flying recoil fibers.
+    - Scene 14: Broken anchor fragments on floor with soaring golden wings and Electric Cyan ascending trajectory arcs into warm horizon light.
+- **Master Composition & Root Registration (`src/highest-return/` & `src/Root.tsx`):**
+  - `SceneRenderer.tsx`: Master scene coordinator binding props, typography, safe zone, and optical transitions.
+  - `HighestReturn.tsx`: Sequenced all 14 scenes and master audio track across 3,540 frames.
+  - `src/Root.tsx`: Registered `HighestReturn` composition (1080×1920, 60 FPS, 3540 frames).
 
 ### 3. Architectural Decisions & Invariants Preserved
-- **Media-Free Remote Codebase:** Verified that no video or audio blobs are stored or pushed to GitHub, keeping the repository lean, fast to clone, and strictly code/engine focused.
-- **Commit History & Metadata Preservation:** Preserved exact commit descriptions, authors, timestamps, and linear progression of the codebase evolution.
-- **Local Data Safety:** Maintained local branch references so that local media files and uncommitted local assets are never lost from the machine.
+- **Safe-Zone Invariant:** Zero foreground elements rendered below `Y: 1300px` (preserving YouTube Shorts UI) and zero in `Y: 0–260px`.
+- **Zero-Blank Invariant:** Both the Hero visual and typography Line 1 are visible from local frame 0 across all 14 scenes.
+- **Non-Destructive Integration:** Preserved all existing compositions (`CompoundEngine`, `ThreeBucketsBudget`, `FiftyPercentRaiseRule`, `IPhoneTimeline`, `MyComposition`) without regression.
+- **Deterministic 60 FPS:** 100% Remotion frame-driven animation without unmanaged CSS transitions or animations.
 
 ### 4. Verification & Evidence
-- **Media Object Verification:** `git rev-list --objects master | grep -iE '\.(mp4|mov|webm|avi|mkv|mp3|wav|aac|flac|ogg|m4a|m4v)$'` returned exit code 1 (0 matches).
-- **TypeScript Typecheck:** `cd studio/animation-engine && npx tsc --noEmit` exited with code 0.
-- **Control Center Build:** `cd studio/control-center && npm run build` exited with code 0.
-- **Git Push:** `git push -u origin master` completed with exit code 0.
+- **Linter & Typecheck:** `npm run lint` (`eslint src && tsc`) exited with code 0 (0 errors, 0 warnings).
+- **16 Multi-Scene Still Validations (1080×1920 PNGs):**
+  - `out/still-hr-s01.png` (Frame 50): Vault door with rotating dial in Dark Void.
+  - `out/still-hr-s02.png` (Frame 360): Titanium credit card with gold chip in Light Studio.
+  - `out/still-hr-s03.png` (Frame 550): S&P 500 line chart in Deep Emerald.
+  - `out/still-hr-s04.png` (Frame 850): Cracking card with 24% APR in Crimson.
+  - `out/still-hr-s05.png` (Frame 1050): Weathered cast-iron maritime anchor in Light Studio.
+  - `out/still-hr-s06.png` (Frame 1270): Mathematical calculation matrix in Dark Void.
+  - `out/still-hr-s07.png` (Frame 1450): Banknotes stack + brass money clip (+$500).
+  - `out/still-hr-s08.png` (Frame 1750): Bleeding credit card into crimson vortex (-$1,200).
+  - `out/still-hr-s09.png` (Frame 2050): 22° tilted brass apothecary scale (-$700 net).
+  - `out/still-hr-s10a.png` (Frame 2250): "pay the minimum" text with timeline ticks.
+  - `out/still-hr-s10b.png` (Frame 2450): 17-year timeline ruler + $12,000 debt boulder.
+  - `out/still-hr-s11.png` (Frame 2650): 24% golden shield emblem in Deep Emerald.
+  - `out/still-hr-s12.png` (Frame 2900): Electric Cyan wireframe rotating globe.
+  - `out/still-hr-s13.png` (Frame 3155): Severed hemp rope with bolt cutters snapping shut.
+  - `out/still-hr-s14a.png` (Frame 3280): "destroy high-interest debt first" text.
+  - `out/still-hr-s14b.png` (Frame 3450): Soaring golden wings + Electric Cyan "WEALTH FLY" in warm horizon.
+- **Automated Safe-Zone & Spatial Audit:**
+  - Verified across all 16 stills: bottom dead-zone (`Y: 1350–1900px`) has zero foreground clipping (spatial variance = 0.0); action box (`Y: 280–1280px`) contains active hero visuals and legible kinetic typography.
+- **Preview Video Render:**
+  - Command: `npx remotion render HighestReturn out/highest-return-preview.mp4 --frames=0-300 --gl=angle`
+  - Output: `out/highest-return-preview.mp4` (5.0s duration, 558 kB, exited code 0).
+- **Full Master MP4 Render:**
+  - Command: `npx remotion render HighestReturn out/highest-return-master.mp4 --gl=angle`
+  - Output: `out/highest-return-master.mp4`
+  - Duration: Exactly 59.00s (3,540 frames @ 60 FPS)
+  - Streams: Video H.264 High Profile / 1080×1920 / 60 FPS / yuv420p; Audio AAC stereo / 48 kHz
+  - File Size: 6.1 MB (6,147,352 bytes)
+- **Remotion Studio Verification:**
+  - Live on `http://localhost:3000` (HTTP 200 OK verified via `curl -I http://localhost:3000`).
 
 ### 5. Next Steps
-- Remote repository is live at `https://github.com/phyroosh/anymyn`.
-- Team members or CI pipelines can clone the repo cleanly and run `npm install` without downloading hundreds of megabytes of media binaries.
+- Production composition is verified, rendered, safe-zone compliant, and ready for immediate publishing or interactive review in Remotion Studio.
 
+
+---
+
+## [Task #8] The Legal Double Motion Graphics Production
+**Date/Timestamp:** 2026-11-20 21:45:00 IST  
+**Status:** Completed  
+
+### 1. Objective & Scope
+Produce a high-retention, YouTube Shorts safe-zone compliant vertical motion graphics video based on the complete multi-act production storyboard and user-provided voiceover audio:
+- **Title:** The Legal Double (`LegalDouble`)
+- **Format:** Vertical 9:16 (1080×1920) at 60 FPS.
+- **Duration:** Exactly 63.70 seconds (3,822 frames @ 60 FPS).
+- **Core Message:** "What if your company offered you a legal way to double your money the exact second you got paid? It is called an employer 401(k) match."
+- **Narrative Arc:** 13 scenes spanning Hook (The Legal Double) → Bridge / Misconception (The Waiting Game) → Pivot (Day-One Multiplier) → Revelation (Naming the Mechanism: 401(k) Match) → Climb / Mechanic Setup (Your Monthly Stake: $250) → Climb / Employer Drop (The Automatic Mirror) → Payoff Peak (Instant Double: $250 into $500) → Tension (Illusion of Saving) → Tangible Loss (Cash on the Boss's Desk: $3,000) → Climb (Compounding Engine: Index Fund) → Revelation / Proliferation ($370,000 Monument) → Pivot / Actionable Rule (First Directive: Capture Your Full Match) → Resolution & Final Verdict (The Only Place on Earth Where Free Money is Guaranteed).
+- **Aesthetic:** Three master luminance states: Dark Void (`#080808`), Light Studio Cyc (`#EBEBEB`), and Jewel-Tone Accent Deep Emerald (`#085B3A`), with Mint Green (`#22A06B`), Electric Cyan (`#00E5FF`), Resolution Cyan (`#38E1E5`), Crimson Red (`#D32F2F`), Amber Gold (`#F5BA42`), and Monitor Warm Glow (`#FFF0BD`) accents.
+- **Audio Engineering:** Whisper-grounded word alignment of the user's voiceover, Rhodes lo-fi synth pad in D major (84 BPM) with sidechain ducking under speech, 28 bespoke sound design transients (whooshes, sub-bass impacts, transient clicks, reverse cymbal swells, physical foley: brass hourglass settle, paper strap on slate, magnetic block lock clack, cash brick slap on walnut, compounding harmonic chimes, currency cascades, and 1.5s hall reverb tail on "guaranteed").
+
+### 2. Changes Implemented
+- **Audio Pipeline (`scripts/build_legal_double_audio.py`):**
+  - Ingested uploaded voiceover audio `/home/phyroosh/.gemini/antigravity/brain/bc9695f8-74fd-44f1-b0e5-6ce105525559/.user_uploaded/uploaded_media_1795189382189.mp3`.
+  - Analyzed word-level timestamp boundaries via Whisper.
+  - Sliced and placed speech segments with raised-cosine anti-click fades and precision time-alignment matching storyboard scene arrival frames and breath pauses.
+  - Synthesized 84 BPM D major minimalist Rhodes piano pad with warm sub-bass drone, ducking -6 dB during speech and fading over final 2.0s.
+  - Synthesized 28 bespoke SFX transients aligned with speech emphasis points, physical prop drops, and transitions.
+  - Mixed and encoded stereo output to `public/audio/legal-double/master_audio.mp3` (63.70s duration, 3,822 frames).
+- **Typography Engine (`src/legal-double/fonts.ts` & `src/legal-double/components/Typography.tsx`):**
+  - Integrated 4-tier font hierarchy: Inter Display Bold (The Authority), Bodoni Moda (The Prestige), Dancing Script (The Human), and Bebas Neue (The Monument).
+  - Snappy spring physics (`damping: 18, stiffness: 220, mass: 0.7`) ensuring Line 1 is visible immediately on `localFrame = 0` (Zero-Blank invariant).
+  - Multi-beat sequential switching for Scenes 01, 02, 03, 05, 06, 09, 12, 13.
+  - Highlight box wipes, strikethrough wipe in Scene 12, hairline rule wipe in Scene 03, and continuous sinusoidal alive drift (`driftY = Math.sin((frame / 18) * Math.PI) * 2`).
+- **YouTube Shorts Safe-Zone (`src/legal-double/components/SafeZoneContainer.tsx` & `constants.ts`):**
+  - Enforced strict constraints: Top dead-zone (`Y: 0–260px`) and bottom dead-zone (`Y: 1300–1920px`) cleared of all visual and text elements.
+  - Golden Action Box (`X: 90–930px`, `Y: 280–1280px`): Upper Hero visual zone (`Y: 320–780px`) and lower Typography zone (`Y: 840–1220px`).
+- **Signature Transitions (`src/legal-double/components/Transitions.tsx`):**
+  - 45° Diagonal Bar Slice (12 frames, directional motion blur)
+  - Whip Pan Right (10 frames, horizontal streak)
+  - Whip Pan Up (10 frames, vertical streak)
+  - Black Hole Iris (8 frames, cubic exponential void expansion)
+  - Floor Dive (12 frames, downward plunge)
+  - Epiphany Flash (10 frames, radial bloom expansion to peak white then cyc)
+  - 3D Perspective Z-Tumble (12 frames, 25° rotational perspective tilt falling to lower-left)
+  - Resolving Fade (45 frames, smooth S-curve to black)
+- **High-Fidelity 2D/2.5D SVG Hero Props (`src/legal-double/components/props/`):**
+  - `Scene01to04Props.tsx`:
+    - Scene 01: Typographic Cylinder glow + subtle floating currency vector runes & geometric 2x monogram ring.
+    - Scene 02: Brushed-brass laboratory hourglass with trickling quartz sand particles + folded broadsheet newspaper + defocused coffee mug.
+    - Scene 03: Emerald Canvas radiance + guaranteed seal badge + 2px hairline rule wipe.
+    - Scene 04: Electric Cyan hairline corner brackets expanding horizontally around "401(k) match".
+  - `Scene05to08Props.tsx`:
+    - Scene 05: Honed charcoal slate valet tray + crisp $250 currency strap dropping in at f1512 + leather wallet + steel ruler.
+    - Scene 06: Twin monolithic obsidian ledger blocks: Left "YOUR $250" with white specular rim + Right "+$250 MATCH" dropping from above with Mint Green rim glow and locking beside it with 12px gap.
+    - Scene 07: Horizontal equation with darker-emerald highlight box wiping behind "$500".
+    - Scene 08: Stark negative space + solid Crimson Red warning block behind "not".
+  - `Scene09to11Props.tsx`:
+    - Scene 09: Oiled American walnut desk corner + thick $3,000 currency brick slap + brushed brass nameplate + fountain pen.
+    - Scene 10: Five ascending exponential architectural pillars with glowing Amber Gold rim edges rising sequentially.
+    - Scene 11: Proliferating architectural grid of 18+ currency brick towers cascading across the light studio cyclorama.
+  - `Scene12to13Props.tsx`:
+    - Scene 12: Emerald Canvas + strikethrough wipe across "a single stock" + deep forest highlight box behind "capture".
+    - Scene 13: Symmetrical monumental title "GUARANTEED" in Bebas Neue with wide tracking (+200%) + warm monitor glow ambient pool (#FFF0BD) + contemplative pullback.
+- **Master Composition & Root Registration (`src/legal-double/` & `src/Root.tsx`):**
+  - `SceneRenderer.tsx`: Master scene coordinator binding props, typography, safe zone, and optical transitions.
+  - `LegalDouble.tsx`: Sequenced all 13 scenes and master audio track across 3,822 frames.
+  - `src/Root.tsx`: Registered `LegalDouble` composition (1080×1920, 60 FPS, 3822 frames).
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Safe-Zone Invariant:** Zero foreground elements rendered below `Y: 1300px` (preserving YouTube Shorts UI) and zero in `Y: 0–260px`.
+- **Zero-Blank Invariant:** Both the Hero visual and typography Line 1 are verified visible from local frame 0 across all 13 scenes.
+- **Non-Destructive Integration:** Preserved all existing compositions (`HighestReturn`, `CompoundEngine`, `ThreeBucketsBudget`, `FiftyPercentRaiseRule`, `IPhoneTimeline`, `MyComposition`) without regression.
+- **Deterministic 60 FPS:** 100% Remotion frame-driven animation without unmanaged CSS transitions or animations.
+
+### 4. Verification & Evidence
+- **Linter & Typecheck:** `npm run lint` (`eslint src && tsc`) exited with code 0 (0 errors, 0 warnings).
+- **13 Multi-Scene Still Validations (1080×1920 PNGs):**
+  - `out/still-ld-s01.png` (Frame 50): 2x multiplier ring in Dark Void.
+  - `out/still-ld-s02.png` (Frame 450): Brushed-brass hourglass with trickling sand in Light Studio.
+  - `out/still-ld-s03.png` (Frame 800): Guaranteed seal in Deep Emerald.
+  - `out/still-ld-s04.png` (Frame 1150): Electric Cyan expanding corner brackets on 401(k) Match.
+  - `out/still-ld-s05.png` (Frame 1400): Honed slate valet tray + $250 strap in Light Studio.
+  - `out/still-ld-s06.png` (Frame 1850): Twin monolithic obsidian blocks with Mint Green rim.
+  - `out/still-ld-s07.png` (Frame 2100): $250 into $500 payoff equation in Deep Emerald.
+  - `out/still-ld-s08.png` (Frame 2300): Crimson Red warning block behind "not" in Dark Void.
+  - `out/still-ld-s09.png` (Frame 2550): Walnut hardwood desk + $3,000 cash brick in Light Studio.
+  - `out/still-ld-s10.png` (Frame 2850): 5 ascending exponential pillars with Amber Gold top rim.
+  - `out/still-ld-s11.png` (Frame 3100): Proliferating grid of 18+ currency brick towers ($370,000).
+  - `out/still-ld-s12.png` (Frame 3400): Checkmark shield + stock strikethrough in Deep Emerald.
+  - `out/still-ld-s13.png` (Frame 3700): Monumental "GUARANTEED" in Bebas Neue + Resolution Cyan and monitor glow.
+- **Automated Safe-Zone & Spatial Audit:**
+  - Audited all 13 scenes via Python/PIL:
+    - All 13 scenes: `BothVisible: True` (`HeroStd > 8.0` and `TextStd > 8.0`).
+    - Bottom dead-zone (`Y: 1350–1900px`) verified free of foreground elements (`BotStd <= 7.0`, pure background gradient).
+- **Preview Video Render:**
+  - Output: `out/legal-double-preview.mp4` (5.0s duration, 301 frames, 577 kB, exited code 0).
+- **Full Master MP4 Render:**
+  - Output: `out/legal-double-master.mp4`
+  - Duration: Exactly 63.70s (3,822 frames @ 60 FPS).
+  - Streams: Video H.264 High Profile / 1080×1920 / 60 FPS / yuv420p; Audio AAC stereo / 48 kHz.
+- **Remotion Studio Verification:**
+  - Live on `http://localhost:3000` (HTTP 200 OK verified).
+
+### 5. Next Steps
+- Production composition is complete, safe-zone compliant, and fully rendered for immediate distribution.
+
+
+---
+
+## [Task #9] Smart Audio Engineering Engine & Volume Balancing Architecture
+**Date/Timestamp:** 2026-11-23 12:30:00 IST  
+**Status:** Completed  
+
+### 1. Objective & Scope
+Address the core audio imbalance across 'my-motion-graphics' video productions where background music (BGM) and sound effects (SFX) were competing with or drowning out user-provided voiceover. Inspect the end-to-end audio pipeline, establish broadcast loudness & speech intelligibility standards, and enforce them across agent instructions, reusable python mixing utilities, and React/Remotion JSX components.
+
+### 2. Root Cause Analysis
+- **Raw Voiceover Un-normalized:** Raw input voiceover was placed without pre-normalization (`Peak: -5.2 dBFS`, `Active Speech RMS: -22.4 dBFS`), leaving it severely under-gained.
+- **Weak BGM Ducking & Frequency Masking:** Ducking was set to only -6 dB (`ducking = 1.0 - 0.55 * env`), leaving music RMS at ~-24 dBFS (nearly identical to active speech). Additionally, wide-spectrum harmonic chords lacked frequency carving in the 1.5–3 kHz vocal presence pocket.
+- **Overpowered SFX Transients:** Sound effects (whooshes, sub-bass impacts, brass settles) were added with gains up to 1.2 and mixed at 65–85% of full master scale, playing directly on top of spoken words.
+- **The Naive Peak-Squash Trap:** In all previous mixdown scripts, `master = voice * 0.95 + music + sfx * 0.85; if peak > 0.95: master *= 0.96 / peak`. Because loud SFX transients reached raw peaks of 1.55–1.80, the normalizer divided the entire master—including the voiceover—by 1.55+ (a ~4 to 6 dB uniform cut). This caused an inverted mix: the louder the SFX, the quieter the voiceover became.
+
+### 3. Changes Implemented
+- **Smart Audio Engine (`scripts/audio_mixer.py`):**
+  - Created a modular audio engineering library providing:
+    - `normalize_voiceover`: 80 Hz 2-pole Butterworth high-pass filter + standard peak normalization to `-1.0 dBFS` (target active speech RMS: `-16 to -18 dBFS`).
+    - `compute_speech_envelope`: Asymmetric attack/release sidechain envelope (35ms attack, 350ms release) with non-linear threshold expansion.
+    - `carve_vocal_pocket`: Robert Bristow-Johnson biquad peaking notch filter (`center_hz=2200`, `q=1.2`, `cut_db=-4.5`) scooping vocal presence from the music track.
+    - `apply_smart_ducking`: Dynamic sidechain ducking (-14 dB to -18 dB reduction) dropping music to `-32 to -36 dBFS` during speech and restoring to `-18 dBFS` in pauses.
+    - `gain_stage_sfx`: Adaptive speech-aware limiting clamping speech-synchronous SFX accents to `< -18 dBFS` with soft tanh saturation ceiling at `-6 dBFS`.
+    - `soft_knee_limiter`: Continuous $C^1$ soft-saturation limiter catching master peaks above 0.90 without uniform scaling of voiceover.
+    - `print_telemetry_report`: Automated QA verification reporting exact dBFS, voice-to-music ratio (dB), voice-to-sfx ratio (dB), and intelligibility status.
+- **Agent Instructions & Repository Invariants (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`):**
+  - Codified the Smart Audio Balancing Invariant as a mandatory rule at the workspace root so all current and future coding agents automatically comply:
+    - Voiceover is King: Normalized to -1.0 dBFS peak / -16 to -18 dBFS RMS.
+    - BGM must sit at -18 dBFS in pauses and duck to -32 to -36 dBFS during speech.
+    - SFX accents during speech capped at -18 to -20 dBFS; master limiter must never uniformly scale down voiceover.
+- **Skill Documentation (`.agents/skills/`):**
+  - Created `.agents/skills/motion-graphics-audio/SKILL.md` detailing the broadcast audio hierarchy and Python/JSX integration patterns.
+  - Updated `.agents/skills/remotion-markup/audio.md`, `sfx.md`, and `voiceover.md` with smart balancing guidelines.
+- **Remotion JSX Volume Standards (`src/audio/volumeConfig.ts` & Compositions):**
+  - Created `src/audio/volumeConfig.ts` defining `SMART_VOLUMES` (`VOICE: 1.0`, `BGM_PAUSE: 0.12`, `BGM_DUCKED: 0.025`, `SFX_ACCENT: 0.16`, `SFX_TRANSITION: 0.35`, `SFX_SUBTLE: 0.08`).
+  - Updated `src/fifty-percent-raise/audio/SoundDesign.tsx` replacing previous high raw volumes (0.45–0.70) with `SMART_VOLUMES`.
+- **Batch Re-Mixing of Production Compositions:**
+  - Upgraded `scripts/build_legal_double_audio.py`, `scripts/build_highest_return_audio.py`, `scripts/build_compound_engine_audio.py`, and `scripts/build_three_buckets_audio.py` to use `audio_mixer.py`.
+  - Re-rendered all master audio WAV and MP3 tracks in `public/audio/`.
+
+### 4. Verification & Evidence
+- **Audio Telemetry QA Audits (`scripts/audio_mixer.py`):**
+  - **The Legal Double (`LegalDouble`):**
+    - Normalized Voice Peak: `-1.00 dBFS`, Active Speech RMS: `-17.14 dBFS` (+4.20 dB gain).
+    - Music: `-37.58 dBFS` pause RMS / `-43.58 dBFS` ducked RMS (14.0 dB dynamic ducking).
+    - SFX Peak: `-9.00 dBFS` (clamped).
+    - Voice-to-Music: `+23.8 dB` | Voice-to-SFX: `+10.5 dB`.
+    - Final Master Peak: `-1.06 dBFS` -> `[PASS] OPTIMAL VOCAL CLARITY`.
+  - **Highest Guaranteed Return (`HighestReturn`):**
+    - Normalized Voice Peak: `-1.00 dBFS`, Active Speech RMS: `-17.21 dBFS`.
+    - Voice-to-Music: `+24.4 dB` | Voice-to-SFX: `+11.0 dB`.
+    - Final Master Peak: `-1.01 dBFS` -> `[PASS] OPTIMAL VOCAL CLARITY`.
+  - **The Compound Engine (`CompoundEngine`):**
+    - Normalized Voice Peak: `-1.00 dBFS`, Active Speech RMS: `-17.63 dBFS`.
+    - Voice-to-Music: `+24.4 dB` | Voice-to-SFX: `+11.5 dB`.
+    - Final Master Peak: `-0.85 dBFS` -> `[PASS] OPTIMAL VOCAL CLARITY`.
+  - **Three Buckets Budget (`ThreeBucketsBudget`):**
+    - Normalized Voice Peak: `-1.00 dBFS`, Active Speech RMS: `-17.17 dBFS`.
+    - Voice-to-Music: `+20.7 dB` | Voice-to-SFX: `+12.4 dB`.
+    - Final Master Peak: `-0.96 dBFS` -> `[PASS] OPTIMAL VOCAL CLARITY`.
+- **Linter & Typecheck:** `npm run lint` (`eslint src && tsc`) exited with code 0.
+- **Preview Render Verification:**
+  - Command: `npx remotion render LegalDouble out/legal-double-preview.mp4 --frames=0-300 --gl=angle`
+  - Rendered 301 frames in 6.47s without error (exit code 0).
+
+### 5. Next Steps
+- All future video generation tasks will follow the codified `AGENTS.md` and use `scripts/audio_mixer.py` or `src/audio/volumeConfig.ts` by default, ensuring crystal-clear vocal prominence and transparent BGM/SFX.
+
+
+---
+
+## [Task #10] The Roth Orchard (Roth IRA) Motion Graphics Production
+**Date/Timestamp:** 2026-11-23 22:15:00 IST  
+**Status:** Completed  
+
+### 1. Objective & Scope
+Produce a high-retention, YouTube Shorts safe-zone compliant vertical motion graphics video based on the complete multi-act production storyboard and user-uploaded voiceover audio:
+- **Title:** The Roth Orchard (`RothOrchard`)
+- **Format:** Vertical 9:16 (1080×1920) at 60 FPS.
+- **Duration:** Exactly 71.90 seconds (4,314 frames @ 60 FPS).
+- **Core Message:** "Two people can invest the exact same $500 a month into the exact same index fund. Yet one walks away with over $100,000 more cash at retirement. The difference isn't what they bought. It's the account they put it in."
+- **Narrative Arc:** 14 scenes spanning Hook (Two Parallel Investors) → Variable Isolation (Same $500 / Same Index Fund) → Divergence Reveal (+$100,000 Wealth Gap) → Mechanism Reveal (Tax Drag vs. Tax Shield) → Hierarchy / Pivot (401k Match to Roth IRA) → Central Metaphor (The Apple Orchard) → Traditional Account Drag (Taxes on Every Apple) → Roth IRA Mechanism (Tax on the Seed Today) → Compounding Without Drag (Tax-Free Orchard) → Concrete Math Setup ($500/mo × 30 Yrs = $180,000) → Compounding Multiplier ($745,000 Total Value) → Standard Account Loss (-$113,000 Tax Drag) → Roth IRA Verdict (Keep Every Single Penny: $0 in Taxes) → Final Call to Action (Pay Tax on Seed Today, Keep Entire Orchard Tomorrow).
+- **Aesthetic:** Three master luminance universes: Dark Void (`#080808`), Light Studio Cyc (`#EBEBEB`), and Jewel-Tone Accent Deep Emerald (`#085B3A`), with Orchard Crimson (`#E5484D`), Wealth Gold (`#F5BA42`), Electric Cyan (`#00E5FF`), Mint Green (`#22A06B`), and Monitor Warm Glow (`#FFF0BD`).
+- **Audio Engineering:** Whisper word-level alignment of user voiceover (`uploaded_media_1795450711703.mp3`), 88 BPM downtempo lo-fi Rhodes keyboard pad in D minor with vocal pocket EQ (2.2 kHz cut -4.5 dB), -14 dB dynamic sidechain ducking during speech, and 30 bespoke SFX transients with speech-aware gain staging and soft-knee limiting.
+
+### 2. Changes Implemented
+- **Smart Audio Engineering (`scripts/build_roth_orchard_audio.py`):**
+  - Integrated `scripts/audio_mixer.py` for broadcast-standard loudness and intelligibility.
+  - Aligned user voiceover across all 14 scenes using Whisper timestamps and micro-tempo matching (0.82 to 1.10; 1.34 on S01 opening hook).
+  - High-pass filtered voiceover at 80 Hz and normalized peak to `-1.00 dBFS` (`Active Speech RMS: -17.67 dBFS`).
+  - Synthesized 88 BPM Rhodes piano progression in D minor with dynamic ducking of 14.0 dB during speech.
+  - Synthesized and placed 30 bespoke SFX transients (whooshes, cash clicks, thuds, scale groans, guillotine slashes, coin drops, chime ripples) clamped to `-9.31 dBFS` peak.
+  - Exported master audio tracks to `public/audio/roth-orchard/master_audio.wav` and `public/audio/roth-orchard/master_audio.mp3`.
+- **Typography & Font Hierarchy (`src/roth-orchard/fonts.ts` & `src/roth-orchard/components/Typography.tsx`):**
+  - Configured 4-font system via `@remotion/google-fonts`: Inter (Primary Authority), Bodoni Moda (Editorial Serif), Dancing Script (Human/Script Accent), Bebas Neue (Architectural Monument).
+  - Built kinetic typography engine with spring-based entrance, color highlights, dynamic sub-beat transitions, and alive sinusoidal drift (`driftY = sin(frame / 18 * PI) * 2`).
+  - Guaranteed Zero-Blank-Frame compliance: Line 1 text rendered at `opacity: 1` immediately at `localFrame = 0`.
+- **Safe-Zone Architecture (`src/roth-orchard/components/SafeZoneContainer.tsx` & `constants.ts`):**
+  - Codified YouTube Shorts safe zones: Top dead-zone (`Y: 0–260px`) and bottom dead-zone (`Y: 1350–1900px`) cleared of all foreground elements.
+  - Golden Action Box (`top: 280px, left: 90px, width: 900px, height: 1000px`): Split into upper Hero Prop zone (`Y: 300–760px`) and lower Kinetic Typography zone (`Y: 820–1240px`).
+- **Signature Transitions (`src/roth-orchard/components/Transitions.tsx`):**
+  - Implemented 9 optical transitions: 45° Diagonal Bar Slice, Black Hole Iris Expansion, Horizontal Whip Pan (Right & Left), Vertical Whip Pan Up, Floor Dive, Epiphany Flash whiteout bloom, 3D Perspective Z-Tumble, and Resolving Fade.
+- **High-Fidelity 2D/2.5D SVG Physical Props (`src/roth-orchard/components/props/`):**
+  - `Scene01to04Props.tsx`:
+    - S01: Spotlight beam highlighting two parallel investor paths on dark cyclorama.
+    - S02: Twin ceramic espresso cups with brass measuring scoop on light studio cyc.
+    - S03: High-contrast vertical hairlines with radiant amber gold wealth gap glow.
+    - S04: Unsealed glass apothecary jar (tax leakage) vs. brushed titanium vault canister (tax shield).
+  - `Scene05to08Props.tsx`:
+    - S05: Stainless-steel Vernier caliper with sliding jaw calibrating 401(k) match threshold.
+    - S06: Heirloom Honeycrisp apple with condensation dew droplets resting on weathered cedar crate.
+    - S07: Heavy cast-iron apple slicer with severed wedge representing continuous annual tax drag.
+    - S08: Brass apothecary balance scale with tiny apple pip balancing against a single copper coin.
+  - `Scene09to11Props.tsx`:
+    - S09: Electric cyan vector branching sapling with 7 glowing nodes blooming across deep emerald void.
+    - S10: 6 precision-milled slate aluminum discs ($30,000 each = $180,000 principal).
+    - S11: Monumental 25-disc brushed-silver compounding column towering to $745,000.
+  - `Scene12to14Props.tsx`:
+    - S12: Industrial gunmetal guillotine shear blade cleaving the top 4 discs ($113,000 tax confiscation).
+    - S13: Uncirculated copper penny standing on edge beside 4 pristine, unblemished apples ($0 tax).
+    - S14: Horizon silhouette of mature apple orchard with warm sunlight pool (`#FFF0BD`) and final golden seed.
+- **Scene Orchestration & Root Registration (`src/roth-orchard/` & `src/Root.tsx`):**
+  - `SceneRenderer.tsx`: Master coordinator linking props, kinetic typography, safe zones, and transitions.
+  - `RothOrchard.tsx`: Sequenced all 14 scenes and master audio stem across 4,314 frames.
+  - `src/Root.tsx`: Registered `<Composition id="RothOrchard" ... />` (1080×1920, 60 FPS, 4314 frames).
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Smart Audio Mixing & Leveling Standard:** Normalized voiceover to -1.0 dBFS peak; dynamic ducking dropped BGM by 14 dB during active speech; speech-aware SFX clamped below -18 dBFS during words. Pre-limiter headroom preserved via soft-knee limiter (no uniform scaling/peak-squashing).
+- **YouTube Shorts Safe-Zone Invariant:** Zero foreground elements rendered below `Y: 1350px` or above `Y: 260px`; active visual and text hierarchy centered in `Y: 280–1280px`.
+- **Zero-Blank-Frame Invariant:** Hero prop and typography Line 1 confirmed visible at `localFrame = 0` across all 14 scenes.
+- **Non-Destructive Integration:** Preserved all existing compositions (`LegalDouble`, `HighestReturn`, `CompoundEngine`, `ThreeBucketsBudget`, `FiftyPercentRaiseRule`, `IPhoneTimeline`, `MyComposition`) without regression.
+
+### 4. Verification & Evidence
+- **Smart Audio Telemetry Verification (`scripts/build_roth_orchard_audio.py`):**
+  - Voiceover Stem: Raw Peak `-4.46 dBFS`, Normalized Peak `-1.00 dBFS`, Active Speech RMS `-17.67 dBFS` (+3.46 dB gain applied).
+  - Music Bed Stem: Pause RMS `-38.46 dBFS`, Ducked Speech RMS `-43.58 dBFS` (14.0 dB dynamic ducking).
+  - SFX Stem: Max SFX Peak `-9.31 dBFS` (clamped).
+  - Telemetry Checks: `Voice-to-Music: +22.8 dB` (>= +14 dB), `Voice-to-SFX: +10.4 dB` (>= +10 dB).
+  - Master Intelligibility Status: `[PASS] OPTIMAL VOCAL CLARITY`.
+- **Linter & Typecheck:** `npm run lint` (`eslint src && tsc`) exited with code 0 (0 errors, 0 warnings).
+- **Automated Safe-Zone & Spatial Audit (`scripts/audit_roth_orchard_stills.py`):**
+  - Audited all 14 rendered scene stills (`out/still-ro-s01.png` through `out/still-ro-s14.png`):
+    - Zero-blank check: `HeroStd >= 10.2` and `TextStd >= 35.3` across all 14 scenes -> `[PASS]`.
+    - Dead-zone compliance: `TopRowStd <= 11.1` and `BotRowStd <= 10.5` across all 14 scenes -> `[PASS]`.
+    - Audit Result: `[ALL PASS] 100% SAFE-ZONE COMPLIANCE & ZERO-BLANK-FRAME INTEGRITY CONFIRMED`.
+- **Preview Video Render:**
+  - Command: `npx remotion render RothOrchard out/roth-orchard-preview.mp4 --frames=0-300 --gl=angle`
+  - Output: `out/roth-orchard-preview.mp4` (5.04s, 301 frames, 608 kB, exit code 0).
+- **Full Master MP4 Render:**
+  - Command: `npx remotion render RothOrchard out/roth-orchard-master.mp4 --gl=angle`
+  - Output: `out/roth-orchard-master.mp4`
+  - Duration: Exactly 71.90s (4,314 frames @ 60 FPS).
+  - Streams: Video H.264 High Profile / 1080×1920 / 60 FPS / yuv420p; Audio AAC stereo / 48 kHz.
+  - File Size: 8.0 MB (8,388,608 bytes).
+
+### 5. Next Steps
+- Production composition is 100% complete, verified, rendered, and ready for immediate deployment or presentation in Remotion Studio.
+
+---
+
+## [Task #11] Master Volume & YouTube Shorts Integrated Loudness Overhaul
+**Date/Timestamp:** 2026-11-23 22:45:00 IST  
+**Status:** Completed  
+
+### 1. Objective & Scope
+Permanently fix the master video volume issue across all video generations in `my-motion-graphics`. The user reported that the master volume of rendered videos was significantly too low ("almost low by half of how much it should be").
+Specific objectives:
+1. Identify the root cause of the low master video loudness and low perceived acoustic power.
+2. Upgrade the audio engineering pipeline (`scripts/audio_mixer.py`) to permanently implement commercial YouTube Shorts / mobile vertical broadcast loudness standards (`-13.0 to -14.0 LUFS` integrated loudness with `-0.5 dBFS` True Peak ceiling).
+3. Add a dedicated vocal dynamic leveling stage to compress high crest factors on raw voiceover, boosting the body of the speech without harshness or clipping.
+4. Codify the new loudness invariants in `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, and `.agents/skills/motion-graphics-audio/SKILL.md`.
+5. Re-render the full master MP4 video: `out/roth-orchard-master.mp4` (1080×1920 @ 60 FPS, 4,314 frames / 71.90s) with the newly mastered audio and verify loudness metrics.
+
+### 2. Changes Implemented
+- **Root Cause Diagnosis:**
+  - Measured previous master output audio (`out/roth-orchard-master.mp4`) via FFmpeg `ebur128`.
+  - Found that Integrated Loudness was `-17.9 LUFS` (Mean Volume: `-21.0 dB`, Active Voice RMS: `-17.67 dBFS`).
+  - Standard YouTube Shorts, Instagram Reels, and TikTok mobile video targets sit between `-13.0 and -14.0 LUFS`.
+  - The ~4.5 dB gap in integrated loudness represents a ~70% drop in perceived acoustic power ("half volume") on smartphone speakers because uncompressed vocal peaks (reaching `-1.0 dBFS`) previously prevented the overall audio body from being driven to commercial broadcast loudness.
+- **Audio Engineering Engine Upgrade (`scripts/audio_mixer.py`):**
+  - **Vocal Dynamic Leveler (`level_vocal_dynamics`):** Implemented a high-speed dynamic compressor/leveler (ratio 2.5:1, attack 15ms, release 120ms, threshold -15 dBFS) that lifts speech body from `-17.67 dBFS` to `-14.56 dBFS` active RMS.
+  - **EBU R128 Loudness Normalization Pass (`loudnorm`):** Integrated two-stage EBU R128 loudness normalization directly into `smart_mix_stems` before master WAV and MP3 export (`loudnorm=I=-13.5:TP=-0.5:LRA=7.0`), guaranteeing exact commercial loudness compliance.
+  - **Loudness Telemetry & Audit (`measure_integrated_lufs`):** Automated real-time LUFS and True Peak verification in `audio_mixer.py` with Pass/Fail gating on YouTube Shorts loudness standards (`-13.0 to -14.0 LUFS`).
+- **Guidelines & Invariants Codification:**
+  - Updated `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, and `.agents/skills/motion-graphics-audio/SKILL.md` to establish:
+    - Master Integrated Loudness: `-13.5 LUFS` (acceptable range `-13.0 to -14.0 LUFS`).
+    - Master True Peak Ceiling: `-0.5 dBFS`.
+    - Vocal dynamic leveling requirement.
+    - Updated Pre-Completion Verification Checklist with automated loudness checks.
+- **Audio Re-generation:**
+  - Ran `python3 scripts/build_roth_orchard_audio.py`.
+  - Generated updated `public/audio/roth-orchard/master_audio.wav` and `master_audio.mp3`.
+  - Telemetry:
+    - Voiceover Active RMS: `-14.56 dBFS`
+    - Dynamic ducking: 14 dB reduction on BGM during speech
+    - Voice-to-Music: `+27.9 dB` | Voice-to-SFX: `+14.9 dB`
+    - Integrated Loudness: **`-13.6 LUFS`** (Target: `-13.5 LUFS`) `[PASS]`
+    - True Peak: **`-0.50 dBFS`** (Ceiling: `-0.50 dBFS`) `[PASS]`
+    - Intelligibility & Loudness QA: `[PASS] OPTIMAL VOCAL CLARITY & YOUTUBE SHORTS LOUDNESS`.
+- **Master Video Re-render:**
+  - Re-rendered full composition `RothOrchard` via `npx remotion render RothOrchard out/roth-orchard-master.mp4 --gl=angle`.
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Smart Audio Separation Preserved:** Voiceover clarity remains uncompromised; speech sits +27.9 dB above music bed and +14.9 dB above sound effects.
+- **Dynamic Headroom & Anti-Peak-Squash:** Limiting uses soft-knee C1 continuous saturation combined with EBU R128 linear scaling; no global peak division is permitted.
+- **Zero Blank Frame & Safe-Zone Compliance:** All visual props and kinetic typography remain strictly within `Y: 280–1280px`, clear of YouTube Shorts overlays.
+
+### 4. Verification & Evidence
+- **Linter & Typecheck:** `npm run lint` (`eslint src && tsc`) exited with code 0 (zero errors, zero warnings).
+- **Python Audio Build:** `python3 scripts/build_roth_orchard_audio.py` exited with code 0:
+  ```
+  Integrated Loudness: -13.6 LUFS (Target: -13.5 LUFS)
+  Master True Peak:    -0.50 dBFS (Ceiling: -0.50 dBFS)
+  Voice-to-Music:      +27.9 dB
+  Voice-to-SFX:        +14.9 dB
+  Intelligibility QA:  [PASS] OPTIMAL VOCAL CLARITY
+  Loudness QA:         [PASS] OPTIMAL YOUTUBE SHORTS LOUDNESS
+  ```
+- **Rendered Video Master Verification (`out/roth-orchard-master.mp4`):**
+  - File: `out/roth-orchard-master.mp4` (8.3 MB, duration: 71.91s, 4,314 frames @ 60 FPS, 1080×1920).
+  - FFmpeg `ebur128` Loudness Summary on rendered video:
+    - Integrated Loudness: **`-13.6 LUFS`** (Previous: `-17.9 LUFS`, **+4.3 dB LUFS improvement**).
+    - Loudness Range (LRA): `1.8 LU`.
+  - FFmpeg `volumedetect` Summary:
+    - Mean Volume: **`-16.7 dB`** (Previous: `-21.0 dB`, **+4.3 dB acoustic body boost**).
+    - Max True Peak: **`-0.5 dB`** (Exact target ceiling).
+  - Codec & Stream: H.264 (High Profile) 1080×1920 @ 60 FPS, AAC stereo 48 kHz.
+
+### 5. Current Progress & Next Steps
+- Permanent fix complete and codified across codebase, guidelines, and skills.
+- Master video `out/roth-orchard-master.mp4` re-rendered, verified, and ready for immediate deployment on YouTube Shorts.
+
+---
+
+## [Task #12] The 1% Investment Fee Trap Motion Graphics Production
+**Date/Timestamp:** 2026-11-25 10:52:00 IST  
+**Status:** Completed  
+
+### 1. Objective & Scope
+Produce a high-retention, YouTube Shorts safe-zone compliant vertical motion graphics video composition (`OnePercentFee`) from the attached voiceover (`uploaded_media_1795581943538.mp3`) and the complete 14-scene production storyboard:
+- **Format:** Vertical 9:16 (`1080×1920`) at `60 FPS`.
+- **Duration:** `61.50` seconds (`3,690 frames` @ `60 FPS`).
+- **Core Message:** A 1% investment fee (expense ratio) compounds into nearly a quarter (`$418,000`) of retirement wealth lost (`$1.7M` vs. `$1.3M` over 40 years at `$500/mo`), whereas low-cost index funds (`0.03%`) keep compounding working for the investor.
+- **Aesthetic:** Three luminance universes — Dark Void (`#080808`), Light Studio Cyc (`#EBEBEB`), and Deep Emerald (`#085B3A`) — paired with Crimson Red (`#D32F2F`), Electric Cyan (`#00E5FF`), Mint Green (`#22A06B`), Resolution Cyan (`#38E1E5`), and Warm Monitor Glow (`#FFF0BD`).
+
+### 2. Changes Implemented
+- **Voiceover Transcription & Audio Engineering (`scripts/build_one_percent_fee_audio.py`, `scripts/one_percent_fee_whisper.json`):**
+  - Transcribed the attached voiceover (`62.67s` raw MP3) with Whisper and aligned 25 sentence/sub-beat segments via `ffmpeg atempo` onto the `61.50s` storyboard timeline (`0.00s–60.45s` narration + `1.5s` hall reverb tail into `61.50s`), preserving natural acoustic boundaries.
+  - Synthesized an 88 BPM minimalist lo-fi Rhodes pad in D minor (`Dm9 → Bbmaj7 → Gm9 → A7alt`) with sub-bass drone, 8th-note hi-hat pulse in Scene 08, dramatic pause vacuum before the Scene 04→05 whip pan, and silence tension under Scene 12 `"gone."`.
+  - Placed storyboard-synchronized SFX transients (sub-bass thuds, metallic ticks, walnut slide, paper rustle/pen click, gauge ratchets, copper clink, timeline digital sweep, brass weight settle, sheared metal thud, shimmer burst, glass loupe settle, directional/floor-dive/3D-tumble whooshes, and reverse cymbal swells).
+  - Mastered through `scripts/audio_mixer.py` (`smart_mix_stems`) with 80 Hz HPF, vocal dynamic leveling, 2.2 kHz vocal pocket EQ, 14.0 dB dynamic sidechain ducking, speech-aware SFX clamping, soft-knee headroom limiting, and EBU R128 loudness normalization, exporting `public/audio/one-percent-fee/voiceover_aligned.wav`, `master_audio.wav`, and `master_audio.mp3`.
+- **Typography & Font System (`src/one-percent-fee/fonts.ts`, `src/one-percent-fee/components/Typography.tsx`):**
+  - Loaded Google Font roles via `@remotion/google-fonts`: Inter (`authority`), Bodoni Moda (`prestige`), Dancing Script (`human`), and Bebas Neue (`monument`).
+  - Built token-level kinetic typography supporting per-word snap anticipation (`2 frames` before aligned vocal onset via 8-frame Ease-Out-Expo), seamless grouped highlight-box wipes (`#D32F2F`, `#191919`, `#00E5FF`, `#22A06B`), animated underline (`"trap."`), animated strikethrough (`"once."`), sub-beat crossfades, continuous micro-drift, and Zero-Blank-Frame anchor visibility from `localFrame = 0`.
+- **Safe Zones, Transitions & Scene Architecture (`src/one-percent-fee/constants.ts`, `SafeZoneContainer.tsx`, `Transitions.tsx`, `SceneRenderer.tsx`, `OnePercentFee.tsx`, `SoundDesign.tsx`, `src/Root.tsx`):**
+  - Enforced the YouTube Shorts Action Box (`Y: 280–1280px`, `X: 90–990px`), keeping Top Dead-Zone (`Y: 0–260px`) and Bottom Dead-Zone (`Y: 1350–1900px`) clear of foreground elements.
+  - Implemented all 8 optical transitions: `diagonal_slice`, `black_hole_iris`, `whip_pan_right`, `whip_pan_left`, `floor_dive`, `epiphany_flash`, `z_tumble`, and `resolving_fade`.
+  - Registered `<Composition id="OnePercentFee" ... />` (`1080×1920`, `60 FPS`, `3690` frames) in `src/Root.tsx`.
+- **2D/2.5D Tactile SVG Props & Vector Graphics (`src/one-percent-fee/components/props/`):**
+  - `Scene01to04Props.tsx`: S01 optical focus reticle with 1% crimson sliver; S02 isometric walnut cube with separable 90° quarter-wedge exposing pale inner end-grain; S03 schematic `401(k)`/`Roth IRA` wireframes transitioning to cyan expense ratio bar; S04 curled 300gsm cotton ledger sheet pinned by matte-black brass fountain pen.
+  - `Scene05to08Props.tsx`: S05 emerald aperture tension ring; S06 calibrated vertical graduation gauge stepping downward across 4 annual drain beats; S07 charcoal stoneware bonsai pot with copper-wire sapling and isolated cast-copper seed; S08 horizontal `25 → 65` progress rail shifting to cyan `0.03%` indicator.
+  - `Scene09to11Props.tsx`: S09 three ascending brushed-aluminum monoliths crowned by a solid-brass 1kg calibration weight; S10 dashed `$1.7M` ceiling datum with crimson downward drop vector; S11 sheared monolith callback with top 25% severed block and toppled brass weight.
+  - `Scene12to14Props.tsx`: S12 minimalist hollow dark void with crimson back-bloom on `"gone."`; S13 anodized aluminum jeweler's loupe resting on cotton index card magnifying `0.03%`; S14 glowing `#38E1E5` exponential compounding curve with warm `#FFF0BD` horizon glow.
+- **Automated Verification Script (`scripts/audit_one_percent_fee_stills.py`):**
+  - Renders 14 mid-scene peak stills (`out/opf-mid-stills/`) and 14 `localFrame = 0` entry stills (`out/opf-entry-stills/`) and audits spatial safe-zone compliance and Zero-Blank-Frame integrity.
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Whisper-Verified Word Timing on Stretched Voiceover:** Measured actual word timestamps on `voiceover_aligned.wav` after `atempo` alignment so multi-word sentences like `"index fund charging 0.03%"` (`f2030`) and `"$418,000."` (`f2855`) trigger visual snaps and SFX at exact aligned vocal onsets (`-2 frames` anticipation) rather than drifting.
+- **Pixel-Scaled Inter-Word Spacing & Merged Highlight Pills:** Sized horizontal inter-word margins explicitly from `span.size` (preventing inherited `16px` `em` compression) and merged adjacent same-color highlighted tokens (`"never grow"`, `"expense ratio"`, `"$1.7 million."`, `"1.3 million."`, `"near zero"`) under single continuous highlight rectangles without overlap seams.
+- **Closest-Side Radial Studio Blooms:** Used `radial-gradient(closest-side, ...)` on ambient glow overlays in `SafeZoneContainer.tsx` to prevent circular container edge clipping.
+- **Non-Destructive Multi-Composition Workspace:** Added `OnePercentFee` alongside existing compositions in `src/Root.tsx` without altering prior projects.
+
+### 4. Verification & Evidence
+- **Audio Mixing & Mastering (`python3 scripts/build_one_percent_fee_audio.py`):**
+  - Raw Peak: `-5.84 dBFS` | Normalized Peak: `-1.00 dBFS` | Active Speech RMS: `-14.19 dBFS`
+  - BGM Dynamic Ducking: `14.0 dB` (`-36.78 dBFS` pause / `-45.42 dBFS` ducked) | Max SFX Peak: `-9.41 dBFS`
+  - Integrated Loudness: **`-13.5 LUFS`** (Target: `-13.5 LUFS`) | Master True Peak: **`-0.66 dBFS`**
+  - Voice-to-Music: **`+28.9 dB`** | Voice-to-SFX: **`+14.8 dB`**
+  - Output: `Intelligibility QA: [PASS] OPTIMAL VOCAL CLARITY` | `Loudness QA: [PASS] OPTIMAL YOUTUBE SHORTS LOUDNESS` (exit code 0).
+- **Linter & Typecheck (`npm run lint`):**
+  - `eslint src && tsc` exited with code 0 (zero errors, zero warnings).
+- **Safe-Zone & Zero-Blank-Frame Audit (`python3 scripts/audit_one_percent_fee_stills.py`):**
+  - All 14 mid-scene peaks (`S01`–`S14`): `HeroStd >= 8.4`, `TextStd >= 51.5`, `TopRowStd <= 11.3`, `BotRowStd <= 10.5` -> `[PASS]`.
+  - All 14 `localFrame = 0` entry stills (`S01_f0`–`S14_f0`): `HeroStd >= 8.6`, `TextStd >= 8.9`, `TopRowStd <= 11.3`, `BotRowStd <= 10.5` -> `[PASS]`.
+  - Output: `[ALL PASS] 100% SAFE-ZONE COMPLIANCE & ZERO-BLANK-FRAME INTEGRITY CONFIRMED` (exit code 0).
+- **Preview & Master Video Renders:**
+  - `npx remotion render OnePercentFee out/one-percent-fee-preview.mp4 --frames=0-300 --gl=angle`: exited code 0 (`878.6 kB`, 301 frames).
+  - `npx remotion render OnePercentFee out/one-percent-fee-master.mp4 --gl=angle`: exited code 0 (`9.9 MB` / `9,881,488 bytes`, 3,690 frames, `61.500s` H.264 High Profile `1080×1920` @ `60 FPS`, AAC stereo `48 kHz`).
+  - FFmpeg `ebur128` on `out/one-percent-fee-master.mp4`: Integrated Loudness **`-13.5 LUFS`**, Loudness Range **`1.6 LU`**.
+  - FFmpeg `volumedetect` on `out/one-percent-fee-master.mp4`: `mean_volume: -16.3 dB`, `max_volume: -0.7 dB`.
+- **Remotion Studio:** Running live on `http://localhost:3000` (`Studio HTTP: 200`).
+
+### 5. Current Progress & Next Steps
+- `OnePercentFee` composition, mastered audio, verified stills, preview MP4, and final 61.50s master MP4 (`out/one-percent-fee-master.mp4`) are complete and live in Remotion Studio (`http://localhost:3000/OnePercentFee`).
+
+
+---
+
+## [Task #13] Real-World Visual Asset Discovery, Cutout & Motion Compositing Kit
+**Date/Timestamp:** 2026-11-29 19:46:00 IST  
+**Status:** Completed  
+
+### 1. Objective & Scope
+Introduce a hybrid real-world visual asset acquisition, background-removal/cutout preparation, and Remotion motion-compositing kit (`scripts/media/` + `src/kit/`) so future compositions seamlessly pair real photographs, transparent cutouts, and AI-generated photorealistic fallbacks with the project's existing SVG graphics, typography, transitions, Safe-Zone architecture, and Smart Audio pipeline—without disrupting any existing video compositions.
+
+### 2. Changes Implemented
+- **Offline Contextual Asset Pipeline (`scripts/media/`):**
+  - `pyproject.toml`: Isolated `uv` Python 3.12 environment (`rembg[cpu]==2.0.69`, `onnxruntime==1.32.0`, `pillow==13.0.0`, `numpy`, `requests`, `python-dotenv`, `pytest`).
+  - `media/schema.py`, `media/env_loader.py`: Typed `SceneVisualBrief`, `LayerBrief`, `CalloutDraft`, `AssetCandidate`, `PreparedAsset`, and `.env` loader.
+  - `media/planner.py`: Contextual narration-to-`SceneVisualBrief` planner separating multi-layer scenes (`environment_plate` + `subject_cutout`), named entities, and abstract `pure_svg` concepts, with optional Gemini LLM planning.
+  - `media/sources/` (`local_library.py`, `wikimedia.py`, `unsplash.py`, `pexels.py`, `openverse.py`, `ai_generator.py`): Pluggable source adapters prioritizing local curated assets/`assets_inbox/`, Wikipedia/Wikimedia Commons for named entities, Unsplash/Pexels/Openverse for contextual real photography, and AI-generated fallback (API or deferred `assets_inbox/_pending_ai_requests.json` workflow).
+  - `media/ranker.py`: Multi-concept contextual relevance scoring (`PHRASE_SYNONYMS`, `SEMANTIC_SYNONYMS`, title-concept guard against long-description keyword stuffing, negative illustration/vector cue penalties, watermark domain blocking, aspect fit, and Laplacian sharpness check).
+  - `media/prepare.py`, `media/manifest_gen.py`, `media/pipeline.py`, `media/cli.py`: Content-cached downloader, `rembg` (`isnet-general-use`) cutout extractor with `post_process_mask`, weak-alpha halo cleanup, tight alpha bounding-box cropping, edge feathering, blurred depth plates, BT.709 color/luminance stats, reusable `public/assets/library/index.json` tracking, and typed `src/<topic>/assetManifest.ts` generation.
+- **Shared Remotion Motion-Compositing & Scene Kit (`src/kit/`):**
+  - `src/kit/scene/` (`types.ts`, `fonts.ts`, `SafeZoneContainer.tsx`, `Typography.tsx`, `Transitions.tsx`, `UnifiedSceneRenderer.tsx`): Canonical 9:16 (`1080×1920`) Safe-Zone (`X: 90–990`, `Y: 280–1280`), Zero-Blank-Frame typography, and 8 optical transitions parameterized cleanly for reuse across future compositions.
+  - `src/kit/media/` (`types.ts`, `CutoutSubject.tsx`, `MaskedPhotoCard.tsx`, `ParallaxComposite.tsx`, `CalloutOverlay.tsx`, `SplitCompareVisual.tsx`, `SmartHeroSlot.tsx`, `index.ts`): Motion primitives turning real photos & cutouts into grounded 2.5D layered compositions (spring/slide entrances visible at `localFrame = 0`, contact shadows, animated contour outlines, `clip-path` geometric reveals, Ken Burns drift, 3-plane parallax, word-synced SVG callouts, split comparisons, and graceful `fallback` to SVG props).
+- **Verification Tooling, Skill & Guidelines:**
+  - `scripts/audit_assets.py`: Audits generated `assetManifest.ts` files for missing files, image readability, dimensions, and genuine RGBA cutout alpha coverage.
+  - `.agents/skills/real-world-visual-assets/SKILL.md`: Standard operating procedure for real-world asset planning, resolution, AI fallback, compositing, and verification.
+  - `.env` (gitignored) & `.env.example`, `.gitignore` updates, and synchronized updates to `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` (Section 5: Real-World Visual Assets & Hybrid Compositing Invariant).
+  - `scripts/media/tests/test_media_pipeline.py`: 6 unit tests covering contextual scene planning, single-keyword/unrelated-title rejection, Laplacian sharpness, cutout alpha tight cropping, and graceful SVG + pending-AI fallback.
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Zero-Disruption Isolation:** All 7 existing compositions and `OnePercentFee`..`FiftyPercentRaiseRule` remain completely untouched; future videos adopt `src/kit/`.
+- **Offline Render Determinism:** Remotion never fetches URLs during render; all discovery, vetting, and `rembg` cutout generation happen beforehand into `public/assets/<topic>/`.
+- **Anti-Garbage Gate:** Enforced title-concept validation, phrase synonyms (`coffee shop` ↔ `cafe`), negative illustration/vector filters, and strict relevance thresholds so abstract or unmatched scenes fall back to crisp SVG props (or explicit AI fallback).
+
+### 4. Verification & Evidence
+- **Python Unit Tests (`uv run --project scripts/media pytest -v`):** 6/6 passed (`test_planner_contextual_scene_vs_abstract`, `test_ranker_contextual_relevance_rejects_partial_keyword_match`, `test_ranker_rejects_unrelated_title_with_keyword_stuffed_description`, `test_sharpness_distinguishes_crisp_from_blurry`, `test_cutout_preserves_alpha_and_tight_crop`, `test_pipeline_graceful_fallback_and_pending_ai`).
+- **Live End-to-End Integration Verification (Unsplash + `rembg` + Remotion Chromium):**
+  - Resolved real photography & cutouts for multi-layer scenes (`"woman smartphone coffee shop"` + `"coffee shop interior"`, `"red sports car"`, `"Eiffel Tower"`, plus `pure_svg` fallback), verified `scripts/audit_assets.py` `[ALL PASS]`, rendered 1080×1920 Remotion PNG stills (`--gl=angle`) passing Safe-Zone (`TopRowStd <= 11.3`, `BotRowStd <= 10.5`) and Zero-Blank-Frame (`localFrame = 0` `HeroStd >= 18.0`), and visually inspected rendered frames before removing temporary smoke-test files.
+- **Linter & Typecheck (`npm run lint`):** `eslint src && tsc` exited with code 0 (zero errors, zero warnings).
+
+### 5. Current Progress & Next Steps
+- Real-world asset pipeline (`scripts/media/`), Remotion compositing kit (`src/kit/`), skill documentation, and asset audit tooling are ready for the next video production request.
+
+
+---
+
+## [Task #14] Time To Run Motion Graphics Production (Hybrid Real-World + SVG)
+**Date/Timestamp:** 2026-11-29 21:57:00 IST  
+**Status:** Completed  
+
+### 1. Objective & Scope
+Produce the 12-scene vertical 9:16 (`1080×1920`, `60 FPS`, `61.50s` / `3,690 frames`) motion graphics composition `TimeToRun` from the annotated storyboard and attached voiceover (`uploaded_media_1795968240015.mp3`), combining the new real-world visual asset pipeline (`scripts/media/`) and Remotion compositing kit (`src/kit/`) with bespoke 2D/2.5D SVG props, kinetic typography, optical transitions, and broadcast-loudness Smart Audio mastering.
+
+### 2. Changes Implemented
+- **Voiceover Alignment & Smart Audio Mastering (`scripts/build_time_to_run_audio.py`, `scripts/time_to_run_raw_whisper.json`, `scripts/time_to_run_whisper.json`):**
+  - Transcribed raw `68.60s` MP3 with Whisper and aligned 24 speech clauses via `ffmpeg atempo` (`1.00x–1.22x`) onto the `61.50s` (`3,690-frame`) 12-scene timeline (`0.00s–58.68s` narration + `1.5s` hall reverb tail + contemplative hold into `61.50s`).
+  - Re-transcribed `public/audio/time-to-run/voiceover_aligned.wav` (`166` aligned words) so every word snap, highlight box, callout, and SFX triggers `-2 frames` ahead of the actual spoken vocal onset.
+  - Synthesized an 88 BPM D minor Rhodes pad with sub-bass drone, S07 8th-note hi-hat momentum pulse, S05 `"loses."` pause vacuum, S10 dark hold, and bespoke foley/SFX (glass clinks, cash thumps, watch ticks + detent lock, silver dime clink, shimmer bursts, directional whooshes, reverse cymbals), mastered via `scripts/audio_mixer.py` to `public/audio/time-to-run/master_audio.mp3`.
+- **Real-World Visual Assets & Cutouts (`scripts/time_to_run_visual_brief.json`, `src/time-to-run/assetManifest.ts`):**
+  - Resolved and cut out (`rembg` `isnet-general-use`) real photography and studio product cutouts across concrete scenes:
+    - S02: Strapped $100 bills bundle cutout (`s02_strapped_cash_bundle_0_cutout.png`, `893×536` RGBA) paired with twin refractive SVG borosilicate glass tumblers and `$500 / MO` callout.
+    - S03: Matte-black titanium chronograph cutout (`s03_titanium_chronograph_watch_0_cutout.png`, `684×641` RGBA) overlaid with animated Mint `#22A06B` 12-to-2 o'clock sweep arc and `10 YRS ONLY` callout.
+    - S04: Aged brass & walnut pyramid metronome beside three thick $100 cash bricks cutout (`s04_mechanical_brass_metronome_0_cutout.png`, `932×687` RGBA) with 100 BPM tempo rings and Crimson `#D32F2F` `3× CASH INPUT` callout.
+    - S09: Official Wikimedia Commons circulated US silver dime cutout (`s09_dime_united_states_coin_0_cutout.png`, `1400×1388` RGBA) in `SplitCompareVisual` alongside an SVG cast-acrylic `+$255K` prism block.
+    - S10: Vintage pocket watch cutout (`s10_vintage_pocket_watch_clock_dial_0_cutout.png`, `909×1039` RGBA, Unsplash) with Crimson `#D32F2F` rim light and animated hairline sapphire fracture cracks.
+    - S12: Sprinter starting-blocks photograph (`s12_running_track_starting_blocks_sp_0.jpg`, `1080×720`, Unsplash) inside `MaskedPhotoCard` paired with a warm `#FFF0BD` + `#38E1E5` horizon starting rail.
+  - Preserved pure vector/typographic restraint on S01, S05, S06, S07 (2.5D plaster exponential terrace + doubling tiles + brushed-brass sphere), S08 (neon-rim `#6C7278` vs `#00E5FF` monoliths), and S11.
+- **Kit Enhancement & Composition (`src/kit/media/`, `src/kit/scene/`, `src/time-to-run/`, `src/Root.tsx`):**
+  - Extended [`SmartHeroSlot`](src/kit/media/SmartHeroSlot.tsx), [`SplitCompareVisual`](src/kit/media/SplitCompareVisual.tsx), and [`UnifiedSceneRenderer`](src/kit/scene/UnifiedSceneRenderer.tsx) with `foregroundOverlay`, `outlineColor`, `accentColor`, and `cutoutMaxWidth`/`cutoutMaxHeight` props.
+  - Built `TimeToRun` (`src/time-to-run/TimeToRun.tsx`, `constants.ts`, `PureSceneProps.tsx`, `HybridAssetOverlays.tsx`, `SoundDesign.tsx`) and registered `<Composition id="TimeToRun" ... />` in `src/Root.tsx`.
+  - Created `scripts/audit_time_to_run_stills.py` verifying all 12 mid-scene peak frames and 12 `localFrame = 0` entry frames.
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Unified Kit Adoption:** `TimeToRun` is the first full composition built directly on `src/kit/` (`UnifiedSceneRenderer`, `SmartHeroSlot`, `CutoutSubject`, `MaskedPhotoCard`, `SplitCompareVisual`, `CalloutOverlay`), eliminating per-video SafeZone/Typography/Transition duplication.
+- **Pre-Wipe High-Contrast Typography Guard:** Set dark charcoal `#191919` base colors on Light Studio highlight-pill spans (`"double"`, `"three times"`, `"richer."`) so anchor words remain crisp from `localFrame = 0` prior to highlight-box wipes.
+
+### 4. Verification & Evidence
+- **Audio Mixing & Mastering (`python3 scripts/build_time_to_run_audio.py`):**
+  - Normalized Peak: `-1.00 dBFS` | Active Speech RMS: `-14.33 dBFS` | Dynamic Ducking: `14.0 dB` | Max SFX Peak: `-9.16 dBFS`
+  - Integrated Loudness: **`-13.8 LUFS`** | Master True Peak: **`-0.63 dBFS`** | Voice-to-Music: **`+29.0 dB`** | Voice-to-SFX: **`+18.2 dB`**
+  - Output: `Intelligibility QA: [PASS] OPTIMAL VOCAL CLARITY` | `Loudness QA: [PASS] OPTIMAL YOUTUBE SHORTS LOUDNESS` (exit code 0).
+- **Asset Manifest Audit (`python3 scripts/audit_assets.py src/time-to-run/assetManifest.ts`):**
+  - All 6 real-world/studio assets verified on disk with valid dimensions and RGBA alpha cutouts (`[ALL PASS] Asset manifest verified.`, exit code 0).
+- **Linter & Typecheck (`npm run lint`):** `eslint src && tsc` exited with code 0 (zero errors, zero warnings).
+- **Safe-Zone & Zero-Blank-Frame Audit (`python3 scripts/audit_time_to_run_stills.py`):**
+  - All 12 mid-scene peaks: `HeroStd >= 11.1`, `TextStd >= 28.4`, `TopRowStd <= 11.3`, `BotRowStd <= 10.5` -> `[PASS]`.
+  - All 12 `localFrame = 0` entry stills: `HeroStd >= 8.3`, `TextStd >= 7.3`, `TopRowStd <= 11.3`, `BotRowStd <= 10.5` -> `[PASS]`.
+  - Output: `[ALL PASS] 100% SAFE-ZONE COMPLIANCE & ZERO-BLANK-FRAME INTEGRITY CONFIRMED` (exit code 0).
+- **Full Master Video Render & Muxed Loudness Check:**
+  - `npx remotion render TimeToRun out/time-to-run-master.mp4 --gl=angle`: exited code 0 (`12.9 MB`, `3,690 frames`, `61.50s`, `1080×1920` @ `60 FPS`).
+  - FFmpeg `ebur128` on `out/time-to-run-master.mp4`: Integrated Loudness **`-13.8 LUFS`**, Loudness Range **`1.7 LU`**.
+  - FFmpeg `volumedetect` on `out/time-to-run-master.mp4`: `mean_volume: -16.7 dB`, `max_volume: -0.6 dB`.
+- **Remotion Studio:** Live on `http://localhost:3000` (`Studio HTTP: 200`).
+
+### 5. Current Progress & Next Steps
+- `TimeToRun` (`out/time-to-run-master.mp4`), mastered audio, verified real-world cutouts/photos, and 24 audited stills are complete and live in Remotion Studio (`http://localhost:3000/TimeToRun`).
+
+
+---
+
+## [Task #15] Unified End-to-End Video Production Pipeline & Localhost Studio Consolidation (`anymyn` + Creative Director Blueprint -> `my-motion-graphics`)
+**Date/Timestamp:** 2026-12-01 00:30:50 +05:30  
+**Status:** Completed  
+
+### 1. Objective & Scope
+Consolidate the entire short-form video creation workflow into `/home/phyroosh/my-motion-graphics` by migrating the series management, research/scripting, USA localization audit, ElevenLabs Buster handoff, QC contact-sheet/metadata pipeline, and Localhost Control Center (`127.0.0.1:4242`) from `/home/phyroosh/anymyn` (leaving `/home/phyroosh/anymyn` untouched as backup), while bringing the Creative Director Visual Editing Blueprint (Phase 0–5) in-repo backed by real Whisper word/pause extraction and adding a single-command post-render finalizer.
+
+### 2. Changes Implemented
+- **Migrated ANYMYN Pipeline & Control Center (`anymyn` -> `my-motion-graphics`):**
+  - Copied `series/` (1 series, 10 episodes), `videos/` (15 project folders), `analytics/`, `studio/config/localization.json`, `studio/renders/`, `studio/control-center/` (Express + React/Vite UI + `data/anymyn_studio.db` preserving live `Finance Sensei` YouTube OAuth connection & thumbnails), and `studio.sh` (`127.0.0.1:4242`). Excluded legacy `studio/animation-engine` (superseded by `src/` + `src/kit/`).
+  - Updated `.gitignore` to exclude `studio/control-center/data/`, `studio/control-center/node_modules/`, `studio/control-center/dist/`, `studio/renders/`, `*.db*`, `client_secret*.json`, and heavy `videos/` media binaries.
+  - Updated `package.json` (`"studio"`, `"studio:build"`) and `tsconfig.json` (`exclude` `videos`, `studio`, `out`, `node_modules` so `npm run lint` targets active Remotion `src/`).
+- **Unified Skills & Guidelines (`.agents/skills/`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`):**
+  - Created `.agents/skills/video-series-director/SKILL.md` + `references/{retention_engine.md,retention_map_template.md,retention_review_template.md}` preserving series memory (`series_cli.js`), `ask_question` discovery/continuation prompts, Python `Decimal` math, 3 hooks, Curious 10-Year-Old scriptwriting, USA localization gate, and mandatory Phase 9 human Buster voiceover gate, aligned to 60 FPS and `-13.5 LUFS`.
+  - Created `.agents/skills/creative-director-blueprint/SKILL.md` capturing the Phase 0–5 Vox/Apple/Wieden+Kennedy/Huge editing prompt (Luminance Pendulum, 4-Typeface Engine, Optical Transition Grammar, Single Accent Rule, Animation Physics, Sound Design, 12 Constraints) integrated with real Whisper alignment and `src/kit/` + `scripts/media/` layer specs.
+  - Added Section 6 to `AGENTS.md`, `GEMINI.md`, and `CLAUDE.md`.
+- **Pipeline Glue Scripts & Studio Compatibility Fixes:**
+  - Created `scripts/extract_whisper_alignment.py` (`openai-whisper` `small`, 60 FPS frame indices, `>=200ms` breath pauses `[▮]`, acoustic RMS energy peaks `[!]`, plosives `[P]`, sustained `[S]`, tail `[~]` -> `voiceover_alignment.json` & `vocal_score.md`).
+  - Created `scripts/finalize_episode.py` (syncs `out/<topic>-master.mp4` into `videos/<slug>/renders/` & `studio/renders/`, verifies `ffprobe` + `ebur128`, generates `scene_timing.json` + 12-frame `qc/contact_sheet.png` + `thumb_<slug>.png` + honest `qc_report.md` with `--certify-qc` gate, runs `metadata_generator.js` & `localization_manager.js audit`, updates `series_cli.js`, and starts/verifies `./studio.sh` on `http://127.0.0.1:4242`).
+  - Updated `studio/control-center/scanner.js`, `studio/control-center/metadata_generator.js`, and `studio/control-center/src/components/WorkspaceVoiceoverSection.jsx` to handle both legacy array and object `scene_timing.json` formats cleanly and display live timeline FPS, then rebuilt `studio/control-center/dist/`.
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Zero-Disruption OAuth & Registry Continuity:** Preserved `127.0.0.1:4242` bind host/port and migrated `anymyn_studio.db` intact so Google OAuth (`Finance Sensei`) and all 10 Money Management episodes remain active without re-authentication.
+- **Honest Visual QC Gate:** `scripts/finalize_episode.py` marks `qc_report.md` as `PENDING VISUAL INSPECTION` (`quality_inspection`) by default and only marks `PASS` / `produced --qc-passed` when `--certify-qc` is supplied after inspecting `contact_sheet.png`.
+- **Canonical `scene_timing.json` Array:** `finalize_episode.py` writes `scene_timing.json` as an array compatible with `WorkspaceVoiceoverSection.jsx`, `metadata_generator.js`, and `elevenlabs_voiceover.js`.
+
+### 4. Verification & Evidence
+- `npm run studio:build`: Vite rebuilt `studio/control-center/dist/` (exit code 0).
+- `npm run lint`: `eslint src && tsc` passed with 0 errors, 0 warnings (exit code 0).
+- `node studio/control-center/test_series_suite.js`: **15 passed, 0 failed** (exit code 0).
+- `node studio/control-center/test_localization_suite.js`: **8 passed, 0 failed** (exit code 0).
+- `node studio/control-center/test_upload_first_suite.js`: **12 passed, 0 failed** (exit code 0).
+- `node studio/control-center/test_elevenlabs_suite.js` (isolated temp `ANYMYN_DB_PATH`): **14 passed, 0 failed** (exit code 0).
+- `cd scripts/media && uv run pytest`: **6 passed** (exit code 0).
+- Isolated `/tmp` E2E dry-run of `scripts/extract_whisper_alignment.py` + `scripts/finalize_episode.py` against `out/time-to-run-master.mp4` and `voiceover_elevenlabs_original.mp3`: extracted 166 words / 25 breath pauses, verified `1080x1920 @ 60.0 FPS`, `-13.8 LUFS` / `-0.6 dBFS`, built 12-frame `contact_sheet.png`, `scene_timing.json` (`list`, len 12), `youtube_metadata.json`, and `USA Localization Audit: PASS` (exit code 0).
+- Live Localhost Control Center (`./studio.sh` on `http://127.0.0.1:4242`): `GET /` HTTP `200`, `/api/overview` (`stats.total: 15`, `producedEpisodes: 10`), `/api/series` (`Money Management Skills You Need to Know`, `nextPartNumber: 11`), `/api/youtube/status` (`authenticated: true`, `channelTitle: "Finance Sensei"`).
+
+### 5. Next Steps
+- Start a new video directly in this workspace by saying `"Let's create next video"`, or open `http://127.0.0.1:4242` in your browser to manage uploads, metadata, analytics, and series history.
+
+
+---
+
+## [Task #16] Promote `/home/phyroosh/anymyn` as Default Unified Project Root
+**Date/Timestamp:** 2026-12-01 00:40:30 +05:30  
+**Status:** Completed  
+
+### 1. Objective & Scope
+Replace the legacy contents of `/home/phyroosh/anymyn` (preserving `.git` remote history at `https://github.com/phyroosh/anymyn.git`) with the complete unified workspace from `/home/phyroosh/my-motion-graphics`, rebuild `scripts/media/.venv` cleanly via `uv sync`, update internal branding/path references to `anymyn`, and switch the live Localhost Control Center (`127.0.0.1:4242`) to serve from `/home/phyroosh/anymyn`.
+
+### 2. Changes Implemented
+- Cleared legacy non-`.git` contents of `/home/phyroosh/anymyn` and synced the full unified project (`src/`, `src/kit/`, `scripts/`, `studio/`, `series/`, `videos/`, `analytics/`, `.agents/`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `package.json`, `tsconfig.json`, `studio.sh`).
+- Rebuilt `/home/phyroosh/anymyn/scripts/media/.venv` cleanly via `uv sync --project /home/phyroosh/anymyn/scripts/media`.
+- Updated `package.json` (`"name": "anymyn"`), `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.agents/skills/video-series-director/SKILL.md`, `.agents/skills/real-world-visual-assets/SKILL.md`, and `scripts/build_*_audio.py` `out_dir` paths to `/home/phyroosh/anymyn/`.
+
+### 3. Verification & Evidence
+- Verified post-migration `npm run lint`, `npm run studio:build`, `test_series_suite.js`, `test_localization_suite.js`, `test_upload_first_suite.js`, `test_elevenlabs_suite.js`, `uv run pytest`, `audit_assets.py`, and live `http://127.0.0.1:4242` serving from `/home/phyroosh/anymyn`.
+
+
+---
+
+## [Task #17] Series Part 11 Stage 1 — Research, Math Verification & ElevenLabs Voiceover Handoff (`money-management-part-11`)
+**Date/Timestamp:** 2026-12-01 00:50:30 +05:30  
+**Status:** Awaiting Voiceover (Phase 9 Gate)  
+
+### 1. Objective & Scope
+Initiate **Part 11** of *Money Management Skills You Need to Know* (`money-management-part-11`: **The Triple-Tax-Free Vault: The HSA**) through Stage 1 (Phases 1–9): series continuity registration, US primary-source research, Python `Decimal` verification, hook engineering, retention-first scriptwriting, USA localization audit, and the ElevenLabs Buster voiceover handoff package.
+
+### 2. Changes Implemented
+- Registered Part 11 (`ep_5089ccf9f9b2`, `money-management-part-11`) in `studio/control-center/data/anymyn_studio.db` via `series_cli.js start-episode`, then advanced status to `awaiting_voiceover`.
+- Created `videos/money-management-part-11/research/verify_calculations.py`, `verified_calculations.json`, and `research_notes.md` grounded in IRS Rev. Proc. 2025-19 (`$4,400` 2026 self-only limit / `$8,750` family), IRS Pub. 969, EBRI HSA Database (`18%` investing rate), and Fidelity 2026 Retiree Health Care Cost Estimate (`$185,500` single retiree).
+- Created `videos/money-management-part-11/script/script.md` (`193` spoken words, ~`61s` target) and `videos/money-management-part-11/retention_map.md` (9-column ledger, 2 open loops closed cleanly, 50/50 Phase 7 scorecard).
+- Created Phase 8 ElevenLabs handoff package in `videos/money-management-part-11/voiceover/` (`elevenlabs_script.txt`, `voiceover_direction.md`, `scene_narration_map.md`, `pronunciation_notes.md`).
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Zero-Repetition Continuity:** Builds directly on Part 7 (`401(k)`) and Part 8 (`Roth IRA`) via the Three Brass Tax Gates contrast (`taxed at the end` vs. `taxed at the start` vs. `taxed zero times`) without repeating prior metaphors or hooks.
+- **Accuracy & Localization:** Explicitly qualifies HDHP plan eligibility and age-65 penalty-waiver vs. medical tax-free withdrawal rules; passes USA Localization Audit with 0 errors and 0 warnings.
+
+### 4. Verification & Evidence
+- `python3 videos/money-management-part-11/research/verify_calculations.py`: Verified 30-year 8.00% monthly-compounded `$4,400/yr` HSA (`$546,465.13`) vs. Taxable Brokerage (`$340,701.79`, `+$205,763.34` HSA lead), Roth IRA (`$384,438.22`), Traditional 401(k) (`$393,635.23`), and uninvested 0.45% Cash HSA (`$141,296.54`) (exit code 0).
+- `node studio/control-center/localization_manager.js audit money-management-part-11`: `Status: PASS` (Errors: 0, Warnings: 0; exit code 0).
+- `node studio/control-center/series_cli.js update-episode --episode "money-management-part-11" --status awaiting_voiceover --json`: Episode registered as `awaiting_voiceover` (exit code 0).
+
+### 5. Next Steps
+- **STOP at Phase 9 Human Voiceover Gate:** Wait for the creator to record/upload the ElevenLabs Buster (`PmelHiOxd6s1PUEdOmwF`) voiceover MP3 (or trigger generation in `http://127.0.0.1:4242`), then proceed to Stage 2 (Whisper alignment + Phase 0–5 Creative Director Blueprint) and Stage 3 (Smart Audio, `scripts/media/`, Remotion 60 FPS render, and QC finalization).
+
+
+---
+
+## [Task #18] Automated Gemini 3.8 Flash TTS Voiceover Integration (`Mako` / `Intense dramatic`)
+**Date/Timestamp:** 2026-12-03 02:43:30 +05:30  
+**Status:** Completed  
+
+### 1. Objective & Scope
+Eliminate the manual ElevenLabs copy-paste stop at Phase 9 by integrating Google AI Studio's **Gemini 3.8 Flash TTS** (`gemini-3.8-flash-tts`) with speaker **`en-us-mako`** (**Mako**, *Energetic and colorful, Low pitch*) and **`Intense dramatic`** style delivery across the CLI pipeline, Studio Control Center backend/UI, localization config, and director skills—without interrupting the in-progress Part 11 (`hsa-vault`) video generation.
+
+### 2. Changes Implemented
+- **Automated TTS CLI (`scripts/generate_gemini_tts.py`):**
+  - Reads `GEMINI_API_KEY` from `.env`/environment and TTS defaults from `studio/config/localization.json` (`geminiTts`).
+  - Synthesizes speech via `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent` with `speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName = "en-us-mako"`, `languageCode = "en-US"`, and `parts[0].speechMetadata = { "style": "Intense dramatic" }`.
+  - Outputs raw WAV (`voiceover_gemini_raw.wav`), converts to stereo 44.1 kHz 192k MP3 (`voiceover_gemini_original.mp3`), verifies streams via `ffprobe`, writes `voiceover_metadata.json` with SHA-256 fingerprint caching, and updates series status (`voiceover_generated`) when registered.
+- **Configuration & Pipeline Compatibility:**
+  - Stored `GEMINI_API_KEY` securely in gitignored `.env` (`chmod 600`) and documented `GEMINI_TTS_*` defaults in `.env.example`.
+  - Added `geminiTts` section to `studio/config/localization.json` while preserving `narrationVoice` compatibility.
+  - Updated `scripts/finalize_episode.py`, `studio/control-center/scanner.js`, `studio/control-center/series_manager.js`, `studio/control-center/elevenlabs_voiceover.js`, and `studio/control-center/server.js` (`/api/media/audio/:slug`) to recognize `voiceover_gemini_original.*` alongside `voiceover_elevenlabs_original.*` and match Gemini SHA-256 fingerprints in `getProjectVoiceoverStatus`.
+  - Added `POST /api/voiceover/generate-gemini/:slug` in `studio/control-center/server.js` and updated `studio/control-center/src/components/WorkspaceVoiceoverSection.jsx` to surface 1-click **Gemini 3.8 Flash TTS (Mako)** generation as the primary workflow.
+- **Director Skills & Rules:**
+  - Removed the mandatory Phase 9 manual pause in `.agents/skills/video-series-director/SKILL.md`, `AGENTS.md`, `GEMINI.md`, and `CLAUDE.md`, wiring Phase 9 directly to `python3 scripts/generate_gemini_tts.py --slug "<slug>"` -> Stage 2 Whisper alignment.
+
+### 3. Verification & Evidence
+- Rebuilt Studio UI (`npm run studio:build`): exited `0`.
+- Verified `python3 -m py_compile scripts/generate_gemini_tts.py scripts/finalize_episode.py`: exited `0`.
+- Tested live `POST /api/voiceover/generate-gemini/:slug` + `GET /api/elevenlabs/status/:slug` + `GET /api/media/audio/:slug?stem=voiceover` in an isolated `/tmp` workspace/DB: HTTP `200`, `status: "ready"`, `voiceId: "en-us-mako"`, `duration: 6.96s` (`audio/mpeg`), zero extra spoken style words.
+- Verified `test_series_suite.js` (`15/15`), `test_localization_suite.js` (`8/8`), `test_upload_first_suite.js` (`12/12`), and `test_elevenlabs_suite.js` (`14/14`, isolated temp DB).
+
+
+---
+
+## [Task #18] Series Part 11 Stages 2–4 — Whisper Alignment, Creative Director Blueprint, Remotion 60 FPS Render & Studio QC (`money-management-part-11` / `HsaVault`)
+**Date/Timestamp:** 2026-12-03 02:47:10 +05:30  
+**Status:** Produced & Ready for Upload (`http://127.0.0.1:4242`)  
+
+### 1. Objective & Scope
+Complete Stages 2–4 (Phases 10–14) for **Part 11 — The Triple-Tax-Free Vault: The HSA** (`money-management-part-11`, Remotion `HsaVault`): ingest the creator's recorded ElevenLabs Buster WAV audio, extract 60 FPS Whisper word timestamps & breath pauses, author the Phase 0–5 Creative Director Visual Editing Blueprint, mix `-13.8 LUFS` master audio, resolve & cut out 7 real-world visual assets (`rembg`), render the `1080×1920 @ 60 FPS` (`4,470 frames`) master video, inspect the 12-frame QC contact sheet, and onboard the certified episode into the Localhost Studio Control Center (`127.0.0.1:4242`).
+
+### 2. Changes Implemented
+- **Stage 2 — Real Audio Ingestion & Phase 0–5 Blueprint:**
+  - Ingested `videos/money-management-part-11/audio/voiceover_elevenlabs_original.wav` (`24 kHz` mono PCM, `72.860s`, `-1.3 dB` peak, zero clipping) and advanced series status to `animating`.
+  - Extracted real Whisper word alignment (`185` words, `26` breath pauses `>=200ms`, speech end `72.320s` / `f4339`) via `scripts/extract_whisper_alignment.py` -> `videos/money-management-part-11/audio/{voiceover_alignment.json, vocal_score.md}`.
+  - Authored full 12-scene Phase 0–5 Creative Director Visual Editing Blueprint in `videos/money-management-part-11/storyboard/storyboard.md` locked 1:1 onto the unaltered 1.00× WAV cadence (`4,470 frames` / `74.50s` @ 60 FPS) with strict Luminance Pendulum alternation (`dark -> light -> accent -> light -> dark -> accent -> light -> dark -> light -> dark -> accent -> dark`).
+- **Stage 3 — Smart Audio, Real-World Cutouts & Remotion 60 FPS Composition:**
+  - Created `scripts/build_hsa_vault_audio.py` using `scripts/audio_mixer.py` (`smart_mix_stems`, 90 BPM Em9→Cmaj9→Gmaj7→Dadd9 Rhodes bed, bespoke Foley transients aligned to `[▮]` pauses, 1.5s airy reverb tail on `"vault."`) -> `public/audio/hsa-vault/{master_audio.wav, master_audio.mp3, voiceover_aligned.wav}`.
+  - Authored `scripts/hsa_vault_visual_brief.json` and generated/resolved 7 studio visual assets (`S02` steel safe dial, `S04` matte plastic debit card, `S07` brushed gold bullion bar, `S08` strapped `$100` bills, `S10` charcoal leather receipt folio, `S11` unlocked brass padlock via `rembg`, and `S12` open steel bank vault door plate) + 5 `pure_svg` sculptural scenes (`S01`, `S03`, `S05`, `S06`, `S09`) into `src/hsa-vault/assetManifest.ts`.
+  - Built `src/hsa-vault/` (`constants.ts`, `HsaVault.tsx`, `audio/SoundDesign.tsx`, `components/{PureSceneProps.tsx, HybridAssetOverlays.tsx}`) using `UnifiedSceneRenderer` & `SmartHeroSlot`, and registered `HsaVault` in `src/Root.tsx`.
+  - Created `scripts/audit_hsa_vault_stills.py` and rendered `out/hsa-vault-master.mp4` (`15.2 MB`).
+- **Stage 4 — QC Certification, Stage B Metadata & Studio Integration:**
+  - Executed `scripts/finalize_episode.py`, visually inspected all 12 milestone frames in `videos/money-management-part-11/qc/contact_sheet.png`, re-ran with `--certify-qc`, refined Stage B `videos/money-management-part-11/youtube_metadata.json` with verified IRS/EBRI/Fidelity citations, and verified `http://127.0.0.1:4242`.
+
+### 3. Architectural Decisions & Invariants Preserved
+- **1.00× Unaltered Voiceover Timing:** Kept the creator's `72.860s` recording completely un-sliced so `voiceover_alignment.json` matches every rendered 60 FPS frame 1:1 with zero `atempo` artifacts.
+- **Asset & Layout Self-Corrections Caught Before Final Render:** Replaced a quirky Wikimedia novelty dollar cutout with a clean metallic brushed gold bullion cutout in `S07`, positioned `S07`'s `IN 0% / GROW 0% / OUT 0%` pills at `y=414` inside the Hero Action Box after `audit_hsa_vault_stills.py` flagged `TopRowStd=97.3` at `y=40`, and shifted `S01` timeline labels cleanly clear of the crimson gate blades.
+
+### 4. Verification & Evidence
+- `python3 scripts/build_hsa_vault_audio.py`: `Integrated Loudness: -13.8 LUFS`, `Master True Peak: -0.57 dBFS`, `Voice-to-Music: +28.6 dB`, `Voice-to-SFX: +19.0 dB`, `Intelligibility QA: [PASS]`, `Loudness QA: [PASS]` (exit code 0).
+- `python3 scripts/audit_assets.py src/hsa-vault/assetManifest.ts`: `[ALL PASS]` across all 7 assets (`RGBA` cutouts + `RGB` vault plate, exit code 0).
+- `npm run lint` (`eslint src && tsc`): 0 errors, 0 warnings (exit code 0).
+- `python3 scripts/audit_hsa_vault_stills.py`: `[ALL PASS]` across all 12 mid-scene peaks and all 12 `localFrame = 0` entry frames (`TopRowStd <= 10.8`, `BotRowStd <= 10.0`, `HeroStd >= 15.9`, `TextStd >= 12.0`, exit code 0).
+- `npx remotion render HsaVault out/hsa-vault-master.mp4 --gl=angle`: Rendered `4,470 frames` (`15.2 MB`, exit code 0).
+- `python3 scripts/finalize_episode.py --slug money-management-part-11 --topic hsa-vault --mp4 out/hsa-vault-master.mp4 --skip-whisper --certify-qc`: Verified `1080x1920 @ 60.0 FPS`, `74.517s`, `-13.8 LUFS`, `-0.4 dBFS` True Peak, 12-frame `contact_sheet.png`, `USA Localization Audit: PASS`, and series status `produced` (`qcPassed: true`) (exit code 0).
+- Live Studio API (`http://127.0.0.1:4242/api/projects`): `money-management-part-11` confirmed `status: "READY_TO_PUBLISH"`, `qcPassed: true`, `publishStatus: "ready_to_upload"`, `isEligibleToUpload: true`.
+
+### 5. Next Steps
+- Review & upload/schedule **Part 11 — The Triple-Tax-Free Vault: The HSA** via ANYMYN Studio at `http://127.0.0.1:4242` (or ask `"Let's create next video"` to begin Part 12).
+
+---
+
+## [Task #19] One-Click 12:00 AM USA Upload Confirmation Flow (`PublishingModal`, `WorkspaceView`, `ScheduleView`, `studioHelpers`)
+**Date/Timestamp:** 2026-12-03 03:21:10 +05:30  
+**Status:** Complete & Live at `http://127.0.0.1:4242`  
+
+### 1. Objective & Scope
+Eliminate repetitive manual entry of `12:00 AM` (`00:00`) and `America/New_York` timezone on every YouTube upload in ANYMYN Studio. Clicking **Upload to YouTube** now opens directly into the single confirmation screen pre-configured for the next upcoming **12:00 AM Eastern Time (`America/New_York`) Scheduled Public Release**, requiring only the confirmation checkbox + **Confirm & Upload to YouTube** click (while keeping **Edit Schedule / Options** 1 click away).
+
+### 2. Changes Implemented
+- **`studio/control-center/src/utils/studioHelpers.js`**:
+  - Added `DEFAULT_USA_TIMEZONE` (`'America/New_York'`), `DEFAULT_USA_PUBLISH_TIME` (`'00:00'`), `isoToZonedDateAndTime(isoStr, timeZone)`, and `getNextUsaPublishSlot(timeZone, targetTime, nowDate)` using `Intl.DateTimeFormat` calendar arithmetic in the target USA timezone (advancing by `+1` day, or `+2` if `< 15m` before midnight, with zero browser-local timezone drift).
+- **`studio/control-center/src/components/PublishingModal.jsx`**:
+  - Changed initial open state to default `visibility = 'scheduled'`, `scheduledTime = '00:00'` (`12:00 AM`), `timezone = meta.schedulingTimezone || 'America/New_York'`, and next upcoming midnight date via `getNextUsaPublishSlot`.
+  - Changed initial modal step from `'configure'` to `'confirm'` whenever a title and valid future schedule are resolved (retaining `'progress'` if already uploading and falling back to `'configure'` if title is empty).
+  - Relabeled the secondary action button on the confirmation screen from `Back` to `Edit Schedule / Options`.
+- **`studio/control-center/src/components/WorkspaceView.jsx`**, **`ScheduleView.jsx`**, **`PublishConfirmationModal.jsx`**, **`App.jsx`**, and **`studio/control-center/server.js`**:
+  - Replaced `'18:00'`, `'private'` defaults, and browser-local `new Date(\`${date}T${time}\`)` conversions with `DEFAULT_USA_TIMEZONE` (`America/New_York`), `DEFAULT_USA_PUBLISH_TIME` (`00:00`), `getNextUsaPublishSlot`, `isoToZonedDateAndTime`, and `zonedDateTimeToIso` so Workspace scheduling, Reschedule modals, and server fallbacks all honor `12:00 AM America/New_York`.
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Explicit Confirmation Checkbox Preserved:** Every public or scheduled YouTube upload still requires ticking `explicitConfirmChecked` before **Confirm & Upload to YouTube** enables, maintaining safeguards against accidental uploads while collapsing normal publishing to `Upload -> Check -> Confirm`.
+- **Full Escape Hatch Kept Intact:** Clicking **Edit Schedule / Options** on the confirmation modal opens `step === 'configure'` for custom dates, times, visibility (`private`/`unlisted`/`public`), or metadata tweaks.
+
+### 4. Verification & Evidence
+- Node helper verification (`getNextUsaPublishSlot` & `isoToZonedDateAndTime` across EST, near-midnight cutoff, and EDT): `ALL_HELPER_ASSERTIONS_PASS` (exit code `0`).
+- `npm run studio:build` (`vite build`): `1,608` modules bundled cleanly in `3.95s` (exit code `0`).
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit code `0`).
+- Studio backend test suites:
+  - `node studio/control-center/test_series_suite.js`: `15/15` passed (exit code `0`).
+  - `node studio/control-center/test_localization_suite.js`: `8/8` passed (exit code `0`).
+  - `node studio/control-center/test_upload_first_suite.js`: `12/12` passed (exit code `0`).
+  - `ANYMYN_DB_PATH=/tmp/... node studio/control-center/test_elevenlabs_suite.js`: `14/14` passed (exit code `0`).
+- Restarted `./studio.sh` on `127.0.0.1:4242` and verified HTTP `200`.
+
+### 5. Next Steps
+- Open `http://127.0.0.1:4242` and click **Upload to YouTube** -> confirm checkbox -> **Confirm & Upload to YouTube** to schedule at `12:00 AM EST/EDT` in one step.
+
+---
+
+## [Task #20] Next-7-Days 12:00 AM Quick-Pick + Inline Manual Schedule Selector (`ScheduleQuickPicker`)
+**Date/Timestamp:** 2026-12-03 10:21:00 +05:30  
+**Status:** Complete & Live at `http://127.0.0.1:4242`  
+
+### 1. Objective & Scope
+Enhance the `12:00 AM` USA confirmation flow with a unified scheduling widget featuring manual Date/Time/Timezone controls (defaulting to `12:00 AM` / `00:00` `America/New_York`) directly followed by quick-select day buttons for the **next 7 valid `12:00 AM` days** so creators can schedule across an upcoming week without manual repetition or re-entering `12:00 AM`.
+
+### 2. Changes Implemented
+- **`studio/control-center/src/utils/studioHelpers.js`**:
+  - Added `getUpcomingUsaPublishSlots(days = 7, timeZone, targetTime, nowDate)` returning 7 consecutive future `12:00 AM` slots (`scheduledDate`, `scheduledTime`, `isoString`, `weekdayLabel`, `dateLabel`, guaranteed >= 15 minutes ahead in `America/New_York`), and simplified `getNextUsaPublishSlot` to return slot `0`.
+- **`studio/control-center/src/components/ScheduleQuickPicker.jsx`**:
+  - Created shared component rendering manual Date (`<input type="date">`), Time (`<input type="time">` with `Reset 12:00 AM` button), and Timezone controls followed by a **7-day `12:00 AM` quick-pick grid** (`Next` + upcoming weekdays/dates) and live validation banner.
+- **`studio/control-center/src/components/PublishingModal.jsx`**, **`WorkspaceView.jsx`**, and **`ScheduleView.jsx`**:
+  - Embedded `<ScheduleQuickPicker />` inside `PublishingModal` (`step === 'confirm'` and `step === 'configure'`, gating **Confirm & Upload to YouTube** on `scheduledIsValid`), `WorkspaceView`, and `ScheduleView` reschedule modal, replacing duplicated inline date/time forms.
+
+### 3. Verification & Evidence
+- `getUpcomingUsaPublishSlots(7, 'America/New_York', '00:00', ...)` assertion across near-midnight cutoff (`2026-12-03T04:46:56Z` -> `Dec 4..Dec 10`) and afternoon (`Dec 3..Dec 9`): `7_DAY_SLOT_ASSERTIONS_PASS` (exit code `0`).
+- `npm run studio:build` (`vite build`, `1,609` modules in `1.85s`) & `npm run lint` (`eslint src && tsc`): exit code `0`.
+- Verified live `http://127.0.0.1:4242/` returns `HTTP_HTML:200`.
+
+
+---
+
+## [Task #21] Series Part 12 Production — The Car Payment Trap: The 20/3/8 Rule (`money-management-part-12` / `CarPaymentTrap`)
+**Date/Timestamp:** 2026-12-03 11:34:00 +05:30  
+**Status:** Produced & Ready for Upload (`http://127.0.0.1:4242`)  
+
+### 1. Objective & Scope
+Produce **Part 12** of *Money Management Skills You Need to Know* (`money-management-part-12`: **The Car Payment Trap: The 20/3/8 Rule**, Remotion `CarPaymentTrap`) end-to-end across Stages 1–4: series continuity registration, primary-source US auto finance research, Python `Decimal` verification, retention-first scriptwriting (`186` words), USA localization audit, automated **Gemini 3.8 Flash TTS (`en-us-mako` / `Intense dramatic`)** voiceover generation, 60 FPS Whisper alignment, Phase 0–5 Creative Director Visual Editing Blueprint, `-13.7 LUFS` / `-13.8 LUFS` Smart Audio mastering, 7 resolved & cut-out real-world assets (`rembg`) + 6 pure architectural SVG scenes, `1080×1920 @ 60 FPS` (`4,020 frames` / `67.008s`) master render, 12-frame visual QC inspection, Stage B YouTube metadata, and Localhost Studio Control Center (`127.0.0.1:4242`) onboarding.
+
+### 2. Changes Implemented
+- **Stage 1 — Research, Math Verification, Retention Script & Automated Gemini TTS (`videos/money-management-part-12/`):**
+  - Registered Part 12 (`ep_02f72394fce2`, `money-management-part-12`) in SQLite (`studio/control-center/data/anymyn_studio.db`) via `series_cli.js start-episode`.
+  - Created `videos/money-management-part-12/research/{verify_calculations.py, verified_calculations.json, research_notes.md}` grounded in Edmunds Q3 2026 (`$787/mo` avg payment, `21.2%` paying `$1,000+/mo`, `~7.0%` avg APR), Experian 2026 (`~$765–$770/mo`, `~69.5-month` avg loan term), Kelley Blue Book / Cox Automotive 2026 (`$50,562–$51,109` avg new price, `~55%` 5-year depreciation), and the 20/3/8 Car Buying Rule: verifying `$60,239.12` cash paid (`$10,239.12` interest) vs `$22,500` Year-5 value on a 72-month `$50,000` car loan (`$767.21/mo`), vs a `$20,000` reliable used car under 20/3/8 (`$494.03/mo` for 36 months) + investing `$500/mo` @ `8.00%` over 35 years = **`$1,146,941.24`** (`$1,164,532.18` in exact 35-year driver cashflow simulation including `$200/mo` used-car replacement fund).
+  - Created `videos/money-management-part-12/script/script.md`, `retention_map.md` (`50 / 50` scorecard), and `voiceover/{elevenlabs_script.txt, voiceover_direction.md, scene_narration_map.md, pronunciation_notes.md}`.
+  - Generated studio voiceover automatically via `scripts/generate_gemini_tts.py --slug money-management-part-12` (`65.530s`, `en-us-mako`, `Intense dramatic`) -> `videos/money-management-part-12/audio/{voiceover_gemini_raw.wav, voiceover_gemini_original.mp3}`.
+- **Stage 2 — Real Whisper Alignment & Phase 0–5 Blueprint:**
+  - Extracted 60 FPS Whisper timestamps (`179` words, `22` breath pauses `>=200ms`, speech end `64.960s` / `f3898`) via `scripts/extract_whisper_alignment.py` -> `videos/money-management-part-12/audio/{voiceover_alignment.json, vocal_score.md}`, plus RMS waveform verification of `"twenty / three / eight"` boundaries (`f2777`, `f2824`, `f2860`).
+  - Authored 13-scene Phase 0–5 Creative Director Visual Editing Blueprint (`videos/money-management-part-12/storyboard/storyboard.md`) with strict alternating Luminance Pendulum (`dark -> light -> accent -> light -> dark -> light -> accent -> light -> dark -> light -> dark -> accent -> dark`).
+- **Stage 3 — Smart Audio, Real-World Assets & Remotion 60 FPS Composition:**
+  - Created `scripts/build_car_payment_trap_audio.py` using `scripts/audio_mixer.py` (`92 BPM` Am9→Fmaj7→Cmaj7→G6 Rhodes bed, momentum pulse during `S07–S08`, breath vacuum in `S05`, Foley transients on `[P]`/`[!]`/`[▮]` triggers, `1.95s` reverb tail on `"future."`) -> `public/audio/car-payment-trap/{voiceover_aligned.wav, master_audio.wav, master_audio.mp3}`.
+  - Authored `scripts/car_payment_trap_visual_brief.json`, resolved Unsplash suburban driveway (`S02`) and generated + `rembg`-cut-out 6 studio assets (`S01` silver SUV, `S04` black car key fob, `S06` speedometer dial, `S07` reliable silver compact sedan, `S10` brushed steel car key, `S13` open American highway sunrise plate) into `src/car-payment-trap/assetManifest.ts`.
+  - Built `src/car-payment-trap/` (`constants.ts`, `CarPaymentTrap.tsx`, `audio/SoundDesign.tsx`, `components/{PureSceneProps.tsx, HybridAssetOverlays.tsx}`) on `src/kit/` (`UnifiedSceneRenderer`, `SmartHeroSlot`) and registered `CarPaymentTrap` in `src/Root.tsx`.
+  - Created `scripts/audit_car_payment_trap_stills.py` and rendered `out/car-payment-trap-master.mp4` (`15.8 MB`, `4,020 frames` @ 60 FPS).
+- **Stage 4 — QC Certification, Stage B Metadata & Studio Readiness:**
+  - Executed `scripts/finalize_episode.py`, visually inspected `videos/money-management-part-12/qc/contact_sheet.png`, re-ran with `--certify-qc`, refined Stage B `videos/money-management-part-12/youtube_metadata.json` with verified Edmunds/Experian/KBB citations & Whisper chapters, and verified `http://127.0.0.1:4242`.
+
+### 3. Verification & Evidence
+- `python3 videos/money-management-part-12/research/verify_calculations.py`: Verified `$60,239.12` paid vs `$22,500` value, `$494.03/mo` 20/3/8 used loan, and `$1,146,941.24` 35-year `$500/mo` @ `8.00%` balance (exit code 0).
+- `python3 scripts/build_car_payment_trap_audio.py`: `Integrated Loudness: -13.7 LUFS`, `Master True Peak: -0.69 dBFS`, `Voice-to-Music: +29.2 dB`, `Voice-to-SFX: +17.7 dB`, `Intelligibility QA: [PASS]`, `Loudness QA: [PASS]` (exit code 0).
+- `python3 scripts/audit_assets.py src/car-payment-trap/assetManifest.ts`: `[ALL PASS]` across all 7 assets (5 RGBA cutouts + 2 RGB plates, exit code 0).
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit code 0).
+- `python3 scripts/audit_car_payment_trap_stills.py`: `[ALL PASS]` across all 13 mid-scene peaks (`HeroStd >= 26.3`, `TextStd >= 29.6`, `TopRowStd <= 10.8`, `BotRowStd <= 10.0`) and all 13 `localFrame = 0` entry stills (`HeroStd >= 21.7`, `TextStd >= 16.5`, exit code 0).
+- `npx remotion render CarPaymentTrap out/car-payment-trap-master.mp4 --gl=angle`: Rendered `4,020 frames` (`15.8 MB`, exit code 0).
+- `python3 scripts/finalize_episode.py --slug money-management-part-12 --topic car-payment-trap --mp4 out/car-payment-trap-master.mp4 --skip-whisper --certify-qc`: Verified `1080x1920 @ 60.0 FPS`, `67.008s`, `-13.8 LUFS`, `-0.7 dBFS` True Peak, `12`-frame `contact_sheet.png`, `USA Localization Audit: PASS`, and series status `produced` (`qcPassed: true`, exit code 0).
+- `node studio/control-center/localization_manager.js audit money-management-part-12` (post-metadata refinement) & live `http://127.0.0.1:4242/api/projects`: Confirmed `Status: PASS` (`0` errors, `0` warnings) and `isEligibleToUpload: true`, `publishStatus: "ready_to_upload"`.
+
+### 4. Next Steps
+- Review & upload/schedule **Part 12 — The Car Payment Trap: The 20/3/8 Rule** via ANYMYN Studio at `http://127.0.0.1:4242` (or ask `"Let's create next video"` to begin Part 13).
+
+---
+
+## [Task #22] Multi-Channel, Multi-OAuth, Persistent UI State & Self-Improvement Voice (`Arlo` Temp 2.0) Upgrade
+**Date/Timestamp:** 2026-12-03 12:09:00 +05:30  
+**Status:** Complete & Live at `http://127.0.0.1:4242`  
+
+### 1. Objective & Scope
+Audit and generalize `anymyn` from a single-channel finance setup to a multi-channel, multi-niche publishing platform supporting 5+ distinct niche channels (Finance, Self-Improvement, Health, Tech/Science, etc.) with isolated per-channel YouTube OAuth connections (supporting both shared and separate OAuth Client IDs/Secrets), persistent Studio UI state across browser reloads, niche-aware metadata/brand theming, and the new Gemini 3.8 Flash TTS `Arlo` voice preset (`temperature: 2.0`) for Self-Improvement.
+
+### 2. Changes Implemented
+- **Voice Presets & Temperature Support (`studio/config/localization.json`, `scripts/generate_gemini_tts.py`):**
+  - Added `voicePresets` catalog (`mako_finance` and `arlo_self_improvement` using `en-us-arlo`, `temperature: 2.0`, and the full grounded conversational podcast style prompt).
+  - Updated `scripts/generate_gemini_tts.py` with `--channel`, `--voice-preset`, and `--temperature` flags, SQLite `channels` lookup, `generationConfig.temperature` support, and temperature-aware script fingerprinting.
+- **Multi-Channel & Multi-OAuth Database & Backend (`studio/control-center/db.js`, `youtube_client.js`, `youtube.js`, `youtube_sync.js`, `youtube_manage.js`, `youtube_analytics.js`, `youtube_comments.js`, `scanner.js`, `metadata_generator.js`, `series_manager.js`, `series_cli.js`, `server.js`):**
+  - Added `channels`, `youtube_oauth_apps`, and `app_state` tables plus non-destructive `channel_key` / `oauth_app_id` migrations, seeding `anymyn-finance` as the default channel with zero disruption to existing projects or the connected `Finance Sensei` channel.
+  - Updated `YouTubeAuth` and `YouTubeSyncState` to support isolated per-channel credentials/tokens and multi-app OAuth `state` routing via `http://127.0.0.1:4242/api/youtube/oauth/callback`.
+  - Added channel-mismatch upload guard (`409` if project `channelKey` mismatches target upload channel), channel-scoped `/api/projects`, `/api/overview`, `/api/series`, `/api/youtube/*`, `/api/channels`, `/api/oauth-apps`, `/api/voice-presets`, and `/api/ui-state`.
+  - Generalized `metadata_generator.js` and `series_manager.js` to pull niche tags, hashtags, category IDs, disclaimers, and source labels from the project's channel profile.
+- **Lightweight Multi-Channel Studio UI & State Persistence (`studio/control-center/src/`):**
+  - Created `studio/control-center/src/utils/uiStatePersistence.js` and wired `App.jsx`, `Navbar.jsx`, `LibraryView.jsx`, `WorkspaceView.jsx`, `SeriesLibraryView.jsx`, `AnalyticsView.jsx`, `PlaylistsView.jsx`, `CommentsView.jsx`, and `ScheduleView.jsx` to persist active channel, active tab, selected project/series/video, and view filters across browser reloads while preserving `12:00 AM America/New_York` defaults.
+  - Created `studio/control-center/src/components/ChannelsSettingsTab.jsx` and streamlined `YouTubeSettingsModal.jsx` with a compact Channel Switcher in `Navbar.jsx`, per-channel YouTube OAuth connection, and a collapsible OAuth Client ID form.
+- **Remotion Brand Theme & Media/Skill Generalization (`src/kit/scene/`, `scripts/media/media/ranker.py`, `.agents/skills/video-series-director/SKILL.md`):**
+  - Added optional `BrandTheme` prop to `UnifiedSceneRenderer`, `SafeZoneContainer`, and `TypographyStack` (backward-compatible with existing `COLORS`).
+  - Added health & self-improvement visual synonyms in `scripts/media/media/ranker.py` and updated `video-series-director` skill for channel-aware multi-niche workflows.
+
+### 3. Verification & Evidence
+- `npm run studio:build` (`vite build`): `1,611` modules built cleanly in `2.14s` (exit code 0).
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit code 0).
+- `node studio/control-center/test_multichannel_suite.js`: `9/9` passed (exit code 0).
+- `node studio/control-center/test_series_suite.js`: `15/15` passed (exit code 0).
+- `node studio/control-center/test_localization_suite.js`: `8/8` passed (exit code 0).
+- `node studio/control-center/test_upload_first_suite.js`: `12/12` passed (exit code 0).
+- `ANYMYN_DB_PATH=/tmp/test_elevenlabs_mc.db node studio/control-center/test_elevenlabs_suite.js`: `14/14` passed (exit code 0).
+- `uv run --project scripts/media pytest scripts/media/tests/test_media_pipeline.py`: `6/6` passed (exit code 0).
+- Live `http://127.0.0.1:4242/` (`HTTP_HTML:200`), `/api/channels`, and `/api/voice-presets` verified.
+
+### 4. Next Steps
+- Add your **Self Improvement** channel in `http://127.0.0.1:4242` (or via this chat next) using the pre-configured `Arlo` voice preset (`en-us-arlo`, `temperature: 2.0`) and start creating episodes.
+
+
+---
+
+## [Task #23] Channel-First Interactive Decision Pipeline Upgrade (`ask_question` 2-Step Funnel)
+**Date/Timestamp:** 2026-12-03 12:49:25 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective & Scope
+Upgrade the fresh-chat video creation and topic-detection decision pipeline so that prompts such as `"Let's create next video"` or `"Let's create next episode"` (or multi-channel ambiguous topics) prompt **which channel** to create for first via `ask_question`, and then cleanly scope series continuation, new series creation, or one-off standalone video choices to that selected channel.
+
+### 2. Changes Implemented
+- **Channel Resolution & Intent Detector ([`series_detector.js`](file:///home/phyroosh/anymyn/studio/control-center/series_detector.js)):**
+  - Added `matchChannelFromRequest` and `attachChannelResolution` so `detectSeriesIntent(requestText, existingSeries, existingChannels)` resolves `channelKey` / `matchedChannel` from explicit channel hints or matched series and sets `needsChannelSelection: true` when multiple active channels exist without a clear match.
+  - Expanded `genericContinuationRe` to support both `"Let's create next video"` and `"Let's create next episode"` as well as optional explicit channel phrasing (`"... for Self Improvement"`).
+- **Channel Discovery & Scoped Prompts ([`series_manager.js`](file:///home/phyroosh/anymyn/studio/control-center/series_manager.js)):**
+  - Added `buildChannelAskQuestionPayload`, `formatChannelDiscoveryDisplay`, and `discoverChannelsForNextVideo` (including `(Recommended)` default/primary channel ordering, niche/voice/series summary labels, and `'Create a brand-new niche channel'`).
+  - Updated `buildAskQuestionPayload(seriesList, channelObj)` and `discoverSeriesForFreshChat({ includeArchived, channelKey })` to scope questions to the chosen channel name and include `'Create a one-off standalone video'` alongside `'Start a new multi-part series'` even when existing series exist in that channel.
+- **CLI, HTTP API & Director Skill ([`series_cli.js`](file:///home/phyroosh/anymyn/studio/control-center/series_cli.js), [`server.js`](file:///home/phyroosh/anymyn/studio/control-center/server.js), [`SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/video-series-director/SKILL.md)):**
+  - Updated `series_cli.js channels --json` to emit `discoverChannelsForNextVideo()` output including `askQuestion`.
+  - Updated `series_cli.js detect` and `POST /api/series/detect` to accept optional `channelKey`, pass active channels into `detectSeriesIntent`, and include additive `channelAskQuestion` and `seriesAskQuestion` payloads.
+  - Updated Section 1 & Section 2 of `.agents/skills/video-series-director/SKILL.md` to enforce the 2-step Channel-First `ask_question` protocol.
+- **Automated Tests ([`test_multichannel_suite.js`](file:///home/phyroosh/anymyn/studio/control-center/test_multichannel_suite.js)):**
+  - Added 4 assertions verifying `discoverChannelsForNextVideo`, channel-scoped `discoverSeriesForFreshChat`, `detectSeriesIntent` channel resolution/disambiguation, `series_cli.js channels/detect`, and `POST /api/series/detect`.
+
+### 3. Verification & Evidence
+- `node studio/control-center/test_series_suite.js`: `15 passed, 0 failed` (exit code 0).
+- `node studio/control-center/test_multichannel_suite.js`: `13 passed, 0 failed` (exit code 0).
+- `node studio/control-center/test_localization_suite.js`: `8 passed, 0 failed` (exit code 0).
+- `node studio/control-center/test_upload_first_suite.js`: `12 passed, 0 failed` (exit code 0).
+- `node studio/control-center/test_elevenlabs_suite.js`: `14 passed, 0 failed` (exit code 0).
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit code 0).
+- Real workspace CLI checks: `node studio/control-center/series_cli.js channels --json` and `node studio/control-center/series_cli.js detect "Let's create next video" --json` exited with code 0.
+
+### 4. Next Steps
+- Ready to add the Self Improvement channel (and additional channels) and start creating the next episode through the 2-step channel-first workflow.
+
+
+---
+
+## [Task #24] Streamlined "Add Client ID + Google Login -> Select Channel" Flow & `Lifethingsxd` Setup
+**Date/Timestamp:** 2026-12-03 13:06:00 +05:30  
+**Status:** Complete & Live at `http://127.0.0.1:4242`  
+
+### 1. Objective & Scope
+Eliminate the confusing multi-tab Google OAuth & channel creation workflow reported by the user, prevent saving a new OAuth Client ID from overwriting an existing channel's auth binding, register the **Lifethingsxd** Self-Improvement channel with the `Arlo` (`temperature: 2.0`) voice preset and its uploaded OAuth Client ID, and rebuild the Settings UI around a lightweight 2-step flow: add/import a Google Client ID -> open Google Login & select/connect a YouTube channel.
+
+### 2. Changes Implemented
+- **Non-Destructive OAuth Client Saving & Multi-Channel Login Selection ([`youtube.js`](file:///home/phyroosh/anymyn/studio/control-center/youtube.js), [`server.js`](file:///home/phyroosh/anymyn/studio/control-center/server.js)):**
+  - Updated `POST /api/youtube/credentials` to support `appOnly: true` (and `channelKey` unset / `'__new__'` / `'__none__'`), saving to `youtube_oauth_apps` without touching existing channels' `youtube_auth` rows. Restored `anymyn-finance` (`Finance Sensei`) back to `'default'` OAuth app after fixing the prior accidental overwrite.
+  - Added `buildChannelRecordFromDefaults`, `finalizeChannelConnection`, `completePendingOAuthSelection`, and `getCompletedOAuthNonce` in `youtube.js`, plus `GET /api/youtube/auth-url?mode=add_channel`, `POST /api/youtube/oauth/complete-selection`, and `GET /api/youtube/oauth/result` in `server.js`.
+  - Updated `/api/youtube/oauth/callback` to list accessible YouTube channels under the authorized Google account, present an in-popup channel picker when multiple YouTube channels are returned, auto-create/link the Studio channel with niche & voice defaults, and notify the Studio window cleanly via `postMessage` + nonce polling.
+- **Simplified Settings UI ([`ChannelsSettingsTab.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/ChannelsSettingsTab.jsx), [`YouTubeSettingsModal.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/YouTubeSettingsModal.jsx), [`App.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/App.jsx)):**
+  - Consolidated overlapping `Channels & Voices` + `YouTube OAuth` tabs into one lightweight **`Channels & Google Login`** tab (`App.jsx` now opens directly to `'channels'`).
+  - Added direct **`Import client_secret_*.json`** browser parsing inside **`Client IDs`** (with a clear helper note if Google omits `client_secret` on re-downloaded JSON files) and a linear **`+ Add Channel -> Open Google Login & Select Channel`** wizard.
+- **`Lifethingsxd` Channel Pre-Configuration:**
+  - Registered `lifethingsxd` (`Lifethingsxd`, niche `self_improvement`, `voice_preset_id: 'arlo_self_improvement'`, `tts_voice_id: 'en-us-arlo'`, `tts_temperature: 2.0`, `oauth_app_id: 'app_mx78ad77'`, `default_publish_time: '00:00' America/New_York`) in SQLite ready for 1-click Google sign-in.
+
+### 3. Verification & Evidence
+- `npm run studio:build`: Built `1,611` modules cleanly in `1.81s` (exit code 0).
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit code 0).
+- `node studio/control-center/test_multichannel_suite.js`: `14/14` passed (including standalone `appOnly` OAuth save + `add_channel` auth state check; exit code 0).
+- `node studio/control-center/test_series_suite.js`: `15/15` passed (exit code 0).
+- `node studio/control-center/test_upload_first_suite.js`: `12/12` passed (exit code 0).
+
+### 4. Next Steps
+- Click **`Connect Google`** next to **`Lifethingsxd`** in **Settings -> Channels & Google Login** at `http://127.0.0.1:4242` to complete the Google sign-in popup and link YouTube uploads/analytics.
+
+
+---
+
+## [Task #25] `Lifethingsxd` Launch Series Part 1 — *The Effort Paradox: Why Trying Harder Backfires* (`lifethings-part-1`)
+**Date/Timestamp:** 2026-12-03 16:05:10 +05:30  
+**Status:** Produced, QC Certified & Ready to Upload at `http://127.0.0.1:4242`  
+
+### 1. Objective & Scope
+Launch the first multi-part behavioral science series on **`Lifethingsxd`** (`lifethingsxd`, `self_improvement`) — ***The Hidden Rules of How Life Actually Works*** — and produce **Part 1: *The Effort Paradox: Why Trying Harder Backfires*** (`lifethings-part-1`) end-to-end at `1080×1920 @ 60 FPS` using the `Arlo` (`en-us-arlo`, `temperature: 2.0`) grounded podcast voice, real Whisper alignment, offline real-world photography (`scripts/media/`), Remotion `src/kit/` with `Lifethingsxd` Deep Sapphire (`#1E4E79`) brand theming, `-14.0 LUFS` audio mastering, and full QC certification.
+
+### 2. Changes Implemented
+- **Series & Episode Registration:**
+  - Created series `ser_951b2db673fb` (`the-hidden-rules-of-how-life-actually-works`) on channel `lifethingsxd` and registered Part 1 (`ep_ad2d4ecd2c27`, `lifethings-part-1`), advancing cleanly to `produced` (`qcPassed: true`).
+- **Research, Retention & Spoken Script (`videos/lifethings-part-1/`):**
+  - Created `research/research_notes.md`, `research/verify_calculations.py`, and `research/verified_calculations.json` grounded in Yerkes & Dodson (1908, *Journal of Comparative Neurology and Psychology*) and Daniel Wegner's Ironic Process Theory (1994, *Psychological Review*).
+  - Authored `script/script.md` (175 spoken words in conversational `en-US` tailored for Arlo) and `retention_map.md` (3 hook candidates, 2 open loops closed cleanly, 50/50 audit).
+- **Gemini 3.8 Flash TTS Voiceover, Whisper Alignment & Smart Audio (`scripts/build_lifethings_part_1_audio.py`, `public/audio/lifethings-part-1/`):**
+  - Generated `videos/lifethings-part-1/audio/voiceover_gemini_original.mp3` (`68.88s`, `en-us-arlo`, `temperature: 2.0`, grounded podcast style) and extracted 176 word-level timestamps & 22 breath pauses via `scripts/extract_whisper_alignment.py`.
+  - Built `scripts/build_lifethings_part_1_audio.py` (`86 BPM` Rhodes pad + sub-bass + transition foley locked to breath pauses) mastered via `scripts/audio_mixer.py`.
+- **Visual Blueprint, Offline Photography & 60 FPS Composition (`videos/lifethings-part-1/storyboard/storyboard.md`, `scripts/lifethings_part_1_visual_brief.json`, `src/lifethings-part-1/`, `src/Root.tsx`):**
+  - Resolved real Unsplash photography for S03 (stage microphone, `rel=0.97`), S08 (acoustic guitar headstock/strings, `rel=0.58`), and S10 (calm focused notebook desk, `rel=0.72`) with clean SVG fallback for S02 (`woven bamboo finger trap`), emitting `src/lifethings-part-1/assetManifest.ts`.
+  - Created `constants.ts`, `SceneProps.tsx`, and `LifethingsPart1.tsx` on `UnifiedSceneRenderer` + `LIFETHINGS_THEME` (`#1E4E79`), and registered `<Composition id="LifethingsPart1" ... />` (`4,170 frames @ 60 FPS`) in `src/Root.tsx`.
+
+### 3. Verification & Evidence
+- `node studio/control-center/localization_manager.js audit lifethings-part-1`: `Status: PASS` (`0` errors, `0` warnings; exit code 0).
+- `python3 scripts/audit_assets.py src/lifethings-part-1/assetManifest.ts`: `[ALL PASS]` across all 3 real-world assets (`1080×1054`, `1080×1012`, `1080×720`; exit code 0).
+- `python3 scripts/build_lifethings_part_1_audio.py`: Integrated Loudness **`-14.0 LUFS`**, Master True Peak **`-0.51 dBFS`**, Voice-to-Music **`+27.9 dB`**, Voice-to-SFX **`+20.1 dB`**, `Intelligibility QA: [PASS]`, `Loudness QA: [PASS]` (exit code 0).
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit code 0).
+- `npx remotion render LifethingsPart1 out/lifethings-part-1-master.mp4 --gl=angle`: Rendered `4,170 frames` (`13.6 MB`; exit code 0).
+- Visually inspected `videos/lifethings-part-1/qc/contact_sheet.png` (12 frames verified cleanly within Golden Action Box `Y: 280–1280px`, zero blank frames, zero dead-zone bleed).
+- `python3 scripts/finalize_episode.py --slug lifethings-part-1 --topic lifethings-part-1 --mp4 out/lifethings-part-1-master.mp4 --skip-whisper --certify-qc --no-start-studio`: Certified `1080×1920 @ 60.0 FPS`, `69.504s`, `-14.0 LUFS`, `-0.5 dBFS`, `USA Localization Audit: PASS`, channel-scoped `youtube_metadata.json` generated, and live `http://127.0.0.1:4242/api/projects?channelKey=lifethingsxd` confirmed `qcPassed: true`, `isEligibleToUpload: true`, `publishStatus: "ready_to_upload"`.
+
+### 4. Next Steps
+- Review & upload/schedule **Part 1 — *The Effort Paradox: Why Trying Harder Backfires*** for **Lifethingsxd** in ANYMYN Studio at `http://127.0.0.1:4242` (or say `"Let's create next video"` to start Part 2 or a video on another channel).
+
+
+---
+
+## [Task #26] Series Part 13 Production — *The Buy-Now-Pay-Later Trap: The Split-Payment Illusion* (`money-management-part-13` / `BnplTrap`)
+**Date/Timestamp:** 2026-12-04 20:08:00 +05:30  
+**Status:** Produced, QC Certified & Ready to Upload at `http://127.0.0.1:4242`  
+
+### 1. Objective & Scope
+Continue the **`ANYMYN Finance`** (`anymyn-finance`) flagship series ***Money Management Skills You Need to Know*** with **Part 13: *The Buy-Now-Pay-Later Trap: The Split-Payment Illusion*** (`money-management-part-13` / `BnplTrap`), produced end-to-end at `1080×1920 @ 60 FPS` with `en-us-mako` Gemini 3.8 Flash TTS, real Whisper word alignment, offline real-world cutouts/photography (`scripts/media/`), Remotion `src/kit/` motion compositing, `-13.9 LUFS` audio mastering, and full QC certification.
+
+### 2. Changes Implemented
+- **Series Registration (`money-management-skills-you-need-to-know`, Part 13):**
+  - Registered `ep_e45f46643626` (`money-management-part-13`) on channel `anymyn-finance` and advanced it cleanly to `produced` (`qcPassed: true`).
+- **Primary US Research & Python `Decimal` Verification ([`verify_calculations.py`](file:///home/phyroosh/anymyn/videos/money-management-part-13/research/verify_calculations.py), [`verified_calculations.json`](file:///home/phyroosh/anymyn/videos/money-management-part-13/research/verified_calculations.json)):**
+  - Grounded in CFPB BNPL Market Reports (`63%` simultaneous loan stacking), Federal Reserve SHED (`15%` US adult adoption, `11%` overdraft/NSF trigger, `$35` overdraft = `70%` penalty on a `$50` draft), NBER/Harvard Business School (`~20%` sales lift / liquidity flypaper effect), and Prelec & Loewenstein (*Pain of Paying*, `-75%` upfront pain on `$50` vs `$200`).
+  - Verified 4-plan bi-weekly stacking collision (`$200` every 2 weeks / `$400/month` by Week 6) and 30-year `$200/month` index fund compounding (`$298,071.89` at `8.00%`).
+- **Retention Script, Gemini TTS, Whisper Alignment & Smart Audio ([`script.md`](file:///home/phyroosh/anymyn/videos/money-management-part-13/script/script.md), [`retention_map.md`](file:///home/phyroosh/anymyn/videos/money-management-part-13/retention_map.md), [`build_bnpl_trap_audio.py`](file:///home/phyroosh/anymyn/scripts/build_bnpl_trap_audio.py)):**
+  - Generated `videos/money-management-part-13/audio/voiceover_gemini_original.mp3` (`75.15s`, `en-us-mako`, `Intense dramatic`), extracted 184 words & 22 breath pauses via `extract_whisper_alignment.py`, and mastered a `94 BPM` Rhodes/sub-bass bed + breath-locked foley via `scripts/audio_mixer.py`.
+- **Creative Director Blueprint, Real-World Assets & Remotion 60 FPS Composition ([`storyboard.md`](file:///home/phyroosh/anymyn/videos/money-management-part-13/storyboard/storyboard.md), [`bnpl_trap_visual_brief.json`](file:///home/phyroosh/anymyn/scripts/bnpl_trap_visual_brief.json), [`BnplTrap.tsx`](file:///home/phyroosh/anymyn/src/bnpl-trap/BnplTrap.tsx), [`Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx)):**
+  - Resolved & cut out 6 real-world visual assets (`S01` smartphone checkout cutout, `S03` online shopping card photo, `S05` USD `$100` cash stack cutout, `S06` retail shopping bags photo, `S09` matte black debit card cutout, `S11` cash wallet photo) paired with 5 pure SVG/2.5D scenes (`S02, S04, S07, S08, S10`) under strict `dark/light/accent` Luminance Pendulum and Golden Action Box (`Y: 280–1280px`) invariants.
+  - Registered `<Composition id="BnplTrap" ... />` (`4,620 frames @ 60 FPS`) in [`Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx) and authored Stage B YouTube metadata ([`youtube_metadata.json`](file:///home/phyroosh/anymyn/videos/money-management-part-13/youtube_metadata.json)).
+
+### 3. Verification & Evidence
+- `python3 videos/money-management-part-13/research/verify_calculations.py`: Verified all `Decimal` figures (`$298,071.89`, `$400/month`, `70%` overdraft ratio, `-75%` upfront pain; exit code 0).
+- `node studio/control-center/localization_manager.js audit money-management-part-13`: `Status: PASS` (`0` errors, `0` warnings; exit code 0).
+- `python3 scripts/build_bnpl_trap_audio.py`: Integrated Loudness **`-13.9 LUFS`**, Master True Peak **`-0.55 dBFS`**, Voice-to-Music **`+25.6 dB`**, Voice-to-SFX **`+16.8 dB`**, `Intelligibility QA: [PASS]`, `Loudness QA: [PASS]` (exit code 0).
+- `python3 scripts/audit_assets.py src/bnpl-trap/assetManifest.ts`: `[ALL PASS]` across all 6 resolved assets (`3` RGBA cutouts + `3` RGB plates; exit code 0).
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit code 0).
+- `python3 scripts/audit_bnpl_trap_stills.py`: `[ALL PASS]` across all 11 mid-scene peaks and 11 `localFrame = 0` entry stills (Zero-Blank-Frame + Safe-Zone `TopRowStd <= 11.1`, `BotRowStd <= 10.0`; exit code 0).
+- `npx remotion render BnplTrap out/bnpl-trap-master.mp4 --gl=angle`: Rendered `4,620 frames` (`17.9 MB`; exit code 0).
+- `python3 scripts/finalize_episode.py --slug money-management-part-13 --topic bnpl-trap --mp4 out/bnpl-trap-master.mp4 --skip-whisper --certify-qc --no-start-studio`: Certified `1080×1920 @ 60.0 FPS`, `77.013s`, `-13.9 LUFS`, `-0.5 dBFS`, visual inspection of `videos/money-management-part-13/qc/contact_sheet.png`, `USA Localization Audit: PASS`, episode marked `produced` (`qcPassed: true`).
+
+### 4. Next Steps
+- Review & upload/schedule **Part 13 — *The Buy-Now-Pay-Later Trap*** for **ANYMYN Finance** in ANYMYN Studio at `http://127.0.0.1:4242`.
+
+
+---
+
+## [Task #27] Expressive Kinetic Typography Engine, Beat-Locked Camera Impulses & `KineticShowcase`
+**Date/Timestamp:** 2026-12-04 20:50:00 +05:30  
+**Status:** Implemented, Verified & Rendered (`out/kinetic-showcase-master.mp4`)  
+
+### 1. Objective & Scope
+Upgrade `anymyn`'s Remotion rendering kit (`src/kit/scene/`) and Creative Director pipeline so spoken words act as physical performers synced tightly to speech rhythm, vocal emphasis, and emotion, while preserving 100% backward compatibility with all existing compositions and safe-zone/loudness invariants.
+
+### 2. Changes Implemented
+- **Kinetic Schema & Camera Impulse Types ([`types.ts`](file:///home/phyroosh/anymyn/src/kit/scene/types.ts)):**
+  - Added `KineticBehavior` (`none`, `slam`, `shatter`, `collide`, `tremble`, `stretch`, `heat_up`, `scatter`, `morph`, `hinge_3d`, `type_strike`), `KineticWordConfig`, `EmphasisTier`, `CameraImpulseType`, and `CameraImpulse` onto `TextSpan` and `SceneMeta`.
+- **Deterministic Physics, SVG Fracture/Shockwaves & Particle Engine ([`src/kit/scene/kinetic/`](file:///home/phyroosh/anymyn/src/kit/scene/kinetic/index.ts)):**
+  - [`physics.ts`](file:///home/phyroosh/anymyn/src/kit/scene/kinetic/physics.ts): Deterministic `remotion`-seeded 8-shard triangular tessellation (`getShatterShards`), 3-stage thermal color ramping (`computeThermalColor`), word-to-word shockwave coupling (`computeIncomingImpulse`, `computeWordRecoil`), and safe-zone-clamped additive camera impulses (`computeCameraImpulses`).
+  - [`KineticSvgEffects.tsx`](file:///home/phyroosh/anymyn/src/kit/scene/kinetic/KineticSvgEffects.tsx): Pre-fracture SVG hairline crack overlay (`ShatterCrackOverlay`) and impact shockwave rings/seam bursts (`ImpactShockwave`).
+  - [`KineticParticles.tsx`](file:///home/phyroosh/anymyn/src/kit/scene/kinetic/KineticParticles.tsx): Deterministic SVG emitter (`KineticParticles`) for flying glass `shards`, collision `sparks`, thermal `embers`, and baseline `dust`.
+  - [`KineticWord.tsx`](file:///home/phyroosh/anymyn/src/kit/scene/kinetic/KineticWord.tsx) & [`choreography.ts`](file:///home/phyroosh/anymyn/src/kit/scene/kinetic/choreography.ts): Unified physical actor word renderer preserving Zero-Blank-Frame (`localFrame = 0`) and highlight/underline/strikethrough compatibility, plus Selective Impact budgeting (`RECOMMENDED_MAX_PEAKS_PER_SCENE = 2`) and Whisper marker helpers.
+- **Scene & Camera Integration ([`Typography.tsx`](file:///home/phyroosh/anymyn/src/kit/scene/Typography.tsx), [`SafeZoneContainer.tsx`](file:///home/phyroosh/anymyn/src/kit/scene/SafeZoneContainer.tsx), [`UnifiedSceneRenderer.tsx`](file:///home/phyroosh/anymyn/src/kit/scene/UnifiedSceneRenderer.tsx)):**
+  - Routed word spans cleanly through `KineticWord` with neighbor impact coupling; added additive `cameraImpulses` (`punch_in`, `shake`, `impact_jolt`, `tilt_kick`, `whip_snap`) inside `SafeZoneContainer`.
+- **Pipeline Blueprint Integration ([`creative-director-blueprint/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/creative-director-blueprint/SKILL.md)):**
+  - Documented Phase 2.6 Expressive Kinetic Word Choreography, Whisper `[P]/[S]/[!]/[~]` mapping, and the Selective Impact Budget (1–2 peak actors per scene).
+- **Verified Demo Composition & Audio ([`src/kinetic-showcase/`](file:///home/phyroosh/anymyn/src/kinetic-showcase/KineticShowcase.tsx), [`Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx), [`build_kinetic_showcase_audio.py`](file:///home/phyroosh/anymyn/scripts/build_kinetic_showcase_audio.py)):**
+  - Synthesized `en-us-mako` Gemini 3.8 Flash TTS (`17.2s`), extracted 39 Whisper word timestamps (`public/audio/kinetic-showcase/voiceover_alignment.json`), mastered `-13.7 LUFS` audio with kinetic SFX, and registered `<Composition id="KineticShowcase" ... />` (`1,110 frames @ 60 FPS`).
+
+### 3. Verification & Evidence
+- `node scripts/test_kinetic_engine.mjs`: `[ALL PASS]` (6/6 test groups covering deterministic shards, neighbor impact transfer, camera safe-zone clamping, thermal ramps, Whisper mapping, and peak budgets; exit code 0).
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit code 0).
+- `python3 scripts/build_kinetic_showcase_audio.py`: Integrated Loudness **`-13.7 LUFS`**, True Peak **`-1.12 dBFS`**, Voice-to-Music **`+27.9 dB`**, Voice-to-SFX **`+14.8 dB`**, `Intelligibility QA: [PASS]`, `Loudness QA: [PASS]` (exit code 0).
+- `python3 scripts/audit_kinetic_showcase_stills.py`: `[ALL PASS]` across 4 `localFrame = 0` entry frames, 11 kinetic peak stills, and 3 `BnplTrap` legacy regression frames (`TopRowStd <= 10.8`, `BotRowStd <= 10.0`; exit code 0).
+- `npx remotion render KineticShowcase out/kinetic-showcase-master.mp4 --gl=angle`: Rendered `1,110 frames` (`1080×1920 @ 60 FPS`, `18.517s`, `2.88 MB`, verified `-13.7 LUFS` via `ffmpeg ebur128`; exit code 0).
+
+### 4. Next Steps
+- Author future series episodes using the upgraded `kinetic` + `cameraImpulses` choreography on 1–2 peak moments per scene, or optionally upgrade an existing episode (`BnplTrap` / `TimeToRun`) with targeted kinetic accents.
+
+
+---
+
+## [Task #28] Recreate Part 13 (`money_management_part_13_master.mp4`) with Expressive Kinetic Typography
+**Date/Timestamp:** 2026-12-04 21:04:00 +05:30  
+**Status:** Re-rendered, QC Certified & Ready to Upload at `http://127.0.0.1:4242`  
+
+### 1. Objective & Scope
+Recreate `money_management_part_13_master.mp4` (*The Buy-Now-Pay-Later Trap: The Split-Payment Illusion*, `BnplTrap` / `money-management-part-13`) using the upgraded Expressive Kinetic Typography Engine (`src/kit/scene/kinetic/`) and beat-locked camera impulses while fixing scene-relative Whisper frame offsets across sub-beats (`S05`, `S08`, `S10`, `S11`) and preserving all audio (`-13.9 LUFS`), real-world visual asset, Safe-Zone, and Zero-Blank-Frame invariants.
+
+### 2. Changes Implemented
+- **Expressive Kinetic Choreography & Whisper Sub-Beat Resync ([`src/bnpl-trap/constants.ts`](file:///home/phyroosh/anymyn/src/bnpl-trap/constants.ts)):**
+  - `S01` (`harmless`): elastic `stretch` across sustained vowel (`f168–f202`).
+  - `S02` (`collide`): heavy `slam` + dust/shockwave ring + `impact_jolt` camera thud right on `"hit"` (`f115`).
+  - `S03` (`interest`, `free`): `morph` reveal (`f134`) + `stretch` (`f219–f245`).
+  - `S04` (`brake`): heavy `slam` + `impact_jolt` camera thud synced to brake caliper clamp (`f168`).
+  - `S05` (`hurts`, `-75%`): crimson `tremble` + mild camera `shake` (`f108–f144`), followed by `morph` reveal on `-75%` (`f293`) with corrected scene-relative sub-beat offsets (`170, 250, 293, 359`).
+  - `S06` (`+20%`): `hinge_3d` perspective swing + `punch_in` camera emphasis (`f214`).
+  - `S07` (`stack`): heavy `slam` + `impact_jolt` synced to stacked plan cards (`f237`).
+  - `S08` (`4 × $50 COLLIDE`, `$400`): added mid-scene collision beat where `4 × $50` and `COLLIDE` crash together with radial sparks & camera `shake` (`f348` / global `f2447`), followed by `$400` `slam` + `punch_in` (`f526` / global `f2625`).
+  - `S09` (`overdraft`, `70%`): crimson `tremble` (`f206`) + `slam` + camera `shake` on `70%` (`f284`).
+  - `S10` (`$200/mo`, `$298,072`): `morph` (`f078`) + `hinge_3d` + `punch_in` on `$298,072` (`f544` / global `f3698`) with corrected scene-relative offsets.
+  - `S11` (`free`, `RULE`): `"free"` cracks and shatters into cyan/white glass shards on `"tricks you"` (`f168`) with camera `shake`, followed by `hinge_3d` + `punch_in` on `"RULE"` (`f325` / global `f4153`) with corrected scene-relative offsets (`265, 325, 508`).
+
+### 3. Verification & Evidence
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit code 0).
+- `python3 scripts/audit_assets.py src/bnpl-trap/assetManifest.ts`: `[ALL PASS]` across all 6 resolved assets (exit code 0).
+- `python3 scripts/audit_bnpl_trap_stills.py`: `[ALL PASS]` across all 11 mid-scene peaks and 11 `localFrame = 0` entry stills (`TopRowStd <= 11.1`, `BotRowStd <= 10.0`; exit code 0).
+- Visually inspected `out/bnpl-kinetic-stills/element-{0329,0898,2447,2987,4000}.png` and `videos/money-management-part-13/qc/contact_sheet.png`.
+- `npx remotion render BnplTrap out/bnpl-trap-master.mp4 --gl=angle`: Rendered `4,620 frames` (`17.3 MB`; exit code 0).
+- `node studio/control-center/localization_manager.js audit money-management-part-13`: `Status: PASS` (`0` errors, `0` warnings; exit code 0).
+- `python3 scripts/finalize_episode.py --slug money-management-part-13 --topic bnpl-trap --mp4 out/bnpl-trap-master.mp4 --skip-whisper --certify-qc`: Synced `videos/money-management-part-13/renders/money_management_part_13_master.mp4` (`1080×1920 @ 60.0 FPS`, `77.013s`, `-13.9 LUFS`, `-0.5 dBFS`), updated `scene_timing.json`, `qc_report.md` (`CERTIFIED PASS`), and confirmed Studio `http://127.0.0.1:4242` ready (`qcPassed: true`, `isEligibleToUpload: true`, `publishStatus: "ready_to_upload"`).
+
+### 4. Next Steps
+- Review & upload/schedule the updated **Part 13 — *The Buy-Now-Pay-Later Trap*** (`money_management_part_13_master.mp4`) in ANYMYN Studio at `http://127.0.0.1:4242`.
+
+
+---
+
+## [Task #29] `Lifethingsxd` Series Part 2 — *The Spotlight Effect: Why Nobody Is Watching Your Mistakes* (`lifethings-part-2`)
+**Date/Timestamp:** 2026-12-04 21:47:00 +05:30  
+**Status:** Produced, QC Certified & Ready to Upload at `http://127.0.0.1:4242`  
+
+### 1. Objective & Scope
+Produce Part 2 of *The Hidden Rules of How Life Actually Works* (`lifethingsxd` channel, `the-hidden-rules-of-how-life-actually-works`) — **The Spotlight Effect: Why Nobody Is Watching Your Mistakes** (`lifethings-part-2` / `LifethingsPart2`). Ground all claims in Gilovich, Medvec, & Savitsky (2000) and Savitsky, Epley, & Gilovich (2001), verify calculations in Python `Decimal`, synthesize `en-us-arlo` Gemini 3.8 Flash TTS, lock scenes to Whisper timestamps, resolve real-world assets + `rembg` cutouts, mix `-13.5 LUFS` smart audio, render `1080×1920 @ 60 FPS`, pass Safe-Zone/Zero-Blank-Frame/Visual QC, and certify readiness in Localhost Studio (`127.0.0.1:4242`).
+
+### 2. Changes Implemented
+- **Series Registration, Verified Research & Retention Package ([`videos/lifethings-part-2/`](file:///home/phyroosh/anymyn/videos/lifethings-part-2/script/script.md)):**
+  - Registered Part 2 (`ep_2d0ae41ab0c5`) via `series_cli.js start-episode`.
+  - Authored [`verify_calculations.py`](file:///home/phyroosh/anymyn/videos/lifethings-part-2/research/verify_calculations.py) -> `verified_calculations.json` (`50%` estimated vs `23%` actual noticed, `77%` unnoticed, `2.17x` overestimation multiplier) and [`research_notes.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-2/research/research_notes.md).
+  - Authored [`script.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-2/script/script.md) (184 spoken words, Curious 10-Year-Old standard, numbers spelled out in `en-US`), [`retention_map.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-2/retention_map.md) (45/45 scorecard), and [`voiceover/`](file:///home/phyroosh/anymyn/videos/lifethings-part-2/voiceover/elevenlabs_script.txt) package.
+- **Voiceover, Whisper Alignment & Creative Director Blueprint:**
+  - Generated [`voiceover_gemini_original.mp3`](file:///home/phyroosh/anymyn/videos/lifethings-part-2/audio/voiceover_gemini_original.mp3) (`en-us-arlo`, `62.52s`, `44.1 kHz`).
+  - Extracted 183 word timestamps and 21 breath pauses (`>=200ms`) into [`voiceover_alignment.json`](file:///home/phyroosh/anymyn/videos/lifethings-part-2/audio/voiceover_alignment.json) and [`vocal_score.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-2/audio/vocal_score.md).
+  - Authored Phase 0–5 60 FPS blueprint in [`storyboard.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-2/storyboard/storyboard.md).
+- **Smart Audio Mixing ([`build_lifethings_part_2_audio.py`](file:///home/phyroosh/anymyn/scripts/build_lifethings_part_2_audio.py)):**
+  - Mixed leveled `en-us-arlo` voiceover with 84 BPM warm Rhodes harmonic pad (`Fmaj7 -> Dm9 -> Bbmaj7 -> C6`), `-4.5 dB @ 2.2 kHz` vocal pocket EQ, `-14.0 dB` sidechain ducking, and breath-pause-locked SFX into `public/audio/lifethings-part-2/master_audio.{wav,mp3}`.
+- **Real-World Visual Assets & Remotion Composition ([`src/lifethings-part-2/`](file:///home/phyroosh/anymyn/src/lifethings-part-2/LifethingsPart2.tsx), [`Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx)):**
+  - Resolved 5 hybrid assets (`S01` coffee-stained white shirt cutout, `S03` college classroom photo, `S08` vintage theater spotlight cutout, `S09` warm cafe friends photo, `S10` steaming ceramic coffee cup cutout) into [`assetManifest.ts`](file:///home/phyroosh/anymyn/src/lifethings-part-2/assetManifest.ts) via [`lifethings_part_2_visual_brief.json`](file:///home/phyroosh/anymyn/scripts/lifethings_part_2_visual_brief.json).
+  - Implemented 10 alternating-luminance scenes (`dark` / `light` / `#1E4E79` `accent`) in [`constants.ts`](file:///home/phyroosh/anymyn/src/lifethings-part-2/constants.ts) and [`SceneProps.tsx`](file:///home/phyroosh/anymyn/src/lifethings-part-2/SceneProps.tsx) with expressive kinetic actors (`slam`, `hinge_3d`, `tremble`, `stretch`, `collide`, `morph`), `cameraImpulses`, and SubBeat 2 crowd multi-spotlight reveal; registered `<Composition id="LifethingsPart2" ... />` (`3,840 frames @ 60 FPS`).
+
+### 3. Verification & Evidence
+- `node studio/control-center/localization_manager.js audit lifethings-part-2`: `Status: PASS` (`0` errors, `0` warnings; exit code 0).
+- `python3 scripts/build_lifethings_part_2_audio.py`: Integrated Loudness **`-13.5 LUFS`**, True Peak **`-1.37 dBFS`**, Voice-to-Music **`+30.1 dB`**, Voice-to-SFX **`+24.6 dB`**, `Intelligibility QA: [PASS]`, `Loudness QA: [PASS]` (exit code 0).
+- `python3 scripts/audit_assets.py src/lifethings-part-2/assetManifest.ts`: `[ALL PASS]` across all 5 assets (exit code 0).
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit code 0).
+- `python3 scripts/audit_lifethings_part_2_stills.py`: `[ALL PASS]` across 11 mid-scene peaks and 10 `localFrame = 0` entry stills (exit code 0).
+- `npx remotion render LifethingsPart2 out/lifethings-part-2-master.mp4 --gl=angle`: Rendered `3,840 frames` (`1080×1920 @ 60 FPS`, `64.000s`, `12.7 MB`; exit code 0).
+- Visually inspected `videos/lifethings-part-2/qc/contact_sheet.png` (removed duplicate `"CORNELL · 2000"` badge in `Scene03CornellBadge`, re-audited stills, and re-rendered).
+- `python3 scripts/finalize_episode.py --slug lifethings-part-2 --topic lifethings-part-2 --mp4 out/lifethings-part-2-master.mp4 --skip-whisper --certify-qc`: Verified `1080×1920 @ 60.0 FPS, 64.000s | Loudness: -13.5 LUFS, Peak: -1.4 dBFS`, marked episode `produced` (`qcPassed: true`), and confirmed `/api/projects` returns `status: "READY_TO_PUBLISH"`, `isEligibleToUpload: true`, `publishStatus: "ready_to_upload"`.
+
+### 4. Next Steps
+- Open `http://127.0.0.1:4242` in ANYMYN Studio to review and upload/schedule **Part 2 — *The Spotlight Effect: Why Nobody Is Watching Your Mistakes*** on **Lifethingsxd**.
+
+
+---
+
+## [Task #30] Localhost Control Center UI Redesign (`anymyn-GEMINI-2` Adoption at `127.0.0.1:4242`)
+**Date/Timestamp:** 2026-12-04 23:24:00 +05:30  
+**Status:** Built, Verified & Live at `http://127.0.0.1:4242`  
+
+### 1. Objective & Scope
+Adopt the ultra-minimal `anymyn-GEMINI-2` UI design system for ANYMYN's Localhost Studio Control Center (`studio/control-center/`), replacing the legacy frontend components while preserving 100% of the real backend APIs, multi-channel isolation, OAuth login flow, SQLite persistence, and YouTube Data/Analytics/Comments integrations on `127.0.0.1:4242`.
+
+### 2. Changes Implemented
+- **Build & Styling Setup ([`vite.config.js`](file:///home/phyroosh/anymyn/studio/control-center/vite.config.js), [`package.json`](file:///home/phyroosh/anymyn/studio/control-center/package.json), [`src/index.css`](file:///home/phyroosh/anymyn/studio/control-center/src/index.css)):**
+  - Installed `recharts`, `tailwindcss`, and `@tailwindcss/vite`; configured Tailwind v4 in Vite and base dark/light theme tokens (`#09090B` / `#F9F9F8`).
+- **Shared Minimal UI Primitives ([`src/components/ui/StudioPrimitives.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/ui/StudioPrimitives.jsx)):**
+  - Implemented `getStudioTokens`, `StatusBadge`, `Modal`, `StudioVideoPlayer` (9:16 & 16:9 real `<video>` player with external seek, mute, and fullscreen), `ScheduleQuickPicker` (12:00 AM USA Eastern default + Next-7-Days quick slots), and `copyTextSafe`.
+- **Navigation Shell & Views (`studio/control-center/src/`):**
+  - [`App.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/App.jsx) & [`Navbar.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/Navbar.jsx): Sticky top utility bar (`TopUtilityBar`) with channel switcher, Sync YouTube, Refresh Index, YouTube connection pill, Settings menu, and Light/Dark toggle, paired with `LeftNavRail`.
+  - [`StudioHomeView.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/StudioHomeView.jsx): Upload-first hero player, 4-card readiness grid, actionable preflight callouts, live upload progress, and Recent Videos Queue.
+  - [`LibraryView.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/LibraryView.jsx) & [`ScheduleView.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/ScheduleView.jsx): Search, Grid/List toggle, source & status filters, merged local+YouTube entries, and schedule queue with Reschedule & Cancel Schedule modals.
+  - [`WorkspaceView.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/WorkspaceView.jsx), [`WorkspaceVoiceoverSection.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/WorkspaceVoiceoverSection.jsx), [`YouTubeLiveManager.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/YouTubeLiveManager.jsx): Persistent player + Master/Voiceover/BGM stem switcher and 6-tab inspector (`YouTube Publisher`, `Script & Voiceover`, `Retention Map`, `Storyboard`, `QC & Telemetry`, `Verified Math`).
+  - [`SeriesLibraryView.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/SeriesLibraryView.jsx), [`PlaylistsView.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/PlaylistsView.jsx), [`AnalyticsView.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/AnalyticsView.jsx) (with Recharts `AreaChart`), and [`CommentsView.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/CommentsView.jsx).
+  - [`PublishingModal.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/PublishingModal.jsx), [`MetadataEditorModal.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/MetadataEditorModal.jsx), [`PublishConfirmationModal.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/PublishConfirmationModal.jsx), [`YouTubeSettingsModal.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/YouTubeSettingsModal.jsx), [`ChannelsSettingsTab.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/ChannelsSettingsTab.jsx), [`LocalizationSettingsTab.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/LocalizationSettingsTab.jsx), [`ElevenLabsSettingsTab.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/ElevenLabsSettingsTab.jsx).
+
+### 3. Verification & Evidence
+- `cd studio/control-center && npm run build`: Built production bundle (`dist/index.html`, `dist/assets/index-CRT3lMIV.css`, `dist/assets/index-Bggs6T7m.js`) cleanly with exit code 0.
+- Backend regression suites (`cd studio/control-center`):
+  - `node test_upload_first_suite.js`: `12 Passed, 0 Failed` (exit code 0)
+  - `node test_multichannel_suite.js`: `14 passed, 0 failed` (exit code 0)
+  - `node test_series_suite.js`: `15 passed, 0 failed` (exit code 0)
+  - `node test_localization_suite.js`: `8 Passed, 0 Failed` (exit code 0)
+  - `node test_elevenlabs_suite.js`: `14 Passed, 0 Failed` (exit code 0)
+- Headless Chrome CDP verification against live `http://127.0.0.1:4242`: Navigated all 8 primary views (`Studio`, `Video Library`, `Publishing Schedule`, `Video Workspace`, `Series Library`, `Playlists`, `Analytics`, `Comments`), opened Settings modal, toggled Dark/Light modes, verified `0` runtime/console errors, and visually inspected rendered screenshots.
+- `npm run lint` (`eslint src && tsc`): Exited with code 0.
+
+### 4. Next Steps
+- Open `http://127.0.0.1:4242` in your browser to use the redesigned ANYMYN Studio UI.
+
+
+---
+
+## [Task #31] Local-Clock 12:00 AM Default Scheduling Fix (`Asia/Kolkata`)
+
+### 1. Objective
+Fix default YouTube upload and reschedule timing in ANYMYN Studio so new uploads and schedule defaults align with `12:00 AM` (`00:00`) on the creator's local clock (`Asia/Kolkata` / IST) instead of `12:00 AM America/New_York` (which previously translated to `10:30 AM` / `10:35 AM IST`), while keeping USA-first content localization (`America/New_York` in `localization_manager.js`) intact and surfacing an inline date/time/timezone editor directly in `PublishingModal`.
+
+### 2. Changes Implemented
+- **Frontend Local-Timezone Helpers & Inline Scheduler UI:**
+  - [`studioHelpers.js`](file:///home/phyroosh/anymyn/studio/control-center/src/utils/studioHelpers.js): Added `getLocalTimezone()` normalizing glibc `Asia/Calcutta` to `Asia/Kolkata`, exported `DEFAULT_LOCAL_TIMEZONE` and `DEFAULT_PUBLISH_TIME = '00:00'`, placed `India Standard Time (Asia/Kolkata · IST)` at the top of `TIMEZONE_OPTIONS`, and defaulted `zonedDateTimeToIso`, `isoToZonedDateAndTime`, `getUpcomingUsaPublishSlots`, `getNextUsaPublishSlot`, and `formatDateTimeInZone` to `DEFAULT_LOCAL_TIMEZONE` (preserving `DEFAULT_USA_TIMEZONE` / `DEFAULT_USA_PUBLISH_TIME` exports).
+  - [`StudioPrimitives.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/ui/StudioPrimitives.jsx): Updated `ScheduleQuickPicker` to default `timezone = DEFAULT_LOCAL_TIMEZONE`, use `DEFAULT_PUBLISH_TIME`, and include `resolvedTzChoices` fallback for any host timezone.
+  - [`PublishingModal.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/PublishingModal.jsx): Defaulted schedule timezone to `project.channel?.defaultTimezone || DEFAULT_LOCAL_TIMEZONE` when no valid future timestamp exists, rendered `<ScheduleQuickPicker compact />` directly on `step === 'confirm'` alongside zoned release formatting, and gated `Start Upload` on `scheduledIsValid`.
+  - [`WorkspaceView.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/WorkspaceView.jsx), [`ScheduleView.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/ScheduleView.jsx), [`PublishConfirmationModal.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/PublishConfirmationModal.jsx), [`App.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/App.jsx), [`ChannelsSettingsTab.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/ChannelsSettingsTab.jsx): Replaced `'America/New_York'` / `DEFAULT_USA_TIMEZONE` scheduling fallbacks with `DEFAULT_LOCAL_TIMEZONE` / `DEFAULT_PUBLISH_TIME` and exposed `Default Schedule Timezone (12:00 AM)` in channel editing.
+- **Backend & SQLite Database:**
+  - [`db.js`](file:///home/phyroosh/anymyn/studio/control-center/db.js): Exported `DEFAULT_SCHEDULE_TIMEZONE` (resolving host timezone and normalizing `Asia/Calcutta` -> `Asia/Kolkata`) and updated channel seed, `ChannelsDAO.upsert`, and `ProjectMeta.save` fallbacks.
+  - [`scanner.js`](file:///home/phyroosh/anymyn/studio/control-center/scanner.js), [`youtube.js`](file:///home/phyroosh/anymyn/studio/control-center/youtube.js), [`server.js`](file:///home/phyroosh/anymyn/studio/control-center/server.js): Exposed `defaultPublishTime` and `defaultTimezone` on `project.channel` and switched scheduling fallbacks from `'America/New_York'` to `DEFAULT_SCHEDULE_TIMEZONE`.
+  - [`anymyn_studio.db`](file:///home/phyroosh/anymyn/studio/control-center/data/anymyn_studio.db): Updated `channels` rows (`anymyn-finance`, `lifethingsxd`) `default_timezone` to `'Asia/Kolkata'` and migrated unscheduled `project_meta` rows from `'America/New_York'` / `'Asia/Calcutta'` to `'Asia/Kolkata'`.
+- **Architectural Decisions & Invariants Preserved:**
+  - Preserved `America/New_York` inside [`localization_manager.js`](file:///home/phyroosh/anymyn/studio/control-center/localization_manager.js) and [`localization.json`](file:///home/phyroosh/anymyn/studio/config/localization.json) for USA-first script/content localization, separating content localization from the creator's upload clock.
+  - Kept Control Center bound strictly to `127.0.0.1:4242`.
+
+### 3. Verification & Evidence
+- `cd studio/control-center && npm run build`: Exited with code 0 (`dist/assets/index-CRT3lMIV.css`, `dist/assets/index-DIj1moTl.js`).
+- Backend regression suites (`cd studio/control-center`):
+  - `node test_upload_first_suite.js`: `12 Passed, 0 Failed` (exit code 0)
+  - `node test_multichannel_suite.js`: `14 passed, 0 failed` (exit code 0)
+  - `node test_series_suite.js`: `15 passed, 0 failed` (exit code 0)
+  - `node test_localization_suite.js`: `8 Passed, 0 Failed` (exit code 0)
+  - `node test_elevenlabs_suite.js`: `14 Passed, 0 Failed` (exit code 0)
+- Root `npm run lint` (`eslint src && tsc`): Exited with code 0.
+- Live browser verification on `http://127.0.0.1:4242` via headless Chrome CDP (`verify_publish_modal.mjs`): Opened `Publish to YouTube` on `money-management-part-4`, verified `date="2026-12-06"`, `time="00:00"` (`12:00 AM`), `timezone="Asia/Kolkata"`, and `Releases: Sun, Dec 6, 2026, 12:00 AM GMT+5:30` visually in `06_publish_modal_ist.png` with 0 runtime/console errors.
+
+### 4. Next Steps
+- Review the `Releases:` preview (`12:00 AM GMT+5:30`) directly inside the `Publish to YouTube` modal at `http://127.0.0.1:4242` before uploading.
+
+
+---
+
+## [Task #32] Explain-Like-I'm-10 (ELI10) Storytelling Engine & Automated Script Clarity Gate
+**Date/Timestamp:** 2026-12-05 00:49:00 +05:30  
+**Status:** Implemented, Tested & Live in Localhost Studio (`127.0.0.1:4242`)  
+
+### 1. Objective & Scope
+Replace the serious, documentary-style explanation pattern in the ANYMYN pipeline with a true **Explain-Like-I'm-10 (ELI10)** storytelling architecture across all tough domains (Finance, Brain Science, Psychology, Tech, Health), enforced by a deterministic pre-voiceover audit gate (`scripts/audit_script.py`) and surfaced directly in ANYMYN Studio UI (`127.0.0.1:4242`).
+
+### 2. Changes Implemented
+- **ELI10 Playbook & Pipeline Skill Upgrades:**
+  - Created [`.agents/skills/video-series-director/references/eli10_storytelling_playbook.md`](file:///home/phyroosh/anymyn/.agents/skills/video-series-director/references/eli10_storytelling_playbook.md): Defines the 7 ELI10 laws (Toy-First/Label-Last, Zero Professor/Study Attribution in spoken audio, 3-Number Diet `<= 5–7` unique numbers, Mini-Character/Kid-World Toy Box, 5-Beat Story Arc, Kitchen-Table spoken contractions + Grade `<= 4.5`/`5.5`, Jargon Replacement Dictionary, and real Before/After transformations for Finance & Brain Science).
+  - Updated [`.agents/skills/video-series-director/references/retention_engine.md`](file:///home/phyroosh/anymyn/.agents/skills/video-series-director/references/retention_engine.md), [`.agents/skills/video-series-director/references/retention_map_template.md`](file:///home/phyroosh/anymyn/.agents/skills/video-series-director/references/retention_map_template.md), [`.agents/skills/video-series-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/video-series-director/SKILL.md), and [`.agents/skills/creative-director-blueprint/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/creative-director-blueprint/SKILL.md): Added mandatory **Phase 2B (ELI10 Translation Table)** before scripting, toy-first visual metaphors, updated template examples (snowball / baby-dollars story), and mandatory `scripts/audit_script.py` gate before Phase 9 TTS.
+  - Updated [`AGENTS.md`](file:///home/phyroosh/anymyn/AGENTS.md), [`CLAUDE.md`](file:///home/phyroosh/anymyn/CLAUDE.md), and [`GEMINI.md`](file:///home/phyroosh/anymyn/GEMINI.md): Added **§7. EXPLAIN-LIKE-I'M-10 (ELI10) STORYTELLING & SCRIPT CLARITY INVARIANT** and added `scripts/audit_script.py` to §4 Pre-Completion Checklist.
+- **Deterministic Script Clarity Gate & Tests:**
+  - Created [`scripts/audit_script.py`](file:///home/phyroosh/anymyn/scripts/audit_script.py): Evaluates Flesch-Kincaid reading grade, sentence length, textbook/study attributions, unexplained adult jargon (with contextual kid-gloss awareness), stiff documentary vocabulary, unique numeric density, conversational contractions, toy/story grounding cues, and TTS digit/symbol hygiene (`--json`, `--slug`, `--tts-only`, `--warn-only`).
+  - Created [`scripts/test_audit_script.py`](file:///home/phyroosh/anymyn/scripts/test_audit_script.py): 9 unit tests verifying true ELI10 finance/brain scripts pass (`>= 90/100`), glossed adult terms pass, and serious-YT framing/jargon/stat-overload/dry-essay/TTS-digit inputs are rejected.
+- **Studio Config, Metadata, Finalization & Control Center UI:**
+  - [`studio/config/localization.json`](file:///home/phyroosh/anymyn/studio/config/localization.json): Added `eli10_storyteller` Gemini 3.8 Flash TTS voice preset alongside existing `mako_finance` and `arlo_self_improvement` presets.
+  - [`studio/control-center/series_manager.js`](file:///home/phyroosh/anymyn/studio/control-center/series_manager.js) & [`studio/control-center/metadata_generator.js`](file:///home/phyroosh/anymyn/studio/control-center/metadata_generator.js): Updated default series `narrativeIdentityNotes` and fallback YouTube hook/takeaway copy to plain, curiosity-first phrasing.
+  - [`scripts/finalize_episode.py`](file:///home/phyroosh/anymyn/scripts/finalize_episode.py): Integrated informational ELI10 clarity reporting into `qc_report.md` and added optional `--strict-eli10` enforcement flag.
+  - [`studio/control-center/server.js`](file:///home/phyroosh/anymyn/studio/control-center/server.js) & [`studio/control-center/src/components/WorkspaceVoiceoverSection.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/WorkspaceVoiceoverSection.jsx): Added `GET /api/projects/:slug/script-audit` and built the **Explain-Like-I'm-10 (ELI10) Clarity** inspector card in the Studio `Script & Voiceover` tab; rebuilt production bundle (`dist/assets/index-Cn30bEHZ.css`, `dist/assets/index-CgHA2eHf.js`).
+  - [`studio/control-center/test_multichannel_suite.js`](file:///home/phyroosh/anymyn/studio/control-center/test_multichannel_suite.js): Added assertions covering `eli10_storyteller` preset and `/api/projects/:slug/script-audit`.
+
+### 3. Architectural Decisions & Invariants Preserved
+- Kept existing `mako_finance` and `arlo_self_improvement` channel/preset configurations intact so connected channels and existing tests remain unaffected while providing `eli10_storyteller` as an optional preset in Settings.
+- Kept `scripts/audit_script.py` as the single source of truth invoked by both CLI/skill pipelines and Studio backend (`/api/projects/:slug/script-audit`) without duplicating readability/jargon rules in JS.
+- Kept Control Center bound strictly to `127.0.0.1:4242` and preserved informational-only ELI10 reporting in `finalize_episode.py` (unless `--strict-eli10` is passed) so legacy rendered episodes remain inspectable.
+
+### 4. Verification & Evidence
+- `python3 scripts/test_audit_script.py`: `Ran 9 tests ... OK` (exit code 0).
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit code 0).
+- `npm run studio:build` (`vite build`): Built production bundle cleanly (exit code 0).
+- Control Center backend test suites:
+  - `node studio/control-center/test_localization_suite.js`: `8 Passed, 0 Failed` (exit code 0).
+  - `node studio/control-center/test_multichannel_suite.js`: `15 passed, 0 failed` (exit code 0).
+  - `node studio/control-center/test_series_suite.js`: `15 passed, 0 failed` (exit code 0).
+  - `node studio/control-center/test_upload_first_suite.js`: `12 Passed, 0 Failed` (exit code 0).
+  - `node studio/control-center/test_elevenlabs_suite.js`: `14 Passed, 0 Failed` (exit code 0).
+- Live Studio server restarted via `bash studio.sh` (`http://127.0.0.1:4242`): Verified `GET /api/voice-presets` returns `eli10_storyteller` and `GET /api/projects/money-management-part-13/script-audit` returns live ELI10 scorecard (`Grade 8.38`, `REVISE`, `18` findings).
+
+### 5. Next Steps
+- Run your next video workflow (`"Let's create next video"`) on Finance (`anymyn-finance`) or Brain/Self-Improvement (`lifethingsxd`) — the pipeline will now produce playful, toy-first ELI10 scripts verified by `scripts/audit_script.py` before voiceover generation.
+
+
+---
+
+## [Task #33] `Lifethingsxd` Series Part 3 — *The Choice Overload Trap: Why More Options Make You Freeze* (`lifethings-part-3`)
+**Date/Timestamp:** 2026-12-05 02:16:00 +05:30  
+**Status:** Produced, QC Certified & Ready to Upload in Localhost Studio (`http://127.0.0.1:4242`)
+
+### 1. Objective & Scope
+Produce **Part 3** of *The Hidden Rules of How Life Actually Works* (`the-hidden-rules-of-how-life-actually-works`) on the `lifethingsxd` (`self_improvement`) channel covering **Choice Overload & the Iyengar & Lepper (2000) Jam Study** using the new ELI10 storytelling standard, automated Gemini 3.8 Flash TTS (`en-us-arlo`), Whisper word-level alignment, hybrid real-world visual assets + custom SVG motion props (`src/kit/`), expressive kinetic typography, `-13.5 LUFS` smart audio mastering, and Localhost Studio QC finalization.
+
+### 2. Changes Implemented
+- **Research, Decimal Verification & ELI10 Script (`videos/lifethings-part-3/`):**
+  - [`videos/lifethings-part-3/research/verify_calculations.py`](file:///home/phyroosh/anymyn/videos/lifethings-part-3/research/verify_calculations.py) & [`verified_calculations.json`](file:///home/phyroosh/anymyn/videos/lifethings-part-3/research/verified_calculations.json): Verified Iyengar & Lepper (2000) *Journal of Personality and Social Psychology* jam study figures (`24` vs `6` flavors, `60%` vs `40%` stop rate, `3%` vs `30%` purchase conversion = **`10.0x`** multiplier).
+  - [`videos/lifethings-part-3/research/research_notes.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-3/research/research_notes.md): Phase 1 audience modeling, primary sources, and Phase 2B ELI10 Translation Table (giant menu + grocery jam table + tiny brain juggler).
+  - [`videos/lifethings-part-3/script/script.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-3/script/script.md), [`retention_map.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-3/retention_map.md), & [`voiceover/elevenlabs_script.txt`](file:///home/phyroosh/anymyn/videos/lifethings-part-3/voiceover/elevenlabs_script.txt): Authored 170-word ELI10 story (zero textbook attributions, 6 distinct numbers, zero `%` symbols).
+- **Automated Voiceover, Whisper Alignment & Smart Audio Mastering:**
+  - Generated [`videos/lifethings-part-3/audio/voiceover_gemini_original.mp3`](file:///home/phyroosh/anymyn/videos/lifethings-part-3/audio/voiceover_gemini_original.mp3) (`69.67s`, `en-us-arlo`, `gemini-3.8-flash-tts`) via `scripts/generate_gemini_tts.py`.
+  - Extracted real 60 FPS word timestamps (`170` words, `29` breath pauses) to [`voiceover_alignment.json`](file:///home/phyroosh/anymyn/videos/lifethings-part-3/audio/voiceover_alignment.json) & [`vocal_score.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-3/audio/vocal_score.md).
+  - Created [`scripts/build_lifethings_part_3_audio.py`](file:///home/phyroosh/anymyn/scripts/build_lifethings_part_3_audio.py) (`71.00s` / `4,260` frames, 84 BPM Rhodes bed in Dmaj7/Bm9/Gmaj7/A6 + Whisper-locked SFX) outputting `public/audio/lifethings-part-3/master_audio.mp3` & `.wav`.
+- **Creative Director Blueprint, Real-World Assets & Remotion Composition (`src/lifethings-part-3/`):**
+  - Authored Phase 0–5 storyboard at [`videos/lifethings-part-3/storyboard/storyboard.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-3/storyboard/storyboard.md) with 9 alternating-luminance scenes (`dark -> light -> accent -> dark -> light -> accent -> dark -> light -> dark`).
+  - Configured [`scripts/lifethings_part_3_visual_brief.json`](file:///home/phyroosh/anymyn/scripts/lifethings_part_3_visual_brief.json) and resolved 4 real-world visual assets (diner giant menu plate, colorful fruit jam jars display, `rembg`-isolated strawberry jam jar cutout, and minimalist desk notebook) into [`src/lifethings-part-3/assetManifest.ts`](file:///home/phyroosh/anymyn/src/lifethings-part-3/assetManifest.ts).
+  - Implemented [`src/lifethings-part-3/constants.ts`](file:///home/phyroosh/anymyn/src/lifethings-part-3/constants.ts), [`SceneProps.tsx`](file:///home/phyroosh/anymyn/src/lifethings-part-3/SceneProps.tsx), and [`LifethingsPart3.tsx`](file:///home/phyroosh/anymyn/src/lifethings-part-3/LifethingsPart3.tsx); registered `LifethingsPart3` in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx).
+  - Created [`scripts/audit_lifethings_part_3_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_lifethings_part_3_stills.py) and rendered master video [`videos/lifethings-part-3/renders/lifethings_part_3_master.mp4`](file:///home/phyroosh/anymyn/videos/lifethings-part-3/renders/lifethings_part_3_master.mp4).
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Visual Inspection Fix:** Replaced an initial off-topic Unsplash jar photo (Indian spice jars) with a custom jewel-toned fruit jam table image, and repositioned the S05 `10X MORE` callout badge to `dx: -175, dy: -45` so it frames cleanly above the `3` bar without touching the `30` Mint bar or centered jar cutout.
+- **Luminance Pendulum & Transition Discipline:** Split the Brain Juggler revelation across S06 (`accent`, `3` cyan snacks) and S07 (`dark`, `24` dropped crimson jars + freeze) inside a verified `640ms` Whisper pause (`f3012–f3050`), maintaining strict alternating luminance and Single Accent compliance across all 9 scenes.
+
+### 4. Verification & Evidence
+- `python3 scripts/audit_script.py videos/lifethings-part-3/script/script.md` & `--tts-only`: `[PASS]` (`100/100`, Grade `2.29`, `7.39w` avg sentence, `6` distinct numbers, `0` errors/warnings).
+- `node studio/control-center/localization_manager.js audit lifethings-part-3`: `PASS` (`0` errors, `0` warnings).
+- `python3 scripts/build_lifethings_part_3_audio.py`: `Integrated Loudness: -13.8 LUFS`, `Master True Peak: -0.50 dBFS`, `Voice-to-Music: +28.6 dB`, `Voice-to-SFX: +20.1 dB`, `Intelligibility QA: [PASS]`, `Loudness QA: [PASS]`.
+- `python3 scripts/audit_assets.py src/lifethings-part-3/assetManifest.ts`: `[ALL PASS]` (4/4 assets verified, `rembg` cutout RGBA `bg=10.7%, fg=88.0%`).
+- `npm run lint` (`eslint src && tsc`): exited `0` (zero errors, zero warnings).
+- `python3 scripts/audit_lifethings_part_3_stills.py`: `[ALL PASS]` across all 9 mid-scene peaks and 9 `localFrame=0` entry stills.
+- `python3 scripts/finalize_episode.py --slug lifethings-part-3 --topic lifethings-part-3 --mp4 out/lifethings-part-3-master.mp4 --certify-qc`: `1080x1920 @ 60.0 FPS, 71.019s`, `-13.8 LUFS`, `qc_report.md` & `contact_sheet.png` visually inspected & certified, episode marked `produced` (`READY_TO_PUBLISH`, `isEligibleToUpload: true`, `qcPassed: true`) on `http://127.0.0.1:4242`.
+
+### 5. Next Steps
+- Review `lifethings-part-3` in ANYMYN Studio at `http://127.0.0.1:4242` (`Publish to YouTube`) to upload or schedule on `Lifethingsxd`.

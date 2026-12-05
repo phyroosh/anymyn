@@ -1,0 +1,2306 @@
+{
+  "text": " A 1% investment fee doesn't take 1% of your money. Over your career, it quietly takes nearly a quarter of everything you build. Inside a 401k or a Roth IRA, every fund charges a small yearly fee called an expense ratio. On paper, 1% sounds like nothing. Here is the trap. That fee isn't taken out once. It drains your account every single year. And every dollar taken today is a dollar that can never grow for you tomorrow. Look at the numbers. Put $500 a month from age 25 to 65 into an index fund charging 0.03% and you end up with over $1.7 million. Same money, same market, with a 1% fee? You drop to just over $1.3 million. That tiny 1% fee silently cost you over $418,000, nearly a quarter of your entire retirement. Gone. Check your funds expense ratio today. Keep your fees near zero and keep your future compounding for you.",
+  "words": [
+    {
+      "word": "A",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": "1",
+      "start": 0.16,
+      "end": 0.4
+    },
+    {
+      "word": "%",
+      "start": 0.4,
+      "end": 0.7
+    },
+    {
+      "word": "investment",
+      "start": 0.7,
+      "end": 1.2
+    },
+    {
+      "word": "fee",
+      "start": 1.2,
+      "end": 1.48
+    },
+    {
+      "word": "doesn't",
+      "start": 1.48,
+      "end": 1.94
+    },
+    {
+      "word": "take",
+      "start": 1.94,
+      "end": 2.14
+    },
+    {
+      "word": "1",
+      "start": 2.14,
+      "end": 2.46
+    },
+    {
+      "word": "%",
+      "start": 2.46,
+      "end": 2.78
+    },
+    {
+      "word": "of",
+      "start": 2.78,
+      "end": 2.94
+    },
+    {
+      "word": "your",
+      "start": 2.94,
+      "end": 3.04
+    },
+    {
+      "word": "money.",
+      "start": 3.04,
+      "end": 3.36
+    },
+    {
+      "word": "Over",
+      "start": 3.86,
+      "end": 4.1
+    },
+    {
+      "word": "your",
+      "start": 4.1,
+      "end": 4.26
+    },
+    {
+      "word": "career,",
+      "start": 4.26,
+      "end": 4.72
+    },
+    {
+      "word": "it",
+      "start": 5.04,
+      "end": 5.1
+    },
+    {
+      "word": "quietly",
+      "start": 5.1,
+      "end": 5.52
+    },
+    {
+      "word": "takes",
+      "start": 5.52,
+      "end": 5.92
+    },
+    {
+      "word": "nearly",
+      "start": 5.92,
+      "end": 6.18
+    },
+    {
+      "word": "a",
+      "start": 6.18,
+      "end": 6.42
+    },
+    {
+      "word": "quarter",
+      "start": 6.42,
+      "end": 6.82
+    },
+    {
+      "word": "of",
+      "start": 6.82,
+      "end": 7.08
+    },
+    {
+      "word": "everything",
+      "start": 7.08,
+      "end": 7.64
+    },
+    {
+      "word": "you",
+      "start": 7.64,
+      "end": 7.84
+    },
+    {
+      "word": "build.",
+      "start": 7.84,
+      "end": 8.24
+    },
+    {
+      "word": "Inside",
+      "start": 8.78,
+      "end": 9.12
+    },
+    {
+      "word": "a",
+      "start": 9.12,
+      "end": 9.26
+    },
+    {
+      "word": "401k",
+      "start": 9.26,
+      "end": 10.04
+    },
+    {
+      "word": "or",
+      "start": 10.04,
+      "end": 10.4
+    },
+    {
+      "word": "a",
+      "start": 10.4,
+      "end": 10.56
+    },
+    {
+      "word": "Roth",
+      "start": 10.56,
+      "end": 10.86
+    },
+    {
+      "word": "IRA,",
+      "start": 10.86,
+      "end": 11.28
+    },
+    {
+      "word": "every",
+      "start": 11.8,
+      "end": 12.02
+    },
+    {
+      "word": "fund",
+      "start": 12.02,
+      "end": 12.3
+    },
+    {
+      "word": "charges",
+      "start": 12.3,
+      "end": 12.72
+    },
+    {
+      "word": "a",
+      "start": 12.72,
+      "end": 12.88
+    },
+    {
+      "word": "small",
+      "start": 12.88,
+      "end": 13.18
+    },
+    {
+      "word": "yearly",
+      "start": 13.18,
+      "end": 13.6
+    },
+    {
+      "word": "fee",
+      "start": 13.6,
+      "end": 13.96
+    },
+    {
+      "word": "called",
+      "start": 13.96,
+      "end": 14.26
+    },
+    {
+      "word": "an",
+      "start": 14.26,
+      "end": 14.42
+    },
+    {
+      "word": "expense",
+      "start": 14.42,
+      "end": 14.7
+    },
+    {
+      "word": "ratio.",
+      "start": 14.7,
+      "end": 15.28
+    },
+    {
+      "word": "On",
+      "start": 15.72,
+      "end": 15.88
+    },
+    {
+      "word": "paper,",
+      "start": 15.88,
+      "end": 16.26
+    },
+    {
+      "word": "1",
+      "start": 16.6,
+      "end": 16.76
+    },
+    {
+      "word": "%",
+      "start": 16.76,
+      "end": 17.06
+    },
+    {
+      "word": "sounds",
+      "start": 17.06,
+      "end": 17.34
+    },
+    {
+      "word": "like",
+      "start": 17.34,
+      "end": 17.52
+    },
+    {
+      "word": "nothing.",
+      "start": 17.52,
+      "end": 17.88
+    },
+    {
+      "word": "Here",
+      "start": 18.46,
+      "end": 18.78
+    },
+    {
+      "word": "is",
+      "start": 18.78,
+      "end": 19.02
+    },
+    {
+      "word": "the",
+      "start": 19.02,
+      "end": 19.14
+    },
+    {
+      "word": "trap.",
+      "start": 19.14,
+      "end": 19.42
+    },
+    {
+      "word": "That",
+      "start": 20.02,
+      "end": 20.14
+    },
+    {
+      "word": "fee",
+      "start": 20.14,
+      "end": 20.46
+    },
+    {
+      "word": "isn't",
+      "start": 20.46,
+      "end": 20.86
+    },
+    {
+      "word": "taken",
+      "start": 20.86,
+      "end": 21.1
+    },
+    {
+      "word": "out",
+      "start": 21.1,
+      "end": 21.26
+    },
+    {
+      "word": "once.",
+      "start": 21.26,
+      "end": 21.58
+    },
+    {
+      "word": "It",
+      "start": 22.18,
+      "end": 22.28
+    },
+    {
+      "word": "drains",
+      "start": 22.28,
+      "end": 22.62
+    },
+    {
+      "word": "your",
+      "start": 22.62,
+      "end": 22.84
+    },
+    {
+      "word": "account",
+      "start": 22.84,
+      "end": 23.14
+    },
+    {
+      "word": "every",
+      "start": 23.14,
+      "end": 23.72
+    },
+    {
+      "word": "single",
+      "start": 23.72,
+      "end": 24.14
+    },
+    {
+      "word": "year.",
+      "start": 24.14,
+      "end": 24.54
+    },
+    {
+      "word": "And",
+      "start": 25.0,
+      "end": 25.14
+    },
+    {
+      "word": "every",
+      "start": 25.14,
+      "end": 25.46
+    },
+    {
+      "word": "dollar",
+      "start": 25.46,
+      "end": 25.7
+    },
+    {
+      "word": "taken",
+      "start": 25.7,
+      "end": 26.0
+    },
+    {
+      "word": "today",
+      "start": 26.0,
+      "end": 26.42
+    },
+    {
+      "word": "is",
+      "start": 26.42,
+      "end": 26.88
+    },
+    {
+      "word": "a",
+      "start": 26.88,
+      "end": 26.98
+    },
+    {
+      "word": "dollar",
+      "start": 26.98,
+      "end": 27.26
+    },
+    {
+      "word": "that",
+      "start": 27.26,
+      "end": 27.44
+    },
+    {
+      "word": "can",
+      "start": 27.44,
+      "end": 27.6
+    },
+    {
+      "word": "never",
+      "start": 27.6,
+      "end": 27.96
+    },
+    {
+      "word": "grow",
+      "start": 27.96,
+      "end": 28.22
+    },
+    {
+      "word": "for",
+      "start": 28.22,
+      "end": 28.42
+    },
+    {
+      "word": "you",
+      "start": 28.42,
+      "end": 28.54
+    },
+    {
+      "word": "tomorrow.",
+      "start": 28.54,
+      "end": 28.88
+    },
+    {
+      "word": "Look",
+      "start": 29.46,
+      "end": 29.78
+    },
+    {
+      "word": "at",
+      "start": 29.78,
+      "end": 29.9
+    },
+    {
+      "word": "the",
+      "start": 29.9,
+      "end": 30.0
+    },
+    {
+      "word": "numbers.",
+      "start": 30.0,
+      "end": 30.26
+    },
+    {
+      "word": "Put",
+      "start": 30.9,
+      "end": 31.0
+    },
+    {
+      "word": "$500",
+      "start": 31.0,
+      "end": 31.6
+    },
+    {
+      "word": "a",
+      "start": 31.6,
+      "end": 32.0
+    },
+    {
+      "word": "month",
+      "start": 32.0,
+      "end": 32.18
+    },
+    {
+      "word": "from",
+      "start": 32.18,
+      "end": 32.46
+    },
+    {
+      "word": "age",
+      "start": 32.46,
+      "end": 32.6
+    },
+    {
+      "word": "25",
+      "start": 32.6,
+      "end": 33.14
+    },
+    {
+      "word": "to",
+      "start": 33.14,
+      "end": 33.42
+    },
+    {
+      "word": "65",
+      "start": 33.42,
+      "end": 34.0
+    },
+    {
+      "word": "into",
+      "start": 34.0,
+      "end": 34.42
+    },
+    {
+      "word": "an",
+      "start": 34.42,
+      "end": 34.6
+    },
+    {
+      "word": "index",
+      "start": 34.6,
+      "end": 34.88
+    },
+    {
+      "word": "fund",
+      "start": 34.88,
+      "end": 35.18
+    },
+    {
+      "word": "charging",
+      "start": 35.18,
+      "end": 35.56
+    },
+    {
+      "word": "0",
+      "start": 35.56,
+      "end": 36.02
+    },
+    {
+      "word": ".03",
+      "start": 36.02,
+      "end": 36.72
+    },
+    {
+      "word": "%",
+      "start": 36.72,
+      "end": 37.32
+    },
+    {
+      "word": "and",
+      "start": 37.32,
+      "end": 37.8
+    },
+    {
+      "word": "you",
+      "start": 37.8,
+      "end": 37.92
+    },
+    {
+      "word": "end",
+      "start": 37.92,
+      "end": 38.1
+    },
+    {
+      "word": "up",
+      "start": 38.1,
+      "end": 38.24
+    },
+    {
+      "word": "with",
+      "start": 38.24,
+      "end": 38.42
+    },
+    {
+      "word": "over",
+      "start": 38.42,
+      "end": 38.64
+    },
+    {
+      "word": "$1",
+      "start": 38.64,
+      "end": 38.94
+    },
+    {
+      "word": ".7",
+      "start": 38.94,
+      "end": 39.6
+    },
+    {
+      "word": "million.",
+      "start": 39.6,
+      "end": 40.1
+    },
+    {
+      "word": "Same",
+      "start": 40.96,
+      "end": 41.36
+    },
+    {
+      "word": "money,",
+      "start": 41.36,
+      "end": 41.66
+    },
+    {
+      "word": "same",
+      "start": 41.98,
+      "end": 42.2
+    },
+    {
+      "word": "market,",
+      "start": 42.2,
+      "end": 42.6
+    },
+    {
+      "word": "with",
+      "start": 42.92,
+      "end": 43.1
+    },
+    {
+      "word": "a",
+      "start": 43.1,
+      "end": 43.18
+    },
+    {
+      "word": "1",
+      "start": 43.18,
+      "end": 43.4
+    },
+    {
+      "word": "%",
+      "start": 43.4,
+      "end": 43.7
+    },
+    {
+      "word": "fee?",
+      "start": 43.7,
+      "end": 43.98
+    },
+    {
+      "word": "You",
+      "start": 44.44,
+      "end": 44.58
+    },
+    {
+      "word": "drop",
+      "start": 44.58,
+      "end": 44.78
+    },
+    {
+      "word": "to",
+      "start": 44.78,
+      "end": 44.98
+    },
+    {
+      "word": "just",
+      "start": 44.98,
+      "end": 45.14
+    },
+    {
+      "word": "over",
+      "start": 45.14,
+      "end": 45.44
+    },
+    {
+      "word": "$1",
+      "start": 45.44,
+      "end": 45.68
+    },
+    {
+      "word": ".3",
+      "start": 45.68,
+      "end": 46.3
+    },
+    {
+      "word": "million.",
+      "start": 46.3,
+      "end": 46.62
+    },
+    {
+      "word": "That",
+      "start": 47.1,
+      "end": 47.26
+    },
+    {
+      "word": "tiny",
+      "start": 47.26,
+      "end": 47.72
+    },
+    {
+      "word": "1",
+      "start": 47.72,
+      "end": 48.06
+    },
+    {
+      "word": "%",
+      "start": 48.06,
+      "end": 48.38
+    },
+    {
+      "word": "fee",
+      "start": 48.38,
+      "end": 48.74
+    },
+    {
+      "word": "silently",
+      "start": 48.74,
+      "end": 49.28
+    },
+    {
+      "word": "cost",
+      "start": 49.28,
+      "end": 49.68
+    },
+    {
+      "word": "you",
+      "start": 49.68,
+      "end": 49.92
+    },
+    {
+      "word": "over",
+      "start": 49.92,
+      "end": 50.16
+    },
+    {
+      "word": "$418",
+      "start": 50.16,
+      "end": 51.32
+    },
+    {
+      "word": ",000,",
+      "start": 51.32,
+      "end": 52.46
+    },
+    {
+      "word": "nearly",
+      "start": 52.78,
+      "end": 53.2
+    },
+    {
+      "word": "a",
+      "start": 53.2,
+      "end": 53.44
+    },
+    {
+      "word": "quarter",
+      "start": 53.44,
+      "end": 53.78
+    },
+    {
+      "word": "of",
+      "start": 53.78,
+      "end": 54.0
+    },
+    {
+      "word": "your",
+      "start": 54.0,
+      "end": 54.12
+    },
+    {
+      "word": "entire",
+      "start": 54.12,
+      "end": 54.54
+    },
+    {
+      "word": "retirement.",
+      "start": 54.54,
+      "end": 55.2
+    },
+    {
+      "word": "Gone.",
+      "start": 55.6,
+      "end": 55.86
+    },
+    {
+      "word": "Check",
+      "start": 55.86,
+      "end": 56.76
+    },
+    {
+      "word": "your",
+      "start": 56.76,
+      "end": 56.98
+    },
+    {
+      "word": "funds",
+      "start": 56.98,
+      "end": 57.22
+    },
+    {
+      "word": "expense",
+      "start": 57.22,
+      "end": 57.58
+    },
+    {
+      "word": "ratio",
+      "start": 57.58,
+      "end": 58.0
+    },
+    {
+      "word": "today.",
+      "start": 58.0,
+      "end": 58.36
+    },
+    {
+      "word": "Keep",
+      "start": 58.78,
+      "end": 59.0
+    },
+    {
+      "word": "your",
+      "start": 59.0,
+      "end": 59.2
+    },
+    {
+      "word": "fees",
+      "start": 59.2,
+      "end": 59.42
+    },
+    {
+      "word": "near",
+      "start": 59.42,
+      "end": 59.62
+    },
+    {
+      "word": "zero",
+      "start": 59.62,
+      "end": 60.12
+    },
+    {
+      "word": "and",
+      "start": 60.12,
+      "end": 60.52
+    },
+    {
+      "word": "keep",
+      "start": 60.52,
+      "end": 60.7
+    },
+    {
+      "word": "your",
+      "start": 60.7,
+      "end": 60.92
+    },
+    {
+      "word": "future",
+      "start": 60.92,
+      "end": 61.3
+    },
+    {
+      "word": "compounding",
+      "start": 61.3,
+      "end": 61.98
+    },
+    {
+      "word": "for",
+      "start": 61.98,
+      "end": 62.22
+    },
+    {
+      "word": "you.",
+      "start": 62.22,
+      "end": 62.46
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 3.36,
+      "text": " A 1% investment fee doesn't take 1% of your money.",
+      "tokens": [
+        50364,
+        316,
+        502,
+        4,
+        6078,
+        12054,
+        1177,
+        380,
+        747,
+        502,
+        4,
+        295,
+        428,
+        1460,
+        13,
+        50556
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.12946885092216626,
+      "compression_ratio": 1.608365019011407,
+      "no_speech_prob": 0.031119180843234062,
+      "words": [
+        {
+          "word": " A",
+          "start": 0.0,
+          "end": 0.16,
+          "probability": 0.7591665983200073
+        },
+        {
+          "word": " 1",
+          "start": 0.16,
+          "end": 0.4,
+          "probability": 0.9534258842468262
+        },
+        {
+          "word": "%",
+          "start": 0.4,
+          "end": 0.7,
+          "probability": 0.9567784667015076
+        },
+        {
+          "word": " investment",
+          "start": 0.7,
+          "end": 1.2,
+          "probability": 0.9913253784179688
+        },
+        {
+          "word": " fee",
+          "start": 1.2,
+          "end": 1.48,
+          "probability": 0.9821687340736389
+        },
+        {
+          "word": " doesn't",
+          "start": 1.48,
+          "end": 1.94,
+          "probability": 0.9869157075881958
+        },
+        {
+          "word": " take",
+          "start": 1.94,
+          "end": 2.14,
+          "probability": 0.9971359968185425
+        },
+        {
+          "word": " 1",
+          "start": 2.14,
+          "end": 2.46,
+          "probability": 0.898347795009613
+        },
+        {
+          "word": "%",
+          "start": 2.46,
+          "end": 2.78,
+          "probability": 0.9846938848495483
+        },
+        {
+          "word": " of",
+          "start": 2.78,
+          "end": 2.94,
+          "probability": 0.9948775172233582
+        },
+        {
+          "word": " your",
+          "start": 2.94,
+          "end": 3.04,
+          "probability": 0.9940999150276184
+        },
+        {
+          "word": " money.",
+          "start": 3.04,
+          "end": 3.36,
+          "probability": 0.9990359544754028
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 3.86,
+      "end": 8.24,
+      "text": " Over your career, it quietly takes nearly a quarter of everything you build.",
+      "tokens": [
+        50556,
+        4886,
+        428,
+        3988,
+        11,
+        309,
+        19141,
+        2516,
+        6217,
+        257,
+        6555,
+        295,
+        1203,
+        291,
+        1322,
+        13,
+        50800
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.12946885092216626,
+      "compression_ratio": 1.608365019011407,
+      "no_speech_prob": 0.031119180843234062,
+      "words": [
+        {
+          "word": " Over",
+          "start": 3.86,
+          "end": 4.1,
+          "probability": 0.987940788269043
+        },
+        {
+          "word": " your",
+          "start": 4.1,
+          "end": 4.26,
+          "probability": 0.9880302548408508
+        },
+        {
+          "word": " career,",
+          "start": 4.26,
+          "end": 4.72,
+          "probability": 0.9989989399909973
+        },
+        {
+          "word": " it",
+          "start": 5.04,
+          "end": 5.1,
+          "probability": 0.9968504309654236
+        },
+        {
+          "word": " quietly",
+          "start": 5.1,
+          "end": 5.52,
+          "probability": 0.9469683170318604
+        },
+        {
+          "word": " takes",
+          "start": 5.52,
+          "end": 5.92,
+          "probability": 0.9972854852676392
+        },
+        {
+          "word": " nearly",
+          "start": 5.92,
+          "end": 6.18,
+          "probability": 0.9979427456855774
+        },
+        {
+          "word": " a",
+          "start": 6.18,
+          "end": 6.42,
+          "probability": 0.9289335608482361
+        },
+        {
+          "word": " quarter",
+          "start": 6.42,
+          "end": 6.82,
+          "probability": 0.9941834807395935
+        },
+        {
+          "word": " of",
+          "start": 6.82,
+          "end": 7.08,
+          "probability": 0.9957860112190247
+        },
+        {
+          "word": " everything",
+          "start": 7.08,
+          "end": 7.64,
+          "probability": 0.992924690246582
+        },
+        {
+          "word": " you",
+          "start": 7.64,
+          "end": 7.84,
+          "probability": 0.9943555593490601
+        },
+        {
+          "word": " build.",
+          "start": 7.84,
+          "end": 8.24,
+          "probability": 0.9864491820335388
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 8.78,
+      "end": 15.28,
+      "text": " Inside a 401k or a Roth IRA, every fund charges a small yearly fee called an expense ratio.",
+      "tokens": [
+        50800,
+        15123,
+        257,
+        37510,
+        74,
+        420,
+        257,
+        28089,
+        37993,
+        11,
+        633,
+        2374,
+        12235,
+        257,
+        1359,
+        39102,
+        12054,
+        1219,
+        364,
+        18406,
+        8509,
+        13,
+        51150
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.12946885092216626,
+      "compression_ratio": 1.608365019011407,
+      "no_speech_prob": 0.031119180843234062,
+      "words": [
+        {
+          "word": " Inside",
+          "start": 8.78,
+          "end": 9.12,
+          "probability": 0.9765649437904358
+        },
+        {
+          "word": " a",
+          "start": 9.12,
+          "end": 9.26,
+          "probability": 0.9262111186981201
+        },
+        {
+          "word": " 401k",
+          "start": 9.26,
+          "end": 10.04,
+          "probability": 0.719296395778656
+        },
+        {
+          "word": " or",
+          "start": 10.04,
+          "end": 10.4,
+          "probability": 0.7906423211097717
+        },
+        {
+          "word": " a",
+          "start": 10.4,
+          "end": 10.56,
+          "probability": 0.9747549891471863
+        },
+        {
+          "word": " Roth",
+          "start": 10.56,
+          "end": 10.86,
+          "probability": 0.9633070826530457
+        },
+        {
+          "word": " IRA,",
+          "start": 10.86,
+          "end": 11.28,
+          "probability": 0.9988428354263306
+        },
+        {
+          "word": " every",
+          "start": 11.8,
+          "end": 12.02,
+          "probability": 0.9742255210876465
+        },
+        {
+          "word": " fund",
+          "start": 12.02,
+          "end": 12.3,
+          "probability": 0.9642768502235413
+        },
+        {
+          "word": " charges",
+          "start": 12.3,
+          "end": 12.72,
+          "probability": 0.99709153175354
+        },
+        {
+          "word": " a",
+          "start": 12.72,
+          "end": 12.88,
+          "probability": 0.9951342940330505
+        },
+        {
+          "word": " small",
+          "start": 12.88,
+          "end": 13.18,
+          "probability": 0.9923143982887268
+        },
+        {
+          "word": " yearly",
+          "start": 13.18,
+          "end": 13.6,
+          "probability": 0.9857046604156494
+        },
+        {
+          "word": " fee",
+          "start": 13.6,
+          "end": 13.96,
+          "probability": 0.9988846182823181
+        },
+        {
+          "word": " called",
+          "start": 13.96,
+          "end": 14.26,
+          "probability": 0.984699547290802
+        },
+        {
+          "word": " an",
+          "start": 14.26,
+          "end": 14.42,
+          "probability": 0.9895541667938232
+        },
+        {
+          "word": " expense",
+          "start": 14.42,
+          "end": 14.7,
+          "probability": 0.9640787243843079
+        },
+        {
+          "word": " ratio.",
+          "start": 14.7,
+          "end": 15.28,
+          "probability": 0.9976010918617249
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 15.72,
+      "end": 17.88,
+      "text": " On paper, 1% sounds like nothing.",
+      "tokens": [
+        51150,
+        1282,
+        3035,
+        11,
+        502,
+        4,
+        3263,
+        411,
+        1825,
+        13,
+        51284
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.12946885092216626,
+      "compression_ratio": 1.608365019011407,
+      "no_speech_prob": 0.031119180843234062,
+      "words": [
+        {
+          "word": " On",
+          "start": 15.72,
+          "end": 15.88,
+          "probability": 0.9924402236938477
+        },
+        {
+          "word": " paper,",
+          "start": 15.88,
+          "end": 16.26,
+          "probability": 0.9967104196548462
+        },
+        {
+          "word": " 1",
+          "start": 16.6,
+          "end": 16.76,
+          "probability": 0.9607022404670715
+        },
+        {
+          "word": "%",
+          "start": 16.76,
+          "end": 17.06,
+          "probability": 0.9920551180839539
+        },
+        {
+          "word": " sounds",
+          "start": 17.06,
+          "end": 17.34,
+          "probability": 0.9890735745429993
+        },
+        {
+          "word": " like",
+          "start": 17.34,
+          "end": 17.52,
+          "probability": 0.998898983001709
+        },
+        {
+          "word": " nothing.",
+          "start": 17.52,
+          "end": 17.88,
+          "probability": 0.9939348101615906
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 18.46,
+      "end": 19.42,
+      "text": " Here is the trap.",
+      "tokens": [
+        51284,
+        1692,
+        307,
+        264,
+        11487,
+        13,
+        51362
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.12946885092216626,
+      "compression_ratio": 1.608365019011407,
+      "no_speech_prob": 0.031119180843234062,
+      "words": [
+        {
+          "word": " Here",
+          "start": 18.46,
+          "end": 18.78,
+          "probability": 0.982724130153656
+        },
+        {
+          "word": " is",
+          "start": 18.78,
+          "end": 19.02,
+          "probability": 0.9867005944252014
+        },
+        {
+          "word": " the",
+          "start": 19.02,
+          "end": 19.14,
+          "probability": 0.996278703212738
+        },
+        {
+          "word": " trap.",
+          "start": 19.14,
+          "end": 19.42,
+          "probability": 0.9687498211860657
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "seek": 0,
+      "start": 20.02,
+      "end": 21.58,
+      "text": " That fee isn't taken out once.",
+      "tokens": [
+        51362,
+        663,
+        12054,
+        1943,
+        380,
+        2726,
+        484,
+        1564,
+        13,
+        51470
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.12946885092216626,
+      "compression_ratio": 1.608365019011407,
+      "no_speech_prob": 0.031119180843234062,
+      "words": [
+        {
+          "word": " That",
+          "start": 20.02,
+          "end": 20.14,
+          "probability": 0.993026614189148
+        },
+        {
+          "word": " fee",
+          "start": 20.14,
+          "end": 20.46,
+          "probability": 0.9990302324295044
+        },
+        {
+          "word": " isn't",
+          "start": 20.46,
+          "end": 20.86,
+          "probability": 0.9989591240882874
+        },
+        {
+          "word": " taken",
+          "start": 20.86,
+          "end": 21.1,
+          "probability": 0.9725650548934937
+        },
+        {
+          "word": " out",
+          "start": 21.1,
+          "end": 21.26,
+          "probability": 0.9966609477996826
+        },
+        {
+          "word": " once.",
+          "start": 21.26,
+          "end": 21.58,
+          "probability": 0.997866690158844
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "seek": 0,
+      "start": 22.18,
+      "end": 24.54,
+      "text": " It drains your account every single year.",
+      "tokens": [
+        51470,
+        467,
+        47694,
+        428,
+        2696,
+        633,
+        2167,
+        1064,
+        13,
+        51612
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.12946885092216626,
+      "compression_ratio": 1.608365019011407,
+      "no_speech_prob": 0.031119180843234062,
+      "words": [
+        {
+          "word": " It",
+          "start": 22.18,
+          "end": 22.28,
+          "probability": 0.996912956237793
+        },
+        {
+          "word": " drains",
+          "start": 22.28,
+          "end": 22.62,
+          "probability": 0.994459867477417
+        },
+        {
+          "word": " your",
+          "start": 22.62,
+          "end": 22.84,
+          "probability": 0.9952037334442139
+        },
+        {
+          "word": " account",
+          "start": 22.84,
+          "end": 23.14,
+          "probability": 0.9989033937454224
+        },
+        {
+          "word": " every",
+          "start": 23.14,
+          "end": 23.72,
+          "probability": 0.9950193166732788
+        },
+        {
+          "word": " single",
+          "start": 23.72,
+          "end": 24.14,
+          "probability": 0.9936250448226929
+        },
+        {
+          "word": " year.",
+          "start": 24.14,
+          "end": 24.54,
+          "probability": 0.9995916485786438
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "seek": 0,
+      "start": 25.0,
+      "end": 28.88,
+      "text": " And every dollar taken today is a dollar that can never grow for you tomorrow.",
+      "tokens": [
+        51612,
+        400,
+        633,
+        7241,
+        2726,
+        965,
+        307,
+        257,
+        7241,
+        300,
+        393,
+        1128,
+        1852,
+        337,
+        291,
+        4153,
+        13,
+        51844
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.12946885092216626,
+      "compression_ratio": 1.608365019011407,
+      "no_speech_prob": 0.031119180843234062,
+      "words": [
+        {
+          "word": " And",
+          "start": 25.0,
+          "end": 25.14,
+          "probability": 0.9877052307128906
+        },
+        {
+          "word": " every",
+          "start": 25.14,
+          "end": 25.46,
+          "probability": 0.9846466183662415
+        },
+        {
+          "word": " dollar",
+          "start": 25.46,
+          "end": 25.7,
+          "probability": 0.9926695823669434
+        },
+        {
+          "word": " taken",
+          "start": 25.7,
+          "end": 26.0,
+          "probability": 0.9890116453170776
+        },
+        {
+          "word": " today",
+          "start": 26.0,
+          "end": 26.42,
+          "probability": 0.9963594079017639
+        },
+        {
+          "word": " is",
+          "start": 26.42,
+          "end": 26.88,
+          "probability": 0.9507022500038147
+        },
+        {
+          "word": " a",
+          "start": 26.88,
+          "end": 26.98,
+          "probability": 0.9911373853683472
+        },
+        {
+          "word": " dollar",
+          "start": 26.98,
+          "end": 27.26,
+          "probability": 0.9974896907806396
+        },
+        {
+          "word": " that",
+          "start": 27.26,
+          "end": 27.44,
+          "probability": 0.9968542456626892
+        },
+        {
+          "word": " can",
+          "start": 27.44,
+          "end": 27.6,
+          "probability": 0.9812100529670715
+        },
+        {
+          "word": " never",
+          "start": 27.6,
+          "end": 27.96,
+          "probability": 0.9968532919883728
+        },
+        {
+          "word": " grow",
+          "start": 27.96,
+          "end": 28.22,
+          "probability": 0.9924457669258118
+        },
+        {
+          "word": " for",
+          "start": 28.22,
+          "end": 28.42,
+          "probability": 0.9988716244697571
+        },
+        {
+          "word": " you",
+          "start": 28.42,
+          "end": 28.54,
+          "probability": 0.9988561868667603
+        },
+        {
+          "word": " tomorrow.",
+          "start": 28.54,
+          "end": 28.88,
+          "probability": 0.9945118427276611
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "seek": 2888,
+      "start": 29.599999999999998,
+      "end": 30.26,
+      "text": " Look at the numbers.",
+      "tokens": [
+        50400,
+        2053,
+        412,
+        264,
+        3547,
+        13,
+        50464
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18957141954071668,
+      "compression_ratio": 1.4339622641509433,
+      "no_speech_prob": 0.08265646547079086,
+      "words": [
+        {
+          "word": " Look",
+          "start": 29.460000000000004,
+          "end": 29.78,
+          "probability": 0.4617862105369568
+        },
+        {
+          "word": " at",
+          "start": 29.78,
+          "end": 29.9,
+          "probability": 0.9935543537139893
+        },
+        {
+          "word": " the",
+          "start": 29.9,
+          "end": 30.0,
+          "probability": 0.9801718592643738
+        },
+        {
+          "word": " numbers.",
+          "start": 30.0,
+          "end": 30.26,
+          "probability": 0.9944180250167847
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "seek": 2888,
+      "start": 30.9,
+      "end": 40.1,
+      "text": " Put $500 a month from age 25 to 65 into an index fund charging 0.03% and you end up with over $1.7 million.",
+      "tokens": [
+        50464,
+        4935,
+        1848,
+        7526,
+        257,
+        1618,
+        490,
+        3205,
+        3552,
+        281,
+        11624,
+        666,
+        364,
+        8186,
+        2374,
+        11379,
+        1958,
+        13,
+        11592,
+        4,
+        293,
+        291,
+        917,
+        493,
+        365,
+        670,
+        1848,
+        16,
+        13,
+        22,
+        2459,
+        13,
+        50974
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18957141954071668,
+      "compression_ratio": 1.4339622641509433,
+      "no_speech_prob": 0.08265646547079086,
+      "words": [
+        {
+          "word": " Put",
+          "start": 30.9,
+          "end": 31.0,
+          "probability": 0.9670417904853821
+        },
+        {
+          "word": " $500",
+          "start": 31.0,
+          "end": 31.6,
+          "probability": 0.9637814164161682
+        },
+        {
+          "word": " a",
+          "start": 31.6,
+          "end": 32.0,
+          "probability": 0.981054425239563
+        },
+        {
+          "word": " month",
+          "start": 32.0,
+          "end": 32.18,
+          "probability": 0.9991393089294434
+        },
+        {
+          "word": " from",
+          "start": 32.18,
+          "end": 32.46,
+          "probability": 0.9800286293029785
+        },
+        {
+          "word": " age",
+          "start": 32.46,
+          "end": 32.6,
+          "probability": 0.966233491897583
+        },
+        {
+          "word": " 25",
+          "start": 32.6,
+          "end": 33.14,
+          "probability": 0.9786077737808228
+        },
+        {
+          "word": " to",
+          "start": 33.14,
+          "end": 33.42,
+          "probability": 0.7228864431381226
+        },
+        {
+          "word": " 65",
+          "start": 33.42,
+          "end": 34.0,
+          "probability": 0.9852226376533508
+        },
+        {
+          "word": " into",
+          "start": 34.0,
+          "end": 34.42,
+          "probability": 0.9630707502365112
+        },
+        {
+          "word": " an",
+          "start": 34.42,
+          "end": 34.6,
+          "probability": 0.9938591122627258
+        },
+        {
+          "word": " index",
+          "start": 34.6,
+          "end": 34.88,
+          "probability": 0.9353161454200745
+        },
+        {
+          "word": " fund",
+          "start": 34.88,
+          "end": 35.18,
+          "probability": 0.9950432777404785
+        },
+        {
+          "word": " charging",
+          "start": 35.18,
+          "end": 35.56,
+          "probability": 0.7808056473731995
+        },
+        {
+          "word": " 0",
+          "start": 35.56,
+          "end": 36.02,
+          "probability": 0.9814352989196777
+        },
+        {
+          "word": ".03",
+          "start": 36.02,
+          "end": 36.72,
+          "probability": 0.9800702035427094
+        },
+        {
+          "word": "%",
+          "start": 36.72,
+          "end": 37.32,
+          "probability": 0.6123514771461487
+        },
+        {
+          "word": " and",
+          "start": 37.32,
+          "end": 37.8,
+          "probability": 0.9495644569396973
+        },
+        {
+          "word": " you",
+          "start": 37.8,
+          "end": 37.92,
+          "probability": 0.9957921504974365
+        },
+        {
+          "word": " end",
+          "start": 37.92,
+          "end": 38.1,
+          "probability": 0.993985116481781
+        },
+        {
+          "word": " up",
+          "start": 38.1,
+          "end": 38.24,
+          "probability": 0.9961591958999634
+        },
+        {
+          "word": " with",
+          "start": 38.24,
+          "end": 38.42,
+          "probability": 0.9943355917930603
+        },
+        {
+          "word": " over",
+          "start": 38.42,
+          "end": 38.64,
+          "probability": 0.9905942678451538
+        },
+        {
+          "word": " $1",
+          "start": 38.64,
+          "end": 38.94,
+          "probability": 0.8887803256511688
+        },
+        {
+          "word": ".7",
+          "start": 38.94,
+          "end": 39.6,
+          "probability": 0.993440717458725
+        },
+        {
+          "word": " million.",
+          "start": 39.6,
+          "end": 40.1,
+          "probability": 0.9221552014350891
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "seek": 2888,
+      "start": 40.96,
+      "end": 43.98,
+      "text": " Same money, same market, with a 1% fee?",
+      "tokens": [
+        50974,
+        10635,
+        1460,
+        11,
+        912,
+        2142,
+        11,
+        365,
+        257,
+        502,
+        4,
+        12054,
+        30,
+        51142
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18957141954071668,
+      "compression_ratio": 1.4339622641509433,
+      "no_speech_prob": 0.08265646547079086,
+      "words": [
+        {
+          "word": " Same",
+          "start": 40.96,
+          "end": 41.36,
+          "probability": 0.9805651307106018
+        },
+        {
+          "word": " money,",
+          "start": 41.36,
+          "end": 41.66,
+          "probability": 0.994636595249176
+        },
+        {
+          "word": " same",
+          "start": 41.98,
+          "end": 42.2,
+          "probability": 0.9970166683197021
+        },
+        {
+          "word": " market,",
+          "start": 42.2,
+          "end": 42.6,
+          "probability": 0.9974609613418579
+        },
+        {
+          "word": " with",
+          "start": 42.92,
+          "end": 43.1,
+          "probability": 0.9915422201156616
+        },
+        {
+          "word": " a",
+          "start": 43.1,
+          "end": 43.18,
+          "probability": 0.9816286563873291
+        },
+        {
+          "word": " 1",
+          "start": 43.18,
+          "end": 43.4,
+          "probability": 0.9592220783233643
+        },
+        {
+          "word": "%",
+          "start": 43.4,
+          "end": 43.7,
+          "probability": 0.9737789630889893
+        },
+        {
+          "word": " fee?",
+          "start": 43.7,
+          "end": 43.98,
+          "probability": 0.9951733946800232
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "seek": 2888,
+      "start": 44.44,
+      "end": 46.62,
+      "text": " You drop to just over $1.3 million.",
+      "tokens": [
+        51142,
+        509,
+        3270,
+        281,
+        445,
+        670,
+        1848,
+        16,
+        13,
+        18,
+        2459,
+        13,
+        51274
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18957141954071668,
+      "compression_ratio": 1.4339622641509433,
+      "no_speech_prob": 0.08265646547079086,
+      "words": [
+        {
+          "word": " You",
+          "start": 44.44,
+          "end": 44.58,
+          "probability": 0.9858992099761963
+        },
+        {
+          "word": " drop",
+          "start": 44.58,
+          "end": 44.78,
+          "probability": 0.438638836145401
+        },
+        {
+          "word": " to",
+          "start": 44.78,
+          "end": 44.98,
+          "probability": 0.9900948405265808
+        },
+        {
+          "word": " just",
+          "start": 44.98,
+          "end": 45.14,
+          "probability": 0.9908158779144287
+        },
+        {
+          "word": " over",
+          "start": 45.14,
+          "end": 45.44,
+          "probability": 0.9938570857048035
+        },
+        {
+          "word": " $1",
+          "start": 45.44,
+          "end": 45.68,
+          "probability": 0.7624135911464691
+        },
+        {
+          "word": ".3",
+          "start": 45.68,
+          "end": 46.3,
+          "probability": 0.9953196048736572
+        },
+        {
+          "word": " million.",
+          "start": 46.3,
+          "end": 46.62,
+          "probability": 0.9845455884933472
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "seek": 2888,
+      "start": 47.1,
+      "end": 55.2,
+      "text": " That tiny 1% fee silently cost you over $418,000, nearly a quarter of your entire retirement.",
+      "tokens": [
+        51274,
+        663,
+        5870,
+        502,
+        4,
+        12054,
+        40087,
+        2063,
+        291,
+        670,
+        1848,
+        19,
+        6494,
+        11,
+        1360,
+        11,
+        6217,
+        257,
+        6555,
+        295,
+        428,
+        2302,
+        15189,
+        13,
+        51702
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18957141954071668,
+      "compression_ratio": 1.4339622641509433,
+      "no_speech_prob": 0.08265646547079086,
+      "words": [
+        {
+          "word": " That",
+          "start": 47.1,
+          "end": 47.26,
+          "probability": 0.9941542744636536
+        },
+        {
+          "word": " tiny",
+          "start": 47.26,
+          "end": 47.72,
+          "probability": 0.9905902147293091
+        },
+        {
+          "word": " 1",
+          "start": 47.72,
+          "end": 48.06,
+          "probability": 0.7894489765167236
+        },
+        {
+          "word": "%",
+          "start": 48.06,
+          "end": 48.38,
+          "probability": 0.9927613735198975
+        },
+        {
+          "word": " fee",
+          "start": 48.38,
+          "end": 48.74,
+          "probability": 0.9880533814430237
+        },
+        {
+          "word": " silently",
+          "start": 48.74,
+          "end": 49.28,
+          "probability": 0.9876744151115417
+        },
+        {
+          "word": " cost",
+          "start": 49.28,
+          "end": 49.68,
+          "probability": 0.6897624731063843
+        },
+        {
+          "word": " you",
+          "start": 49.68,
+          "end": 49.92,
+          "probability": 0.9992308616638184
+        },
+        {
+          "word": " over",
+          "start": 49.92,
+          "end": 50.16,
+          "probability": 0.9908993244171143
+        },
+        {
+          "word": " $418",
+          "start": 50.16,
+          "end": 51.32,
+          "probability": 0.9623530109723409
+        },
+        {
+          "word": ",000,",
+          "start": 51.32,
+          "end": 52.46,
+          "probability": 0.9834175705909729
+        },
+        {
+          "word": " nearly",
+          "start": 52.78,
+          "end": 53.2,
+          "probability": 0.9894964098930359
+        },
+        {
+          "word": " a",
+          "start": 53.2,
+          "end": 53.44,
+          "probability": 0.9539651870727539
+        },
+        {
+          "word": " quarter",
+          "start": 53.44,
+          "end": 53.78,
+          "probability": 0.9955827593803406
+        },
+        {
+          "word": " of",
+          "start": 53.78,
+          "end": 54.0,
+          "probability": 0.9951434135437012
+        },
+        {
+          "word": " your",
+          "start": 54.0,
+          "end": 54.12,
+          "probability": 0.9977990984916687
+        },
+        {
+          "word": " entire",
+          "start": 54.12,
+          "end": 54.54,
+          "probability": 0.9835532903671265
+        },
+        {
+          "word": " retirement.",
+          "start": 54.54,
+          "end": 55.2,
+          "probability": 0.9966955184936523
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "seek": 2888,
+      "start": 55.6,
+      "end": 55.86,
+      "text": " Gone.",
+      "tokens": [
+        51702,
+        39068,
+        13,
+        51750
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18957141954071668,
+      "compression_ratio": 1.4339622641509433,
+      "no_speech_prob": 0.08265646547079086,
+      "words": [
+        {
+          "word": " Gone.",
+          "start": 55.6,
+          "end": 55.86,
+          "probability": 0.9208508729934692
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "seek": 5586,
+      "start": 55.86,
+      "end": 58.36,
+      "text": " Check your funds expense ratio today.",
+      "tokens": [
+        50364,
+        6881,
+        428,
+        8271,
+        18406,
+        8509,
+        965,
+        13,
+        50514
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3663270656879132,
+      "compression_ratio": 1.2093023255813953,
+      "no_speech_prob": 0.7384387254714966,
+      "words": [
+        {
+          "word": " Check",
+          "start": 55.86,
+          "end": 56.76,
+          "probability": 0.20516103506088257
+        },
+        {
+          "word": " your",
+          "start": 56.76,
+          "end": 56.98,
+          "probability": 0.973045289516449
+        },
+        {
+          "word": " funds",
+          "start": 56.98,
+          "end": 57.22,
+          "probability": 0.6571656465530396
+        },
+        {
+          "word": " expense",
+          "start": 57.22,
+          "end": 57.58,
+          "probability": 0.9762536883354187
+        },
+        {
+          "word": " ratio",
+          "start": 57.58,
+          "end": 58.0,
+          "probability": 0.9953877329826355
+        },
+        {
+          "word": " today.",
+          "start": 58.0,
+          "end": 58.36,
+          "probability": 0.9856681823730469
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "seek": 5586,
+      "start": 58.78,
+      "end": 62.46,
+      "text": " Keep your fees near zero and keep your future compounding for you.",
+      "tokens": [
+        50514,
+        5527,
+        428,
+        13370,
+        2651,
+        4018,
+        293,
+        1066,
+        428,
+        2027,
+        14154,
+        278,
+        337,
+        291,
+        13,
+        50694
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3663270656879132,
+      "compression_ratio": 1.2093023255813953,
+      "no_speech_prob": 0.7384387254714966,
+      "words": [
+        {
+          "word": " Keep",
+          "start": 58.78,
+          "end": 59.0,
+          "probability": 0.9810943603515625
+        },
+        {
+          "word": " your",
+          "start": 59.0,
+          "end": 59.2,
+          "probability": 0.9982675313949585
+        },
+        {
+          "word": " fees",
+          "start": 59.2,
+          "end": 59.42,
+          "probability": 0.989772379398346
+        },
+        {
+          "word": " near",
+          "start": 59.42,
+          "end": 59.62,
+          "probability": 0.9589217305183411
+        },
+        {
+          "word": " zero",
+          "start": 59.62,
+          "end": 60.12,
+          "probability": 0.9572041630744934
+        },
+        {
+          "word": " and",
+          "start": 60.12,
+          "end": 60.52,
+          "probability": 0.7127630710601807
+        },
+        {
+          "word": " keep",
+          "start": 60.52,
+          "end": 60.7,
+          "probability": 0.9946979284286499
+        },
+        {
+          "word": " your",
+          "start": 60.7,
+          "end": 60.92,
+          "probability": 0.9908491373062134
+        },
+        {
+          "word": " future",
+          "start": 60.92,
+          "end": 61.3,
+          "probability": 0.9963008165359497
+        },
+        {
+          "word": " compounding",
+          "start": 61.3,
+          "end": 61.98,
+          "probability": 0.9777418375015259
+        },
+        {
+          "word": " for",
+          "start": 61.98,
+          "end": 62.22,
+          "probability": 0.9955602884292603
+        },
+        {
+          "word": " you.",
+          "start": 62.22,
+          "end": 62.46,
+          "probability": 0.9982538819313049
+        }
+      ]
+    }
+  ]
+}

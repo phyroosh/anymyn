@@ -1,0 +1,12 @@
+# Scene-Narration Map
+## Project: `money-management-part-6` — The Debt Anchor: The Guaranteed 24% Return
+## Series: Money Management Skills You Need to Know (Part 6)
+
+| Scene | Duration | Frame Range | Narration Segment | Primary Visual Focus | Tone & Pacing | Key Words for Emphasis |
+| :---: | :---: | :---: | :--- | :--- | :--- | :--- |
+| **Scene 1** | `~6.5s` | `0 - 195` | *"The highest guaranteed return in the financial world isn't a secret stock or real estate. It's paying off your credit card."* | Heavy cast-iron anchor lands in illuminated ivory studio | Confident, intriguing, deliberate | **guaranteed return**, **credit card** |
+| **Scene 2** | `~12.0s` | `195 - 555` | *"When you start investing, buying index funds feels exciting. But if you carry a credit card balance charging twenty-four percent interest, you're trying to sprint with a heavy iron anchor tied to your waist."* | Strained iron chains dragging anchor against spinning flywheel | Dynamic transition to visceral friction | **twenty-four percent**, **iron anchor** |
+| **Scene 3** | `~15.5s` | `555 - 1020` | *"Here is the math. Put five thousand dollars into an index fund, and you might earn five hundred dollars this year. But leave five thousand dollars on a credit card, and you lose twelve hundred dollars to interest. You are net losing seven hundred dollars every single year."* | Precision brass balance scale with `+$500` vs `-$1,200` drop | Methodical, grounded mathematical contrast | **five thousand**, **five hundred**, **twelve hundred**, **losing seven hundred** |
+| **Scene 4** | `~10.5s` | `1020 - 1335` | *"And if you only pay the minimum, that debt drags on for seventeen years, costing over twelve thousand dollars."* | Rapidly winding chain around pedestal as counter hits 17 yrs / $12,000 | Sobering, urgent exposure | **minimum**, **seventeen years**, **twelve thousand** |
+| **Scene 5** | `~10.5s` | `1335 - 1650` | *"Paying off that card gives you an instant, risk-free twenty-four percent return. No investment on Earth can guarantee that."* | Chains shatter into golden sparks; glowing 24% deflection shield rises | Euphoric, triumphant resolution | **instant**, **risk-free**, **twenty-four percent** |
+| **Scene 6** | `~8.0s` | `1650 - 1890` | *"Before you start your compound engine, cut the anchor. Destroy high-interest debt first, and let your wealth fly."* | Anchor cable severed; brass flywheel soars upward into light | Empowering, inspiring closure | **cut the anchor**, **let your wealth fly** |

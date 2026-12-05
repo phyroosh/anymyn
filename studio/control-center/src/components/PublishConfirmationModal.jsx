@@ -1,134 +1,109 @@
-import React, { useState } from 'react';
-import { AlertTriangle, ShieldAlert, Check, X, Youtube } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Upload } from 'lucide-react';
+import { zonedDateTimeToIso, formatDateTimeInZone, DEFAULT_LOCAL_TIMEZONE } from '../utils/studioHelpers.js';
+import { getStudioTokens, Modal } from './ui/StudioPrimitives.jsx';
 
-export default function PublishConfirmationModal({ isOpen, onClose, onConfirm, project, formData }) {
-  const [hasConfirmedChecks, setHasConfirmedChecks] = useState(false);
+export default function PublishConfirmationModal({
+  isOpen,
+  onClose,
+  onConfirm,
+  project,
+  formData,
+  dark = true
+}) {
+  const [checked, setChecked] = useState(false);
+  const { btnPrimary, btnSecondary } = getStudioTokens(dark);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (isOpen) setChecked(false);
+  }, [isOpen]);
+
+  if (!isOpen || !project || !formData) return null;
+
+  const isScheduled = formData.privacy === 'scheduled';
+  const schedIso =
+    formData.scheduledPublishTime ||
+    (isScheduled && formData.scheduledDate && formData.scheduledTime
+      ? zonedDateTimeToIso(
+          formData.scheduledDate,
+          formData.scheduledTime,
+          formData.timezone || DEFAULT_LOCAL_TIMEZONE
+        )
+      : null);
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-card" onClick={e => e.stopPropagation()} style={{ maxWidth: 520 }}>
-        {/* Warning Header */}
-        <div style={{
-          padding: '20px 24px',
-          borderBottom: '1px solid var(--border-delicate)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 12,
-          background: 'var(--accent-crimson-light)'
-        }}>
-          <div style={{
-            width: 36,
-            height: 36,
-            borderRadius: '50%',
-            background: 'var(--accent-crimson)',
-            color: '#FFFFFF',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}>
-            <ShieldAlert size={20} />
+    <Modal
+      open={isOpen}
+      onClose={onClose}
+      title={isScheduled ? 'Confirm Scheduled Release' : 'Confirm Public Release'}
+      subtitle={project.slug}
+      dark={dark}
+      maxWidth="max-w-md"
+    >
+      <div className="space-y-4">
+        <div
+          className={`rounded-xl p-3.5 space-y-1.5 text-xs ${
+            dark ? 'bg-white/[0.03] border border-white/10' : 'bg-zinc-50 border border-zinc-200'
+          }`}
+        >
+          <div className="flex justify-between gap-2">
+            <span className="opacity-55">Title</span>
+            <span className="font-medium text-right truncate">{formData.title}</span>
           </div>
-          <div>
-            <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--accent-crimson)' }}>
-              Confirm Public Video Release
-            </h3>
-            <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
-              Safety invariant check before launching to YouTube
-            </p>
+          <div className="flex justify-between gap-2">
+            <span className="opacity-55">Visibility</span>
+            <span className="font-medium uppercase">{formData.privacy}</span>
           </div>
+          {isScheduled && schedIso && (
+            <div className="flex justify-between gap-2">
+              <span className="opacity-55">Release Window</span>
+              <span className="font-medium text-right">
+                {formatDateTimeInZone(schedIso, formData.timezone || DEFAULT_LOCAL_TIMEZONE)}
+              </span>
+            </div>
+          )}
         </div>
 
-        {/* Modal Body */}
-        <div style={{ padding: 24 }}>
-          <p style={{ fontSize: 13, color: 'var(--text-primary)', lineHeight: 1.6, marginBottom: 16 }}>
-            You are about to publish <strong>"{formData.title || project.title}"</strong> directly to YouTube with 
-            <span style={{ color: 'var(--accent-crimson)', fontWeight: 700 }}> PUBLIC</span> visibility.
-          </p>
+        <label
+          className={`flex items-start gap-2.5 p-3.5 rounded-xl text-xs cursor-pointer ${
+            dark ? 'bg-amber-500/10 border border-amber-500/25' : 'bg-amber-50 border border-amber-200'
+          }`}
+        >
+          <input
+            type="checkbox"
+            checked={checked}
+            onChange={(e) => setChecked(e.target.checked)}
+            className="mt-0.5 accent-amber-500"
+          />
+          <span>
+            I confirm that title, metadata, and release visibility are verified for YouTube upload.
+          </span>
+        </label>
 
-          <div style={{
-            padding: 14,
-            borderRadius: 6,
-            background: 'var(--bg-panel)',
-            border: '1px solid var(--border-delicate)',
-            fontSize: 12,
-            marginBottom: 20
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-              <span style={{ color: 'var(--text-secondary)' }}>Project Slug:</span>
-              <span className="font-mono">{project.slug}</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-              <span style={{ color: 'var(--text-secondary)' }}>Resolution:</span>
-              <span className="font-mono">1080 × 1920 (Vertical)</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: 'var(--text-secondary)' }}>Visibility:</span>
-              <span style={{ color: 'var(--accent-crimson)', fontWeight: 700 }}>PUBLIC (Instant Worldwide Access)</span>
-            </div>
-          </div>
-
-          {/* Verification Checkbox */}
-          <label style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: 10,
-            cursor: 'pointer',
-            fontSize: 12,
-            lineHeight: 1.5,
-            color: 'var(--text-primary)',
-            padding: '10px 12px',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-delicate)',
-            borderRadius: 6
-          }}>
-            <input
-              type="checkbox"
-              checked={hasConfirmedChecks}
-              onChange={e => setHasConfirmedChecks(e.target.checked)}
-              style={{ marginTop: 2, accentColor: 'var(--accent-crimson)' }}
-            />
-            <span>
-              I have inspected the master video render, verified that the audio is clear and normalized, 
-              checked that financial calculations are accurate, and approve this video for immediate public distribution.
-            </span>
-          </label>
-        </div>
-
-        {/* Modal Actions */}
-        <div style={{
-          padding: '16px 24px',
-          borderTop: '1px solid var(--border-delicate)',
-          background: 'var(--bg-panel)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'flex-end',
-          gap: 10
-        }}>
+        <div className="flex justify-end gap-2">
           <button
+            type="button"
             onClick={onClose}
-            className="btn-outline"
+            className={`px-4 py-2 rounded-xl text-xs font-medium cursor-pointer ${btnSecondary}`}
           >
             Cancel
           </button>
           <button
+            type="button"
+            disabled={!checked}
             onClick={() => {
-              onClose();
-              onConfirm();
+              onConfirm?.();
+              onClose?.();
             }}
-            disabled={!hasConfirmedChecks}
-            className="btn-primary"
-            style={{
-              background: hasConfirmedChecks ? 'var(--accent-crimson)' : '#A0998F',
-              borderColor: hasConfirmedChecks ? '#9E2D2D' : '#A0998F'
-            }}
+            className={`px-4 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer ${
+              !checked ? 'opacity-40 cursor-not-allowed bg-zinc-500 text-white' : btnPrimary
+            }`}
           >
-            <Youtube size={15} />
-            <span>Confirm &amp; Publish PUBLIC</span>
+            <Upload className="w-3.5 h-3.5" />
+            Confirm &amp; Upload
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

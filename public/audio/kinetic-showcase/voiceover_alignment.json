@@ -1,0 +1,642 @@
+{
+  "source": "openai-whisper-small-word-timestamps",
+  "language": "en",
+  "fps": 60,
+  "audio_duration_sec": 17.2,
+  "total_frames": 1032,
+  "transcript": "When tension heats up, it shatters right through the silence. Two ideas collide and the punchline slams home. Hold the rhythm, let the shape shift, and flip the frame. Every beat strikes, scatters the noise, and lands with clarity.",
+  "total_words": 39,
+  "speech_end_sec": 16.6,
+  "emphasis_threshold_dbfs": -20.4,
+  "words": [
+    {
+      "word": "When",
+      "start_sec": 0.0,
+      "end_sec": 0.14,
+      "duration_sec": 0.14,
+      "probability": 0.59,
+      "start_frame": 0,
+      "end_frame": 8,
+      "rms_dbfs": -17.78,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "tension",
+      "start_sec": 0.14,
+      "end_sec": 0.56,
+      "duration_sec": 0.42,
+      "probability": 0.998,
+      "start_frame": 8,
+      "end_frame": 34,
+      "rms_dbfs": -24.64,
+      "markers": [
+        "[P]",
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "heats",
+      "start_sec": 0.56,
+      "end_sec": 0.9,
+      "duration_sec": 0.34,
+      "probability": 0.998,
+      "start_frame": 34,
+      "end_frame": 54,
+      "rms_dbfs": -22.28,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "up,",
+      "start_sec": 0.9,
+      "end_sec": 1.2,
+      "duration_sec": 0.3,
+      "probability": 0.998,
+      "start_frame": 54,
+      "end_frame": 72,
+      "rms_dbfs": -28.74,
+      "markers": [],
+      "pause_after_ms": 320,
+      "pause_symbol": "[\u25ae]"
+    },
+    {
+      "word": "it",
+      "start_sec": 1.52,
+      "end_sec": 1.6,
+      "duration_sec": 0.08,
+      "probability": 0.99,
+      "start_frame": 91,
+      "end_frame": 96,
+      "rms_dbfs": -22.35,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "shatters",
+      "start_sec": 1.6,
+      "end_sec": 2.18,
+      "duration_sec": 0.58,
+      "probability": 0.995,
+      "start_frame": 96,
+      "end_frame": 131,
+      "rms_dbfs": -21.29,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "right",
+      "start_sec": 2.18,
+      "end_sec": 2.6,
+      "duration_sec": 0.42,
+      "probability": 0.992,
+      "start_frame": 131,
+      "end_frame": 156,
+      "rms_dbfs": -20.98,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "through",
+      "start_sec": 2.6,
+      "end_sec": 3.02,
+      "duration_sec": 0.42,
+      "probability": 0.994,
+      "start_frame": 156,
+      "end_frame": 181,
+      "rms_dbfs": -27.76,
+      "markers": [
+        "[P]",
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "the",
+      "start_sec": 3.02,
+      "end_sec": 3.26,
+      "duration_sec": 0.24,
+      "probability": 0.992,
+      "start_frame": 181,
+      "end_frame": 196,
+      "rms_dbfs": -20.91,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "silence.",
+      "start_sec": 3.26,
+      "end_sec": 3.74,
+      "duration_sec": 0.48,
+      "probability": 0.998,
+      "start_frame": 196,
+      "end_frame": 224,
+      "rms_dbfs": -27.21,
+      "markers": [
+        "[S]",
+        "[~]"
+      ],
+      "pause_after_ms": 400,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "Two",
+      "start_sec": 4.14,
+      "end_sec": 4.32,
+      "duration_sec": 0.18,
+      "probability": 0.975,
+      "start_frame": 248,
+      "end_frame": 259,
+      "rms_dbfs": -18.02,
+      "markers": [
+        "[P]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "ideas",
+      "start_sec": 4.32,
+      "end_sec": 4.74,
+      "duration_sec": 0.42,
+      "probability": 0.951,
+      "start_frame": 259,
+      "end_frame": 284,
+      "rms_dbfs": -19.53,
+      "markers": [
+        "[S]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "collide",
+      "start_sec": 4.74,
+      "end_sec": 5.1,
+      "duration_sec": 0.36,
+      "probability": 0.999,
+      "start_frame": 284,
+      "end_frame": 306,
+      "rms_dbfs": -20.5,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "and",
+      "start_sec": 5.1,
+      "end_sec": 5.66,
+      "duration_sec": 0.56,
+      "probability": 0.644,
+      "start_frame": 306,
+      "end_frame": 340,
+      "rms_dbfs": -20.18,
+      "markers": [
+        "[S]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "the",
+      "start_sec": 5.66,
+      "end_sec": 5.76,
+      "duration_sec": 0.1,
+      "probability": 0.988,
+      "start_frame": 340,
+      "end_frame": 346,
+      "rms_dbfs": -19.63,
+      "markers": [
+        "[P]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "punchline",
+      "start_sec": 5.76,
+      "end_sec": 6.4,
+      "duration_sec": 0.64,
+      "probability": 0.864,
+      "start_frame": 346,
+      "end_frame": 384,
+      "rms_dbfs": -20.83,
+      "markers": [
+        "[P]",
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "slams",
+      "start_sec": 6.4,
+      "end_sec": 7.16,
+      "duration_sec": 0.76,
+      "probability": 0.996,
+      "start_frame": 384,
+      "end_frame": 430,
+      "rms_dbfs": -20.35,
+      "markers": [
+        "[S]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "home.",
+      "start_sec": 7.16,
+      "end_sec": 7.52,
+      "duration_sec": 0.36,
+      "probability": 0.998,
+      "start_frame": 430,
+      "end_frame": 451,
+      "rms_dbfs": -25.82,
+      "markers": [
+        "[~]"
+      ],
+      "pause_after_ms": 800,
+      "pause_symbol": "[\u25ae\u25ae\u25ae]"
+    },
+    {
+      "word": "Hold",
+      "start_sec": 8.32,
+      "end_sec": 8.58,
+      "duration_sec": 0.26,
+      "probability": 0.994,
+      "start_frame": 499,
+      "end_frame": 515,
+      "rms_dbfs": -24.04,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "the",
+      "start_sec": 8.58,
+      "end_sec": 8.74,
+      "duration_sec": 0.16,
+      "probability": 0.998,
+      "start_frame": 515,
+      "end_frame": 524,
+      "rms_dbfs": -18.3,
+      "markers": [
+        "[P]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "rhythm,",
+      "start_sec": 8.74,
+      "end_sec": 9.0,
+      "duration_sec": 0.26,
+      "probability": 0.988,
+      "start_frame": 524,
+      "end_frame": 540,
+      "rms_dbfs": -20.52,
+      "markers": [],
+      "pause_after_ms": 480,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "let",
+      "start_sec": 9.48,
+      "end_sec": 9.74,
+      "duration_sec": 0.26,
+      "probability": 0.996,
+      "start_frame": 569,
+      "end_frame": 584,
+      "rms_dbfs": -23.35,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "the",
+      "start_sec": 9.74,
+      "end_sec": 9.92,
+      "duration_sec": 0.18,
+      "probability": 0.997,
+      "start_frame": 584,
+      "end_frame": 595,
+      "rms_dbfs": -27.04,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "shape",
+      "start_sec": 9.92,
+      "end_sec": 10.2,
+      "duration_sec": 0.28,
+      "probability": 0.98,
+      "start_frame": 595,
+      "end_frame": 612,
+      "rms_dbfs": -22.92,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "shift,",
+      "start_sec": 10.2,
+      "end_sec": 10.6,
+      "duration_sec": 0.4,
+      "probability": 0.998,
+      "start_frame": 612,
+      "end_frame": 636,
+      "rms_dbfs": -22.58,
+      "markers": [],
+      "pause_after_ms": 480,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "and",
+      "start_sec": 11.08,
+      "end_sec": 11.14,
+      "duration_sec": 0.06,
+      "probability": 0.997,
+      "start_frame": 665,
+      "end_frame": 668,
+      "rms_dbfs": -25.23,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "flip",
+      "start_sec": 11.14,
+      "end_sec": 11.46,
+      "duration_sec": 0.32,
+      "probability": 0.997,
+      "start_frame": 668,
+      "end_frame": 688,
+      "rms_dbfs": -23.94,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "the",
+      "start_sec": 11.46,
+      "end_sec": 11.72,
+      "duration_sec": 0.26,
+      "probability": 0.999,
+      "start_frame": 688,
+      "end_frame": 703,
+      "rms_dbfs": -23.93,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "frame.",
+      "start_sec": 11.72,
+      "end_sec": 12.04,
+      "duration_sec": 0.32,
+      "probability": 0.997,
+      "start_frame": 703,
+      "end_frame": 722,
+      "rms_dbfs": -22.57,
+      "markers": [
+        "[~]"
+      ],
+      "pause_after_ms": 580,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "Every",
+      "start_sec": 12.62,
+      "end_sec": 12.88,
+      "duration_sec": 0.26,
+      "probability": 0.996,
+      "start_frame": 757,
+      "end_frame": 773,
+      "rms_dbfs": -21.72,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "beat",
+      "start_sec": 12.88,
+      "end_sec": 13.1,
+      "duration_sec": 0.22,
+      "probability": 0.996,
+      "start_frame": 773,
+      "end_frame": 786,
+      "rms_dbfs": -23.77,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "strikes,",
+      "start_sec": 13.1,
+      "end_sec": 13.52,
+      "duration_sec": 0.42,
+      "probability": 0.998,
+      "start_frame": 786,
+      "end_frame": 811,
+      "rms_dbfs": -22.67,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 460,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "scatters",
+      "start_sec": 13.98,
+      "end_sec": 14.54,
+      "duration_sec": 0.56,
+      "probability": 0.943,
+      "start_frame": 839,
+      "end_frame": 872,
+      "rms_dbfs": -21.21,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "the",
+      "start_sec": 14.54,
+      "end_sec": 14.64,
+      "duration_sec": 0.1,
+      "probability": 0.996,
+      "start_frame": 872,
+      "end_frame": 878,
+      "rms_dbfs": -19.14,
+      "markers": [
+        "[P]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "noise,",
+      "start_sec": 14.64,
+      "end_sec": 14.88,
+      "duration_sec": 0.24,
+      "probability": 0.998,
+      "start_frame": 878,
+      "end_frame": 893,
+      "rms_dbfs": -17.9,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 460,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "and",
+      "start_sec": 15.34,
+      "end_sec": 15.42,
+      "duration_sec": 0.08,
+      "probability": 0.999,
+      "start_frame": 920,
+      "end_frame": 925,
+      "rms_dbfs": -25.33,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "lands",
+      "start_sec": 15.42,
+      "end_sec": 15.84,
+      "duration_sec": 0.42,
+      "probability": 0.991,
+      "start_frame": 925,
+      "end_frame": 950,
+      "rms_dbfs": -21.47,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "with",
+      "start_sec": 15.84,
+      "end_sec": 16.2,
+      "duration_sec": 0.36,
+      "probability": 0.999,
+      "start_frame": 950,
+      "end_frame": 972,
+      "rms_dbfs": -25.22,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "clarity.",
+      "start_sec": 16.2,
+      "end_sec": 16.6,
+      "duration_sec": 0.4,
+      "probability": 0.998,
+      "start_frame": 972,
+      "end_frame": 996,
+      "rms_dbfs": -22.98,
+      "markers": [
+        "[~]"
+      ],
+      "pause_after_ms": 0
+    }
+  ],
+  "pauses": [
+    {
+      "after_word_index": 3,
+      "after_word": "up,",
+      "before_word": "it",
+      "start_sec": 1.2,
+      "end_sec": 1.52,
+      "duration_ms": 320,
+      "start_frame": 72,
+      "end_frame": 91,
+      "symbol": "[\u25ae]"
+    },
+    {
+      "after_word_index": 9,
+      "after_word": "silence.",
+      "before_word": "Two",
+      "start_sec": 3.74,
+      "end_sec": 4.14,
+      "duration_ms": 400,
+      "start_frame": 224,
+      "end_frame": 248,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 17,
+      "after_word": "home.",
+      "before_word": "Hold",
+      "start_sec": 7.52,
+      "end_sec": 8.32,
+      "duration_ms": 800,
+      "start_frame": 451,
+      "end_frame": 499,
+      "symbol": "[\u25ae\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 20,
+      "after_word": "rhythm,",
+      "before_word": "let",
+      "start_sec": 9.0,
+      "end_sec": 9.48,
+      "duration_ms": 480,
+      "start_frame": 540,
+      "end_frame": 569,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 24,
+      "after_word": "shift,",
+      "before_word": "and",
+      "start_sec": 10.6,
+      "end_sec": 11.08,
+      "duration_ms": 480,
+      "start_frame": 636,
+      "end_frame": 665,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 28,
+      "after_word": "frame.",
+      "before_word": "Every",
+      "start_sec": 12.04,
+      "end_sec": 12.62,
+      "duration_ms": 580,
+      "start_frame": 722,
+      "end_frame": 757,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 31,
+      "after_word": "strikes,",
+      "before_word": "scatters",
+      "start_sec": 13.52,
+      "end_sec": 13.98,
+      "duration_ms": 460,
+      "start_frame": 811,
+      "end_frame": 839,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 34,
+      "after_word": "noise,",
+      "before_word": "and",
+      "start_sec": 14.88,
+      "end_sec": 15.34,
+      "duration_ms": 460,
+      "start_frame": 893,
+      "end_frame": 920,
+      "symbol": "[\u25ae\u25ae]"
+    }
+  ]
+}

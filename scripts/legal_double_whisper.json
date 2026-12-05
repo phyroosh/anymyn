@@ -1,0 +1,968 @@
+[
+  {
+    "text": "What if your company offered you a legal way to double your money the exact second you got paid?",
+    "start": 0.0,
+    "end": 5.3,
+    "words": [
+      {
+        "word": "What",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "if",
+        "start": 0.18,
+        "end": 0.32
+      },
+      {
+        "word": "your",
+        "start": 0.32,
+        "end": 0.44
+      },
+      {
+        "word": "company",
+        "start": 0.44,
+        "end": 0.8
+      },
+      {
+        "word": "offered",
+        "start": 0.8,
+        "end": 1.2
+      },
+      {
+        "word": "you",
+        "start": 1.2,
+        "end": 1.4
+      },
+      {
+        "word": "a",
+        "start": 1.4,
+        "end": 1.52
+      },
+      {
+        "word": "legal",
+        "start": 1.52,
+        "end": 1.88
+      },
+      {
+        "word": "way",
+        "start": 1.88,
+        "end": 2.2
+      },
+      {
+        "word": "to",
+        "start": 2.2,
+        "end": 2.42
+      },
+      {
+        "word": "double",
+        "start": 2.42,
+        "end": 2.8
+      },
+      {
+        "word": "your",
+        "start": 2.8,
+        "end": 2.98
+      },
+      {
+        "word": "money",
+        "start": 2.98,
+        "end": 3.26
+      },
+      {
+        "word": "the",
+        "start": 3.26,
+        "end": 3.54
+      },
+      {
+        "word": "exact",
+        "start": 3.54,
+        "end": 4.02
+      },
+      {
+        "word": "second",
+        "start": 4.02,
+        "end": 4.58
+      },
+      {
+        "word": "you",
+        "start": 4.58,
+        "end": 4.76
+      },
+      {
+        "word": "got",
+        "start": 4.76,
+        "end": 4.9
+      },
+      {
+        "word": "paid?",
+        "start": 4.9,
+        "end": 5.3
+      }
+    ]
+  },
+  {
+    "text": "Most people think investing means picking stocks or waiting a year for a 10% return.",
+    "start": 5.94,
+    "end": 10.7,
+    "words": [
+      {
+        "word": "Most",
+        "start": 5.94,
+        "end": 6.08
+      },
+      {
+        "word": "people",
+        "start": 6.08,
+        "end": 6.36
+      },
+      {
+        "word": "think",
+        "start": 6.36,
+        "end": 6.62
+      },
+      {
+        "word": "investing",
+        "start": 6.62,
+        "end": 7.12
+      },
+      {
+        "word": "means",
+        "start": 7.12,
+        "end": 7.5
+      },
+      {
+        "word": "picking",
+        "start": 7.5,
+        "end": 7.82
+      },
+      {
+        "word": "stocks",
+        "start": 7.82,
+        "end": 8.26
+      },
+      {
+        "word": "or",
+        "start": 8.26,
+        "end": 8.64
+      },
+      {
+        "word": "waiting",
+        "start": 8.64,
+        "end": 9.02
+      },
+      {
+        "word": "a",
+        "start": 9.02,
+        "end": 9.18
+      },
+      {
+        "word": "year",
+        "start": 9.18,
+        "end": 9.42
+      },
+      {
+        "word": "for",
+        "start": 9.42,
+        "end": 9.66
+      },
+      {
+        "word": "a",
+        "start": 9.66,
+        "end": 9.74
+      },
+      {
+        "word": "10",
+        "start": 9.74,
+        "end": 9.92
+      },
+      {
+        "word": "%",
+        "start": 9.92,
+        "end": 10.22
+      },
+      {
+        "word": "return.",
+        "start": 10.22,
+        "end": 10.7
+      }
+    ]
+  },
+  {
+    "text": "But the very first step in investing is much simpler and it gives you a guaranteed 100% return on day one.",
+    "start": 11.24,
+    "end": 18.34,
+    "words": [
+      {
+        "word": "But",
+        "start": 11.24,
+        "end": 11.36
+      },
+      {
+        "word": "the",
+        "start": 11.36,
+        "end": 11.48
+      },
+      {
+        "word": "very",
+        "start": 11.48,
+        "end": 11.8
+      },
+      {
+        "word": "first",
+        "start": 11.8,
+        "end": 12.14
+      },
+      {
+        "word": "step",
+        "start": 12.14,
+        "end": 12.4
+      },
+      {
+        "word": "in",
+        "start": 12.4,
+        "end": 12.54
+      },
+      {
+        "word": "investing",
+        "start": 12.54,
+        "end": 12.96
+      },
+      {
+        "word": "is",
+        "start": 12.96,
+        "end": 13.28
+      },
+      {
+        "word": "much",
+        "start": 13.28,
+        "end": 13.58
+      },
+      {
+        "word": "simpler",
+        "start": 13.58,
+        "end": 14.06
+      },
+      {
+        "word": "and",
+        "start": 14.06,
+        "end": 14.64
+      },
+      {
+        "word": "it",
+        "start": 14.64,
+        "end": 14.9
+      },
+      {
+        "word": "gives",
+        "start": 14.9,
+        "end": 15.06
+      },
+      {
+        "word": "you",
+        "start": 15.06,
+        "end": 15.2
+      },
+      {
+        "word": "a",
+        "start": 15.2,
+        "end": 15.32
+      },
+      {
+        "word": "guaranteed",
+        "start": 15.32,
+        "end": 15.82
+      },
+      {
+        "word": "100",
+        "start": 15.82,
+        "end": 16.52
+      },
+      {
+        "word": "%",
+        "start": 16.52,
+        "end": 16.9
+      },
+      {
+        "word": "return",
+        "start": 16.9,
+        "end": 17.3
+      },
+      {
+        "word": "on",
+        "start": 17.3,
+        "end": 17.68
+      },
+      {
+        "word": "day",
+        "start": 17.68,
+        "end": 17.98
+      },
+      {
+        "word": "one.",
+        "start": 17.98,
+        "end": 18.34
+      }
+    ]
+  },
+  {
+    "text": "It is called an employer 401k match.",
+    "start": 18.78,
+    "end": 21.44,
+    "words": [
+      {
+        "word": "It",
+        "start": 18.78,
+        "end": 18.98
+      },
+      {
+        "word": "is",
+        "start": 18.98,
+        "end": 19.1
+      },
+      {
+        "word": "called",
+        "start": 19.1,
+        "end": 19.36
+      },
+      {
+        "word": "an",
+        "start": 19.36,
+        "end": 19.64
+      },
+      {
+        "word": "employer",
+        "start": 19.64,
+        "end": 20.12
+      },
+      {
+        "word": "401k",
+        "start": 20.12,
+        "end": 21.06
+      },
+      {
+        "word": "match.",
+        "start": 21.06,
+        "end": 21.44
+      }
+    ]
+  },
+  {
+    "text": "If you were in $60,000 and your company matches 5% you put in $250 every month.",
+    "start": 21.72,
+    "end": 28.46,
+    "words": [
+      {
+        "word": "If",
+        "start": 21.72,
+        "end": 22.12
+      },
+      {
+        "word": "you",
+        "start": 22.12,
+        "end": 22.26
+      },
+      {
+        "word": "were",
+        "start": 22.26,
+        "end": 22.36
+      },
+      {
+        "word": "in",
+        "start": 22.36,
+        "end": 22.5
+      },
+      {
+        "word": "$60",
+        "start": 22.5,
+        "end": 22.84
+      },
+      {
+        "word": ",000",
+        "start": 22.84,
+        "end": 23.6
+      },
+      {
+        "word": "and",
+        "start": 23.6,
+        "end": 23.94
+      },
+      {
+        "word": "your",
+        "start": 23.94,
+        "end": 24.04
+      },
+      {
+        "word": "company",
+        "start": 24.04,
+        "end": 24.34
+      },
+      {
+        "word": "matches",
+        "start": 24.34,
+        "end": 24.68
+      },
+      {
+        "word": "5",
+        "start": 24.68,
+        "end": 25.08
+      },
+      {
+        "word": "%",
+        "start": 25.08,
+        "end": 25.42
+      },
+      {
+        "word": "you",
+        "start": 25.42,
+        "end": 26.1
+      },
+      {
+        "word": "put",
+        "start": 26.1,
+        "end": 26.28
+      },
+      {
+        "word": "in",
+        "start": 26.28,
+        "end": 26.44
+      },
+      {
+        "word": "$250",
+        "start": 26.44,
+        "end": 27.36
+      },
+      {
+        "word": "every",
+        "start": 27.36,
+        "end": 28.1
+      },
+      {
+        "word": "month.",
+        "start": 28.1,
+        "end": 28.46
+      }
+    ]
+  },
+  {
+    "text": "The moment that money hits your account your employer drops another $250 right beside it.",
+    "start": 28.46,
+    "end": 34.42,
+    "words": [
+      {
+        "word": "The",
+        "start": 28.46,
+        "end": 29.06
+      },
+      {
+        "word": "moment",
+        "start": 29.06,
+        "end": 29.42
+      },
+      {
+        "word": "that",
+        "start": 29.42,
+        "end": 29.66
+      },
+      {
+        "word": "money",
+        "start": 29.66,
+        "end": 29.9
+      },
+      {
+        "word": "hits",
+        "start": 29.9,
+        "end": 30.14
+      },
+      {
+        "word": "your",
+        "start": 30.14,
+        "end": 30.28
+      },
+      {
+        "word": "account",
+        "start": 30.28,
+        "end": 30.62
+      },
+      {
+        "word": "your",
+        "start": 30.62,
+        "end": 31.06
+      },
+      {
+        "word": "employer",
+        "start": 31.06,
+        "end": 31.5
+      },
+      {
+        "word": "drops",
+        "start": 31.5,
+        "end": 31.78
+      },
+      {
+        "word": "another",
+        "start": 31.78,
+        "end": 32.16
+      },
+      {
+        "word": "$250",
+        "start": 32.16,
+        "end": 33.0
+      },
+      {
+        "word": "right",
+        "start": 33.0,
+        "end": 33.76
+      },
+      {
+        "word": "beside",
+        "start": 33.76,
+        "end": 34.16
+      },
+      {
+        "word": "it.",
+        "start": 34.16,
+        "end": 34.42
+      }
+    ]
+  },
+  {
+    "text": "You instantly turn $250 into $500.",
+    "start": 34.74,
+    "end": 38.16,
+    "words": [
+      {
+        "word": "You",
+        "start": 34.74,
+        "end": 34.9
+      },
+      {
+        "word": "instantly",
+        "start": 34.9,
+        "end": 35.4
+      },
+      {
+        "word": "turn",
+        "start": 35.4,
+        "end": 35.76
+      },
+      {
+        "word": "$250",
+        "start": 35.76,
+        "end": 36.6
+      },
+      {
+        "word": "into",
+        "start": 36.6,
+        "end": 37.44
+      },
+      {
+        "word": "$500.",
+        "start": 37.44,
+        "end": 38.16
+      }
+    ]
+  },
+  {
+    "text": "If you skip this you are not saving money.",
+    "start": 38.8,
+    "end": 41.44,
+    "words": [
+      {
+        "word": "If",
+        "start": 38.8,
+        "end": 39.24
+      },
+      {
+        "word": "you",
+        "start": 39.24,
+        "end": 39.34
+      },
+      {
+        "word": "skip",
+        "start": 39.34,
+        "end": 39.6
+      },
+      {
+        "word": "this",
+        "start": 39.6,
+        "end": 39.88
+      },
+      {
+        "word": "you",
+        "start": 39.88,
+        "end": 40.28
+      },
+      {
+        "word": "are",
+        "start": 40.28,
+        "end": 40.4
+      },
+      {
+        "word": "not",
+        "start": 40.4,
+        "end": 40.72
+      },
+      {
+        "word": "saving",
+        "start": 40.72,
+        "end": 41.1
+      },
+      {
+        "word": "money.",
+        "start": 41.1,
+        "end": 41.44
+      }
+    ]
+  },
+  {
+    "text": "You are leaving $3,000 of cash on your boss's desk every single year.",
+    "start": 41.86,
+    "end": 46.42,
+    "words": [
+      {
+        "word": "You",
+        "start": 41.86,
+        "end": 42.0
+      },
+      {
+        "word": "are",
+        "start": 42.0,
+        "end": 42.1
+      },
+      {
+        "word": "leaving",
+        "start": 42.1,
+        "end": 42.36
+      },
+      {
+        "word": "$3",
+        "start": 42.36,
+        "end": 42.9
+      },
+      {
+        "word": ",000",
+        "start": 42.9,
+        "end": 43.6
+      },
+      {
+        "word": "of",
+        "start": 43.6,
+        "end": 43.78
+      },
+      {
+        "word": "cash",
+        "start": 43.78,
+        "end": 44.06
+      },
+      {
+        "word": "on",
+        "start": 44.06,
+        "end": 44.3
+      },
+      {
+        "word": "your",
+        "start": 44.3,
+        "end": 44.44
+      },
+      {
+        "word": "boss's",
+        "start": 44.44,
+        "end": 44.88
+      },
+      {
+        "word": "desk",
+        "start": 44.88,
+        "end": 45.1
+      },
+      {
+        "word": "every",
+        "start": 45.1,
+        "end": 45.66
+      },
+      {
+        "word": "single",
+        "start": 45.66,
+        "end": 46.08
+      },
+      {
+        "word": "year.",
+        "start": 46.08,
+        "end": 46.42
+      }
+    ]
+  },
+  {
+    "text": "And when you let that free company match compound in a low cost index fund,",
+    "start": 46.94,
+    "end": 50.7,
+    "words": [
+      {
+        "word": "And",
+        "start": 46.94,
+        "end": 47.04
+      },
+      {
+        "word": "when",
+        "start": 47.04,
+        "end": 47.16
+      },
+      {
+        "word": "you",
+        "start": 47.16,
+        "end": 47.28
+      },
+      {
+        "word": "let",
+        "start": 47.28,
+        "end": 47.42
+      },
+      {
+        "word": "that",
+        "start": 47.42,
+        "end": 47.62
+      },
+      {
+        "word": "free",
+        "start": 47.62,
+        "end": 47.94
+      },
+      {
+        "word": "company",
+        "start": 47.94,
+        "end": 48.32
+      },
+      {
+        "word": "match",
+        "start": 48.32,
+        "end": 48.68
+      },
+      {
+        "word": "compound",
+        "start": 48.68,
+        "end": 49.16
+      },
+      {
+        "word": "in",
+        "start": 49.16,
+        "end": 49.44
+      },
+      {
+        "word": "a",
+        "start": 49.44,
+        "end": 49.52
+      },
+      {
+        "word": "low",
+        "start": 49.52,
+        "end": 49.72
+      },
+      {
+        "word": "cost",
+        "start": 49.72,
+        "end": 49.98
+      },
+      {
+        "word": "index",
+        "start": 49.98,
+        "end": 50.32
+      },
+      {
+        "word": "fund,",
+        "start": 50.32,
+        "end": 50.7
+      }
+    ]
+  },
+  {
+    "text": "that free money alone grows into over $370,000 by retirement.",
+    "start": 51.18,
+    "end": 56.1,
+    "words": [
+      {
+        "word": "that",
+        "start": 51.18,
+        "end": 51.24
+      },
+      {
+        "word": "free",
+        "start": 51.24,
+        "end": 51.54
+      },
+      {
+        "word": "money",
+        "start": 51.54,
+        "end": 51.8
+      },
+      {
+        "word": "alone",
+        "start": 51.8,
+        "end": 52.2
+      },
+      {
+        "word": "grows",
+        "start": 52.2,
+        "end": 52.58
+      },
+      {
+        "word": "into",
+        "start": 52.58,
+        "end": 52.82
+      },
+      {
+        "word": "over",
+        "start": 52.82,
+        "end": 53.12
+      },
+      {
+        "word": "$370",
+        "start": 53.12,
+        "end": 54.3
+      },
+      {
+        "word": ",000",
+        "start": 54.3,
+        "end": 55.32
+      },
+      {
+        "word": "by",
+        "start": 55.32,
+        "end": 55.58
+      },
+      {
+        "word": "retirement.",
+        "start": 55.58,
+        "end": 56.1
+      }
+    ]
+  },
+  {
+    "text": "Before you buy a single stock capture your full company match.",
+    "start": 56.1,
+    "end": 60.54,
+    "words": [
+      {
+        "word": "Before",
+        "start": 56.1,
+        "end": 56.9
+      },
+      {
+        "word": "you",
+        "start": 56.9,
+        "end": 57.16
+      },
+      {
+        "word": "buy",
+        "start": 57.16,
+        "end": 57.36
+      },
+      {
+        "word": "a",
+        "start": 57.36,
+        "end": 57.58
+      },
+      {
+        "word": "single",
+        "start": 57.58,
+        "end": 57.98
+      },
+      {
+        "word": "stock",
+        "start": 57.98,
+        "end": 58.34
+      },
+      {
+        "word": "capture",
+        "start": 58.34,
+        "end": 59.1
+      },
+      {
+        "word": "your",
+        "start": 59.1,
+        "end": 59.34
+      },
+      {
+        "word": "full",
+        "start": 59.34,
+        "end": 59.66
+      },
+      {
+        "word": "company",
+        "start": 59.66,
+        "end": 60.12
+      },
+      {
+        "word": "match.",
+        "start": 60.12,
+        "end": 60.54
+      }
+    ]
+  },
+  {
+    "text": "It is the only place on earth where free money is guaranteed.",
+    "start": 60.74,
+    "end": 64.3,
+    "words": [
+      {
+        "word": "It",
+        "start": 60.74,
+        "end": 61.02
+      },
+      {
+        "word": "is",
+        "start": 61.02,
+        "end": 61.12
+      },
+      {
+        "word": "the",
+        "start": 61.12,
+        "end": 61.26
+      },
+      {
+        "word": "only",
+        "start": 61.26,
+        "end": 61.62
+      },
+      {
+        "word": "place",
+        "start": 61.62,
+        "end": 61.92
+      },
+      {
+        "word": "on",
+        "start": 61.92,
+        "end": 62.12
+      },
+      {
+        "word": "earth",
+        "start": 62.12,
+        "end": 62.52
+      },
+      {
+        "word": "where",
+        "start": 62.52,
+        "end": 62.74
+      },
+      {
+        "word": "free",
+        "start": 62.74,
+        "end": 63.08
+      },
+      {
+        "word": "money",
+        "start": 63.08,
+        "end": 63.36
+      },
+      {
+        "word": "is",
+        "start": 63.36,
+        "end": 63.72
+      },
+      {
+        "word": "guaranteed.",
+        "start": 63.72,
+        "end": 64.3
+      }
+    ]
+  }
+]

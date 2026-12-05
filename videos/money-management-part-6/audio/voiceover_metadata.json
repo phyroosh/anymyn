@@ -1,0 +1,26 @@
+{
+  "voiceId": "PmelHiOxd6s1PUEdOmwF",
+  "voiceName": "Buster - Conversational, Original Eric",
+  "modelId": "eleven_multilingual_v2",
+  "generatedAt": "2026-11-19T13:36:00.000Z",
+  "audioFormat": "mp3_48000_stereo",
+  "duration": 59.008,
+  "totalVideoDurationSec": 59.0,
+  "totalVideoFrames": 3540,
+  "fps": 60,
+  "characterCount": 978,
+  "wordCount": 152,
+  "alignmentArtifact": "audio/voiceover_alignment.json",
+  "audioArtifact": "audio/voiceover_elevenlabs_original.mp3",
+  "sceneTimingArtifact": "audio/scene_timing.json",
+  "qc": {
+    "passed": true,
+    "codec": "mp3",
+    "sampleRate": 48000,
+    "channels": 2,
+    "duration": 59.008,
+    "sizeBytes": 948224,
+    "status": "verified"
+  },
+  "status": "ready"
+}

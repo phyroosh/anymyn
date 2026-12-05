@@ -1,0 +1,68 @@
+{
+  "benchmark_data": {
+    "source": "Bureau of Labor Statistics (BLS) National Compensation Survey & Vanguard How America Saves Report",
+    "median_salary_usd": 60000.0,
+    "monthly_salary_usd": 5000.0,
+    "standard_match_cap_percent": 5.0,
+    "match_formula": "Dollar-for-dollar up to 5% of salary",
+    "sp500_historical_cagr": 10.0,
+    "sp500_conservative_cagr": 8.0
+  },
+  "monthly_breakdown": {
+    "employee_contribution_usd": 250.0,
+    "employer_match_usd": 250.0,
+    "total_monthly_invested_usd": 500.0,
+    "instant_day_one_return_percent": 100.0,
+    "employee_annual_usd": 3000.0,
+    "employer_annual_free_money_usd": 3000.0,
+    "total_annual_invested_usd": 6000.0
+  },
+  "comparative_annual_returns": {
+    "employer_match_day_one": {
+      "return_percent": 100.0,
+      "timeframe": "Instant (Day 1)",
+      "market_risk": "None (Contractual Employer Guarantee)"
+    },
+    "sp500_index_fund": {
+      "return_percent": 10.0,
+      "timeframe": "1 Year (Average)",
+      "market_risk": "Market Volatility"
+    },
+    "high_yield_savings": {
+      "return_percent": 4.5,
+      "timeframe": "1 Year",
+      "market_risk": "None"
+    }
+  },
+  "unclaimed_match_cost": {
+    "one_year_cash_left_on_desk_usd": 3000.0,
+    "five_years_cash_left_on_desk_usd": 15000.0,
+    "ten_years_cash_left_on_desk_usd": 30000.0,
+    "thirty_years_raw_cash_usd": 90000.0
+  },
+  "compounded_employer_match_growth": {
+    "ten_years_8pct_usd": 45736.51,
+    "ten_years_10pct_usd": 51211.24,
+    "twenty_years_8pct_usd": 147255.1,
+    "twenty_years_10pct_usd": 189842.21,
+    "thirty_years_8pct_usd": 372589.86,
+    "thirty_years_10pct_usd": 565121.98
+  },
+  "full_portfolio_thirty_year_totals": {
+    "employee_total_principal_paid_usd": 90000.0,
+    "employer_total_match_paid_usd": 90000.0,
+    "total_combined_portfolio_8pct_usd": 745179.72,
+    "total_combined_portfolio_10pct_usd": 1130243.96,
+    "employer_share_of_final_portfolio_percent": 50.0
+  },
+  "spoken_script_numbers": {
+    "salary": "sixty thousand dollars",
+    "five_percent_match": "five percent",
+    "employee_monthly": "two hundred and fifty dollars",
+    "employer_match_monthly": "two hundred and fifty dollars",
+    "total_monthly": "five hundred dollars",
+    "instant_return": "one hundred percent return",
+    "annual_free_money": "three thousand dollars",
+    "thirty_year_employer_wealth": "over three hundred and seventy thousand dollars"
+  }
+}

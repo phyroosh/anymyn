@@ -1,0 +1,712 @@
+[
+  {
+    "asset_id": "s02_hundred_dollar_bills_stack_money_0",
+    "title": "Real crisp stack of US hundred dollar bills representing $500 monthly investment",
+    "original_path": "assets/time-to-run/s02_hundred_dollar_bills_stack_money_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "dollar",
+      "bills",
+      "money",
+      "hundred",
+      "stack"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Giorgio Trovato on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s03_black_chronograph_wristwatch_dia_0",
+    "title": "Matte black mechanical chronograph watch marking a crisp 10-year window",
+    "original_path": "assets/time-to-run/s03_black_chronograph_wristwatch_dia_0.jpg",
+    "cutout_path": "assets/time-to-run/s03_black_chronograph_wristwatch_dia_0_cutout.png",
+    "tags": [
+      "watch",
+      "chronograph",
+      "black",
+      "wristwatch",
+      "dial"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Josh Marshall on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s04_vintage_financial_ledger_noteboo_0",
+    "title": "Heavy stacks of US cash bills beside a brass metronome showing relentless 30-year effort",
+    "original_path": "assets/time-to-run/s04_vintage_financial_ledger_noteboo_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "ledger",
+      "notebook",
+      "paper",
+      "vintage",
+      "financial"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Mick Haupt on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s09_dime_united_states_coin_0",
+    "title": "Real circulated silver United States dime coin paired with a crystal prism",
+    "original_path": "assets/time-to-run/s09_dime_united_states_coin_0.png",
+    "cutout_path": "assets/time-to-run/s09_dime_united_states_coin_0_cutout.png",
+    "tags": [
+      "dime",
+      "coin",
+      "united",
+      "states",
+      "dime (united states coin)"
+    ],
+    "license_name": "Wikimedia / Wikipedia",
+    "attribution": "Wikipedia (Dime (United States coin))",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s10_vintage_pocket_watch_clock_dial_0",
+    "title": "Vintage mechanical pocket watch dial frozen in dark void",
+    "original_path": "assets/time-to-run/s10_vintage_pocket_watch_clock_dial_0.jpg",
+    "cutout_path": "assets/time-to-run/s10_vintage_pocket_watch_clock_dial_0_cutout.png",
+    "tags": [
+      "watch",
+      "clock",
+      "dial",
+      "vintage",
+      "pocket"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Kh\u1ea3i \u0110\u1ed3ng on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s12_running_track_starting_blocks_sp_0",
+    "title": "Athlete on running track starting blocks ready to sprint",
+    "original_path": "assets/time-to-run/s12_running_track_starting_blocks_sp_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "running",
+      "track",
+      "start",
+      "starting",
+      "blocks",
+      "sprinter"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Chris on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s02_strapped_cash_bundle_0",
+    "title": "Strapped bundle of crisp $100 US bills representing $500 monthly deposit",
+    "original_path": "assets/time-to-run/s02_strapped_cash_bundle_0.jpg",
+    "cutout_path": "assets/time-to-run/s02_strapped_cash_bundle_0_cutout.png",
+    "tags": [
+      "cash",
+      "bundle",
+      "dollar",
+      "strapped"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s03_titanium_chronograph_watch_0",
+    "title": "Anodized matte black titanium chronograph watch bezel marking 10 years",
+    "original_path": "assets/time-to-run/s03_titanium_chronograph_watch_0.jpg",
+    "cutout_path": "assets/time-to-run/s03_titanium_chronograph_watch_0_cutout.png",
+    "tags": [
+      "watch",
+      "chronograph",
+      "titanium"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s04_mechanical_brass_metronome_0",
+    "title": "Mechanical brass pyramid metronome beside three thick stacks of $100 cash bills",
+    "original_path": "assets/time-to-run/s04_mechanical_brass_metronome_0.jpg",
+    "cutout_path": "assets/time-to-run/s04_mechanical_brass_metronome_0_cutout.png",
+    "tags": [
+      "metronome",
+      "brass",
+      "cash",
+      "mechanical"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s07_united_states_one_hundred_dollar_0",
+    "title": "Single crisp United States 100 dollar bill gliding through three mint tax-free gates",
+    "original_path": "assets/hsa-vault/s07_united_states_one_hundred_dollar_0.jpg",
+    "cutout_path": "assets/hsa-vault/s07_united_states_one_hundred_dollar_0_cutout.png",
+    "tags": [
+      "dollar",
+      "bill",
+      "currency",
+      "united",
+      "states",
+      "one",
+      "hundred",
+      "united states one-hundred-dollar bill"
+    ],
+    "license_name": "Wikimedia / Wikipedia",
+    "attribution": "Wikipedia (United States two-hundred-fifty dollar bill)",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s02_stainless_steel_combination_safe_0",
+    "title": "Polished stainless steel and brass combination bank vault dial mechanism",
+    "original_path": "assets/hsa-vault/s02_stainless_steel_combination_safe_0.jpg",
+    "cutout_path": "assets/hsa-vault/s02_stainless_steel_combination_safe_0_cutout.png",
+    "tags": [
+      "vault",
+      "dial",
+      "safe",
+      "steel",
+      "stainless",
+      "combination"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s04_minimalist_plastic_debit_payment_0",
+    "title": "Minimalist plastic healthcare debit payment card floating beside stagnant cash meter",
+    "original_path": "assets/hsa-vault/s04_minimalist_plastic_debit_payment_0.jpg",
+    "cutout_path": "assets/hsa-vault/s04_minimalist_plastic_debit_payment_0_cutout.png",
+    "tags": [
+      "debit",
+      "card",
+      "payment",
+      "minimalist",
+      "plastic"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s07_brushed_gold_bullion_ingot_bar_0",
+    "title": "Solid brushed gold bullion treasury ingot angled in studio light representing tax-exempt growth",
+    "original_path": "assets/hsa-vault/s07_brushed_gold_bullion_ingot_bar_0.jpg",
+    "cutout_path": "assets/hsa-vault/s07_brushed_gold_bullion_ingot_bar_0_cutout.png",
+    "tags": [
+      "gold",
+      "bullion",
+      "bar",
+      "ingot",
+      "brushed"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s08_strapped_cash_bundle_0",
+    "title": "Strapped bundle of crisp US 100 dollar cash bills representing $4,400 annual paycheck input",
+    "original_path": "assets/hsa-vault/s08_strapped_cash_bundle_0.jpg",
+    "cutout_path": "assets/hsa-vault/s08_strapped_cash_bundle_0_cutout.png",
+    "tags": [
+      "cash",
+      "bundle",
+      "dollar",
+      "strapped"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s10_dark_charcoal_leather_receipt_ho_0",
+    "title": "Neat stack of archival white paper medical receipts clipped together",
+    "original_path": "assets/hsa-vault/s10_dark_charcoal_leather_receipt_ho_0.jpg",
+    "cutout_path": "assets/hsa-vault/s10_dark_charcoal_leather_receipt_ho_0_cutout.png",
+    "tags": [
+      "receipt",
+      "clip",
+      "ledger",
+      "medical",
+      "dark",
+      "charcoal",
+      "leather",
+      "holder",
+      "with",
+      "stacked",
+      "receipts"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s11_unlocked_brushed_brass_padlock_0",
+    "title": "Heavy unlocked brushed brass security padlock symbolizing penalty-free access at age 65",
+    "original_path": "assets/hsa-vault/s11_unlocked_brushed_brass_padlock_0.jpg",
+    "cutout_path": "assets/hsa-vault/s11_unlocked_brushed_brass_padlock_0_cutout.png",
+    "tags": [
+      "padlock",
+      "brass",
+      "unlocked",
+      "brushed"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s12_steel_bank_vault_door_safe_0",
+    "title": "Heavy steel architectural bank vault door glowing with warm light",
+    "original_path": "assets/hsa-vault/s12_steel_bank_vault_door_safe_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "vault",
+      "bank",
+      "safe",
+      "door",
+      "steel"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s02_suburban_house_driveway_car_0",
+    "title": "American suburban home driveway with parked car symbolizing hidden retirement drain",
+    "original_path": "assets/car-payment-trap/s02_suburban_house_driveway_car_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "driveway",
+      "house",
+      "suburban",
+      "car"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Virginia Marinova on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s01_modern_silver_suv_car_side_view_0",
+    "title": "Modern luxury SUV three-quarter studio view representing depreciating $50,000 car payment",
+    "original_path": "assets/car-payment-trap/s01_modern_silver_suv_car_side_view_0.jpg",
+    "cutout_path": "assets/car-payment-trap/s01_modern_silver_suv_car_side_view_0_cutout.png",
+    "tags": [
+      "suv",
+      "car",
+      "automobile",
+      "vehicle",
+      "modern",
+      "silver",
+      "side",
+      "view"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s04_black_modern_car_key_fob_0",
+    "title": "Matte black modern car key fob suspended beside 72-month loan stretch bar",
+    "original_path": "assets/car-payment-trap/s04_black_modern_car_key_fob_0.jpg",
+    "cutout_path": "assets/car-payment-trap/s04_black_modern_car_key_fob_0_cutout.png",
+    "tags": [
+      "car",
+      "key",
+      "fob",
+      "auto",
+      "black",
+      "modern"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s06_car_dashboard_speedometer_dial_0",
+    "title": "Automotive speedometer dial caught in endless crimson debt treadmill",
+    "original_path": "assets/car-payment-trap/s06_car_dashboard_speedometer_dial_0.jpg",
+    "cutout_path": "assets/car-payment-trap/s06_car_dashboard_speedometer_dial_0_cutout.png",
+    "tags": [
+      "speedometer",
+      "dashboard",
+      "gauge",
+      "car",
+      "dial"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s07_reliable_silver_compact_sedan_ca_0",
+    "title": "Clean reliable silver compact sedan cutout unlocking $500/month index flywheel",
+    "original_path": "assets/car-payment-trap/s07_reliable_silver_compact_sedan_ca_0.jpg",
+    "cutout_path": "assets/car-payment-trap/s07_reliable_silver_compact_sedan_ca_0_cutout.png",
+    "tags": [
+      "sedan",
+      "car",
+      "automobile",
+      "compact",
+      "reliable",
+      "silver"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s10_silver_brushed_steel_car_key_0",
+    "title": "Brushed steel automotive key framed by sequential 20% down, 3 years, and 8% income dials",
+    "original_path": "assets/car-payment-trap/s10_silver_brushed_steel_car_key_0.jpg",
+    "cutout_path": "assets/car-payment-trap/s10_silver_brushed_steel_car_key_0_cutout.png",
+    "tags": [
+      "car",
+      "key",
+      "metal",
+      "ignition",
+      "silver",
+      "brushed",
+      "steel"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s13_open_highway_road_golden_sunrise_0",
+    "title": "Scenic open American highway stretching toward warm golden sunrise horizon",
+    "original_path": "assets/car-payment-trap/s13_open_highway_road_golden_sunrise_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "highway",
+      "road",
+      "sunrise",
+      "horizon",
+      "open",
+      "golden"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s03_microphone_stage_closeup_0",
+    "title": "hybrid_composite",
+    "original_path": "assets/lifethings-part-1/s03_microphone_stage_closeup_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "microphone",
+      "stage",
+      "closeup"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by undeadleigh on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s08_acoustic_guitar_tuning_pegs_stri_0",
+    "title": "hybrid_composite",
+    "original_path": "assets/lifethings-part-1/s08_acoustic_guitar_tuning_pegs_stri_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "guitar",
+      "strings",
+      "acoustic",
+      "tuning",
+      "pegs",
+      "closeup"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Ben McKibben on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s10_person_writing_notebook_calm_war_0",
+    "title": "real_scene",
+    "original_path": "assets/lifethings-part-1/s10_person_writing_notebook_calm_war_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "notebook",
+      "desk",
+      "writing",
+      "person",
+      "calm",
+      "warm"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Gabriel Cox on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s03_person_holding_credit_card_smart_0",
+    "title": "Person holding smartphone and credit card shopping online at home",
+    "original_path": "assets/bnpl-trap/s03_person_holding_credit_card_smart_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "shopping",
+      "smartphone",
+      "card",
+      "online",
+      "person",
+      "holding",
+      "credit"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Vitaly Gariev on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s06_shopping_bags_retail_store_bouti_0",
+    "title": "Retail shopping bags and boutique packages symbolizing inflated checkout baskets",
+    "original_path": "assets/bnpl-trap/s06_shopping_bags_retail_store_bouti_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "shopping",
+      "bags",
+      "retail",
+      "store",
+      "boutique"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Vitaly Gariev on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s11_person_holding_cash_wallet_dolla_0",
+    "title": "Clean crisp US cash wallet and dollar bills representing the Full-Price Rule",
+    "original_path": "assets/bnpl-trap/s11_person_holding_cash_wallet_dolla_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "cash",
+      "wallet",
+      "dollar",
+      "money",
+      "person",
+      "holding",
+      "bills"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Allef Vinicius on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s01_modern_smartphone_dark_screen_0",
+    "title": "Sleek modern smartphone on clean studio background symbolizing one-tap Pay-in-4 checkout",
+    "original_path": "assets/bnpl-trap/s01_modern_smartphone_dark_screen_0.jpg",
+    "cutout_path": "assets/bnpl-trap/s01_modern_smartphone_dark_screen_0_cutout.png",
+    "tags": [
+      "smartphone",
+      "mobile",
+      "phone",
+      "screen",
+      "modern",
+      "dark"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Harsh K on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s05_hundred_dollar_bills_stack_cash_0",
+    "title": "Crisp US hundred dollar bills stack representing upfront cash pain vs split anesthesia",
+    "original_path": "assets/bnpl-trap/s05_hundred_dollar_bills_stack_cash_0.jpg",
+    "cutout_path": "assets/bnpl-trap/s05_hundred_dollar_bills_stack_cash_0_cutout.png",
+    "tags": [
+      "dollar",
+      "cash",
+      "money",
+      "bills",
+      "hundred",
+      "stack"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s09_black_debit_credit_card_studio_0",
+    "title": "Matte black bank debit card symbolizing automated checking account overdraft trigger",
+    "original_path": "assets/bnpl-trap/s09_black_debit_credit_card_studio_0.jpg",
+    "cutout_path": "assets/bnpl-trap/s09_black_debit_credit_card_studio_0_cutout.png",
+    "tags": [
+      "card",
+      "debit",
+      "bank",
+      "payment",
+      "black",
+      "credit",
+      "studio"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s03_college_students_university_clas_0",
+    "title": "College student wearing a bright bold graphic t-shirt walking into a sunlit university room with peers",
+    "original_path": "assets/lifethings-part-2/s03_college_students_university_clas_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "college",
+      "student",
+      "classroom",
+      "shirt",
+      "students",
+      "university",
+      "bright",
+      "t-shirt"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Vitaly Gariev on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s01_white_shirt_coffee_stain_spill_c_0",
+    "title": "Crisp white cotton dress shirt with a visible brown coffee stain on the chest on a clean studio background",
+    "original_path": "assets/lifethings-part-2/s01_white_shirt_coffee_stain_spill_c_0.jpg",
+    "cutout_path": "assets/lifethings-part-2/s01_white_shirt_coffee_stain_spill_c_0_cutout.png",
+    "tags": [
+      "shirt",
+      "coffee",
+      "stain",
+      "spill",
+      "white",
+      "closeup"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s08_theater_stage_spotlight_lamp_dar_0",
+    "title": "Matte black vintage theater stage spotlight fixture glowing warmly on a clean studio background",
+    "original_path": "assets/lifethings-part-2/s08_theater_stage_spotlight_lamp_dar_0.jpg",
+    "cutout_path": "assets/lifethings-part-2/s08_theater_stage_spotlight_lamp_dar_0_cutout.png",
+    "tags": [
+      "spotlight",
+      "theater",
+      "stage",
+      "lamp",
+      "dark"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s09_two_friends_talking_smiling_coff_0",
+    "title": "Two friends talking and smiling warmly together at a sunlit coffee shop table",
+    "original_path": "assets/lifethings-part-2/s09_two_friends_talking_smiling_coff_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "friends",
+      "talking",
+      "cafe",
+      "smiling",
+      "two",
+      "coffee",
+      "shop"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s10_warm_ceramic_coffee_cup_steam_st_0",
+    "title": "Warm ceramic coffee cup with gentle rising steam on a clean studio background",
+    "original_path": "assets/lifethings-part-2/s10_warm_ceramic_coffee_cup_steam_st_0.jpg",
+    "cutout_path": "assets/lifethings-part-2/s10_warm_ceramic_coffee_cup_steam_st_0_cutout.png",
+    "tags": [
+      "coffee",
+      "cup",
+      "ceramic",
+      "mug",
+      "warm",
+      "steam",
+      "studio"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s03_colorful_glass_jam_jars_rows_gro_0",
+    "title": "Colorful rows of gourmet glass jam jars displayed on a grocery market shelf",
+    "original_path": "assets/lifethings-part-3/s03_colorful_glass_jam_jars_rows_gro_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "jam",
+      "jars",
+      "grocery",
+      "flavors",
+      "colorful",
+      "glass",
+      "rows",
+      "store",
+      "market"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s08_minimalist_open_notebook_pen_woo_0",
+    "title": "Clean wooden desk with a simple open notebook and pen ready to narrow down three tasks",
+    "original_path": "assets/lifethings-part-3/s08_minimalist_open_notebook_pen_woo_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "notebook",
+      "pen",
+      "desk",
+      "checklist",
+      "minimalist",
+      "open",
+      "wooden",
+      "coffee"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s01_person_looking_at_giant_restaura_0",
+    "title": "Person standing in front of an overwhelming giant cafe or diner menu board looking undecided",
+    "original_path": "assets/lifethings-part-3/s01_person_looking_at_giant_restaura_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "menu",
+      "cafe",
+      "restaurant",
+      "board",
+      "person",
+      "looking",
+      "giant"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s05_glass_jar_strawberry_fruit_jam_i_0",
+    "title": "Single artisan glass jar of red berry fruit jam isolated cleanly on a studio surface",
+    "original_path": "assets/lifethings-part-3/s05_glass_jar_strawberry_fruit_jam_i_0.jpg",
+    "cutout_path": "assets/lifethings-part-3/s05_glass_jar_strawberry_fruit_jam_i_0_cutout.png",
+    "tags": [
+      "jam",
+      "jar",
+      "glass",
+      "strawberry",
+      "fruit",
+      "isolated"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  }
+]

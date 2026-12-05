@@ -1,0 +1,127 @@
+{
+  "project": "money-management-part-10",
+  "series": "Money Management Skills You Need to Know",
+  "part_number": 10,
+  "title": "The 10-Year Head Start",
+  "parameters": {
+    "monthly_deposit_usd": 500.0,
+    "annual_deposit_usd": 6000.0,
+    "annual_nominal_return": 0.08,
+    "compounding": "monthly (end-of-month ordinary annuity)",
+    "age_window": "25 to 65"
+  },
+  "benchmark_8_pct": {
+    "early_starter_25_to_35_then_stop": {
+      "total_contributed_usd": 60000.0,
+      "ending_balance_age_65_usd": 1000324.19,
+      "total_compound_growth_usd": 940324.19,
+      "growth_multiple_on_principal": 16.67,
+      "snapshots": {
+        "age_35": {
+          "age": 35,
+          "balance_usd": 91473.02,
+          "total_contributed_usd": 60000.0,
+          "total_growth_usd": 31473.02
+        },
+        "age_45": {
+          "age": 45,
+          "balance_usd": 203037.19,
+          "total_contributed_usd": 60000.0,
+          "total_growth_usd": 143037.19
+        },
+        "age_55": {
+          "age": 55,
+          "balance_usd": 450669.52,
+          "total_contributed_usd": 60000.0,
+          "total_growth_usd": 390669.52
+        },
+        "age_65": {
+          "age": 65,
+          "balance_usd": 1000324.19,
+          "total_contributed_usd": 60000.0,
+          "total_growth_usd": 940324.19
+        }
+      }
+    },
+    "late_starter_35_to_65_continuous": {
+      "total_contributed_usd": 180000.0,
+      "ending_balance_age_65_usd": 745179.72,
+      "total_compound_growth_usd": 565179.72,
+      "growth_multiple_on_principal": 4.14,
+      "snapshots": {
+        "age_35": {
+          "age": 35,
+          "balance_usd": 0.0,
+          "total_contributed_usd": 0.0,
+          "total_growth_usd": 0.0
+        },
+        "age_45": {
+          "age": 45,
+          "balance_usd": 91473.02,
+          "total_contributed_usd": 60000.0,
+          "total_growth_usd": 31473.02
+        },
+        "age_55": {
+          "age": 55,
+          "balance_usd": 294510.21,
+          "total_contributed_usd": 120000.0,
+          "total_growth_usd": 174510.21
+        },
+        "age_65": {
+          "age": 65,
+          "balance_usd": 745179.72,
+          "total_contributed_usd": 180000.0,
+          "total_growth_usd": 565179.72
+        }
+      }
+    },
+    "continuous_25_to_65": {
+      "total_contributed_usd": 240000.0,
+      "ending_balance_age_65_usd": 1745503.92,
+      "total_compound_growth_usd": 1505503.92,
+      "growth_multiple_on_principal": 7.27,
+      "snapshots": {
+        "age_35": {
+          "age": 35,
+          "balance_usd": 91473.02,
+          "total_contributed_usd": 60000.0,
+          "total_growth_usd": 31473.02
+        },
+        "age_45": {
+          "age": 45,
+          "balance_usd": 294510.21,
+          "total_contributed_usd": 120000.0,
+          "total_growth_usd": 174510.21
+        },
+        "age_55": {
+          "age": 55,
+          "balance_usd": 745179.72,
+          "total_contributed_usd": 180000.0,
+          "total_growth_usd": 565179.72
+        },
+        "age_65": {
+          "age": 65,
+          "balance_usd": 1745503.92,
+          "total_contributed_usd": 240000.0,
+          "total_growth_usd": 1505503.92
+        }
+      }
+    },
+    "comparison": {
+      "early_principal_usd": 60000.0,
+      "late_principal_usd": 180000.0,
+      "late_put_in_more_cash_usd": 120000.0,
+      "late_cash_multiple": 3.0,
+      "early_beats_late_by_usd": 255144.47,
+      "early_beats_late_pct": 34.24,
+      "cost_of_waiting_10_yrs_for_continuous_investor_usd": 1000324.2,
+      "catchup_monthly_payment_needed_at_35_usd": 671.2,
+      "catchup_total_cash_needed_at_35_usd": 241632.0
+    }
+  },
+  "net_0_03_pct_index_fee_check": {
+    "early_ending_balance_usd": 989763.14,
+    "late_ending_balance_usd": 740657.05,
+    "early_beats_late_by_usd": 249106.09
+  }
+}

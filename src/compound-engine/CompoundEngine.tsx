@@ -1,0 +1,33 @@
+import React from "react";
+import { AbsoluteFill, Sequence } from "remotion";
+import { SCENES } from "./constants";
+import { SceneRenderer } from "./scenes/SceneRenderer";
+import { SoundDesign } from "./audio/SoundDesign";
+
+export const CompoundEngine: React.FC = () => {
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: "#080808",
+      }}
+    >
+      {/* Master Audio Track */}
+      <SoundDesign />
+
+      {/* 16 Sequential Master Scenes */}
+      {SCENES.map((scene) => {
+        const sceneNum = scene.id < 10 ? `0${scene.id}` : `${scene.id}`;
+        return (
+          <Sequence
+            key={scene.id}
+            from={scene.startFrame}
+            durationInFrames={scene.durationFrames}
+            name={`Scene ${sceneNum}: ${scene.slug}`}
+          >
+            <SceneRenderer scene={scene} />
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};

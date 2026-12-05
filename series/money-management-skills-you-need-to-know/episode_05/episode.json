@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_9834ce1c4a07",
+  "partNumber": 5,
+  "projectSlug": "money-management-part-5",
+  "episodeTitle": "The Compound Engine: Put Your Savings to Work",
+  "centralTopic": "Transforming idle cashflow into an automated wealth engine using low-cost broad-market index funds",
+  "uniqueAngle": "The Melting Ice Block vs The Giant Brass Flywheel: Why keeping cash in savings is silent decay, and how automating $500 a month into an S&P 500 index fund builds over $100,000 in 10 years without stock picking",
+  "hook": "The safest place you keep your money might be the exact reason you never build wealth.",
+  "mainTakeaway": "Once your 3-month buffer is secure, never let Future You sit in cash. Automate $500 a month into an S&P 500 index fund, and let the entire economy compound your wealth while you sleep.",
+  "topicsCovered": [
+    "Index Funds",
+    "Compound Interest",
+    "The Cash Illusion",
+    "Inflation Drag",
+    "Automated SIP",
+    "The Flywheel Effect"
+  ],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-5",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-5/script/script.md",
+    "storyboardPath": "videos/money-management-part-5/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-5/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-5/research/research_notes.md",
+      "videos/money-management-part-5/research/verified_calculations.json",
+      "videos/money-management-part-5/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-5/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-5/audio/voiceover_elevenlabs_original.mp3",
+    "voiceId": "PmelHiOxd6s1PUEdOmwF",
+    "voiceModel": "eleven_multilingual_v2",
+    "finalVideoPath": "videos/money-management-part-5/renders/money_management_part_5_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-5/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "GVj6MoDK19M",
+    "url": "https://youtu.be/GVj6MoDK19M",
+    "publicationStatus": "published",
+    "playlistId": null
+  },
+  "status": "published",
+  "statusLabel": "Published",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-11-17T09:01:44.873Z",
+  "updatedAt": "2026-12-04T20:04:12.091Z",
+  "completedAt": "2026-11-17T13:34:40.269Z"
+}

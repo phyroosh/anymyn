@@ -1,0 +1,77 @@
+{
+  "project": "money-management-part-10",
+  "series": "Money Management Skills You Need to Know",
+  "part_number": 10,
+  "title": "The 10-Year Head Start",
+  "video_duration_sec": 61.5,
+  "video_frame_rate": 60,
+  "total_frames": 3690,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "name": "The 10-Year vs. 30-Year Curiosity Hook",
+      "start_sec": 0.0,
+      "end_sec": 5.46,
+      "duration_sec": 5.46,
+      "start_frame": 0,
+      "end_frame": 328,
+      "frame_count": 328,
+      "narration_excerpt": "How can someone who invests for ten years and stops beat someone who invests for thirty years straight?"
+    },
+    {
+      "scene_number": 2,
+      "name": "Maya's 10-Year Launch (Age 25 to 35)",
+      "start_sec": 5.46,
+      "end_sec": 16.64,
+      "duration_sec": 11.18,
+      "start_frame": 328,
+      "end_frame": 998,
+      "frame_count": 670,
+      "narration_excerpt": "Picture two savers putting five hundred dollars a month into the same index fund. Maya starts at twenty-five, invests for ten years, and stops forever at thirty-five. That is sixty thousand dollars out of pocket."
+    },
+    {
+      "scene_number": 3,
+      "name": "Leo's 30-Year Catch-Up Sprint (Age 35 to 65)",
+      "start_sec": 16.64,
+      "end_sec": 25.4,
+      "duration_sec": 8.76,
+      "start_frame": 998,
+      "end_frame": 1524,
+      "frame_count": 526,
+      "narration_excerpt": "Leo waits until thirty-five, then puts in five hundred dollars every single month until sixty-five. He invests one hundred eighty thousand dollars, three times as much cash."
+    },
+    {
+      "scene_number": 4,
+      "name": "The Doubling Hill Physics",
+      "start_sec": 25.4,
+      "end_sec": 36.9,
+      "duration_sec": 11.5,
+      "start_frame": 1524,
+      "end_frame": 2214,
+      "frame_count": 690,
+      "narration_excerpt": "Here is why Leo still loses. Money invested early does not grow in a straight line. At normal market returns, dollars double roughly every nine years, so Maya's early money sits at the top of the hill longest."
+    },
+    {
+      "scene_number": 5,
+      "name": "The One Million Dollar Verdict",
+      "start_sec": 36.9,
+      "end_sec": 50.18,
+      "duration_sec": 13.28,
+      "start_frame": 2214,
+      "end_frame": 3011,
+      "frame_count": 797,
+      "narration_excerpt": "At sixty-five, Leo has over seven hundred forty-five thousand dollars. Maya? Over one million dollars. She put in three times less cash, stopped adding a dime at thirty-five, and ended up over two hundred fifty-five thousand dollars richer."
+    },
+    {
+      "scene_number": 6,
+      "name": "Today Is Your Earliest Day",
+      "start_sec": 50.18,
+      "end_sec": 61.5,
+      "duration_sec": 11.32,
+      "start_frame": 3011,
+      "end_frame": 3690,
+      "frame_count": 679,
+      "narration_excerpt": "You cannot buy back yesterday, but today is the earliest day you have left. Start now, even small, and give your money time to run."
+    }
+  ]
+}

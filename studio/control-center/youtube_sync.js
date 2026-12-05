@@ -31,14 +31,14 @@ let currentSyncPromise = null;
  * @param {boolean} options.force - Force bypass 3-minute throttle cache
  * @param {number} options.port - Control center port
  */
-async function syncChannelVideos({ force = false, port = 4242 } = {}) {
+async function syncChannelVideos({ force = false, port = 4242, channelKey = null } = {}) {
   // If sync already running, return active promise
   if (isSyncing && currentSyncPromise) {
     return currentSyncPromise;
   }
 
   // Throttle check: avoid burning API quota if synced recently (within 3 minutes)
-  const syncState = YouTubeSyncState.get();
+  const syncState = YouTubeSyncState.get(channelKey);
   if (!force && syncState && syncState.last_synced_at) {
     const elapsedMs = Date.now() - new Date(syncState.last_synced_at).getTime();
     if (elapsedMs < 3 * 60 * 1000) {
@@ -54,7 +54,9 @@ async function syncChannelVideos({ force = false, port = 4242 } = {}) {
 
   isSyncing = true;
   currentSyncPromise = (async () => {
-    const oauth2Client = getOAuthClient(port);
+    const authRec = YouTubeAuth.get(channelKey);
+    const resolvedChannelKey = channelKey || authRec?.channel_key || null;
+    const oauth2Client = getOAuthClient(port, resolvedChannelKey);
     if (!oauth2Client) {
       throw new Error('YouTube channel is not connected. Authorize your Google account first.');
     }
@@ -63,8 +65,8 @@ async function syncChannelVideos({ force = false, port = 4242 } = {}) {
     const nowIso = new Date().toISOString();
 
     try {
-      console.log('[YouTube Sync] Starting channel discovery & video synchronization...');
-      YouTubeSyncState.set({ status: 'syncing', error_message: null });
+      console.log(`[YouTube Sync] Starting channel discovery & video synchronization (${resolvedChannelKey || 'default'})...`);
+      YouTubeSyncState.set({ status: 'syncing', error_message: null, channel_key: resolvedChannelKey }, resolvedChannelKey);
 
       // 1. Discover authenticated channel identity and uploads playlist
       const chRes = await youtube.channels.list({
@@ -103,7 +105,7 @@ async function syncChannelVideos({ force = false, port = 4242 } = {}) {
         id: channelId,
         title: channelInfo.channel_title,
         thumbnail: channelInfo.channel_thumbnail
-      });
+      }, resolvedChannelKey, authRec?.oauth_app_id || 'default');
 
       // 2. Paginate through the uploads playlist to collect all video IDs
       const playlistVideoEntries = [];
@@ -183,6 +185,7 @@ async function syncChannelVideos({ force = false, port = 4242 } = {}) {
           const videoRecord = {
             video_id: item.id,
             channel_id: vSnippet.channelId || channelId,
+            channel_key: resolvedChannelKey,
             title: vSnippet.title || '',
             description: vSnippet.description || '',
             tags: vSnippet.tags || [],
@@ -224,22 +227,31 @@ async function syncChannelVideos({ force = false, port = 4242 } = {}) {
               scheduled_publish_time: videoRecord.publish_at || null,
               youtube_published_at: videoRecord.published_at
             });
+            try {
+              const { syncEpisodeWithYouTubeState } = require('./series_manager');
+              syncEpisodeWithYouTubeState(localSlug, {
+                videoId: videoRecord.video_id,
+                privacyStatus: videoRecord.privacy_status,
+                publishAt: videoRecord.publish_at || null
+              });
+            } catch (_) {}
           }
         }
       }
 
-      // 4. Mark videos no longer in uploads as deleted/inaccessible
+      // 4. Mark videos no longer in uploads as deleted/inaccessible (scoped strictly to this channelId!)
       const syncedIds = new Set(playlistVideoEntries.map(e => e.videoId));
-      const existingVideos = YouTubeVideos.getAll({ limit: 1000 });
+      const existingVideos = YouTubeVideos.getAll({ channelId, limit: 1000 });
       for (const ex of existingVideos) {
         if (!syncedIds.has(ex.video_id)) {
           YouTubeVideos.markDeleted(ex.video_id);
         }
       }
 
-      // 5. Update global sync state
+      // 5. Update channel sync state
       const updatedSyncState = YouTubeSyncState.set({
         channel_id: channelInfo.channel_id,
+        channel_key: resolvedChannelKey,
         channel_title: channelInfo.channel_title,
         channel_custom_url: channelInfo.channel_custom_url,
         channel_thumbnail: channelInfo.channel_thumbnail,
@@ -250,7 +262,7 @@ async function syncChannelVideos({ force = false, port = 4242 } = {}) {
         total_videos_synced: allSyncedVideos.length,
         status: 'idle',
         error_message: null
-      });
+      }, resolvedChannelKey);
 
       YouTubeAuditLog.add({
         operationType: 'CHANNEL_SYNC',
@@ -283,8 +295,9 @@ async function syncChannelVideos({ force = false, port = 4242 } = {}) {
       console.error('[YouTube Sync Error]:', syncErr.message);
       YouTubeSyncState.set({
         status: 'error',
-        error_message: syncErr.message
-      });
+        error_message: syncErr.message,
+        channel_key: resolvedChannelKey
+      }, resolvedChannelKey);
 
       YouTubeAuditLog.add({
         operationType: 'CHANNEL_SYNC',

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_856946cc70ba",
+  "partNumber": 3,
+  "projectSlug": "money-management-part-3",
+  "episodeTitle": "The Emergency Buffer Vault",
+  "centralTopic": "Building a 3-month liquid cash shock absorber before investing to protect your wealth from unexpected emergencies",
+  "uniqueAngle": "Precautionary Buffer-Stock Theory & Shock Absorption (Hydraulic Piston / Vault Moat analogy)",
+  "hook": "The fastest way to lose all your investment gains is to invest every single rupee you save.",
+  "mainTakeaway": "Lock in a 3-month liquid Needs buffer (₹90,000 on ₹60,000/mo income) before buying volatile assets, turning sudden life crises into harmless inconveniences.",
+  "topicsCovered": [],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-3",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-3/script/script.md",
+    "storyboardPath": "videos/money-management-part-3/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-3/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-3/research/research_notes.md",
+      "videos/money-management-part-3/research/verified_calculations.json",
+      "videos/money-management-part-3/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-3/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-3/audio/voiceover_elevenlabs_original.mp3",
+    "voiceId": "PmelHiOxd6s1PUEdOmwF",
+    "voiceModel": "eleven_multilingual_v2",
+    "finalVideoPath": "videos/money-management-part-3/renders/money_management_part_3_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-3/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": null,
+    "url": null,
+    "publicationStatus": "not_uploaded",
+    "playlistId": null
+  },
+  "status": "produced",
+  "statusLabel": "Produced",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-11-14T06:58:29.477Z",
+  "updatedAt": "2026-12-04T20:04:11.786Z",
+  "completedAt": "2026-11-14T07:28:45.742Z"
+}

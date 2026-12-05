@@ -1,0 +1,45 @@
+{
+  "monthly_income": 60000,
+  "monthly_allocations": {
+    "needs_50_pct": 30000,
+    "wants_30_pct": 18000,
+    "future_you_20_pct": 12000
+  },
+  "emergency_buffer_benchmarks": {
+    "standard_3_months_needs": 90000,
+    "extended_6_months_needs": 180000,
+    "months_to_fund_standard": 7.5,
+    "months_to_fund_extended": 15.0
+  },
+  "sudden_shock_comparison": {
+    "shock_amount": 45000,
+    "unbuffered_credit_card_penalty": {
+      "annual_percentage_rate": 36.0,
+      "monthly_payment": 3500,
+      "months_to_clear": 17,
+      "total_paid": 57715,
+      "pure_interest_loss": 12715,
+      "percentage_penalty": 28.3
+    },
+    "unbuffered_forced_investment_sale": {
+      "market_dip_assumed": 20.0,
+      "pre_dip_portfolio_eroded": 56250,
+      "locked_in_capital_loss": 11250,
+      "opportunity_cost_10yr_at_12pct": 139763
+    },
+    "buffered_vault_solution": {
+      "initial_buffer": 90000,
+      "absorbed_cash_outflow": 45000,
+      "remaining_safety_cushion": 45000,
+      "remaining_runway_months": 1.5,
+      "interest_paid": 0,
+      "investment_disruption": 0,
+      "months_to_fully_refill": 3.8
+    }
+  },
+  "behavioral_and_economic_foundations": [
+    "Carroll (1997), 'Buffer-Stock Saving and the Life Cycle/Permanent Income Hypothesis', Quarterly Journal of Economics: Households hold liquid buffers to prevent utility destruction from unforeseen income and expenditure shocks.",
+    "Keynes (1936), 'The General Theory of Employment, Interest and Money': Precautionary demand for liquidity provides psychological certainty and protects against forced debt.",
+    "Lusardi, Schneider, Tufano (2011), 'Financially Fragile Households': Lack of a liquid shock absorber forces immediate reliance on predatory credit or distress sales."
+  ]
+}

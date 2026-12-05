@@ -1,0 +1,216 @@
+{
+  "project": "money-management-part-12",
+  "series": "Money Management Skills You Need to Know",
+  "part_number": 12,
+  "title": "The Car Payment Trap: The 20/3/8 Rule",
+  "sources": {
+    "edmunds_2026": "Edmunds Q3 2026 Auto Finance Report ($787/mo record avg new car payment; 21.2% pay $1,000+/mo; 25.5% loans >= 84 months; ~7.0% avg APR; >$44,600 avg financed)",
+    "experian_2026": "Experian State of the Automotive Finance Market 2026 (~$765-$770/mo avg new car payment; ~69.5-month avg term)",
+    "kbb_cox_2026": "Kelley Blue Book / Cox Automotive 2026 ($50,562-$51,109 avg new vehicle transaction price; ~55% depreciation over first 5 years, ~20% in Year 1)",
+    "money_guy_20_3_8": "20/3/8 Car Buying Rule (20% down minimum, 3 years / 36 months max loan term, <= 8% of gross monthly income)"
+  },
+  "single_car_comparison": {
+    "new_car_trap": {
+      "purchase_price_usd": 50000.0,
+      "down_payment_usd": 5000.0,
+      "amount_financed_usd": 45000.0,
+      "apr_pct": 7.0,
+      "term_months": 72,
+      "monthly_payment_usd": 767.21,
+      "total_interest_paid_usd": 10239.12,
+      "total_cash_paid_usd": 60239.12,
+      "estimated_value_after_5_years_usd": 22500.0,
+      "five_year_depreciation_loss_usd": 27500.0,
+      "combined_depreciation_plus_interest_loss_usd": 37739.12
+    },
+    "smart_used_20_3_8": {
+      "purchase_price_usd": 20000.0,
+      "down_payment_20_pct_usd": 4000.0,
+      "amount_financed_usd": 16000.0,
+      "apr_pct": 7.0,
+      "term_months": 36,
+      "monthly_payment_usd": 494.03,
+      "total_interest_paid_usd": 1785.08,
+      "total_cash_paid_usd": 21785.08,
+      "interest_saved_vs_new_loan_usd": 8454.04,
+      "min_gross_monthly_income_for_8_pct_rule_usd": 6175.38,
+      "min_gross_annual_income_for_8_pct_rule_usd": 74104.56
+    },
+    "gross_annual_income_needed_to_buy_50k_car_under_20_3_8_usd": 185262.0
+  },
+  "opportunity_cost_500_per_month_at_8_pct": {
+    "30_years": {
+      "years": 30,
+      "monthly_deposit_usd": 500.0,
+      "total_contributed_usd": 180000.0,
+      "ending_balance_usd": 745179.72,
+      "total_growth_usd": 565179.72,
+      "snapshots": {
+        "year_5": {
+          "year": 5,
+          "balance_usd": 36738.43,
+          "contributed_usd": 30000.0,
+          "growth_usd": 6738.43
+        },
+        "year_10": {
+          "year": 10,
+          "balance_usd": 91473.02,
+          "contributed_usd": 60000.0,
+          "growth_usd": 31473.02
+        },
+        "year_15": {
+          "year": 15,
+          "balance_usd": 173019.11,
+          "contributed_usd": 90000.0,
+          "growth_usd": 83019.11
+        },
+        "year_20": {
+          "year": 20,
+          "balance_usd": 294510.21,
+          "contributed_usd": 120000.0,
+          "growth_usd": 174510.21
+        },
+        "year_25": {
+          "year": 25,
+          "balance_usd": 475513.2,
+          "contributed_usd": 150000.0,
+          "growth_usd": 325513.2
+        },
+        "year_30": {
+          "year": 30,
+          "balance_usd": 745179.72,
+          "contributed_usd": 180000.0,
+          "growth_usd": 565179.72
+        }
+      }
+    },
+    "35_years": {
+      "years": 35,
+      "monthly_deposit_usd": 500.0,
+      "total_contributed_usd": 210000.0,
+      "ending_balance_usd": 1146941.24,
+      "total_growth_usd": 936941.24,
+      "snapshots": {
+        "year_5": {
+          "year": 5,
+          "balance_usd": 36738.43,
+          "contributed_usd": 30000.0,
+          "growth_usd": 6738.43
+        },
+        "year_10": {
+          "year": 10,
+          "balance_usd": 91473.02,
+          "contributed_usd": 60000.0,
+          "growth_usd": 31473.02
+        },
+        "year_15": {
+          "year": 15,
+          "balance_usd": 173019.11,
+          "contributed_usd": 90000.0,
+          "growth_usd": 83019.11
+        },
+        "year_20": {
+          "year": 20,
+          "balance_usd": 294510.21,
+          "contributed_usd": 120000.0,
+          "growth_usd": 174510.21
+        },
+        "year_25": {
+          "year": 25,
+          "balance_usd": 475513.2,
+          "contributed_usd": 150000.0,
+          "growth_usd": 325513.2
+        },
+        "year_30": {
+          "year": 30,
+          "balance_usd": 745179.72,
+          "contributed_usd": 180000.0,
+          "growth_usd": 565179.72
+        },
+        "year_35": {
+          "year": 35,
+          "balance_usd": 1146941.24,
+          "contributed_usd": 210000.0,
+          "growth_usd": 936941.24
+        }
+      }
+    },
+    "40_years": {
+      "years": 40,
+      "monthly_deposit_usd": 500.0,
+      "total_contributed_usd": 240000.0,
+      "ending_balance_usd": 1745503.92,
+      "total_growth_usd": 1505503.92,
+      "snapshots": {
+        "year_5": {
+          "year": 5,
+          "balance_usd": 36738.43,
+          "contributed_usd": 30000.0,
+          "growth_usd": 6738.43
+        },
+        "year_10": {
+          "year": 10,
+          "balance_usd": 91473.02,
+          "contributed_usd": 60000.0,
+          "growth_usd": 31473.02
+        },
+        "year_15": {
+          "year": 15,
+          "balance_usd": 173019.11,
+          "contributed_usd": 90000.0,
+          "growth_usd": 83019.11
+        },
+        "year_20": {
+          "year": 20,
+          "balance_usd": 294510.21,
+          "contributed_usd": 120000.0,
+          "growth_usd": 174510.21
+        },
+        "year_25": {
+          "year": 25,
+          "balance_usd": 475513.2,
+          "contributed_usd": 150000.0,
+          "growth_usd": 325513.2
+        },
+        "year_30": {
+          "year": 30,
+          "balance_usd": 745179.72,
+          "contributed_usd": 180000.0,
+          "growth_usd": 565179.72
+        },
+        "year_35": {
+          "year": 35,
+          "balance_usd": 1146941.24,
+          "contributed_usd": 210000.0,
+          "growth_usd": 936941.24
+        },
+        "year_40": {
+          "year": 40,
+          "balance_usd": 1745503.92,
+          "contributed_usd": 240000.0,
+          "growth_usd": 1505503.92
+        }
+      }
+    },
+    "35_years_net_0_03_fee": 1138531.4,
+    "40_years_net_0_03_fee": 1730420.19
+  },
+  "apples_to_apples_driver_simulation": {
+    "35_years_age_25_to_60": {
+      "years": 35,
+      "driver_a_monthly_budget_usd": 767.21,
+      "driver_b_initial_36m_payment_usd": 494.03,
+      "driver_b_invested_portfolio_usd": 1164532.18,
+      "driver_b_total_cash_invested_usd": 228643.12,
+      "driver_b_remaining_car_cash_fund_usd": 16800.0
+    },
+    "40_years_age_25_to_65": {
+      "years": 40,
+      "driver_a_monthly_budget_usd": 767.21,
+      "driver_b_initial_36m_payment_usd": 494.03,
+      "driver_b_invested_portfolio_usd": 1776650.08,
+      "driver_b_total_cash_invested_usd": 262675.72,
+      "driver_b_remaining_car_cash_fund_usd": 8800.0
+    }
+  }
+}

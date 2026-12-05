@@ -1,0 +1,77 @@
+{
+  "project": "money-management-part-8",
+  "series": "Money Management Skills You Need to Know",
+  "part_number": 8,
+  "title": "The Roth IRA Tax Shield",
+  "video_duration_sec": 71.915,
+  "video_frame_rate": 60,
+  "total_frames": 4314,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "name": "The $100,000 Divergence Hook",
+      "start_sec": 0.0,
+      "end_sec": 10.4,
+      "duration_sec": 10.4,
+      "start_frame": 0,
+      "end_frame": 624,
+      "frame_count": 624,
+      "narration_excerpt": "Two people can invest the exact same five hundred dollars a month into the exact same index fund, yet one walks away with over one hundred thousand dollars more cash at retirement."
+    },
+    {
+      "scene_number": 2,
+      "name": "The Account Reveal & Step-Up",
+      "start_sec": 10.4,
+      "end_sec": 21.4,
+      "duration_sec": 11.0,
+      "start_frame": 624,
+      "end_frame": 1284,
+      "frame_count": 660,
+      "narration_excerpt": "The difference isn't what they bought. It's the account they put it in. Once you claim your company's four-oh-one-k match, the most powerful tool in personal finance is a Roth I-R-A."
+    },
+    {
+      "scene_number": 3,
+      "name": "The Seed vs. Orchard Analogy",
+      "start_sec": 21.4,
+      "end_sec": 39.8,
+      "duration_sec": 18.4,
+      "start_frame": 1284,
+      "end_frame": 2388,
+      "frame_count": 1104,
+      "narration_excerpt": "Think of it like an apple orchard. In a normal account, you pay taxes on every single apple you pick thirty years from now. With a Roth I-R-A, you pay your taxes up front on the seed today. And when that seed grows, every apple in the orchard is completely tax-free."
+    },
+    {
+      "scene_number": 4,
+      "name": "The 30-Year Compounding Engine",
+      "start_sec": 39.8,
+      "end_sec": 52.8,
+      "duration_sec": 13.0,
+      "start_frame": 2388,
+      "end_frame": 3168,
+      "frame_count": 780,
+      "narration_excerpt": "Here is the math. If you invest five hundred dollars a month for thirty years, you put in one hundred eighty thousand dollars of your own money. But compounding turns that into over seven hundred forty-five thousand dollars."
+    },
+    {
+      "scene_number": 5,
+      "name": "The Tax Blade vs. The Shield",
+      "start_sec": 52.8,
+      "end_sec": 64.8,
+      "duration_sec": 12.0,
+      "start_frame": 3168,
+      "end_frame": 3888,
+      "frame_count": 720,
+      "narration_excerpt": "In a standard account, taxes can easily take over one hundred thirteen thousand dollars of your profit. In a Roth I-R-A, you keep every single penny. That is zero dollars in taxes."
+    },
+    {
+      "scene_number": 6,
+      "name": "Seed Today, Orchard Tomorrow (Verdict)",
+      "start_sec": 64.8,
+      "end_sec": 71.915,
+      "duration_sec": 7.115,
+      "start_frame": 3888,
+      "end_frame": 4314,
+      "frame_count": 426,
+      "narration_excerpt": "Pay the tax on the seed today. Keep the entire orchard tomorrow."
+    }
+  ]
+}

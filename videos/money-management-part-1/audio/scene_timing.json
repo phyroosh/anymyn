@@ -1,0 +1,56 @@
+[
+  {
+    "id": "scene1",
+    "name": "The Broken Formula",
+    "start_sec": 0,
+    "end_sec": 7.333,
+    "start_frame": 0,
+    "duration_frames": 220,
+    "text": "The biggest mistake in money management isn't overspending. It is saving whatever is left at the end of the month."
+  },
+  {
+    "id": "scene2",
+    "name": "The Leftover Trap & Calendar Ring",
+    "start_sec": 7.333,
+    "end_sec": 25,
+    "start_frame": 220,
+    "duration_frames": 530,
+    "text": "Say you earn fifty thousand rupees. You pay your rent, buy groceries, and spend on everyday life, hoping to save whatever survives. But by day twenty-eight, there is only fifteen hundred rupees left. Money always expands to fill whatever is in your account."
+  },
+  {
+    "id": "scene3",
+    "name": "The Golden Inversion",
+    "start_sec": 25,
+    "end_sec": 34.8,
+    "start_frame": 750,
+    "duration_frames": 294,
+    "text": "The first skill of money management is reversing that order. You don’t save what is left after spending. You spend what is left after saving."
+  },
+  {
+    "id": "scene4",
+    "name": "The 9:00 AM Automated Split",
+    "start_sec": 34.8,
+    "end_sec": 47,
+    "start_frame": 1044,
+    "duration_frames": 366,
+    "text": "The moment your fifty thousand rupees arrives on day one, an automatic transfer moves twenty percent—ten thousand rupees—straight into a separate wealth vault. You never even see it."
+  },
+  {
+    "id": "scene5",
+    "name": "The Dual Vaults & 6.67x Divergence",
+    "start_sec": 47,
+    "end_sec": 60.1,
+    "start_frame": 1410,
+    "duration_frames": 393,
+    "text": "Now, you live on the remaining forty thousand rupees completely guilt-free. In one year, the old way left you with eighteen thousand rupees. The new way builds one hundred twenty thousand rupees."
+  },
+  {
+    "id": "scene6",
+    "name": "The Monumental Resolution",
+    "start_sec": 60.1,
+    "end_sec": 69.5,
+    "start_frame": 1803,
+    "duration_frames": 282,
+    "text": "Don’t let your bills get paid first while your future gets the leftovers. Pay yourself first, and let the rest of your life adjust."
+  }
+]

@@ -1,0 +1,203 @@
+{
+  "project": "money-management-part-13",
+  "series": "Money Management Skills You Need to Know",
+  "part_number": 13,
+  "title": "The Buy-Now-Pay-Later Trap: The Split-Payment Illusion",
+  "sources": {
+    "cfpb_bnpl_report": "Consumer Financial Protection Bureau (CFPB) BNPL Market Report: 63% of BNPL borrowers originated multiple simultaneous loans during the year; 33% borrowed across multiple BNPL firms; ~9.5 loans/year average; ~$135 average order.",
+    "federal_reserve_shed": "Federal Reserve Survey of Household Economics and Decisionmaking (SHED): ~15% of U.S. adults used BNPL in the prior 12 months; 11% had a BNPL payment trigger a bank overdraft/NSF fee (18% among <$100 emergency buffer households); 57% of late payers charged late fees.",
+    "nber_hbs_research": "Berg, Burg, Keil, & Puri (NBER) ~20% checkout sales lift; Di Maggio, Katz, & Williams (HBS / NBER) liquidity flypaper effect increasing total retail spend; Prelec & Loewenstein (1998) Pain of Paying theory.",
+    "second_measure_stackers": "Consumer transaction analytics (Bloomberg / Second Measure): multi-loan stackers spend $316-$406/mo on BNPL vs ~$88/mo for single-loan users."
+  },
+  "split_payment_illusion": {
+    "full_item_price_usd": 200.0,
+    "installments": 4,
+    "upfront_payment_usd": 50.0,
+    "upfront_share_pct": 25.0,
+    "upfront_pain_reduction_pct": 75.0,
+    "merchant_sales_lift_pct": 20.0
+  },
+  "stacking_collision_simulation": {
+    "orders_placed": 4,
+    "order_price_usd": 200.0,
+    "total_committed_debt_usd": 800.0,
+    "spacing_weeks": 2,
+    "biweekly_schedule": [
+      {
+        "week": 0,
+        "active_installments": [
+          "Plan A (#1)"
+        ],
+        "count": 1,
+        "total_draft_usd": 50.0
+      },
+      {
+        "week": 2,
+        "active_installments": [
+          "Plan A (#2)",
+          "Plan B (#1)"
+        ],
+        "count": 2,
+        "total_draft_usd": 100.0
+      },
+      {
+        "week": 4,
+        "active_installments": [
+          "Plan A (#3)",
+          "Plan B (#2)",
+          "Plan C (#1)"
+        ],
+        "count": 3,
+        "total_draft_usd": 150.0
+      },
+      {
+        "week": 6,
+        "active_installments": [
+          "Plan A (#4)",
+          "Plan B (#3)",
+          "Plan C (#2)",
+          "Plan D (#1)"
+        ],
+        "count": 4,
+        "total_draft_usd": 200.0
+      },
+      {
+        "week": 8,
+        "active_installments": [
+          "Plan B (#4)",
+          "Plan C (#3)",
+          "Plan D (#2)"
+        ],
+        "count": 3,
+        "total_draft_usd": 150.0
+      },
+      {
+        "week": 10,
+        "active_installments": [
+          "Plan C (#4)",
+          "Plan D (#3)"
+        ],
+        "count": 2,
+        "total_draft_usd": 100.0
+      },
+      {
+        "week": 12,
+        "active_installments": [
+          "Plan D (#4)"
+        ],
+        "count": 1,
+        "total_draft_usd": 50.0
+      }
+    ],
+    "peak_biweekly_draft_usd": 200.0,
+    "peak_four_week_cashflow_drain_usd": 400.0
+  },
+  "penalty_math_on_50_draft": {
+    "installment_usd": 50.0,
+    "typical_bank_overdraft_usd": 35.0,
+    "typical_bnpl_late_fee_usd": 7.0,
+    "combined_penalty_usd": 42.0,
+    "overdraft_pct_of_installment": 70.0,
+    "combined_penalty_pct_of_installment": 84.0
+  },
+  "opportunity_cost_200_per_month_at_8_pct": {
+    "30_years": {
+      "years": 30,
+      "monthly_deposit_usd": 200.0,
+      "total_contributed_usd": 72000.0,
+      "ending_balance_usd": 298071.89,
+      "total_growth_usd": 226071.89,
+      "snapshots": {
+        "year_5": {
+          "year": 5,
+          "balance_usd": 14695.37,
+          "contributed_usd": 12000.0,
+          "growth_usd": 2695.37
+        },
+        "year_10": {
+          "year": 10,
+          "balance_usd": 36589.21,
+          "contributed_usd": 24000.0,
+          "growth_usd": 12589.21
+        },
+        "year_15": {
+          "year": 15,
+          "balance_usd": 69207.64,
+          "contributed_usd": 36000.0,
+          "growth_usd": 33207.64
+        },
+        "year_20": {
+          "year": 20,
+          "balance_usd": 117804.08,
+          "contributed_usd": 48000.0,
+          "growth_usd": 69804.08
+        },
+        "year_25": {
+          "year": 25,
+          "balance_usd": 190205.28,
+          "contributed_usd": 60000.0,
+          "growth_usd": 130205.28
+        },
+        "year_30": {
+          "year": 30,
+          "balance_usd": 298071.89,
+          "contributed_usd": 72000.0,
+          "growth_usd": 226071.89
+        }
+      }
+    },
+    "30_years_net_0_03_fee": 296262.82,
+    "35_years": {
+      "years": 35,
+      "monthly_deposit_usd": 200.0,
+      "total_contributed_usd": 84000.0,
+      "ending_balance_usd": 458776.5,
+      "total_growth_usd": 374776.5,
+      "snapshots": {
+        "year_5": {
+          "year": 5,
+          "balance_usd": 14695.37,
+          "contributed_usd": 12000.0,
+          "growth_usd": 2695.37
+        },
+        "year_10": {
+          "year": 10,
+          "balance_usd": 36589.21,
+          "contributed_usd": 24000.0,
+          "growth_usd": 12589.21
+        },
+        "year_15": {
+          "year": 15,
+          "balance_usd": 69207.64,
+          "contributed_usd": 36000.0,
+          "growth_usd": 33207.64
+        },
+        "year_20": {
+          "year": 20,
+          "balance_usd": 117804.08,
+          "contributed_usd": 48000.0,
+          "growth_usd": 69804.08
+        },
+        "year_25": {
+          "year": 25,
+          "balance_usd": 190205.28,
+          "contributed_usd": 60000.0,
+          "growth_usd": 130205.28
+        },
+        "year_30": {
+          "year": 30,
+          "balance_usd": 298071.89,
+          "contributed_usd": 72000.0,
+          "growth_usd": 226071.89
+        },
+        "year_35": {
+          "year": 35,
+          "balance_usd": 458776.5,
+          "contributed_usd": 84000.0,
+          "growth_usd": 374776.5
+        }
+      }
+    },
+    "35_years_net_0_03_fee": 455412.56
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "scene_id": 2,
+    "slug": "s02_bamboo_weave",
+    "narration": "It works just like a woven finger trap. Pull with all your strength, and the bamboo bites down harder.",
+    "visual_intent": "real_scene",
+    "luminance": "light",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "object",
+        "query": "woven bamboo basket weave texture",
+        "context_keywords": ["bamboo", "weave", "texture"],
+        "needs_cutout": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "landscape"
+      }
+    ]
+  },
+  {
+    "scene_id": 3,
+    "slug": "s03_microphone",
+    "narration": "Same thing happens when you try too hard to sound smart, nail a presentation, or remember someone's name.",
+    "visual_intent": "hybrid_composite",
+    "luminance": "dark",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "microphone stage closeup",
+        "context_keywords": ["microphone", "stage"],
+        "needs_cutout": true,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "square"
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "s08_guitar_headstock",
+    "narration": "Like cranking a guitar string way past tune—every extra twist brings you closer to a snap.",
+    "visual_intent": "hybrid_composite",
+    "luminance": "dark",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "acoustic guitar tuning pegs strings closeup",
+        "context_keywords": ["guitar", "strings"],
+        "needs_cutout": true,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "square"
+      }
+    ]
+  },
+  {
+    "scene_id": 10,
+    "slug": "s10_calm_focus",
+    "narration": "Stop forcing the outcome. Relax your grip just enough, and let your trained mind actually work.",
+    "visual_intent": "real_scene",
+    "luminance": "dark",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "person writing notebook calm warm desk",
+        "context_keywords": ["notebook", "desk", "writing"],
+        "needs_cutout": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "landscape"
+      }
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "voiceId": "CwhRBWXzGAHq8TQ4Fs17",
+  "voiceName": "Roger - Laid-Back, Casual, Resonant",
+  "modelId": "eleven_multilingual_v2",
+  "generatedAt": "2026-11-11T15:16:45.000Z",
+  "importedFrom": "ElevenLabs_2026-11-11T15_16_45_Roger - Laid-Back, Casual, Resonant_pre_s50_sim75_v4.mp3",
+  "audioFormat": "mp3_44100_128",
+  "duration": 68.441,
+  "totalVideoDurationSec": 69.5,
+  "totalVideoFrames": 2085,
+  "fps": 30,
+  "characterCount": 1030,
+  "wordCount": 172,
+  "scriptFingerprint": "158aacb9c86f2ae343da176be54113b0aefe040b94c752e8210a140ccbaa857a",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarityBoost": 0.75,
+    "style": 0,
+    "useSpeakerBoost": true,
+    "speed": 1
+  },
+  "alignmentArtifact": "audio/voiceover_alignment.json",
+  "audioArtifact": "audio/voiceover_elevenlabs_original.mp3",
+  "sceneTimingArtifact": "audio/scene_timing.json",
+  "qc": {
+    "passed": true,
+    "codec": "mp3",
+    "sampleRate": 44100,
+    "channels": 1,
+    "duration": 68.441,
+    "sizeBytes": 1111990,
+    "bitrate": 129979
+  },
+  "status": "ready"
+}

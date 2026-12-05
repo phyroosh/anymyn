@@ -1,36 +1,27 @@
-# Node.js
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.remotion/
-dist/
-build/
-
-# Python
-.venv/
-__pycache__/
-*.pyc
-
-# ANYMYN Studio Local State & Credentials
-studio/control-center/data/
-*.db
-client_secret*.json
-
-# Video & Audio media files (never commit media binaries to repository)
-*.mp4
-*.mov
-*.webm
-*.avi
-*.mkv
-*.m4v
-*.mp3
-*.wav
-*.aac
-*.flac
-*.ogg
-*.m4a
-
-# OS
+node_modules
+dist
 .DS_Store
-Thumbs.db
+.env
+scripts/media/.venv
+**/__pycache__
+*.pyc
+public/assets/.cache
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# ANYMYN Control Center, local state, credentials & heavy episode media
+studio/control-center/node_modules
+studio/control-center/dist
+studio/control-center/data
+studio/renders
+*.db
+*.db-wal
+*.db-shm
+client_secret*.json
+videos/**/renders
+videos/**/qc/frames
+videos/**/audio/*.mp3
+videos/**/audio/*.wav
+videos/**/audio/*.aac
+videos/**/audio/*.m4a

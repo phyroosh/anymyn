@@ -1,0 +1,13 @@
+# ANYMYN Provisional Scene Narration Map — The Triple-Tax-Free Vault: The HSA
+## Series: Money Management Skills You Need to Know (Part 11)
+**Project:** `money-management-part-11`  
+**Note:** Provisional beat boundaries before ElevenLabs audio arrives. Once the human voiceover MP3 is recorded, Whisper word timestamps (`scripts/extract_whisper_alignment.py`) become the sole timing authority at 60 FPS.
+
+| Scene / Shot | Provisional Window | Frames (60 FPS) | Spoken Narration | Visual Focus (Ivory Grid Studio) |
+| :--- | :---: | :---: | :--- | :--- |
+| **Shot 1: The Three-Gate Tax Hook** | `0.000s – 7.500s` | `0 – 450` | *"A four-oh-one-k gets taxed at the end. A Roth I-R-A gets taxed at the start. But there is one hidden account in America that gets taxed zero times."* | Three Brass Tax Toll Gates (`401(k)` Exit clip, `Roth IRA` Entry clip, veiled `0× TAX` vault). |
+| **Shot 2: The HSA Reveal & 80% Cash Trap** | `7.500s – 18.000s` | `450 – 1080` | *"It is called an H-S-A, or Health Savings Account. If your health plan qualifies, you can open one—yet most people swipe it like a debit card, leaving over eighty percent of accounts in cash."* | `HSA` card swiping over a flat `80%+ CASH` pool while the emerald-gold flywheel waits idle. |
+| **Shot 3: The Triple-Tax-Free Mechanism** | `18.000s – 30.000s` | `1080 – 1800` | *"Here is what they miss. If you invest that money inside an index fund, it skips taxes three times in a row. Zero tax going in. Zero tax while it grows. And zero tax coming out for medical bills."* | Card morphs into spinning emerald-gold flywheel gliding cleanly past Gate 1 (`0%`), Gate 2 (`0%`), Gate 3 (`0%`). |
+| **Shot 4: The $546K vs. $340K Verdict** | `30.000s – 44.000s` | `1800 – 2640` | *"Look at the math. Take four thousand four hundred dollars a year from your paycheck for thirty years. In a normal brokerage, taxes leave around three hundred forty thousand dollars. In an H-S-A? Over five hundred forty-six thousand dollars."* | Side-by-side 30-year columns (`$4,400/YR`): Slate Brokerage (`$340,702`) vs. Emerald-Gold HSA Vault (`$546,465`). |
+| **Shot 5: Receipt Capsule & Age-65 Unlock** | `44.000s – 54.000s` | `2640 – 3240` | *"Even better, pay small bills out of pocket and save your receipts. You can cash them in tax-free decades later, and after sixty-five, any extra works just like a normal retirement account."* | Crystal medical receipt archive + `AGE 65+` vault lock opening smoothly. |
+| **Shot 6: Build Your Stealth Vault** | `54.000s – 61.000s` | `3240 – 3660` | *"Stop spending your H-S-A like cash. Invest it, guard the receipts, and turn medical savings into a stealth retirement vault."* | Sculptural `TRIPLE-TAX-FREE VAULT` medallion sealing on the ivory plinth. |

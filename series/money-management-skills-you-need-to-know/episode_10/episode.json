@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_c5e7f5ad457d",
+  "partNumber": 10,
+  "projectSlug": "money-management-part-10",
+  "episodeTitle": "The 10-Year Head Start",
+  "centralTopic": "Why starting to invest early for 10 years (age 25 to 35) and stopping completely beats investing three times as much over 30 years starting at age 35",
+  "uniqueAngle": "The Front-Loaded Snowball vs. The 30-Year Catch-Up Sprint: investing $500/mo from age 25 to 35 ($60,000 total) and stopping beats investing $500/mo from age 35 to 65 ($180,000 total) by over $255,000",
+  "hook": "How can someone who invests for ten years and stops beat someone who invests for thirty years straight?",
+  "mainTakeaway": "Starting early for 10 years ($60,000 total) beats investing 3x more cash over 30 years ($180,000 total) by over $255,000. Today is the earliest day you have left—start now.",
+  "topicsCovered": [
+    "Cost of Waiting",
+    "Time Value of Money",
+    "Compound Doubling Horizon",
+    "Rule of 72",
+    "Early Investing Advantage"
+  ],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-10",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-10/script/script.md",
+    "storyboardPath": "videos/money-management-part-10/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-10/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-10/research/research_notes.md",
+      "videos/money-management-part-10/research/verified_calculations.json",
+      "videos/money-management-part-10/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-10/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-10/audio/voiceover_elevenlabs_original.mp3",
+    "voiceId": null,
+    "voiceModel": null,
+    "finalVideoPath": "videos/money-management-part-10/renders/money_management_part_10_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-10/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "gLAou1YwMV0",
+    "url": "https://youtu.be/gLAou1YwMV0",
+    "publicationStatus": "published",
+    "playlistId": null
+  },
+  "status": "published",
+  "statusLabel": "Published",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-11-29T15:31:20.011Z",
+  "updatedAt": "2026-12-04T20:04:12.814Z",
+  "completedAt": "2026-11-29T16:44:40.956Z"
+}

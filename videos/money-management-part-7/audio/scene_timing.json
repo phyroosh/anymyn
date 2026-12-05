@@ -1,0 +1,56 @@
+[
+  {
+    "id": "scene1",
+    "name": "The Instant Double Hook",
+    "start_sec": 0.0,
+    "end_sec": 5.5,
+    "start_frame": 0,
+    "duration_frames": 330,
+    "text": "What if your company offered you a legal way to double your money the exact second you got paid?"
+  },
+  {
+    "id": "scene2",
+    "name": "The Wall Street Contrast & The 100% Return",
+    "start_sec": 5.5,
+    "end_sec": 18.0,
+    "start_frame": 330,
+    "duration_frames": 750,
+    "text": "Most people think investing means picking stocks or waiting a year for a ten percent return. But the very first step in investing is much simpler, and it gives you a guaranteed one hundred percent return on Day One."
+  },
+  {
+    "id": "scene3",
+    "name": "The Duplicating Vault",
+    "start_sec": 18.0,
+    "end_sec": 37.0,
+    "start_frame": 1080,
+    "duration_frames": 1140,
+    "text": "It is called an employer four-oh-one-k match. If you earn sixty thousand dollars and your company matches five percent, you put in two hundred and fifty dollars every month. The moment that money hits your account, your employer drops another two hundred and fifty dollars right beside it. You instantly turn two hundred and fifty dollars into five hundred dollars."
+  },
+  {
+    "id": "scene4",
+    "name": "The Unclaimed Cash on the Desk",
+    "start_sec": 37.0,
+    "end_sec": 45.0,
+    "start_frame": 2220,
+    "duration_frames": 480,
+    "text": "If you skip this, you are not saving money. You are leaving three thousand dollars of cash on your boss's desk every single year."
+  },
+  {
+    "id": "scene5",
+    "name": "The Free Money Compound Engine",
+    "start_sec": 45.0,
+    "end_sec": 54.5,
+    "start_frame": 2700,
+    "duration_frames": 570,
+    "text": "And when you let that free company match compound in a low-cost index fund, that free money alone grows into over three hundred and seventy thousand dollars by retirement."
+  },
+  {
+    "id": "scene6",
+    "name": "Capture the Match Takeaway",
+    "start_sec": 54.5,
+    "end_sec": 63.7,
+    "start_frame": 3270,
+    "duration_frames": 552,
+    "text": "Before you buy a single stock, capture your full company match. It is the only place on Earth where free money is guaranteed."
+  }
+]

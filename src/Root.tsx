@@ -1,0 +1,170 @@
+import React from "react";
+import { Composition } from "remotion";
+import { KineticShowcase } from "./kinetic-showcase/KineticShowcase";
+import { VIDEO_CONFIG as KINETIC_SHOWCASE_CONFIG } from "./kinetic-showcase/constants";
+import { LifethingsPart3 } from "./lifethings-part-3/LifethingsPart3";
+import { VIDEO_CONFIG as LIFETHINGS_PART_3_CONFIG } from "./lifethings-part-3/constants";
+import { LifethingsPart2 } from "./lifethings-part-2/LifethingsPart2";
+import { VIDEO_CONFIG as LIFETHINGS_PART_2_CONFIG } from "./lifethings-part-2/constants";
+import { LifethingsPart1 } from "./lifethings-part-1/LifethingsPart1";
+import { VIDEO_CONFIG as LIFETHINGS_PART_1_CONFIG } from "./lifethings-part-1/constants";
+import { BnplTrap } from "./bnpl-trap/BnplTrap";
+import { VIDEO_CONFIG as BNPL_TRAP_CONFIG } from "./bnpl-trap/constants";
+import { CarPaymentTrap } from "./car-payment-trap/CarPaymentTrap";
+import { VIDEO_CONFIG as CAR_PAYMENT_TRAP_CONFIG } from "./car-payment-trap/constants";
+import { HsaVault } from "./hsa-vault/HsaVault";
+import { VIDEO_CONFIG as HSA_VAULT_CONFIG } from "./hsa-vault/constants";
+import { TimeToRun } from "./time-to-run/TimeToRun";
+import { VIDEO_CONFIG as TIME_TO_RUN_CONFIG } from "./time-to-run/constants";
+import { OnePercentFee } from "./one-percent-fee/OnePercentFee";
+import { VIDEO_CONFIG as ONE_PERCENT_FEE_CONFIG } from "./one-percent-fee/constants";
+import { RothOrchard } from "./roth-orchard/RothOrchard";
+import { VIDEO_CONFIG as ROTH_ORCHARD_CONFIG } from "./roth-orchard/constants";
+import { LegalDouble } from "./legal-double/LegalDouble";
+import { VIDEO_CONFIG as LEGAL_DOUBLE_CONFIG } from "./legal-double/constants";
+import { HighestReturn } from "./highest-return/HighestReturn";
+import { VIDEO_CONFIG as HIGHEST_RETURN_CONFIG } from "./highest-return/constants";
+import { CompoundEngine } from "./compound-engine/CompoundEngine";
+import { VIDEO_CONFIG as COMPOUND_CONFIG } from "./compound-engine/constants";
+import { ThreeBucketsBudget } from "./three-buckets/ThreeBucketsBudget";
+import { VIDEO_CONFIG as BUCKETS_CONFIG } from "./three-buckets/constants";
+import { FiftyPercentRaiseRule } from "./fifty-percent-raise/FiftyPercentRaiseRule";
+import { TIMING } from "./fifty-percent-raise/constants";
+import { IPhoneTimeline } from "./IPhoneTimeline";
+import { MyComposition } from "./Composition";
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Composition
+        id="KineticShowcase"
+        component={KineticShowcase}
+        durationInFrames={KINETIC_SHOWCASE_CONFIG.totalFrames}
+        fps={KINETIC_SHOWCASE_CONFIG.fps}
+        width={KINETIC_SHOWCASE_CONFIG.width}
+        height={KINETIC_SHOWCASE_CONFIG.height}
+      />
+      <Composition
+        id="BnplTrap"
+        component={BnplTrap}
+        durationInFrames={BNPL_TRAP_CONFIG.totalFrames}
+        fps={BNPL_TRAP_CONFIG.fps}
+        width={BNPL_TRAP_CONFIG.width}
+        height={BNPL_TRAP_CONFIG.height}
+      />
+      <Composition
+        id="LifethingsPart3"
+        component={LifethingsPart3}
+        durationInFrames={LIFETHINGS_PART_3_CONFIG.totalFrames}
+        fps={LIFETHINGS_PART_3_CONFIG.fps}
+        width={LIFETHINGS_PART_3_CONFIG.width}
+        height={LIFETHINGS_PART_3_CONFIG.height}
+      />
+      <Composition
+        id="LifethingsPart2"
+        component={LifethingsPart2}
+        durationInFrames={LIFETHINGS_PART_2_CONFIG.totalFrames}
+        fps={LIFETHINGS_PART_2_CONFIG.fps}
+        width={LIFETHINGS_PART_2_CONFIG.width}
+        height={LIFETHINGS_PART_2_CONFIG.height}
+      />
+      <Composition
+        id="LifethingsPart1"
+        component={LifethingsPart1}
+        durationInFrames={LIFETHINGS_PART_1_CONFIG.totalFrames}
+        fps={LIFETHINGS_PART_1_CONFIG.fps}
+        width={LIFETHINGS_PART_1_CONFIG.width}
+        height={LIFETHINGS_PART_1_CONFIG.height}
+      />
+      <Composition
+        id="CarPaymentTrap"
+        component={CarPaymentTrap}
+        durationInFrames={CAR_PAYMENT_TRAP_CONFIG.totalFrames}
+        fps={CAR_PAYMENT_TRAP_CONFIG.fps}
+        width={CAR_PAYMENT_TRAP_CONFIG.width}
+        height={CAR_PAYMENT_TRAP_CONFIG.height}
+      />
+      <Composition
+        id="HsaVault"
+        component={HsaVault}
+        durationInFrames={HSA_VAULT_CONFIG.totalFrames}
+        fps={HSA_VAULT_CONFIG.fps}
+        width={HSA_VAULT_CONFIG.width}
+        height={HSA_VAULT_CONFIG.height}
+      />
+      <Composition
+        id="TimeToRun"
+        component={TimeToRun}
+        durationInFrames={TIME_TO_RUN_CONFIG.totalFrames}
+        fps={TIME_TO_RUN_CONFIG.fps}
+        width={TIME_TO_RUN_CONFIG.width}
+        height={TIME_TO_RUN_CONFIG.height}
+      />
+      <Composition
+        id="OnePercentFee"
+        component={OnePercentFee}
+        durationInFrames={ONE_PERCENT_FEE_CONFIG.totalFrames}
+        fps={ONE_PERCENT_FEE_CONFIG.fps}
+        width={ONE_PERCENT_FEE_CONFIG.width}
+        height={ONE_PERCENT_FEE_CONFIG.height}
+      />
+      <Composition
+        id="RothOrchard"
+        component={RothOrchard}
+        durationInFrames={ROTH_ORCHARD_CONFIG.totalFrames}
+        fps={ROTH_ORCHARD_CONFIG.fps}
+        width={ROTH_ORCHARD_CONFIG.width}
+        height={ROTH_ORCHARD_CONFIG.height}
+      />
+      <Composition
+        id="LegalDouble"
+        component={LegalDouble}
+        durationInFrames={LEGAL_DOUBLE_CONFIG.totalFrames}
+        fps={LEGAL_DOUBLE_CONFIG.fps}
+        width={LEGAL_DOUBLE_CONFIG.width}
+        height={LEGAL_DOUBLE_CONFIG.height}
+      />
+      <Composition
+        id="HighestReturn"
+        component={HighestReturn}
+        durationInFrames={HIGHEST_RETURN_CONFIG.totalFrames}
+        fps={HIGHEST_RETURN_CONFIG.fps}
+        width={HIGHEST_RETURN_CONFIG.width}
+        height={HIGHEST_RETURN_CONFIG.height}
+      />
+      <Composition
+        id="CompoundEngine"
+        component={CompoundEngine}
+        durationInFrames={COMPOUND_CONFIG.totalFrames}
+        fps={COMPOUND_CONFIG.fps}
+        width={COMPOUND_CONFIG.width}
+        height={COMPOUND_CONFIG.height}
+      />
+      <Composition
+        id="ThreeBucketsBudget"
+        component={ThreeBucketsBudget}
+        durationInFrames={BUCKETS_CONFIG.totalFrames}
+        fps={BUCKETS_CONFIG.fps}
+        width={BUCKETS_CONFIG.width}
+        height={BUCKETS_CONFIG.height}
+      />
+      <Composition
+        id="FiftyPercentRaiseRule"
+        component={FiftyPercentRaiseRule}
+        durationInFrames={TIMING.totalFrames}
+        fps={TIMING.fps}
+        width={TIMING.width}
+        height={TIMING.height}
+      />
+      <Composition
+        id="IPhoneTimeline"
+        component={IPhoneTimeline}
+        durationInFrames={1200}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <MyComposition />
+    </>
+  );
+};

@@ -1,0 +1,77 @@
+{
+  "project": "money-management-part-9",
+  "series": "Money Management Skills You Need to Know",
+  "part_number": 9,
+  "title": "The Silent 1% Fee Leak",
+  "video_duration_sec": 61.5,
+  "video_frame_rate": 60,
+  "total_frames": 3690,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "name": "The 1% vs. 25% Contradiction Hook",
+      "start_sec": 0.0,
+      "end_sec": 8.04,
+      "duration_sec": 8.04,
+      "start_frame": 0,
+      "end_frame": 482,
+      "frame_count": 482,
+      "narration_excerpt": "A one percent investment fee doesn't take one percent of your money. Over your career, it quietly takes nearly a quarter of everything you build."
+    },
+    {
+      "scene_number": 2,
+      "name": "The Hidden Expense Ratio Inside 401(k) & Roth IRA",
+      "start_sec": 8.04,
+      "end_sec": 16.77,
+      "duration_sec": 8.73,
+      "start_frame": 482,
+      "end_frame": 1006,
+      "frame_count": 524,
+      "narration_excerpt": "Inside a four-oh-one-k or a Roth I-R-A, every fund charges a small yearly fee called an expense ratio. On paper, one percent sounds like nothing."
+    },
+    {
+      "scene_number": 3,
+      "name": "The Compound Leak Mechanism",
+      "start_sec": 16.77,
+      "end_sec": 28.16,
+      "duration_sec": 11.39,
+      "start_frame": 1006,
+      "end_frame": 1690,
+      "frame_count": 684,
+      "narration_excerpt": "Here is the trap. That fee isn't taken out once. It drains your account every single year. And every dollar taken today is a dollar that can never grow for you tomorrow."
+    },
+    {
+      "scene_number": 4,
+      "name": "The 40-Year Career Divergence",
+      "start_sec": 28.16,
+      "end_sec": 45.01,
+      "duration_sec": 16.85,
+      "start_frame": 1690,
+      "end_frame": 2701,
+      "frame_count": 1011,
+      "narration_excerpt": "Look at the numbers. Put five hundred dollars a month from age twenty-five to sixty-five into an index fund charging zero point zero three percent, and you end up with over one point seven million dollars. Same money, same market, with a one percent fee? You drop to just over one point three million."
+    },
+    {
+      "scene_number": 5,
+      "name": "The $418,000 Verdict",
+      "start_sec": 45.01,
+      "end_sec": 53.11,
+      "duration_sec": 8.1,
+      "start_frame": 2701,
+      "end_frame": 3187,
+      "frame_count": 486,
+      "narration_excerpt": "That tiny one percent fee silently cost you over four hundred eighteen thousand dollars. Nearly a quarter of your entire retirement, gone."
+    },
+    {
+      "scene_number": 6,
+      "name": "Keep Fees Near Zero (Actionable Close)",
+      "start_sec": 53.11,
+      "end_sec": 61.5,
+      "duration_sec": 8.39,
+      "start_frame": 3187,
+      "end_frame": 3690,
+      "frame_count": 503,
+      "narration_excerpt": "Check your fund's expense ratio today. Keep your fees near zero, and keep your future compounding for you."
+    }
+  ]
+}

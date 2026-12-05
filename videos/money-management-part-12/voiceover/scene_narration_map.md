@@ -1,0 +1,12 @@
+# ANYMYN Provisional Scene Narration Map — The Car Payment Trap: The 20/3/8 Rule
+## Series: Money Management Skills You Need to Know (Part 12)
+**Project:** `money-management-part-12`  
+**Note:** Provisional beat boundaries prior to Gemini 3.8 Flash TTS synthesis. Once audio is generated, Whisper word timestamps (`scripts/extract_whisper_alignment.py`) become the sole timing authority at 60 FPS.
+
+| Beat / Shot | Provisional Window | Frames (60 FPS) | Spoken Narration | Visual Focus |
+| :--- | :---: | :---: | :--- | :--- |
+| **Beat 1: The $800/Mo Trap Hook** | `0.000s – 8.500s` | `0 – 510` | *"The average American pays nearly eight hundred dollars a month for a car that loses half its value. And that driveway habit quietly steals over a million dollars from retirement."* | SUV cutout splitting at 50% depreciation line + `$1M+` shadow. |
+| **Beat 2: Payment Illusion & Double Bleed** | `8.500s – 22.000s` | `510 – 1320` | *"Dealers do not ask what a car costs. They ask what monthly payment you can afford. Stretch a fifty thousand dollar new car across six years, and with interest you pay over sixty thousand dollars, for a ride worth twenty-two thousand in year five."* | Dealership payment tag expanding to `$60,239` paid vs `$22,500` residual car value. |
+| **Beat 3: $1.14M Opportunity Cost** | `22.000s – 37.000s` | `1320 – 2220` | *"Worse, rolling from loan to loan burns decades of growth. Buy a reliable twenty thousand dollar used car, pay it off fast, and invest five hundred dollars a month into an index fund. Over thirty-five years, that grows to over one point one million dollars."* | Used sedan cutout unlocking `$500/MO` into compounding bars soaring past `$1,146,941`. |
+| **Beat 4: The 20/3/8 Car Buying Rule** | `37.000s – 52.000s` | `2220 – 3120` | *"So how do you buy a car safely? Follow the twenty, three, eight rule. Put twenty percent down so you never owe more than the car is worth. Keep the loan to three years or less. And keep payments under eight percent of your gross monthly income."* | Three sequential gauge locks: `20% DOWN` $\to$ `3 YRS MAX` $\to$ `8% INCOME`. |
+| **Beat 5: Walk Away & Reclaim Freedom** | `52.000s – 60.000s` | `3120 – 3600` | *"If a car breaks that rule, walk away. Buy reliable, end the forever payment, and put that million dollars back in your future."* | Key fob sliding away into paid-off key & glowing `$1.14M` horizon emblem. |

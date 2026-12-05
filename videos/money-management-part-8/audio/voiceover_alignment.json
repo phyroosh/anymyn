@@ -1,0 +1,1269 @@
+{
+  "source": "openai-whisper-small-word-timestamps",
+  "language": "en",
+  "transcript": "Two people can invest the exact same $500 a month into the exact same index fund. Yet one walks away with over $100,000 more cash at retirement. The difference isn't what they bought. It's the account they put it in. Once you claim your company's 401k mat, the most powerful tool in personal finance is a Roth IRA. Think of it like an Apple orchard. In a normal account, you pay taxes on every single Apple you pick 30 years from now. With a Roth IRA, you pay your taxes up front on the seed today. And when that seed grows, every Apple in the orchard is completely tax-free. Here's the math. If you invest $500 a month for 30 years, you put in $180,000 of your own money. But compounding turns that into over $745,000. In a standard account, taxes can easily take over $113,000 of your profit. In a Roth IRA, you keep every single penny. That is $0 in tax. Pay the tax on the seed today. Keep the entire orchard tomorrow.",
+  "total_words": 180,
+  "speech_end_sec": 69.52,
+  "words": [
+    {
+      "word": "Two",
+      "start_sec": 0.0,
+      "end_sec": 0.16,
+      "duration_sec": 0.16,
+      "probability": 0.206
+    },
+    {
+      "word": "people",
+      "start_sec": 0.16,
+      "end_sec": 0.4,
+      "duration_sec": 0.24,
+      "probability": 0.992
+    },
+    {
+      "word": "can",
+      "start_sec": 0.4,
+      "end_sec": 0.56,
+      "duration_sec": 0.16,
+      "probability": 0.991
+    },
+    {
+      "word": "invest",
+      "start_sec": 0.56,
+      "end_sec": 0.8,
+      "duration_sec": 0.24,
+      "probability": 0.992
+    },
+    {
+      "word": "the",
+      "start_sec": 0.8,
+      "end_sec": 0.96,
+      "duration_sec": 0.16,
+      "probability": 0.99
+    },
+    {
+      "word": "exact",
+      "start_sec": 0.96,
+      "end_sec": 1.34,
+      "duration_sec": 0.38,
+      "probability": 0.973
+    },
+    {
+      "word": "same",
+      "start_sec": 1.34,
+      "end_sec": 1.54,
+      "duration_sec": 0.2,
+      "probability": 0.997
+    },
+    {
+      "word": "$500",
+      "start_sec": 1.54,
+      "end_sec": 2.0,
+      "duration_sec": 0.46,
+      "probability": 0.962
+    },
+    {
+      "word": "a",
+      "start_sec": 2.0,
+      "end_sec": 2.42,
+      "duration_sec": 0.42,
+      "probability": 0.927
+    },
+    {
+      "word": "month",
+      "start_sec": 2.42,
+      "end_sec": 2.56,
+      "duration_sec": 0.14,
+      "probability": 0.999
+    },
+    {
+      "word": "into",
+      "start_sec": 2.56,
+      "end_sec": 3.0,
+      "duration_sec": 0.44,
+      "probability": 0.966
+    },
+    {
+      "word": "the",
+      "start_sec": 3.0,
+      "end_sec": 3.2,
+      "duration_sec": 0.2,
+      "probability": 0.991
+    },
+    {
+      "word": "exact",
+      "start_sec": 3.2,
+      "end_sec": 3.7,
+      "duration_sec": 0.5,
+      "probability": 0.948
+    },
+    {
+      "word": "same",
+      "start_sec": 3.7,
+      "end_sec": 4.02,
+      "duration_sec": 0.32,
+      "probability": 0.996
+    },
+    {
+      "word": "index",
+      "start_sec": 4.02,
+      "end_sec": 4.42,
+      "duration_sec": 0.4,
+      "probability": 0.9
+    },
+    {
+      "word": "fund.",
+      "start_sec": 4.42,
+      "end_sec": 4.86,
+      "duration_sec": 0.44,
+      "probability": 0.996
+    },
+    {
+      "word": "Yet",
+      "start_sec": 5.18,
+      "end_sec": 5.64,
+      "duration_sec": 0.46,
+      "probability": 0.986
+    },
+    {
+      "word": "one",
+      "start_sec": 5.64,
+      "end_sec": 6.0,
+      "duration_sec": 0.36,
+      "probability": 0.868
+    },
+    {
+      "word": "walks",
+      "start_sec": 6.0,
+      "end_sec": 6.28,
+      "duration_sec": 0.28,
+      "probability": 0.989
+    },
+    {
+      "word": "away",
+      "start_sec": 6.28,
+      "end_sec": 6.54,
+      "duration_sec": 0.26,
+      "probability": 0.998
+    },
+    {
+      "word": "with",
+      "start_sec": 6.54,
+      "end_sec": 6.72,
+      "duration_sec": 0.18,
+      "probability": 0.984
+    },
+    {
+      "word": "over",
+      "start_sec": 6.72,
+      "end_sec": 6.96,
+      "duration_sec": 0.24,
+      "probability": 0.984
+    },
+    {
+      "word": "$100",
+      "start_sec": 6.96,
+      "end_sec": 7.52,
+      "duration_sec": 0.56,
+      "probability": 0.985
+    },
+    {
+      "word": ",000",
+      "start_sec": 7.52,
+      "end_sec": 8.12,
+      "duration_sec": 0.6,
+      "probability": 0.987
+    },
+    {
+      "word": "more",
+      "start_sec": 8.12,
+      "end_sec": 8.76,
+      "duration_sec": 0.64,
+      "probability": 0.95
+    },
+    {
+      "word": "cash",
+      "start_sec": 8.76,
+      "end_sec": 9.14,
+      "duration_sec": 0.38,
+      "probability": 0.997
+    },
+    {
+      "word": "at",
+      "start_sec": 9.14,
+      "end_sec": 9.34,
+      "duration_sec": 0.2,
+      "probability": 0.975
+    },
+    {
+      "word": "retirement.",
+      "start_sec": 9.34,
+      "end_sec": 9.74,
+      "duration_sec": 0.4,
+      "probability": 0.999
+    },
+    {
+      "word": "The",
+      "start_sec": 10.3,
+      "end_sec": 10.42,
+      "duration_sec": 0.12,
+      "probability": 0.988
+    },
+    {
+      "word": "difference",
+      "start_sec": 10.42,
+      "end_sec": 10.74,
+      "duration_sec": 0.32,
+      "probability": 0.997
+    },
+    {
+      "word": "isn't",
+      "start_sec": 10.74,
+      "end_sec": 11.24,
+      "duration_sec": 0.5,
+      "probability": 0.995
+    },
+    {
+      "word": "what",
+      "start_sec": 11.24,
+      "end_sec": 11.58,
+      "duration_sec": 0.34,
+      "probability": 0.986
+    },
+    {
+      "word": "they",
+      "start_sec": 11.58,
+      "end_sec": 11.78,
+      "duration_sec": 0.2,
+      "probability": 0.998
+    },
+    {
+      "word": "bought.",
+      "start_sec": 11.78,
+      "end_sec": 12.02,
+      "duration_sec": 0.24,
+      "probability": 0.982
+    },
+    {
+      "word": "It's",
+      "start_sec": 12.36,
+      "end_sec": 12.54,
+      "duration_sec": 0.18,
+      "probability": 0.985
+    },
+    {
+      "word": "the",
+      "start_sec": 12.54,
+      "end_sec": 12.7,
+      "duration_sec": 0.16,
+      "probability": 0.998
+    },
+    {
+      "word": "account",
+      "start_sec": 12.7,
+      "end_sec": 13.18,
+      "duration_sec": 0.48,
+      "probability": 0.995
+    },
+    {
+      "word": "they",
+      "start_sec": 13.18,
+      "end_sec": 13.4,
+      "duration_sec": 0.22,
+      "probability": 0.993
+    },
+    {
+      "word": "put",
+      "start_sec": 13.4,
+      "end_sec": 13.72,
+      "duration_sec": 0.32,
+      "probability": 0.985
+    },
+    {
+      "word": "it",
+      "start_sec": 13.72,
+      "end_sec": 13.9,
+      "duration_sec": 0.18,
+      "probability": 0.997
+    },
+    {
+      "word": "in.",
+      "start_sec": 13.9,
+      "end_sec": 14.08,
+      "duration_sec": 0.18,
+      "probability": 0.99
+    },
+    {
+      "word": "Once",
+      "start_sec": 14.66,
+      "end_sec": 14.84,
+      "duration_sec": 0.18,
+      "probability": 0.991
+    },
+    {
+      "word": "you",
+      "start_sec": 14.84,
+      "end_sec": 15.04,
+      "duration_sec": 0.2,
+      "probability": 0.998
+    },
+    {
+      "word": "claim",
+      "start_sec": 15.04,
+      "end_sec": 15.34,
+      "duration_sec": 0.3,
+      "probability": 0.995
+    },
+    {
+      "word": "your",
+      "start_sec": 15.34,
+      "end_sec": 15.52,
+      "duration_sec": 0.18,
+      "probability": 0.995
+    },
+    {
+      "word": "company's",
+      "start_sec": 15.52,
+      "end_sec": 16.12,
+      "duration_sec": 0.6,
+      "probability": 0.993
+    },
+    {
+      "word": "401k",
+      "start_sec": 16.12,
+      "end_sec": 16.94,
+      "duration_sec": 0.82,
+      "probability": 0.716
+    },
+    {
+      "word": "mat,",
+      "start_sec": 16.94,
+      "end_sec": 17.2,
+      "duration_sec": 0.26,
+      "probability": 0.361
+    },
+    {
+      "word": "the",
+      "start_sec": 17.58,
+      "end_sec": 17.62,
+      "duration_sec": 0.04,
+      "probability": 0.985
+    },
+    {
+      "word": "most",
+      "start_sec": 17.62,
+      "end_sec": 17.8,
+      "duration_sec": 0.18,
+      "probability": 0.999
+    },
+    {
+      "word": "powerful",
+      "start_sec": 17.8,
+      "end_sec": 18.3,
+      "duration_sec": 0.5,
+      "probability": 0.999
+    },
+    {
+      "word": "tool",
+      "start_sec": 18.3,
+      "end_sec": 18.62,
+      "duration_sec": 0.32,
+      "probability": 0.997
+    },
+    {
+      "word": "in",
+      "start_sec": 18.62,
+      "end_sec": 18.82,
+      "duration_sec": 0.2,
+      "probability": 0.983
+    },
+    {
+      "word": "personal",
+      "start_sec": 18.82,
+      "end_sec": 19.14,
+      "duration_sec": 0.32,
+      "probability": 0.979
+    },
+    {
+      "word": "finance",
+      "start_sec": 19.14,
+      "end_sec": 19.58,
+      "duration_sec": 0.44,
+      "probability": 0.997
+    },
+    {
+      "word": "is",
+      "start_sec": 19.58,
+      "end_sec": 20.0,
+      "duration_sec": 0.42,
+      "probability": 0.98
+    },
+    {
+      "word": "a",
+      "start_sec": 20.0,
+      "end_sec": 20.14,
+      "duration_sec": 0.14,
+      "probability": 0.981
+    },
+    {
+      "word": "Roth",
+      "start_sec": 20.14,
+      "end_sec": 20.44,
+      "duration_sec": 0.3,
+      "probability": 0.993
+    },
+    {
+      "word": "IRA.",
+      "start_sec": 20.44,
+      "end_sec": 20.9,
+      "duration_sec": 0.46,
+      "probability": 0.999
+    },
+    {
+      "word": "Think",
+      "start_sec": 21.4,
+      "end_sec": 21.56,
+      "duration_sec": 0.16,
+      "probability": 0.993
+    },
+    {
+      "word": "of",
+      "start_sec": 21.56,
+      "end_sec": 21.7,
+      "duration_sec": 0.14,
+      "probability": 0.999
+    },
+    {
+      "word": "it",
+      "start_sec": 21.7,
+      "end_sec": 21.84,
+      "duration_sec": 0.14,
+      "probability": 0.999
+    },
+    {
+      "word": "like",
+      "start_sec": 21.84,
+      "end_sec": 22.16,
+      "duration_sec": 0.32,
+      "probability": 0.992
+    },
+    {
+      "word": "an",
+      "start_sec": 22.16,
+      "end_sec": 22.4,
+      "duration_sec": 0.24,
+      "probability": 0.991
+    },
+    {
+      "word": "Apple",
+      "start_sec": 22.4,
+      "end_sec": 22.74,
+      "duration_sec": 0.34,
+      "probability": 0.754
+    },
+    {
+      "word": "orchard.",
+      "start_sec": 22.74,
+      "end_sec": 23.18,
+      "duration_sec": 0.44,
+      "probability": 0.865
+    },
+    {
+      "word": "In",
+      "start_sec": 24.06,
+      "end_sec": 24.22,
+      "duration_sec": 0.16,
+      "probability": 0.995
+    },
+    {
+      "word": "a",
+      "start_sec": 24.22,
+      "end_sec": 24.36,
+      "duration_sec": 0.14,
+      "probability": 0.998
+    },
+    {
+      "word": "normal",
+      "start_sec": 24.36,
+      "end_sec": 24.56,
+      "duration_sec": 0.2,
+      "probability": 0.995
+    },
+    {
+      "word": "account,",
+      "start_sec": 24.56,
+      "end_sec": 25.0,
+      "duration_sec": 0.44,
+      "probability": 0.998
+    },
+    {
+      "word": "you",
+      "start_sec": 25.26,
+      "end_sec": 25.34,
+      "duration_sec": 0.08,
+      "probability": 0.988
+    },
+    {
+      "word": "pay",
+      "start_sec": 25.34,
+      "end_sec": 25.54,
+      "duration_sec": 0.2,
+      "probability": 0.983
+    },
+    {
+      "word": "taxes",
+      "start_sec": 25.54,
+      "end_sec": 25.98,
+      "duration_sec": 0.44,
+      "probability": 0.999
+    },
+    {
+      "word": "on",
+      "start_sec": 25.98,
+      "end_sec": 26.2,
+      "duration_sec": 0.22,
+      "probability": 0.998
+    },
+    {
+      "word": "every",
+      "start_sec": 26.2,
+      "end_sec": 26.66,
+      "duration_sec": 0.46,
+      "probability": 0.996
+    },
+    {
+      "word": "single",
+      "start_sec": 26.66,
+      "end_sec": 27.04,
+      "duration_sec": 0.38,
+      "probability": 0.962
+    },
+    {
+      "word": "Apple",
+      "start_sec": 27.04,
+      "end_sec": 27.4,
+      "duration_sec": 0.36,
+      "probability": 0.754
+    },
+    {
+      "word": "you",
+      "start_sec": 27.4,
+      "end_sec": 27.68,
+      "duration_sec": 0.28,
+      "probability": 0.994
+    },
+    {
+      "word": "pick",
+      "start_sec": 27.68,
+      "end_sec": 27.94,
+      "duration_sec": 0.26,
+      "probability": 0.995
+    },
+    {
+      "word": "30",
+      "start_sec": 27.94,
+      "end_sec": 28.44,
+      "duration_sec": 0.5,
+      "probability": 0.813
+    },
+    {
+      "word": "years",
+      "start_sec": 28.44,
+      "end_sec": 28.78,
+      "duration_sec": 0.34,
+      "probability": 0.998
+    },
+    {
+      "word": "from",
+      "start_sec": 28.78,
+      "end_sec": 29.02,
+      "duration_sec": 0.24,
+      "probability": 0.991
+    },
+    {
+      "word": "now.",
+      "start_sec": 29.02,
+      "end_sec": 29.24,
+      "duration_sec": 0.22,
+      "probability": 0.999
+    },
+    {
+      "word": "With",
+      "start_sec": 29.7,
+      "end_sec": 30.02,
+      "duration_sec": 0.32,
+      "probability": 0.929
+    },
+    {
+      "word": "a",
+      "start_sec": 30.02,
+      "end_sec": 30.2,
+      "duration_sec": 0.18,
+      "probability": 0.932
+    },
+    {
+      "word": "Roth",
+      "start_sec": 30.2,
+      "end_sec": 30.4,
+      "duration_sec": 0.2,
+      "probability": 0.995
+    },
+    {
+      "word": "IRA,",
+      "start_sec": 30.4,
+      "end_sec": 30.72,
+      "duration_sec": 0.32,
+      "probability": 0.999
+    },
+    {
+      "word": "you",
+      "start_sec": 31.06,
+      "end_sec": 31.16,
+      "duration_sec": 0.1,
+      "probability": 0.98
+    },
+    {
+      "word": "pay",
+      "start_sec": 31.16,
+      "end_sec": 31.36,
+      "duration_sec": 0.2,
+      "probability": 0.991
+    },
+    {
+      "word": "your",
+      "start_sec": 31.36,
+      "end_sec": 31.48,
+      "duration_sec": 0.12,
+      "probability": 0.96
+    },
+    {
+      "word": "taxes",
+      "start_sec": 31.48,
+      "end_sec": 31.88,
+      "duration_sec": 0.4,
+      "probability": 0.995
+    },
+    {
+      "word": "up",
+      "start_sec": 31.88,
+      "end_sec": 32.26,
+      "duration_sec": 0.38,
+      "probability": 0.573
+    },
+    {
+      "word": "front",
+      "start_sec": 32.26,
+      "end_sec": 32.72,
+      "duration_sec": 0.46,
+      "probability": 0.897
+    },
+    {
+      "word": "on",
+      "start_sec": 32.72,
+      "end_sec": 33.04,
+      "duration_sec": 0.32,
+      "probability": 0.961
+    },
+    {
+      "word": "the",
+      "start_sec": 33.04,
+      "end_sec": 33.2,
+      "duration_sec": 0.16,
+      "probability": 0.982
+    },
+    {
+      "word": "seed",
+      "start_sec": 33.2,
+      "end_sec": 33.66,
+      "duration_sec": 0.46,
+      "probability": 0.837
+    },
+    {
+      "word": "today.",
+      "start_sec": 33.66,
+      "end_sec": 34.14,
+      "duration_sec": 0.48,
+      "probability": 0.952
+    },
+    {
+      "word": "And",
+      "start_sec": 34.7,
+      "end_sec": 35.0,
+      "duration_sec": 0.3,
+      "probability": 0.947
+    },
+    {
+      "word": "when",
+      "start_sec": 35.0,
+      "end_sec": 35.14,
+      "duration_sec": 0.14,
+      "probability": 0.989
+    },
+    {
+      "word": "that",
+      "start_sec": 35.14,
+      "end_sec": 35.36,
+      "duration_sec": 0.22,
+      "probability": 0.992
+    },
+    {
+      "word": "seed",
+      "start_sec": 35.36,
+      "end_sec": 35.62,
+      "duration_sec": 0.26,
+      "probability": 0.993
+    },
+    {
+      "word": "grows,",
+      "start_sec": 35.62,
+      "end_sec": 35.94,
+      "duration_sec": 0.32,
+      "probability": 0.987
+    },
+    {
+      "word": "every",
+      "start_sec": 36.66,
+      "end_sec": 37.12,
+      "duration_sec": 0.46,
+      "probability": 0.969
+    },
+    {
+      "word": "Apple",
+      "start_sec": 37.12,
+      "end_sec": 37.44,
+      "duration_sec": 0.32,
+      "probability": 0.081
+    },
+    {
+      "word": "in",
+      "start_sec": 37.44,
+      "end_sec": 37.6,
+      "duration_sec": 0.16,
+      "probability": 0.994
+    },
+    {
+      "word": "the",
+      "start_sec": 37.6,
+      "end_sec": 37.68,
+      "duration_sec": 0.08,
+      "probability": 0.995
+    },
+    {
+      "word": "orchard",
+      "start_sec": 37.68,
+      "end_sec": 38.0,
+      "duration_sec": 0.32,
+      "probability": 0.977
+    },
+    {
+      "word": "is",
+      "start_sec": 38.0,
+      "end_sec": 38.24,
+      "duration_sec": 0.24,
+      "probability": 0.997
+    },
+    {
+      "word": "completely",
+      "start_sec": 38.24,
+      "end_sec": 38.78,
+      "duration_sec": 0.54,
+      "probability": 0.992
+    },
+    {
+      "word": "tax",
+      "start_sec": 38.78,
+      "end_sec": 39.2,
+      "duration_sec": 0.42,
+      "probability": 0.999
+    },
+    {
+      "word": "-free.",
+      "start_sec": 39.2,
+      "end_sec": 39.42,
+      "duration_sec": 0.22,
+      "probability": 0.84
+    },
+    {
+      "word": "Here's",
+      "start_sec": 39.88,
+      "end_sec": 40.28,
+      "duration_sec": 0.4,
+      "probability": 0.949
+    },
+    {
+      "word": "the",
+      "start_sec": 40.28,
+      "end_sec": 40.42,
+      "duration_sec": 0.14,
+      "probability": 0.997
+    },
+    {
+      "word": "math.",
+      "start_sec": 40.42,
+      "end_sec": 40.58,
+      "duration_sec": 0.16,
+      "probability": 0.605
+    },
+    {
+      "word": "If",
+      "start_sec": 41.16,
+      "end_sec": 41.28,
+      "duration_sec": 0.12,
+      "probability": 0.993
+    },
+    {
+      "word": "you",
+      "start_sec": 41.28,
+      "end_sec": 41.4,
+      "duration_sec": 0.12,
+      "probability": 0.999
+    },
+    {
+      "word": "invest",
+      "start_sec": 41.4,
+      "end_sec": 41.72,
+      "duration_sec": 0.32,
+      "probability": 0.998
+    },
+    {
+      "word": "$500",
+      "start_sec": 41.72,
+      "end_sec": 42.24,
+      "duration_sec": 0.52,
+      "probability": 0.976
+    },
+    {
+      "word": "a",
+      "start_sec": 42.24,
+      "end_sec": 42.78,
+      "duration_sec": 0.54,
+      "probability": 0.974
+    },
+    {
+      "word": "month",
+      "start_sec": 42.78,
+      "end_sec": 42.96,
+      "duration_sec": 0.18,
+      "probability": 0.999
+    },
+    {
+      "word": "for",
+      "start_sec": 42.96,
+      "end_sec": 43.16,
+      "duration_sec": 0.2,
+      "probability": 0.996
+    },
+    {
+      "word": "30",
+      "start_sec": 43.16,
+      "end_sec": 43.52,
+      "duration_sec": 0.36,
+      "probability": 0.953
+    },
+    {
+      "word": "years,",
+      "start_sec": 43.52,
+      "end_sec": 43.9,
+      "duration_sec": 0.38,
+      "probability": 0.995
+    },
+    {
+      "word": "you",
+      "start_sec": 44.24,
+      "end_sec": 44.4,
+      "duration_sec": 0.16,
+      "probability": 0.997
+    },
+    {
+      "word": "put",
+      "start_sec": 44.4,
+      "end_sec": 44.6,
+      "duration_sec": 0.2,
+      "probability": 0.994
+    },
+    {
+      "word": "in",
+      "start_sec": 44.6,
+      "end_sec": 44.74,
+      "duration_sec": 0.14,
+      "probability": 0.998
+    },
+    {
+      "word": "$180",
+      "start_sec": 44.74,
+      "end_sec": 45.56,
+      "duration_sec": 0.82,
+      "probability": 0.983
+    },
+    {
+      "word": ",000",
+      "start_sec": 45.56,
+      "end_sec": 46.18,
+      "duration_sec": 0.62,
+      "probability": 0.99
+    },
+    {
+      "word": "of",
+      "start_sec": 46.18,
+      "end_sec": 46.7,
+      "duration_sec": 0.52,
+      "probability": 0.985
+    },
+    {
+      "word": "your",
+      "start_sec": 46.7,
+      "end_sec": 46.86,
+      "duration_sec": 0.16,
+      "probability": 0.999
+    },
+    {
+      "word": "own",
+      "start_sec": 46.86,
+      "end_sec": 47.08,
+      "duration_sec": 0.22,
+      "probability": 0.998
+    },
+    {
+      "word": "money.",
+      "start_sec": 47.08,
+      "end_sec": 47.42,
+      "duration_sec": 0.34,
+      "probability": 0.999
+    },
+    {
+      "word": "But",
+      "start_sec": 47.78,
+      "end_sec": 48.1,
+      "duration_sec": 0.32,
+      "probability": 0.981
+    },
+    {
+      "word": "compounding",
+      "start_sec": 48.1,
+      "end_sec": 48.82,
+      "duration_sec": 0.72,
+      "probability": 0.985
+    },
+    {
+      "word": "turns",
+      "start_sec": 48.82,
+      "end_sec": 49.1,
+      "duration_sec": 0.28,
+      "probability": 0.992
+    },
+    {
+      "word": "that",
+      "start_sec": 49.1,
+      "end_sec": 49.36,
+      "duration_sec": 0.26,
+      "probability": 0.994
+    },
+    {
+      "word": "into",
+      "start_sec": 49.36,
+      "end_sec": 49.64,
+      "duration_sec": 0.28,
+      "probability": 0.993
+    },
+    {
+      "word": "over",
+      "start_sec": 49.64,
+      "end_sec": 49.96,
+      "duration_sec": 0.32,
+      "probability": 0.996
+    },
+    {
+      "word": "$745",
+      "start_sec": 49.96,
+      "end_sec": 51.36,
+      "duration_sec": 1.4,
+      "probability": 0.992
+    },
+    {
+      "word": ",000.",
+      "start_sec": 51.36,
+      "end_sec": 52.02,
+      "duration_sec": 0.66,
+      "probability": 0.995
+    },
+    {
+      "word": "In",
+      "start_sec": 52.02,
+      "end_sec": 52.64,
+      "duration_sec": 0.62,
+      "probability": 0.867
+    },
+    {
+      "word": "a",
+      "start_sec": 52.64,
+      "end_sec": 53.34,
+      "duration_sec": 0.7,
+      "probability": 0.991
+    },
+    {
+      "word": "standard",
+      "start_sec": 53.34,
+      "end_sec": 53.62,
+      "duration_sec": 0.28,
+      "probability": 0.941
+    },
+    {
+      "word": "account,",
+      "start_sec": 53.62,
+      "end_sec": 53.98,
+      "duration_sec": 0.36,
+      "probability": 0.995
+    },
+    {
+      "word": "taxes",
+      "start_sec": 54.26,
+      "end_sec": 54.48,
+      "duration_sec": 0.22,
+      "probability": 0.974
+    },
+    {
+      "word": "can",
+      "start_sec": 54.48,
+      "end_sec": 54.74,
+      "duration_sec": 0.26,
+      "probability": 0.994
+    },
+    {
+      "word": "easily",
+      "start_sec": 54.74,
+      "end_sec": 55.2,
+      "duration_sec": 0.46,
+      "probability": 0.996
+    },
+    {
+      "word": "take",
+      "start_sec": 55.2,
+      "end_sec": 55.48,
+      "duration_sec": 0.28,
+      "probability": 0.996
+    },
+    {
+      "word": "over",
+      "start_sec": 55.48,
+      "end_sec": 55.72,
+      "duration_sec": 0.24,
+      "probability": 0.995
+    },
+    {
+      "word": "$113",
+      "start_sec": 55.72,
+      "end_sec": 56.94,
+      "duration_sec": 1.22,
+      "probability": 0.956
+    },
+    {
+      "word": ",000",
+      "start_sec": 56.94,
+      "end_sec": 57.46,
+      "duration_sec": 0.52,
+      "probability": 0.98
+    },
+    {
+      "word": "of",
+      "start_sec": 57.46,
+      "end_sec": 57.98,
+      "duration_sec": 0.52,
+      "probability": 0.953
+    },
+    {
+      "word": "your",
+      "start_sec": 57.98,
+      "end_sec": 58.08,
+      "duration_sec": 0.1,
+      "probability": 0.993
+    },
+    {
+      "word": "profit.",
+      "start_sec": 58.08,
+      "end_sec": 58.42,
+      "duration_sec": 0.34,
+      "probability": 0.98
+    },
+    {
+      "word": "In",
+      "start_sec": 59.18,
+      "end_sec": 59.46,
+      "duration_sec": 0.28,
+      "probability": 0.987
+    },
+    {
+      "word": "a",
+      "start_sec": 59.46,
+      "end_sec": 59.56,
+      "duration_sec": 0.1,
+      "probability": 0.983
+    },
+    {
+      "word": "Roth",
+      "start_sec": 59.56,
+      "end_sec": 59.74,
+      "duration_sec": 0.18,
+      "probability": 0.996
+    },
+    {
+      "word": "IRA,",
+      "start_sec": 59.74,
+      "end_sec": 60.06,
+      "duration_sec": 0.32,
+      "probability": 0.999
+    },
+    {
+      "word": "you",
+      "start_sec": 60.54,
+      "end_sec": 60.62,
+      "duration_sec": 0.08,
+      "probability": 0.994
+    },
+    {
+      "word": "keep",
+      "start_sec": 60.62,
+      "end_sec": 60.84,
+      "duration_sec": 0.22,
+      "probability": 0.993
+    },
+    {
+      "word": "every",
+      "start_sec": 60.84,
+      "end_sec": 61.28,
+      "duration_sec": 0.44,
+      "probability": 0.992
+    },
+    {
+      "word": "single",
+      "start_sec": 61.28,
+      "end_sec": 61.64,
+      "duration_sec": 0.36,
+      "probability": 0.991
+    },
+    {
+      "word": "penny.",
+      "start_sec": 61.64,
+      "end_sec": 61.96,
+      "duration_sec": 0.32,
+      "probability": 0.999
+    },
+    {
+      "word": "That",
+      "start_sec": 62.44,
+      "end_sec": 62.56,
+      "duration_sec": 0.12,
+      "probability": 0.985
+    },
+    {
+      "word": "is",
+      "start_sec": 62.56,
+      "end_sec": 62.8,
+      "duration_sec": 0.24,
+      "probability": 0.888
+    },
+    {
+      "word": "$0",
+      "start_sec": 62.8,
+      "end_sec": 63.28,
+      "duration_sec": 0.48,
+      "probability": 0.937
+    },
+    {
+      "word": "in",
+      "start_sec": 63.28,
+      "end_sec": 63.98,
+      "duration_sec": 0.7,
+      "probability": 0.844
+    },
+    {
+      "word": "tax.",
+      "start_sec": 63.98,
+      "end_sec": 64.28,
+      "duration_sec": 0.3,
+      "probability": 0.693
+    },
+    {
+      "word": "Pay",
+      "start_sec": 64.88,
+      "end_sec": 65.26,
+      "duration_sec": 0.38,
+      "probability": 0.301
+    },
+    {
+      "word": "the",
+      "start_sec": 65.26,
+      "end_sec": 65.38,
+      "duration_sec": 0.12,
+      "probability": 0.87
+    },
+    {
+      "word": "tax",
+      "start_sec": 65.38,
+      "end_sec": 65.76,
+      "duration_sec": 0.38,
+      "probability": 0.995
+    },
+    {
+      "word": "on",
+      "start_sec": 65.76,
+      "end_sec": 65.94,
+      "duration_sec": 0.18,
+      "probability": 0.996
+    },
+    {
+      "word": "the",
+      "start_sec": 65.94,
+      "end_sec": 66.06,
+      "duration_sec": 0.12,
+      "probability": 0.983
+    },
+    {
+      "word": "seed",
+      "start_sec": 66.06,
+      "end_sec": 66.42,
+      "duration_sec": 0.36,
+      "probability": 0.877
+    },
+    {
+      "word": "today.",
+      "start_sec": 66.42,
+      "end_sec": 66.8,
+      "duration_sec": 0.38,
+      "probability": 0.977
+    },
+    {
+      "word": "Keep",
+      "start_sec": 67.62,
+      "end_sec": 67.82,
+      "duration_sec": 0.2,
+      "probability": 0.989
+    },
+    {
+      "word": "the",
+      "start_sec": 67.82,
+      "end_sec": 68.0,
+      "duration_sec": 0.18,
+      "probability": 0.993
+    },
+    {
+      "word": "entire",
+      "start_sec": 68.0,
+      "end_sec": 68.52,
+      "duration_sec": 0.52,
+      "probability": 0.97
+    },
+    {
+      "word": "orchard",
+      "start_sec": 68.52,
+      "end_sec": 69.14,
+      "duration_sec": 0.62,
+      "probability": 0.994
+    },
+    {
+      "word": "tomorrow.",
+      "start_sec": 69.14,
+      "end_sec": 69.52,
+      "duration_sec": 0.38,
+      "probability": 0.909
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "scene1",
+    "name": "The Fragile Glass Tower",
+    "start_sec": 0,
+    "end_sec": 5.2,
+    "start_frame": 0,
+    "duration_frames": 156,
+    "text": "The fastest way to lose all your investment gains is to invest every single rupee you save."
+  },
+  {
+    "id": "scene2",
+    "name": "The Forced Liquidation Trap",
+    "start_sec": 5.2,
+    "end_sec": 15.9,
+    "start_frame": 156,
+    "duration_frames": 321,
+    "text": "Because when a car breaks down or a medical bill hits, having zero cash forces you to borrow at thirty-six percent interest, or sell your investments at the absolute worst time."
+  },
+  {
+    "id": "scene3",
+    "name": "The Hydraulic Buffer Vault",
+    "start_sec": 15.9,
+    "end_sec": 22.667,
+    "start_frame": 477,
+    "duration_frames": 203,
+    "text": "That is why the first job of your savings is not making you rich. It is building a three-month shock absorber."
+  },
+  {
+    "id": "scene4",
+    "name": "The 3-Month Needs Rule",
+    "start_sec": 22.667,
+    "end_sec": 33.267,
+    "start_frame": 680,
+    "duration_frames": 318,
+    "text": "Take your essential monthly needs from Part Two, thirty thousand rupees, and multiply by three. That is ninety thousand rupees set aside in a safe, instant-access account."
+  },
+  {
+    "id": "scene5",
+    "name": "The Shock Absorbed",
+    "start_sec": 33.267,
+    "end_sec": 43.367,
+    "start_frame": 998,
+    "duration_frames": 303,
+    "text": "When life drops an unexpected shock, your buffer absorbs the impact completely. Zero debt. Zero panic. And your investments keep compounding untouched."
+  },
+  {
+    "id": "scene6",
+    "name": "The Permanent Cashflow Fortress",
+    "start_sec": 43.367,
+    "end_sec": 55.0,
+    "start_frame": 1301,
+    "duration_frames": 349,
+    "text": "At twelve thousand rupees a month, your buffer is fully funded in under eight months. Build your shock absorber first, and turn every future crisis into a minor inconvenience."
+  }
+]

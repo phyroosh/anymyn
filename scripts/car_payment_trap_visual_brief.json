@@ -1,0 +1,275 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "average-payment-trap",
+    "narration": "The average American pays nearly $800 a month for a car that loses half its value.",
+    "visual_intent": "Modern luxury SUV three-quarter studio view representing depreciating $50,000 car payment",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "modern silver SUV car side view",
+        "context_keywords": ["suv", "car", "automobile", "vehicle"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 600,
+        "min_height": 380,
+        "callouts": [
+          {
+            "id": "kbb_depreciation",
+            "label": "-55% VALUE",
+            "sublabel": "5-Yr Depreciation • KBB",
+            "trigger_frame_offset": 270,
+            "anchor_x": 0.56,
+            "anchor_y": 0.42,
+            "dx": 175,
+            "dy": -75,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 2,
+    "slug": "driveway-retirement-theft",
+    "narration": "And that driveway habit quietly steals over a million dollars from retirement.",
+    "visual_intent": "American suburban home driveway with parked car symbolizing hidden retirement drain",
+    "luminance": "light",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "suburban house driveway car",
+        "context_keywords": ["driveway", "house", "suburban", "car"],
+        "needs_cutout": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.42,
+        "callouts": [
+          {
+            "id": "driveway_cost",
+            "label": "$1M+ COST",
+            "sublabel": "Lost Retirement Compounding",
+            "trigger_frame_offset": 192,
+            "anchor_x": 0.52,
+            "anchor_y": 0.46,
+            "dx": 180,
+            "dy": -75,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 3,
+    "slug": "dealer-payment-illusion",
+    "narration": "Dealers do not ask what a car costs. They ask what monthly payment you can afford.",
+    "visual_intent": "Deep emerald precision dial exposing dealer monthly payment framing vs total cost",
+    "luminance": "accent",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 4,
+    "slug": "six-year-interest-stretch",
+    "narration": "Stretch a $50,000 new car across six years, and with interest,",
+    "visual_intent": "Matte black modern car key fob suspended beside 72-month loan stretch bar",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "black modern car key fob",
+        "context_keywords": ["car", "key", "fob", "auto"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 500,
+        "min_height": 420,
+        "callouts": [
+          {
+            "id": "loan_interest_bleed",
+            "label": "72 MO @ 7%",
+            "sublabel": "+$10,239 Pure Interest",
+            "trigger_frame_offset": 160,
+            "anchor_x": 0.54,
+            "anchor_y": 0.44,
+            "dx": 180,
+            "dy": -75,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 5,
+    "slug": "sixty-vs-twenty-two",
+    "narration": "you pay over $60,000 for a ride worth $22,000 in year five.",
+    "visual_intent": "Dark void sculptural pillars contrasting $60,239 cash paid vs $22,500 Year-5 value",
+    "luminance": "dark",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 6,
+    "slug": "loan-to-loan-burn",
+    "narration": "Worse, rolling from loan to loan burns decades of growth.",
+    "visual_intent": "Automotive speedometer dial caught in endless crimson debt treadmill",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "car dashboard speedometer dial",
+        "context_keywords": ["speedometer", "dashboard", "gauge", "car"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 500,
+        "min_height": 420,
+        "callouts": [
+          {
+            "id": "forever_cycle",
+            "label": "6-YR CYCLE",
+            "sublabel": "Zero Payment-Free Years",
+            "trigger_frame_offset": 106,
+            "anchor_x": 0.54,
+            "anchor_y": 0.44,
+            "dx": 175,
+            "dy": -70,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 7,
+    "slug": "smart-used-pivot",
+    "narration": "Buy a reliable $20,000 used car, pay it off fast, and invest $500 a month into an index fund.",
+    "visual_intent": "Clean reliable silver compact sedan cutout unlocking $500/month index flywheel",
+    "luminance": "accent",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "reliable silver compact sedan car",
+        "context_keywords": ["sedan", "car", "automobile", "compact"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 600,
+        "min_height": 380,
+        "callouts": [
+          {
+            "id": "index_flywheel_500",
+            "label": "$500 / MO",
+            "sublabel": "Freed Cash -> S&P 500",
+            "trigger_frame_offset": 283,
+            "anchor_x": 0.55,
+            "anchor_y": 0.44,
+            "dx": 180,
+            "dy": -75,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "million-dollar-staircase",
+    "narration": "Over 35 years, that grows to over $1.1 million.",
+    "visual_intent": "Light studio exponential staircase bars compounding $500/month to $1,146,941 over 35 years",
+    "luminance": "light",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 9,
+    "slug": "twenty-three-eight-lock",
+    "narration": "So how do you buy a car safely? Follow the 20, 3, 8 rule.",
+    "visual_intent": "Dark void precision 3-dial mechanical vault lock revealing 20 / 3 / 8",
+    "luminance": "dark",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 10,
+    "slug": "three-guardrails-breakdown",
+    "narration": "Put 20% down so you never owe more than the car is worth. Keep the loan to three years or less, and keep payments under 8% of your gross monthly income.",
+    "visual_intent": "Brushed steel automotive key framed by sequential 20% down, 3 years, and 8% income dials",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "silver brushed steel car key",
+        "context_keywords": ["car", "key", "metal", "ignition"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 500,
+        "min_height": 420
+      }
+    ]
+  },
+  {
+    "scene_id": 11,
+    "slug": "walk-away-discipline",
+    "narration": "If a car breaks that rule, walk away.",
+    "visual_intent": "Dark void bold crimson threshold barrier signaling clean walk-away discipline",
+    "luminance": "dark",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 12,
+    "slug": "end-forever-payment",
+    "narration": "Buy reliable, end the forever payment,",
+    "visual_intent": "Deep emerald severed steel payment chain snapping open in clean light",
+    "luminance": "accent",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 13,
+    "slug": "reclaim-million-future",
+    "narration": "and put that million dollars back in your future.",
+    "visual_intent": "Scenic open American highway stretching toward warm golden sunrise horizon",
+    "luminance": "dark",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "open highway road golden sunrise",
+        "context_keywords": ["highway", "road", "sunrise", "horizon"],
+        "needs_cutout": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.42
+      }
+    ]
+  }
+]

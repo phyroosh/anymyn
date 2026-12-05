@@ -1,52 +1,54 @@
-import React, { useState } from 'react';
-import { 
-  Film, 
-  Search, 
-  LayoutGrid, 
-  List, 
-  Filter, 
-  CheckCircle2, 
-  Clock, 
-  Youtube, 
-  FileText, 
-  Volume2, 
-  Sparkles,
+import React, { useState, useEffect } from 'react';
+import {
+  Search,
+  X,
+  Grid,
+  List,
   ExternalLink,
-  ArrowRight,
-  Globe,
-  Lock,
-  Share2,
-  Calendar,
-  Layers,
-  Tag
+  Film,
+  Layers
 } from 'lucide-react';
+import { getStudioTokens, StatusBadge } from './ui/StudioPrimitives.jsx';
 
-export default function LibraryView({ 
-  projects = [], 
-  channelVideos = [], 
-  onSelectProject, 
+export default function LibraryView({
+  projects = [],
+  channelVideos = [],
+  initialFilters = {},
+  onFiltersChange,
+  onSelectProject,
   onSelectVideo,
-  onOpenYouTubeSettings 
+  onLoadInStudio,
+  onOpenSeries,
+  dark = true
 }) {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sourceFilter, setSourceFilter] = useState('all'); // 'all' | 'local' | 'channel'
-  const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'public' | 'unlisted' | 'private' | 'scheduled' | 'rendered'
-  const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'list'
+  const [searchQuery, setSearchQuery] = useState(initialFilters.searchQuery || '');
+  const [sourceFilter, setSourceFilter] = useState(initialFilters.sourceFilter || 'all');
+  const [statusFilter, setStatusFilter] = useState(initialFilters.statusFilter || 'all');
+  const [viewMode, setViewMode] = useState(initialFilters.viewMode || 'grid');
 
-  // Combine local projects and channel videos into a unified library list
-  // Videos that are both local and uploaded are merged to avoid duplicate entries!
+  const { surface, btnPrimary, btnSecondary, btnGhost, inputCls } = getStudioTokens(dark);
+
+  useEffect(() => {
+    onFiltersChange?.({ searchQuery, sourceFilter, statusFilter, viewMode });
+  }, [searchQuery, sourceFilter, statusFilter, viewMode, onFiltersChange]);
+
+  // Merge local projects & channel videos without duplicates
   const unifiedEntries = [];
   const processedVideoIds = new Set();
   const processedSlugs = new Set();
 
-  // 1. First add local projects
   for (const p of projects) {
     const meta = p.metadata || {};
     const ytVideoId = meta.youtubeVideoId || p.latestUpload?.youtube_video_id;
-    const matchingChannelVideo = ytVideoId ? channelVideos.find(v => v.video_id === ytVideoId) : null;
+    const matchingChannelVideo = ytVideoId
+      ? channelVideos.find((v) => v.video_id === ytVideoId)
+      : null;
 
     if (ytVideoId) processedVideoIds.add(ytVideoId);
     processedSlugs.add(p.slug);
+
+    const w = p.probe?.width || p.videoStream?.width || 1080;
+    const h = p.probe?.height || p.videoStream?.height || 1920;
 
     unifiedEntries.push({
       id: `local_${p.slug}`,
@@ -56,26 +58,28 @@ export default function LibraryView({
       videoId: ytVideoId || null,
       title: meta.youtubeTitle || p.title,
       description: meta.youtubeDescription || '',
-      tags: meta.youtubeTags || meta.tags || '',
-      thumbnail: p.contactSheetPath 
-        ? `/api/media/contact-sheet/${p.slug}` 
-        : (matchingChannelVideo?.thumbnail_url || (p.renderPath ? `/api/media/thumbnail/${p.slug}` : null)),
-      durationFormatted: p.videoStream?.durationFormatted || matchingChannelVideo?.duration || null,
-      durationSeconds: p.videoStream?.duration || matchingChannelVideo?.duration_seconds || 0,
-      privacyStatus: matchingChannelVideo?.privacy_status || meta.privacyStatus || 'draft',
+      thumbnail:
+        p.thumbnail ||
+        matchingChannelVideo?.thumbnail_url ||
+        (p.renderPath ? `/api/media/thumbnail/${p.slug}` : null),
+      aspectRatio: w > h ? '16:9' : '9:16',
+      durationFormatted: p.probe?.durationFormatted || matchingChannelVideo?.duration || null,
+      privacyStatus:
+        matchingChannelVideo?.privacy_status ||
+        (meta.scheduledPublishTime ? 'scheduled' : meta.privacyStatus) ||
+        'draft',
       publishAt: matchingChannelVideo?.publish_at || meta.scheduledPublishTime || null,
-      hasRenderedVideo: p.hasRenderedVideo,
-      hasVoiceover: p.hasVoiceover,
-      status: p.status,
-      views: matchingChannelVideo?.view_count || 0,
-      likes: matchingChannelVideo?.like_count || 0,
-      publishedAt: matchingChannelVideo?.published_at || meta.youtubePublishedAt || null
+      hasRenderedVideo: Boolean(p.hasRenderedVideo || p.renderReady),
+      seriesId: p.series?.seriesId || null,
+      seriesLabel: p.series ? `${p.series.seriesTitle} · Pt ${p.series.partNumber}` : null
     });
   }
 
-  // 2. Add channel videos that have no matching local project (YouTube-only)
   for (const v of channelVideos) {
-    if (!processedVideoIds.has(v.video_id) && (!v.local_project_slug || !processedSlugs.has(v.local_project_slug))) {
+    if (
+      !processedVideoIds.has(v.video_id) &&
+      (!v.local_project_slug || !processedSlugs.has(v.local_project_slug))
+    ) {
       unifiedEntries.push({
         id: `channel_${v.video_id}`,
         type: 'channel_only',
@@ -83,26 +87,22 @@ export default function LibraryView({
         project: null,
         videoId: v.video_id,
         title: v.title,
-        description: v.description,
-        tags: v.tags,
+        description: v.description || '',
         thumbnail: v.thumbnail_url,
-        durationFormatted: v.duration ? v.duration.replace('PT', '').replace('S', 's').replace('M', 'm ') : null,
-        durationSeconds: v.duration_seconds || 0,
-        privacyStatus: v.privacy_status || 'private',
+        aspectRatio: '16:9',
+        durationFormatted: v.duration
+          ? v.duration.replace('PT', '').replace('S', 's').replace('M', 'm ')
+          : null,
+        privacyStatus: v.publish_at ? 'scheduled' : v.privacy_status || 'private',
         publishAt: v.publish_at || null,
         hasRenderedVideo: false,
-        hasVoiceover: false,
-        status: v.privacy_status ? v.privacy_status.toUpperCase() : 'UPLOADED',
-        views: v.view_count || 0,
-        likes: v.like_count || 0,
-        publishedAt: v.published_at
+        seriesId: null,
+        seriesLabel: null
       });
     }
   }
 
-  // Filtering
-  const filteredEntries = unifiedEntries.filter(item => {
-    // Search query match
+  const filteredEntries = unifiedEntries.filter((item) => {
     const q = searchQuery.toLowerCase().trim();
     if (q) {
       const matchTitle = item.title?.toLowerCase().includes(q);
@@ -112,11 +112,9 @@ export default function LibraryView({
       if (!matchTitle && !matchSlug && !matchId && !matchDesc) return false;
     }
 
-    // Source filter match
     if (sourceFilter === 'local' && item.type === 'channel_only') return false;
     if (sourceFilter === 'channel' && item.type === 'local_only') return false;
 
-    // Status filter match
     const priv = (item.privacyStatus || '').toLowerCase();
     if (statusFilter === 'public' && priv !== 'public') return false;
     if (statusFilter === 'unlisted' && priv !== 'unlisted') return false;
@@ -127,183 +125,105 @@ export default function LibraryView({
     return true;
   });
 
-  const localCount = unifiedEntries.filter(e => e.type !== 'channel_only').length;
-  const channelCount = unifiedEntries.filter(e => e.videoId).length;
+  const localCount = unifiedEntries.filter((e) => e.type !== 'channel_only').length;
+  const channelCount = unifiedEntries.filter((e) => e.videoId).length;
+
+  const getDisplayStatus = (item) => {
+    const p = (item.privacyStatus || '').toLowerCase();
+    if (item.publishAt || p === 'scheduled') return 'Scheduled';
+    if (p === 'public') return 'Public';
+    if (p === 'unlisted') return 'Unlisted';
+    if (p === 'private') return 'Private';
+    if (item.hasRenderedVideo) return 'Rendered Master';
+    return 'Draft';
+  };
+
+  const openWorkspace = (item) => {
+    if (item.localSlug) {
+      onSelectProject?.(item.localSlug);
+    } else if (item.videoId) {
+      onSelectVideo?.(item.videoId);
+    }
+  };
 
   return (
-    <div style={{ maxWidth: 1400, margin: '0 auto', padding: '32px 24px' }}>
-      {/* Header & Controls Monolith */}
-      <div style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 16,
-        marginBottom: 20,
-        paddingBottom: 20,
-        borderBottom: '1px solid var(--border-delicate)'
-      }}>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-cinzel" style={{ fontSize: 24, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 4 }}>
-            Video Control Library
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
-            Unified catalog of local production projects and live YouTube channel uploads.
+          <h1 className="text-xl font-semibold tracking-tight">Video Library</h1>
+          <p className="text-xs opacity-60 mt-0.5">
+            {filteredEntries.length} of {unifiedEntries.length} videos across local renders and YouTube
           </p>
         </div>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setViewMode('grid')}
+            aria-label="Grid view"
+            className={`p-2 rounded-lg cursor-pointer ${viewMode === 'grid' ? btnPrimary : btnSecondary}`}
+          >
+            <Grid className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('list')}
+            aria-label="List view"
+            className={`p-2 rounded-lg cursor-pointer ${viewMode === 'list' ? btnPrimary : btnSecondary}`}
+          >
+            <List className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
 
-        {/* Search & View toggles */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-          {/* Search box */}
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-delicate)',
-            borderRadius: 6,
-            padding: '6px 12px',
-            width: 280
-          }}>
-            <Search size={15} color="var(--text-muted)" />
+      {/* Search & Filters */}
+      <div className={`rounded-2xl p-4 space-y-3 ${surface}`}>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="relative flex-1 min-w-[220px]">
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-45" />
             <input
               type="text"
-              placeholder="Search title, slug, video ID..."
               value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              style={{
-                border: 'none',
-                outline: 'none',
-                fontSize: 13,
-                width: '100%',
-                background: 'transparent',
-                color: 'var(--text-primary)'
-              }}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by title, slug, or YouTube ID..."
+              className={`w-full pl-9 pr-9 ${inputCls}`}
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', fontSize: 12 }}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-white/10 opacity-60 hover:opacity-100 cursor-pointer"
               >
-                &times;
+                <X className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
 
-          {/* View mode toggle */}
-          <div style={{
-            display: 'flex',
-            background: 'var(--bg-panel)',
-            border: '1px solid var(--border-delicate)',
-            borderRadius: 6,
-            padding: 2
-          }}>
-            <button
-              onClick={() => setViewMode('grid')}
-              title="Grid View"
-              style={{
-                padding: '6px 10px',
-                border: 'none',
-                background: viewMode === 'grid' ? 'var(--bg-surface)' : 'transparent',
-                borderRadius: 4,
-                cursor: 'pointer',
-                color: viewMode === 'grid' ? 'var(--text-primary)' : 'var(--text-muted)',
-                boxShadow: viewMode === 'grid' ? 'var(--shadow-subtle)' : 'none'
-              }}
-            >
-              <LayoutGrid size={15} />
-            </button>
-            <button
-              onClick={() => setViewMode('list')}
-              title="List View"
-              style={{
-                padding: '6px 10px',
-                border: 'none',
-                background: viewMode === 'list' ? 'var(--bg-surface)' : 'transparent',
-                borderRadius: 4,
-                cursor: 'pointer',
-                color: viewMode === 'list' ? 'var(--text-primary)' : 'var(--text-muted)',
-                boxShadow: viewMode === 'list' ? 'var(--shadow-subtle)' : 'none'
-              }}
-            >
-              <List size={15} />
-            </button>
+          <div className={`inline-flex p-1 rounded-xl ${dark ? 'bg-zinc-900' : 'bg-zinc-100'}`}>
+            {[
+              { id: 'all', label: `All Videos (${unifiedEntries.length})` },
+              { id: 'channel', label: `YouTube Channel (${channelCount})` },
+              { id: 'local', label: `Local Projects (${localCount})` }
+            ].map((src) => (
+              <button
+                key={src.id}
+                type="button"
+                onClick={() => setSourceFilter(src.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  sourceFilter === src.id
+                    ? dark
+                      ? 'bg-zinc-100 text-zinc-950'
+                      : 'bg-white text-zinc-900 shadow-sm'
+                    : 'opacity-65 hover:opacity-100'
+                }`}
+              >
+                {src.label}
+              </button>
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* Source Filter Tabs & Visibility Pills */}
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        gap: 14,
-        marginBottom: 24
-      }}>
-        {/* Source Segmented Control */}
-        <div style={{
-          display: 'inline-flex',
-          background: 'var(--bg-panel)',
-          border: '1px solid var(--border-delicate)',
-          borderRadius: 8,
-          padding: 3
-        }}>
-          <button
-            onClick={() => setSourceFilter('all')}
-            style={{
-              padding: '6px 14px',
-              borderRadius: 6,
-              fontSize: 12.5,
-              fontWeight: 600,
-              border: 'none',
-              cursor: 'pointer',
-              background: sourceFilter === 'all' ? 'var(--bg-surface)' : 'transparent',
-              color: sourceFilter === 'all' ? 'var(--text-primary)' : 'var(--text-muted)',
-              boxShadow: sourceFilter === 'all' ? 'var(--shadow-subtle)' : 'none'
-            }}
-          >
-            All Videos ({unifiedEntries.length})
-          </button>
-          <button
-            onClick={() => setSourceFilter('channel')}
-            style={{
-              padding: '6px 14px',
-              borderRadius: 6,
-              fontSize: 12.5,
-              fontWeight: 600,
-              border: 'none',
-              cursor: 'pointer',
-              background: sourceFilter === 'channel' ? 'var(--bg-surface)' : 'transparent',
-              color: sourceFilter === 'channel' ? 'var(--accent-gold)' : 'var(--text-muted)',
-              boxShadow: sourceFilter === 'channel' ? 'var(--shadow-subtle)' : 'none'
-            }}
-          >
-            YouTube Channel ({channelCount})
-          </button>
-          <button
-            onClick={() => setSourceFilter('local')}
-            style={{
-              padding: '6px 14px',
-              borderRadius: 6,
-              fontSize: 12.5,
-              fontWeight: 600,
-              border: 'none',
-              cursor: 'pointer',
-              background: sourceFilter === 'local' ? 'var(--bg-surface)' : 'transparent',
-              color: sourceFilter === 'local' ? 'var(--accent-emerald)' : 'var(--text-muted)',
-              boxShadow: sourceFilter === 'local' ? 'var(--shadow-subtle)' : 'none'
-            }}
-          >
-            Local Projects ({localCount})
-          </button>
-        </div>
-
-        {/* Status Filter Pills */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-          <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--text-muted)', marginRight: 2 }}>
-            Status:
-          </span>
+        <div className="flex flex-wrap items-center gap-1.5">
           {[
             { id: 'all', label: 'All' },
             { id: 'public', label: 'Public' },
@@ -311,200 +231,109 @@ export default function LibraryView({
             { id: 'private', label: 'Private' },
             { id: 'scheduled', label: 'Scheduled' },
             { id: 'rendered', label: 'Rendered Masters' }
-          ].map(f => (
+          ].map((st) => (
             <button
-              key={f.id}
-              onClick={() => setStatusFilter(f.id)}
-              style={{
-                padding: '4px 10px',
-                borderRadius: 14,
-                fontSize: 11.5,
-                fontWeight: 500,
-                border: statusFilter === f.id ? '1px solid var(--accent-gold)' : '1px solid var(--border-delicate)',
-                background: statusFilter === f.id ? 'var(--accent-gold-light)' : 'transparent',
-                color: statusFilter === f.id ? 'var(--accent-gold)' : 'var(--text-secondary)',
-                cursor: 'pointer'
-              }}
+              key={st.id}
+              type="button"
+              onClick={() => setStatusFilter(st.id)}
+              className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                statusFilter === st.id
+                  ? dark
+                    ? 'bg-zinc-100 text-zinc-950'
+                    : 'bg-zinc-900 text-white'
+                  : dark
+                    ? 'bg-white/[0.05] text-zinc-300 hover:bg-white/10'
+                    : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+              }`}
             >
-              {f.label}
+              {st.label}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Video Content Grid or List */}
+      {/* Results */}
       {filteredEntries.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
-          <Film size={40} style={{ margin: '0 auto 12px', opacity: 0.3 }} />
-          <h3 style={{ fontSize: 16, color: 'var(--text-primary)', marginBottom: 6 }}>No videos match your criteria</h3>
-          <p style={{ fontSize: 13 }}>Try clearing filters or search keywords.</p>
+        <div className={`rounded-2xl p-12 text-center ${surface}`}>
+          <p className="text-sm font-medium">No matching videos</p>
+          <p className="text-xs opacity-55 mt-1">
+            Adjust your search or status filter to see more projects.
+          </p>
         </div>
       ) : viewMode === 'grid' ? (
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-          gap: 20
-        }}>
-          {filteredEntries.map(entry => {
-            const priv = (entry.privacyStatus || '').toLowerCase();
-            const isLocal = entry.type !== 'channel_only';
-
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filteredEntries.map((item) => {
+            const st = getDisplayStatus(item);
             return (
-              <div
-                key={entry.id}
-                onClick={() => {
-                  if (entry.localSlug) {
-                    onSelectProject(entry.localSlug);
-                  } else if (onSelectVideo && entry.videoId) {
-                    onSelectVideo(entry.videoId);
-                  }
-                }}
-                className="anymyn-card"
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  overflow: 'hidden',
-                  cursor: 'pointer',
-                  border: '1px solid var(--border-delicate)',
-                  transition: 'transform 0.15s ease, box-shadow 0.15s ease'
-                }}
-              >
-                {/* Media Thumbnail Container */}
-                <div style={{
-                  width: '100%',
-                  aspectRatio: '16/9',
-                  background: '#0D0C0B',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}>
-                  {entry.thumbnail ? (
+              <div key={item.id} className={`rounded-2xl overflow-hidden flex flex-col ${surface}`}>
+                <div
+                  onClick={() => openWorkspace(item)}
+                  className="relative h-48 bg-black overflow-hidden cursor-pointer flex items-center justify-center"
+                >
+                  {item.thumbnail ? (
                     <img
-                      src={entry.thumbnail}
-                      alt={entry.title}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      src={item.thumbnail}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Film size={36} color="var(--text-muted)" />
-                    </div>
+                    <Film className="w-8 h-8 text-zinc-600" />
                   )}
-
-                  {/* Top Origin Pill Badge */}
-                  <div style={{ position: 'absolute', top: 8, left: 8, display: 'flex', gap: 6 }}>
-                    {entry.type === 'local_and_uploaded' && (
-                      <span className="badge badge-emerald font-mono" style={{ padding: '2px 8px', fontSize: 10 }}>
-                        ANYMYN Master · Uploaded
-                      </span>
-                    )}
-                    {entry.type === 'channel_only' && (
-                      <span className="badge font-mono" style={{ padding: '2px 8px', fontSize: 10, background: '#D9534F', color: '#fff' }}>
-                        YouTube Channel
-                      </span>
-                    )}
-                    {entry.type === 'local_only' && (
-                      <span className="badge badge-gold font-mono" style={{ padding: '2px 8px', fontSize: 10 }}>
-                        Local Production
-                      </span>
-                    )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
+                  <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                    <StatusBadge status={st} dark={true} />
                   </div>
-
-                  {/* Bottom Duration Badge */}
-                  {entry.durationFormatted && (
-                    <span style={{
-                      position: 'absolute',
-                      bottom: 8,
-                      right: 8,
-                      background: 'rgba(0,0,0,0.85)',
-                      color: '#FAF8F5',
-                      fontSize: 10,
-                      fontWeight: 600,
-                      padding: '2px 5px',
-                      borderRadius: 3,
-                      fontFamily: 'monospace'
-                    }}>
-                      {entry.durationFormatted}
-                    </span>
-                  )}
+                  <span className="absolute bottom-2.5 right-2.5 text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/75 text-white">
+                    {item.aspectRatio}
+                    {item.durationFormatted ? ` · ${item.durationFormatted}` : ''}
+                  </span>
                 </div>
-
-                {/* Card Body */}
-                <div style={{ padding: '16px 18px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                   <div>
-                    <h3 style={{
-                      fontSize: 14.5,
-                      fontWeight: 600,
-                      color: 'var(--text-primary)',
-                      marginBottom: 8,
-                      lineHeight: 1.35,
-                      display: '-webkit-box',
-                      WebkitLineClamp: 2,
-                      WebkitBoxOrient: 'vertical',
-                      overflow: 'hidden'
-                    }}>
-                      {entry.title}
-                    </h3>
-
-                    {/* Metadata tags */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
-                      {/* Privacy Status */}
-                      {priv === 'public' && (
-                        <span className="badge badge-emerald font-mono" style={{ padding: '1px 6px', fontSize: 9.5, display: 'flex', alignItems: 'center', gap: 3 }}>
-                          <Globe size={10} /> PUBLIC
-                        </span>
-                      )}
-                      {priv === 'unlisted' && (
-                        <span className="badge badge-gold font-mono" style={{ padding: '1px 6px', fontSize: 9.5, display: 'flex', alignItems: 'center', gap: 3 }}>
-                          <Share2 size={10} /> UNLISTED
-                        </span>
-                      )}
-                      {priv === 'private' && (
-                        <span className="badge font-mono" style={{ padding: '1px 6px', fontSize: 9.5, background: 'var(--bg-wall)', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 3 }}>
-                          <Lock size={10} /> PRIVATE
-                        </span>
-                      )}
-                      {entry.publishAt && (
-                        <span className="badge badge-gold font-mono" style={{ padding: '1px 6px', fontSize: 9.5, display: 'flex', alignItems: 'center', gap: 3 }}>
-                          <Calendar size={10} /> SCHEDULED
-                        </span>
-                      )}
-
-                      {entry.videoId && (
-                        <span style={{ fontSize: 10, color: 'var(--text-muted)', fontFamily: 'monospace' }}>
-                          ID: {entry.videoId}
-                        </span>
-                      )}
+                    <h3 className="text-sm font-semibold line-clamp-2">{item.title}</h3>
+                    <div className="text-[11px] font-mono opacity-50 mt-1 truncate">
+                      {item.videoId ? `YT: ${item.videoId}` : item.localSlug}
                     </div>
                   </div>
-
-                  {/* Card Footer: Quick Actions */}
-                  <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    paddingTop: 12,
-                    borderTop: '1px solid var(--border-delicate)',
-                    fontSize: 11.5,
-                    color: 'var(--text-muted)'
-                  }}>
-                    <span>{entry.publishedAt ? new Date(entry.publishedAt).toLocaleDateString() : 'Draft'}</span>
-
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      {entry.videoId && (
-                        <a
-                          href={`https://youtu.be/${entry.videoId}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          onClick={e => e.stopPropagation()}
-                          style={{ color: 'var(--text-muted)' }}
-                          title="Open on YouTube"
-                        >
-                          <ExternalLink size={13} />
-                        </a>
-                      )}
-                      <span style={{ color: 'var(--accent-gold)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 2 }}>
-                        Workspace <ArrowRight size={12} />
-                      </span>
-                    </div>
+                  <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-current/5">
+                    <button
+                      type="button"
+                      onClick={() => openWorkspace(item)}
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${btnPrimary}`}
+                    >
+                      Workspace
+                    </button>
+                    {item.localSlug && onLoadInStudio && (
+                      <button
+                        type="button"
+                        onClick={() => onLoadInStudio(item.localSlug)}
+                        className={`px-2.5 py-1.5 rounded-lg text-xs cursor-pointer ${btnSecondary}`}
+                      >
+                        Load in Studio
+                      </button>
+                    )}
+                    {item.seriesId && onOpenSeries && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenSeries(item.seriesId)}
+                        className={`px-2 py-1.5 rounded-lg text-xs inline-flex items-center gap-1 cursor-pointer ${btnGhost}`}
+                      >
+                        <Layers className="w-3 h-3 text-amber-500" />
+                        Series
+                      </button>
+                    )}
+                    {item.videoId && (
+                      <a
+                        href={`https://youtube.com/watch?v=${item.videoId}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`ml-auto p-1.5 rounded-lg ${btnGhost}`}
+                        title="Open on YouTube"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -512,131 +341,75 @@ export default function LibraryView({
           })}
         </div>
       ) : (
-        /* List View */
-        <div className="anymyn-card" style={{ padding: 0, overflow: 'hidden' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: 13 }}>
-            <thead>
-              <tr style={{ background: 'var(--bg-panel)', borderBottom: '1px solid var(--border-delicate)', color: 'var(--text-muted)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                <th style={{ padding: '12px 16px' }}>Video</th>
-                <th style={{ padding: '12px 16px' }}>Origin</th>
-                <th style={{ padding: '12px 16px' }}>Visibility</th>
-                <th style={{ padding: '12px 16px' }}>Duration</th>
-                <th style={{ padding: '12px 16px' }}>Date</th>
-                <th style={{ padding: '12px 16px', textAlign: 'right' }}>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredEntries.map(entry => {
-                const priv = (entry.privacyStatus || '').toLowerCase();
-                return (
-                  <tr
-                    key={entry.id}
-                    onClick={() => {
-                      if (entry.localSlug) onSelectProject(entry.localSlug);
-                      else if (onSelectVideo && entry.videoId) onSelectVideo(entry.videoId);
-                    }}
-                    style={{
-                      borderBottom: '1px solid var(--border-delicate)',
-                      cursor: 'pointer',
-                      transition: 'background-color 0.1s ease'
-                    }}
-                    onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--bg-card-hover)'}
-                    onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}
+        <div
+          className={`rounded-2xl divide-y overflow-hidden ${surface} ${
+            dark ? 'divide-white/[0.06]' : 'divide-zinc-100'
+          }`}
+        >
+          {filteredEntries.map((item) => {
+            const st = getDisplayStatus(item);
+            return (
+              <div key={item.id} className="p-4 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-12 h-12 rounded-lg overflow-hidden bg-black shrink-0 flex items-center justify-center">
+                    {item.thumbnail ? (
+                      <img src={item.thumbnail} alt="" className="w-full h-full object-cover" />
+                    ) : (
+                      <Film className="w-4 h-4 text-zinc-600" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium truncate">{item.title}</div>
+                    <div className="flex flex-wrap items-center gap-2 mt-1 text-xs opacity-60">
+                      <StatusBadge status={st} dark={dark} />
+                      <span className="font-mono">{item.aspectRatio}</span>
+                      {item.durationFormatted && (
+                        <span className="font-mono">{item.durationFormatted}</span>
+                      )}
+                      <span className="font-mono truncate">{item.videoId || item.localSlug}</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => openWorkspace(item)}
+                    className={`px-3 py-1.5 rounded-lg text-xs cursor-pointer ${btnPrimary}`}
                   >
-                    {/* Video Info */}
-                    <td style={{ padding: '12px 16px', minWidth: 280 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                        <div style={{
-                          width: 60,
-                          height: 38,
-                          borderRadius: 4,
-                          background: '#000',
-                          overflow: 'hidden',
-                          flexShrink: 0
-                        }}>
-                          {entry.thumbnail ? (
-                            <img src={entry.thumbnail} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                          ) : (
-                            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                              <Film size={14} color="#666" />
-                            </div>
-                          )}
-                        </div>
-                        <div>
-                          <div style={{ fontWeight: 600, color: 'var(--text-primary)', marginBottom: 2 }}>
-                            {entry.title}
-                          </div>
-                          {entry.videoId && (
-                            <div className="font-mono" style={{ fontSize: 10, color: 'var(--text-muted)' }}>
-                              {entry.videoId}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </td>
-
-                    {/* Origin */}
-                    <td style={{ padding: '12px 16px', whiteSpace: 'nowrap' }}>
-                      {entry.type === 'local_and_uploaded' && (
-                        <span className="badge badge-emerald font-mono" style={{ padding: '2px 7px', fontSize: 10 }}>
-                          ANYMYN Master
-                        </span>
-                      )}
-                      {entry.type === 'channel_only' && (
-                        <span className="badge font-mono" style={{ padding: '2px 7px', fontSize: 10, background: '#D9534F', color: '#fff' }}>
-                          Channel Direct
-                        </span>
-                      )}
-                      {entry.type === 'local_only' && (
-                        <span className="badge badge-gold font-mono" style={{ padding: '2px 7px', fontSize: 10 }}>
-                          Local Production
-                        </span>
-                      )}
-                    </td>
-
-                    {/* Visibility */}
-                    <td style={{ padding: '12px 16px', whiteSpace: 'nowrap' }}>
-                      {priv === 'public' && <span className="badge badge-emerald font-mono" style={{ padding: '2px 7px', fontSize: 10 }}>PUBLIC</span>}
-                      {priv === 'unlisted' && <span className="badge badge-gold font-mono" style={{ padding: '2px 7px', fontSize: 10 }}>UNLISTED</span>}
-                      {priv === 'private' && <span className="badge font-mono" style={{ padding: '2px 7px', fontSize: 10, background: 'var(--bg-wall)', color: 'var(--text-secondary)' }}>PRIVATE</span>}
-                      {entry.publishAt && <span className="badge badge-gold font-mono" style={{ padding: '2px 7px', fontSize: 10, marginLeft: 4 }}>SCHEDULED</span>}
-                    </td>
-
-                    {/* Duration */}
-                    <td style={{ padding: '12px 16px', fontFamily: 'monospace', fontSize: 11.5, color: 'var(--text-muted)' }}>
-                      {entry.durationFormatted || '—'}
-                    </td>
-
-                    {/* Date */}
-                    <td style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
-                      {entry.publishedAt ? new Date(entry.publishedAt).toLocaleDateString() : 'Draft'}
-                    </td>
-
-                    {/* Actions */}
-                    <td style={{ padding: '12px 16px', textAlign: 'right' }}>
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                        {entry.videoId && (
-                          <a
-                            href={`https://youtu.be/${entry.videoId}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            onClick={e => e.stopPropagation()}
-                            style={{ color: 'var(--text-muted)' }}
-                            title="Open on YouTube"
-                          >
-                            <ExternalLink size={14} />
-                          </a>
-                        )}
-                        <span style={{ color: 'var(--accent-gold)', fontWeight: 600, fontSize: 12 }}>
-                          Open
-                        </span>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                    Workspace
+                  </button>
+                  {item.localSlug && onLoadInStudio && (
+                    <button
+                      type="button"
+                      onClick={() => onLoadInStudio(item.localSlug)}
+                      className={`px-3 py-1.5 rounded-lg text-xs cursor-pointer ${btnSecondary}`}
+                    >
+                      Load in Studio
+                    </button>
+                  )}
+                  {item.seriesId && onOpenSeries && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenSeries(item.seriesId)}
+                      className={`px-2.5 py-1.5 rounded-lg text-xs cursor-pointer ${btnGhost}`}
+                    >
+                      Series
+                    </button>
+                  )}
+                  {item.videoId && (
+                    <a
+                      href={`https://youtube.com/watch?v=${item.videoId}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`p-1.5 rounded-lg ${btnGhost}`}
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

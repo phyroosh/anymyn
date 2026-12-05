@@ -1,0 +1,84 @@
+{
+  "slug": "money-management-part-9",
+  "version": "1.0",
+  "stage": "STAGE_B_FINAL",
+  "status": "ai_generated",
+  "isApproved": false,
+  "isEditedByHuman": false,
+  "generatedAt": "2026-11-25T05:28:30.605Z",
+  "updatedAt": "2026-11-25T05:28:30.605Z",
+  "title": "Money Management Skills You Need to Know — Part 9: The Silent 1% Fee Leak",
+  "recommendedTitle": "Money Management Skills You Need to Know — Part 9: The Silent 1% Fee Leak",
+  "alternativeTitles": [
+    "Money Management Skills You Need to Know — Part 9",
+    "The Silent 1% Fee Leak (Money Management Skills You Need to Know Part 9)"
+  ],
+  "description": "A one percent investment fee doesn't take one percent of your money. Over your career, it quietly takes nearly a quarter of everything you build.\n\nCheck the expense ratio inside your 401(k) and Roth IRA. Switching from a 1% fee to a 0.03% index fund keeps over $418,000 compounding for you instead of Wall Street.\n\nSERIES: Money Management Skills You Need to Know — Part 9\nPrevious Episode (Part 8): The Roth IRA Tax Shield (https://youtu.be/Kneolo8hlno)\nUp Next: Part 10 in the Money Management Skills You Need to Know series\n\nTIMESTAMPS:\n00:00 The 1% vs. 25% Trap\n00:08 Hidden Expense Ratios (401k & Roth IRA)\n00:17 How Annual Fees Compound Against You\n00:28 The 40-Year Career Math ($1.73M vs. $1.31M)\n00:45 The $418,000 Verdict\n00:53 How to Keep Your Fees Near Zero\n\nRESEARCH & DATA SOURCES:\n• U.S. Securities and Exchange Commission (SEC) Investor Bulletin: How Fees and Expenses Affect Your Investment Portfolio\n• Investment Company Institute (ICI) Fund Expense Ratio Benchmarks\n\nDISCLAIMER:\nThis video is produced for educational and informational purposes only and does not constitute individual financial or investment advice.\n\n#MoneyManagementSkillsYouNeedtoKnow #Part9 #PersonalFinance #IndexFunds #401k #RothIRA #ANYMYN",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "The 1% vs. 25% Trap",
+      "sec": 0
+    },
+    {
+      "time": "00:08",
+      "title": "Hidden Expense Ratios (401k & Roth IRA)",
+      "sec": 8
+    },
+    {
+      "time": "00:17",
+      "title": "How Annual Fees Compound Against You",
+      "sec": 17
+    },
+    {
+      "time": "00:28",
+      "title": "The 40-Year Career Math ($1.73M vs. $1.31M)",
+      "sec": 28
+    },
+    {
+      "time": "00:45",
+      "title": "The $418,000 Verdict",
+      "sec": 45
+    },
+    {
+      "time": "00:53",
+      "title": "How to Keep Your Fees Near Zero",
+      "sec": 53
+    }
+  ],
+  "tags": [
+    "money management skills you need to know",
+    "money management skills you need to know part 9",
+    "how hidden 1% investment and 401(k) fees compound against you and how switching to a 0.03% index fund saves hundreds of thousands",
+    "personal finance",
+    "financial literacy",
+    "money management"
+  ],
+  "category": "27",
+  "language": "en",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en-US",
+  "targetMarket": "United States",
+  "currency": "USD",
+  "localizationProfile": "usa",
+  "hashtags": [
+    "#MoneyManagementSkillsYouNeedtoKnow",
+    "#Part9",
+    "#PersonalFinance",
+    "#ANYMYN"
+  ],
+  "sources": [
+    "U.S. Securities and Exchange Commission (SEC) Investor Bulletin: How Fees and Expenses Affect Your Investment Portfolio",
+    "Investment Company Institute (ICI) Fund Expense Ratio Benchmarks"
+  ],
+  "disclaimer": "This video is produced for educational and informational purposes only and does not constitute individual financial or investment advice.",
+  "isSynthetic": true,
+  "series": {
+    "seriesId": "ser_a5ed2045a057",
+    "seriesSlug": "money-management-skills-you-need-to-know",
+    "seriesTitle": "Money Management Skills You Need to Know",
+    "episodeId": "ep_e9aaa40a0c28",
+    "partNumber": 9,
+    "youtubePlaylistId": null
+  }
+}

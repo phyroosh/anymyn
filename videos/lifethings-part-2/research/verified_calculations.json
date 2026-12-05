@@ -1,0 +1,18 @@
+{
+  "topic": "The Spotlight Effect (Gilovich, Medvec & Savitsky 2000; Savitsky, Epley & Gilovich 2001)",
+  "sources": [
+    "Gilovich, T., Medvec, V. H., & Savitsky, K. (2000). The spotlight effect in social judgment: An egocentric bias in estimates of the salience of one's own actions and appearance. Journal of Personality and Social Psychology, 78(2), 211-222.",
+    "Savitsky, K., Epley, N., & Gilovich, T. (2001). Do others judge us as harshly as we think? Overestimating the impact of our failures, shortcomings, and mishaps. Journal of Personality and Social Psychology, 81(1), 44-56."
+  ],
+  "estimated_noticed_pct": 50,
+  "actual_noticed_pct": 23,
+  "unnoticed_pct": 77,
+  "overestimation_gap_pct_points": 27,
+  "overestimation_multiplier": 2.17,
+  "more_than_double": true,
+  "almost_four_out_of_five": {
+    "unnoticed_pct": 77,
+    "four_out_of_five_pct": 80,
+    "difference_pct_points": 3
+  }
+}

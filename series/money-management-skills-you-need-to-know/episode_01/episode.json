@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_816b93818ab0",
+  "partNumber": 1,
+  "projectSlug": "money-management-part-1",
+  "episodeTitle": "Pay Yourself First",
+  "centralTopic": "Reversing the cashflow formula (Income - Savings = Guilt-Free Spending) via automated Day-1 saving",
+  "uniqueAngle": "Parkinson's Law of Money & Day-1 9:00 AM automated transfer cylinder analogy",
+  "hook": "The biggest mistake in money management isn't overspending. It is saving whatever is left at the end of the month.",
+  "mainTakeaway": "Automate a 20% transfer on Day 1 instead of saving leftovers, building 6.67x more annual wealth (₹120,000 vs ₹18,000 on ₹50,000/mo) with zero daily willpower.",
+  "topicsCovered": [
+    "Parkinson's Law of Money",
+    "Mental Accounting",
+    "Default Bias",
+    "Pay Yourself First",
+    "Day-1 Automated 20% Transfer"
+  ],
+  "episodeSummary": "Part 1 introduces the foundational Pay Yourself First rule: reversing Income - Spending = Savings into Income - Savings = Guilt-Free Spending.",
+  "projectDir": "videos/money-management-part-1",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-1/script/script.md",
+    "storyboardPath": "videos/money-management-part-1/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-1/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-1/research/research_notes.md",
+      "videos/money-management-part-1/research/verified_calculations.json",
+      "videos/money-management-part-1/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-1/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-1/audio/voiceover_elevenlabs_original.mp3",
+    "voiceId": "CwhRBWXzGAHq8TQ4Fs17",
+    "voiceModel": "eleven_multilingual_v2",
+    "finalVideoPath": "videos/money-management-part-1/renders/money_management_part_1_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-1/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "VvKG8ymI1Bg",
+    "url": "https://youtu.be/VvKG8ymI1Bg",
+    "publicationStatus": "published",
+    "playlistId": null
+  },
+  "status": "published",
+  "statusLabel": "Published",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-11-11T16:26:52.311Z",
+  "updatedAt": "2026-12-04T20:04:11.481Z",
+  "completedAt": "2026-11-11T16:32:11.270Z"
+}

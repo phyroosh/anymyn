@@ -1,0 +1,22 @@
+[project]
+name = "motion-graphics-media"
+version = "0.1.0"
+description = "Contextual real-world visual asset discovery, ranking, cutout preparation, and manifest generator for Remotion motion graphics."
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "numpy>=1.26,<2.3",
+  "onnxruntime>=1.18",
+  "pillow>=10.4",
+  "python-dotenv>=1.0",
+  "rembg[cpu]>=2.0.59",
+  "requests>=2.32",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

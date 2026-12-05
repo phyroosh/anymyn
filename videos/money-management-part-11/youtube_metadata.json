@@ -1,0 +1,121 @@
+{
+  "slug": "money-management-part-11",
+  "version": "1.0",
+  "stage": "STAGE_B_FINAL",
+  "status": "ai_generated",
+  "isApproved": false,
+  "isEditedByHuman": false,
+  "generatedAt": "2026-12-02T21:15:56.000Z",
+  "updatedAt": "2026-12-02T21:16:30.000Z",
+  "title": "Money Management Skills You Need to Know — Part 11: The Triple-Tax-Free Vault: The HSA",
+  "recommendedTitle": "Money Management Skills You Need to Know — Part 11: The Triple-Tax-Free Vault: The HSA",
+  "alternativeTitles": [
+    "Money Management Skills You Need to Know — Part 11",
+    "The Triple-Tax-Free Vault: The HSA (Money Management Skills You Need to Know Part 11)"
+  ],
+  "description": "A 401(k) gets taxed at the end. A Roth IRA gets taxed at the start. But there is one hidden account in America that gets taxed zero times.\n\nStop treating your Health Savings Account (HSA) like a debit card. When paired with an eligible High-Deductible Health Plan and invested in a low-cost index fund, $4,400/year over 30 years at an 8% annual return compounds to over $546,000 ($546,465)—beating a taxable brokerage ($340,702) by over $205,000. Save your out-of-pocket medical receipts for tax-free reimbursement decades later, and after age 65, the 20% non-medical penalty disappears.\n\nSERIES: Money Management Skills You Need to Know — Part 11\nPrevious Episode (Part 10): The 10-Year Head Start (https://youtu.be/gLAou1YwMV0)\nUp Next: Part 12 in the Money Management Skills You Need to Know series\n\nTIMESTAMPS:\n00:00 Tax Timing Paradox (401k vs. Roth IRA)\n00:05 Taxed Zero Times\n00:11 The HSA Reveal\n00:15 The 80%+ Cash Debit Card Trap\n00:23 Here Is What They Miss\n00:25 Skips Taxes Three Times in a Row\n00:31 Zero Tax In, Growth & Out\n00:38 The $4,400/Yr 30-Year Math\n00:43 $546,465 HSA vs. $340,702 Brokerage\n00:51 The Receipt Time Capsule\n00:59 The Age-65 Unlock\n01:03 Stealth Retirement Vault\n\nRESEARCH & DATA SOURCES:\n• IRS Rev. Proc. 2025-19 — 2026 HSA Contribution Limits ($4,400 Self-Only / $8,750 Family)\n• IRS Publication 969 — Triple Tax Advantage, Payroll FICA Exemption & Age-65 Penalty Waiver\n• Employee Benefit Research Institute (EBRI) HSA Database — ~18% Account Investing Rate\n• Fidelity 2026 Retiree Health Care Cost Estimate ($185,500 Average Single Retiree Medical Outlay)\n• S&P 500 Historical Total Return Benchmark (8.00% Conservative Planning Model, Monthly Compounding)\n\nDISCLAIMER:\nThis video is produced for educational and informational purposes only and does not constitute individual financial, tax, or investment advice.\n\n#MoneyManagementSkillsYouNeedtoKnow #Part11 #HSA #PersonalFinance #Investing #Retirement #ANYMYN",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Tax Timing Paradox",
+      "sec": 0
+    },
+    {
+      "time": "00:05",
+      "title": "Taxed Zero Times",
+      "sec": 5.8
+    },
+    {
+      "time": "00:11",
+      "title": "The HSA Reveal",
+      "sec": 11.6
+    },
+    {
+      "time": "00:15",
+      "title": "The 80%+ Cash Trap",
+      "sec": 15.433
+    },
+    {
+      "time": "00:23",
+      "title": "What They Miss",
+      "sec": 23.9
+    },
+    {
+      "time": "00:25",
+      "title": "Skips Taxes Three Times",
+      "sec": 25.633
+    },
+    {
+      "time": "00:31",
+      "title": "Triple Gate Proof",
+      "sec": 31.65
+    },
+    {
+      "time": "00:38",
+      "title": "The $4,400/Yr 30-Year Input",
+      "sec": 38.15
+    },
+    {
+      "time": "00:43",
+      "title": "$546,465 vs. $340,702 Verdict",
+      "sec": 43.667
+    },
+    {
+      "time": "00:51",
+      "title": "Receipt Time Capsule",
+      "sec": 51.933
+    },
+    {
+      "time": "00:59",
+      "title": "Age 65 Unlock",
+      "sec": 59.467
+    },
+    {
+      "time": "01:03",
+      "title": "Stealth Retirement Vault",
+      "sec": 63.833
+    }
+  ],
+  "tags": [
+    "money management skills you need to know",
+    "money management skills you need to know part 11",
+    "health savings account",
+    "hsa investing",
+    "triple tax advantage",
+    "stealth retirement account",
+    "personal finance",
+    "financial literacy",
+    "money management"
+  ],
+  "category": "27",
+  "language": "en",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en-US",
+  "targetMarket": "United States",
+  "currency": "USD",
+  "localizationProfile": "usa",
+  "hashtags": [
+    "#MoneyManagementSkillsYouNeedtoKnow",
+    "#Part11",
+    "#PersonalFinance",
+    "#HSA",
+    "#ANYMYN"
+  ],
+  "sources": [
+    "IRS Rev. Proc. 2025-19 — 2026 HSA Contribution Limits ($4,400 Self-Only / $8,750 Family)",
+    "IRS Publication 969 — Health Savings Accounts & Age-65 Rules",
+    "Employee Benefit Research Institute (EBRI) HSA Database",
+    "Fidelity 2026 Retiree Health Care Cost Estimate",
+    "S&P 500 Historical Total Return Benchmark (8.00% Conservative Planning Model, Monthly Compounding)"
+  ],
+  "disclaimer": "This video is produced for educational and informational purposes only and does not constitute individual financial, tax, or investment advice.",
+  "isSynthetic": true,
+  "series": {
+    "seriesId": "ser_a5ed2045a057",
+    "seriesSlug": "money-management-skills-you-need-to-know",
+    "seriesTitle": "Money Management Skills You Need to Know",
+    "episodeId": "ep_5089ccf9f9b2",
+    "partNumber": 11,
+    "youtubePlaylistId": null
+  }
+}

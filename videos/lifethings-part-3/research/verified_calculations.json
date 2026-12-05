@@ -1,0 +1,24 @@
+{
+  "topic": "Choice Overload & The Jam Study (Iyengar & Lepper 2000)",
+  "sources": [
+    "Iyengar, S. S., & Lepper, M. R. (2000). When choice is demotivating: Can one desire too much of a good thing? Journal of Personality and Social Psychology, 79(6), 995-1006.",
+    "Experiment 1 Field Site: Draeger's Market, Menlo Park, California, USA."
+  ],
+  "extensive_display": {
+    "flavors": 24,
+    "passersby_stopped_pct": 60,
+    "samplers_purchased_pct": 3,
+    "samplers_per_100_who_bought": 3,
+    "overall_passersby_purchased_pct": 1.8
+  },
+  "limited_display": {
+    "flavors": 6,
+    "passersby_stopped_pct": 40,
+    "samplers_purchased_pct": 30,
+    "samplers_per_100_who_bought": 30,
+    "overall_passersby_purchased_pct": 12.0
+  },
+  "option_reduction_ratio": 4.0,
+  "sampler_purchase_multiplier": 10.0,
+  "overall_passerby_purchase_multiplier": 6.67
+}

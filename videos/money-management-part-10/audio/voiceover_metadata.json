@@ -1,0 +1,20 @@
+{
+  "project": "money-management-part-10",
+  "series": "Money Management Skills You Need to Know",
+  "part_number": 10,
+  "voice_id": "PmelHiOxd6s1PUEdOmwF",
+  "voice_name": "Buster — Conversational, Original Eric",
+  "model_id": "eleven_multilingual_v2",
+  "source_audio_file": "videos/money-management-part-10/audio/voiceover_elevenlabs_original.mp3",
+  "duration_sec": 61.504,
+  "speech_end_sec": 58.62,
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "integrated_loudness_lufs": -13.8,
+  "loudness_range_lu": 1.7,
+  "true_peak_dbfs": -0.6,
+  "qc_status": "VERIFIED_PASS",
+  "alignment_model": "openai-whisper-small",
+  "word_count": 166,
+  "verified_at": "2026-11-29T16:43:30.000Z"
+}

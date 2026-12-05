@@ -1,0 +1,14 @@
+# ANYMYN Scene-Narration Map — The Silent 1% Fee Leak
+## Project: `money-management-part-9`
+**Total Words:** 176  
+**Provisional Duration:** `59.000s` (`1,770 frames` @ 30 FPS)  
+*(Note: Final scene boundaries will lock strictly to real Whisper alignment timestamps from the creator's ElevenLabs recording.)*
+
+| Shot | Provisional Window | Emotion / Tone | Visual Concept (Ivory Grid Studio) | Emphasis Words | Spoken Narration |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Shot 1** | `0.000s - 7.000s` (`210f`) | Intriguing, authoritative contradiction | Solid gold column; hairline `1%` crimson slice causes top quarter to slide away | `doesn't`, `nearly a quarter` | "A one percent investment fee doesn't take one percent of your money. Over your career, it quietly takes nearly a quarter of everything you build." |
+| **Shot 2** | `7.000s - 15.500s` (`255f`) | Informative, slightly understated | Embossed `401(k)` & `ROTH IRA` crests with delicate `1.00%` brass micrometer dial | `expense ratio`, `sounds like nothing` | "Inside a four-oh-one-k or a Roth I-R-A, every fund charges a small yearly fee called an expense ratio. On paper, one percent sounds like nothing." |
+| **Shot 3** | `15.500s - 27.500s` (`360f`) | Urgent clarity, explanatory | Golden cylinder filling while tiny brass base valve drips yearly, stunting upward growth | `trap`, `every single year`, `never grow` | "Here is the trap. That fee isn't taken out once. It drains your account every single year. And every dollar taken today is a dollar that can never grow for you tomorrow." |
+| **Shot 4** | `27.500s - 43.500s` (`480f`) | Crisp, analytical, dramatic contrast | Twin reservoirs (`0.03%` vs `1.00%`) rising from age 25 to 65 (`$1.73M` vs `$1.31M`) | `zero point zero three`, `one point seven million`, `Same money`, `one point three million` | "Look at the numbers. Put five hundred dollars a month from age twenty-five to sixty-five into an index fund charging zero point zero three percent, and you end up with over one point seven million dollars. Same money, same market, with a one percent fee? You drop to just over one point three million." |
+| **Shot 5** | `43.500s - 51.500s` (`240f`) | Sobering, weighty reveal | Crimson phantom block of missing height dissolves above the `1.00%` column (`-$418,013`) | `four hundred eighteen thousand`, `gone` | "That tiny one percent fee silently cost you over four hundred eighteen thousand dollars. Nearly a quarter of your entire retirement, gone." |
+| **Shot 6** | `51.500s - 59.000s` (`225f`) | Resolute, reassuring, empowering | Brass bleed valve snaps shut to `0.03%`; unified gleaming golden monument | `today`, `near zero`, `compounding for you` | "Check your fund's expense ratio today. Keep your fees near zero, and keep your future compounding for you." |

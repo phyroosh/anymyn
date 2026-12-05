@@ -1,0 +1,12 @@
+{
+  "projectSlug": "money-management-part-11",
+  "voiceId": "PmelHiOxd6s1PUEdOmwF",
+  "voiceName": "Buster - Conversational, Original Eric",
+  "modelId": "eleven_multilingual_v2",
+  "sourceFile": "videos/money-management-part-11/audio/voiceover_elevenlabs_original.wav",
+  "sha256Prefix": "7e968f7c7784d4d7",
+  "durationSec": 74.517,
+  "loudnessLufs": -13.8,
+  "truePeakDbfs": -0.4,
+  "wordCount": 185
+}

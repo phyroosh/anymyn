@@ -1,0 +1,12 @@
+[
+  {
+    "asset_id": "s08_minimalist_open_notebook_pen_woo_0",
+    "scene_id": 8,
+    "slug": "s08_cheat_code",
+    "role": "environment_plate",
+    "prompt": "Cinematic editorial photograph depicting: Clean wooden desk with a simple open notebook and pen ready to narrow down three tasks. Primary subject: minimalist open notebook pen wooden desk coffee. Natural filmic lighting, sharp focus, high resolution, realistic textures, no text or watermarks.",
+    "preferred_aspect": "landscape",
+    "needs_cutout": false,
+    "target_inbox_path": "assets_inbox/ai_s08_minimalist_open_notebook_pen_woo_0.png"
+  }
+]

@@ -1,0 +1,183 @@
+{
+  "project": "money-management-part-11",
+  "series": "Money Management Skills You Need to Know",
+  "part_number": 11,
+  "title": "The Triple-Tax-Free Vault: The HSA",
+  "sources": {
+    "irs_2026_limits": "IRS Rev. Proc. 2025-19 ($4,400 self-only / $8,750 family; +$1,000 catch-up age 55+)",
+    "irs_hsa_rules": "IRS Publication 969 (triple tax advantage, Section 125 FICA exemption, age 65 20% penalty waiver)",
+    "ebri_hsa_investing_rate": "EBRI HSA Database (only ~18% of HSA holders invest beyond cash)",
+    "fidelity_retiree_healthcare_2026": "Fidelity 2026 Retiree Health Care Cost Estimate ($185,500 average single retiree out-of-pocket medical cost)"
+  },
+  "parameters": {
+    "gross_paycheck_allocation_annual_usd": 4400.0,
+    "hsa_2026_family_limit_usd": 8750.0,
+    "income_tax_bracket": 0.22,
+    "fica_payroll_tax": 0.0765,
+    "combined_entry_tax_rate": 0.2965,
+    "ltcg_exit_tax_rate": 0.15,
+    "annual_nominal_return": 0.08,
+    "time_horizon_years": 30,
+    "compounding": "monthly (ordinary annuity)"
+  },
+  "accounts_30_year_comparison": {
+    "invested_hsa": {
+      "annual_contribution_usd": 4400.0,
+      "monthly_contribution_usd": 366.67,
+      "total_contributed_usd": 132000.0,
+      "ending_gross_balance_usd": 546465.13,
+      "total_compound_growth_usd": 414465.13,
+      "snapshots": {
+        "year_10": {
+          "year": 10,
+          "balance_usd": 67080.21,
+          "contributed_usd": 44000.0,
+          "growth_usd": 23080.21
+        },
+        "year_20": {
+          "year": 20,
+          "balance_usd": 215974.15,
+          "contributed_usd": 88000.0,
+          "growth_usd": 127974.15
+        },
+        "year_30": {
+          "year": 30,
+          "balance_usd": 546465.13,
+          "contributed_usd": 132000.0,
+          "growth_usd": 414465.13
+        }
+      },
+      "entry_tax_paid_usd": 0.0,
+      "exit_tax_paid_medical_usd": 0.0,
+      "net_after_tax_wealth_usd": 546465.13
+    },
+    "roth_ira_same_gross_paycheck": {
+      "annual_contribution_usd": 3095.4,
+      "monthly_contribution_usd": 257.95,
+      "total_contributed_usd": 92862.0,
+      "ending_gross_balance_usd": 384438.22,
+      "total_compound_growth_usd": 291576.22,
+      "snapshots": {
+        "year_10": {
+          "year": 10,
+          "balance_usd": 47190.93,
+          "contributed_usd": 30954.0,
+          "growth_usd": 16236.93
+        },
+        "year_20": {
+          "year": 20,
+          "balance_usd": 151937.82,
+          "contributed_usd": 61908.0,
+          "growth_usd": 90029.82
+        },
+        "year_30": {
+          "year": 30,
+          "balance_usd": 384438.22,
+          "contributed_usd": 92862.0,
+          "growth_usd": 291576.22
+        }
+      },
+      "entry_tax_lost_30_yrs_usd": 39138.0,
+      "exit_tax_paid_usd": 0.0,
+      "net_after_tax_wealth_usd": 384438.22
+    },
+    "trad_401k_same_gross_paycheck": {
+      "annual_contribution_usd": 4063.4,
+      "monthly_contribution_usd": 338.62,
+      "total_contributed_usd": 121902.0,
+      "ending_gross_balance_usd": 504660.55,
+      "total_compound_growth_usd": 382758.55,
+      "snapshots": {
+        "year_10": {
+          "year": 10,
+          "balance_usd": 61948.58,
+          "contributed_usd": 40634.0,
+          "growth_usd": 21314.58
+        },
+        "year_20": {
+          "year": 20,
+          "balance_usd": 199452.13,
+          "contributed_usd": 81268.0,
+          "growth_usd": 118184.13
+        },
+        "year_30": {
+          "year": 30,
+          "balance_usd": 504660.55,
+          "contributed_usd": 121902.0,
+          "growth_usd": 382758.55
+        }
+      },
+      "entry_fica_lost_30_yrs_usd": 10098.0,
+      "exit_income_tax_paid_usd": 111025.32,
+      "net_after_tax_wealth_usd": 393635.23
+    },
+    "taxable_brokerage_same_gross_paycheck": {
+      "annual_contribution_usd": 3095.4,
+      "monthly_contribution_usd": 257.95,
+      "total_contributed_usd": 92862.0,
+      "ending_gross_balance_usd": 384438.22,
+      "total_compound_growth_usd": 291576.22,
+      "snapshots": {
+        "year_10": {
+          "year": 10,
+          "balance_usd": 47190.93,
+          "contributed_usd": 30954.0,
+          "growth_usd": 16236.93
+        },
+        "year_20": {
+          "year": 20,
+          "balance_usd": 151937.82,
+          "contributed_usd": 61908.0,
+          "growth_usd": 90029.82
+        },
+        "year_30": {
+          "year": 30,
+          "balance_usd": 384438.22,
+          "contributed_usd": 92862.0,
+          "growth_usd": 291576.22
+        }
+      },
+      "entry_tax_lost_30_yrs_usd": 39138.0,
+      "exit_ltcg_tax_paid_usd": 43736.43,
+      "net_after_tax_wealth_usd": 340701.79
+    },
+    "cash_hsa_uninvested_0_45_pct": {
+      "annual_contribution_usd": 4400.0,
+      "monthly_contribution_usd": 366.67,
+      "total_contributed_usd": 132000.0,
+      "ending_gross_balance_usd": 141296.54,
+      "total_compound_growth_usd": 9296.54,
+      "snapshots": {
+        "year_10": {
+          "year": 10,
+          "balance_usd": 44996.39,
+          "contributed_usd": 44000.0,
+          "growth_usd": 996.39
+        },
+        "year_20": {
+          "year": 20,
+          "balance_usd": 92063.47,
+          "contributed_usd": 88000.0,
+          "growth_usd": 4063.47
+        },
+        "year_30": {
+          "year": 30,
+          "balance_usd": 141296.54,
+          "contributed_usd": 132000.0,
+          "growth_usd": 9296.54
+        }
+      },
+      "net_after_tax_wealth_usd": 141296.54
+    }
+  },
+  "key_advantages": {
+    "upfront_tax_saved_per_year_usd": 1304.6,
+    "upfront_tax_saved_30_yrs_usd": 39138.0,
+    "hsa_beats_taxable_brokerage_by_usd": 205763.34,
+    "hsa_beats_roth_ira_by_usd": 162026.91,
+    "hsa_beats_trad_401k_by_usd": 152829.9,
+    "hsa_beats_cash_hsa_by_usd": 405168.59,
+    "hsa_net_of_0_03_pct_fee_usd": 543148.5,
+    "hsa_growth_multiple_on_principal": 4.14
+  }
+}

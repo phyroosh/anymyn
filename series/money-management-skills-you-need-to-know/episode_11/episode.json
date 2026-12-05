@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_5089ccf9f9b2",
+  "partNumber": 11,
+  "projectSlug": "money-management-part-11",
+  "episodeTitle": "The Triple-Tax-Free Vault: The HSA",
+  "centralTopic": "Using a Health Savings Account (HSA) as a triple-tax-free stealth retirement investment vehicle rather than a short-term medical debit card",
+  "uniqueAngle": "The Three Tax Gates (Entry, Growth, Exit): why a 401(k) pays tax at the end, a Roth IRA pays tax at the start, and an invested HSA passes all three gates tax-free",
+  "hook": "A four-oh-one-k gets taxed at the end. A Roth I-R-A gets taxed at the start. But there is one hidden account in America that gets taxed zero times.",
+  "mainTakeaway": "Stop treating your HSA like a spending card. Invest it in low-cost index funds, pay current medical bills out of pocket if you can, and let the triple-tax-free vault compound for decades.",
+  "topicsCovered": [
+    "Health Savings Account (HSA)",
+    "Triple Tax Advantage",
+    "FICA Payroll Tax Exemption",
+    "Stealth Retirement Account",
+    "Medical Receipt Reimbursement"
+  ],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-11",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-11/script/script.md",
+    "storyboardPath": "videos/money-management-part-11/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-11/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-11/research/research_notes.md",
+      "videos/money-management-part-11/research/verified_calculations.json",
+      "videos/money-management-part-11/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-11/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-11/audio/voiceover_elevenlabs_original.wav",
+    "voiceId": "PmelHiOxd6s1PUEdOmwF",
+    "voiceModel": "eleven_multilingual_v2",
+    "finalVideoPath": "videos/money-management-part-11/renders/money_management_part_11_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-11/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "1KmlnEVLvfc",
+    "url": "https://youtu.be/1KmlnEVLvfc",
+    "publicationStatus": "published",
+    "playlistId": null
+  },
+  "status": "published",
+  "statusLabel": "Published",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-11-30T19:17:12.624Z",
+  "updatedAt": "2026-12-04T20:04:12.971Z",
+  "completedAt": "2026-12-02T21:12:11.133Z"
+}

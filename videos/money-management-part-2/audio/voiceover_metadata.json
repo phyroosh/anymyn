@@ -1,0 +1,35 @@
+{
+  "voiceId": "PmelHiOxd6s1PUEdOmwF",
+  "voiceName": "Buster - Conversational, Original Eric",
+  "modelId": "eleven_multilingual_v2",
+  "generatedAt": "2026-11-12T03:48:14.000Z",
+  "importedFrom": "ElevenLabs_2026-11-12T03_48_14_Buster - Conversational, Original Eric_pvc_s50_sim75_v4.mp3",
+  "audioFormat": "mp3_44100_128",
+  "duration": 56.764,
+  "totalVideoDurationSec": 57.9,
+  "totalVideoFrames": 1737,
+  "fps": 30,
+  "characterCount": 957,
+  "wordCount": 159,
+  "scriptFingerprint": "62a1287f149b583b0a18861a619cca39e8ab81778d2ab9bfcd70dd02b3b2bbc7",
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarityBoost": 0.75,
+    "style": 0,
+    "useSpeakerBoost": true,
+    "speed": 1
+  },
+  "alignmentArtifact": "audio/voiceover_alignment.json",
+  "audioArtifact": "audio/voiceover_elevenlabs_original.mp3",
+  "sceneTimingArtifact": "audio/scene_timing.json",
+  "qc": {
+    "passed": true,
+    "codec": "mp3",
+    "sampleRate": 44100,
+    "channels": 1,
+    "duration": 56.764,
+    "sizeBytes": 925162,
+    "bitrate": 130387
+  },
+  "status": "ready"
+}

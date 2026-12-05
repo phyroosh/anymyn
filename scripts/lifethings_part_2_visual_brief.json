@@ -1,0 +1,163 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "s01_coffee_stain_hook",
+    "narration": "Ever walk into a room with a coffee stain on your shirt, feeling like every eye is locked onto your chest?",
+    "visual_intent": "Crisp white cotton dress shirt with a visible brown coffee stain on the chest on a clean studio background",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "white shirt coffee stain spill closeup",
+        "context_keywords": ["shirt", "coffee", "stain", "spill"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 500,
+        "min_height": 420,
+        "callouts": [
+          {
+            "id": "all_eyes_tag",
+            "label": "ALL EYES?",
+            "sublabel": "Feels Obvious To You",
+            "trigger_frame_offset": 256,
+            "anchor_x": 0.54,
+            "anchor_y": 0.46,
+            "dx": 175,
+            "dy": -75,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 3,
+    "slug": "s03_cornell_experiment",
+    "narration": "In the year 2000, Cornell psychologists tested this. They made students walk into a room wearing an embarrassing, bright t-shirt.",
+    "visual_intent": "College student wearing a bright bold graphic t-shirt walking into a sunlit university room with peers",
+    "luminance": "accent",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "college students university classroom bright t-shirt",
+        "context_keywords": ["college", "student", "classroom", "shirt"],
+        "needs_cutout": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.42,
+        "callouts": [
+          {
+            "id": "cornell_2000",
+            "label": "CORNELL · 2000",
+            "sublabel": "Gilovich, Medvec & Savitsky",
+            "trigger_frame_offset": 99,
+            "anchor_x": 0.52,
+            "anchor_y": 0.44,
+            "dx": 175,
+            "dy": -70,
+            "accent_color": "#FFF0BD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "s08_theater_spotlights",
+    "narration": "Your brain aims a giant theater spotlight onto your tiniest slip while everyone else is standing under their own spotlight.",
+    "visual_intent": "Matte black vintage theater stage spotlight fixture glowing warmly on a clean studio background",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "theater stage spotlight lamp dark",
+        "context_keywords": ["spotlight", "theater", "stage", "lamp"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 500,
+        "min_height": 420,
+        "callouts": [
+          {
+            "id": "spotlight_24_7",
+            "label": "24/7 SPOTLIGHT",
+            "sublabel": "Self-Focused Lens",
+            "trigger_frame_offset": 145,
+            "anchor_x": 0.54,
+            "anchor_y": 0.42,
+            "dx": 175,
+            "dy": -70,
+            "accent_color": "#FFF0BD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 9,
+    "slug": "s09_less_harshly",
+    "narration": "And even when someone does notice a mistake, follow-up studies show they judge you far less harshly than you expect.",
+    "visual_intent": "Two friends talking and smiling warmly together at a sunlit coffee shop table",
+    "luminance": "light",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "two friends talking smiling coffee shop cafe",
+        "context_keywords": ["friends", "talking", "cafe", "smiling"],
+        "needs_cutout": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.42,
+        "callouts": [
+          {
+            "id": "savitsky_2001",
+            "label": "SAVITSKY · 2001",
+            "sublabel": "Far Less Harsh Judgment",
+            "trigger_frame_offset": 164,
+            "anchor_x": 0.52,
+            "anchor_y": 0.45,
+            "dx": 175,
+            "dy": -70,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 10,
+    "slug": "s10_closing_breath",
+    "narration": "Next time you stumble over a word or spill your coffee, take a breath. Nobody is watching the show you think they are.",
+    "visual_intent": "Warm ceramic coffee cup with gentle rising steam on a clean studio background",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "warm ceramic coffee cup steam studio",
+        "context_keywords": ["coffee", "cup", "ceramic", "mug"],
+        "needs_cutout": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 480,
+        "min_height": 420
+      }
+    ]
+  }
+]

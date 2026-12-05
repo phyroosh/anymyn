@@ -1,0 +1,64 @@
+{
+  "series": "Money Management Skills You Need to Know",
+  "episode_part": 4,
+  "title": "The Silent Thief: Lifestyle Creep",
+  "base_parameters": {
+    "base_monthly_income": 60000,
+    "base_needs_monthly": 30000,
+    "base_wants_monthly": 18000,
+    "base_future_monthly": 12000,
+    "base_emergency_buffer": 90000,
+    "base_savings_rate_pct": 20.0
+  },
+  "raise_event": {
+    "raise_amount": 20000,
+    "new_monthly_income": 80000,
+    "income_increase_pct": 33.33
+  },
+  "scenario_1_lifestyle_creep_trap": {
+    "description": "Entire \u20b920,000 raise absorbed into upgraded consumption",
+    "new_needs_monthly": 42000,
+    "new_wants_monthly": 26000,
+    "future_you_monthly": 12000,
+    "savings_rate_pct": 15.0,
+    "new_required_3mo_buffer": 126000,
+    "buffer_deficit": 36000,
+    "buffer_runway_eroded_to_months": 2.14,
+    "fragility_status": "Increased financial vulnerability despite higher salary"
+  },
+  "scenario_2_fifty_percent_raise_rule": {
+    "description": "50% of raise (\u20b910,000) to Future You, 50% (\u20b910,000) to lifestyle upgrades",
+    "allocated_to_future_you": 10000,
+    "allocated_to_lifestyle": 10000,
+    "new_future_you_monthly": 22000,
+    "new_needs_monthly": 36000,
+    "new_wants_monthly": 22000,
+    "new_savings_rate_pct": 27.5,
+    "future_you_velocity_boost_pct": 83.33,
+    "lifestyle_upgrade_pct": 20.83
+  },
+  "compounding_5_years": {
+    "assumed_annual_cagr_pct": 11.0,
+    "duration_months": 60,
+    "lifestyle_creep_corpus": 962964,
+    "fifty_percent_rule_corpus": 1765434,
+    "wealth_bonus_earned": 802470,
+    "lifestyle_creep_corpus_lakhs": 9.63,
+    "fifty_percent_rule_corpus_lakhs": 17.65,
+    "wealth_bonus_lakhs": 8.02
+  },
+  "compounding_10_years": {
+    "duration_months": 120,
+    "lifestyle_creep_corpus": 2627847,
+    "fifty_percent_rule_corpus": 4817720,
+    "wealth_bonus_earned": 2189873,
+    "lifestyle_creep_corpus_lakhs": 26.28,
+    "fifty_percent_rule_corpus_lakhs": 48.18,
+    "wealth_bonus_lakhs": 21.9
+  },
+  "behavioral_economic_theories": [
+    "Duesenberry (1949), 'Income, Saving, and the Theory of Consumer Behavior': Ratchet Effect \u2014 Consumption habits resist downward adjustment once income rises.",
+    "Brickman & Campbell (1971), 'Hedonic Relativism and Planning the Good Society': The Hedonic Treadmill \u2014 People rapidly adapt to luxury, treating luxuries as non-negotiable baselines.",
+    "Thaler & Shefrin (1981), 'An Economic Theory of Self-Control': Pre-committing future wage increases into savings neutralizes loss aversion because the worker never lived on the raise."
+  ]
+}

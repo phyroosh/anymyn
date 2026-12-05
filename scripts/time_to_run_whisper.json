@@ -1,0 +1,1001 @@
+{
+  "text": " How can someone who invests for 10 years and stop, beat someone who invests for 30 years straight? Picture two savers putting $500 a month into the same index fund. Maya starts at 25, invests for 10 years, and stops forever at 35. That is $60,000 out of pocket. Leo waits until 35, then puts in $500 every single month until 65. He invests $180,000, three times as much cash. Here is why Leo still loses. Money invested early does not grow in a straight line. At normal market returns, dollars double roughly every nine years, so Maya's early money sits at the top of the hill longest. At 65, Leo has over $745,000. Maya, over 1 million, she put in three times less cash, stopped adding a dime at 35, and ended up over $255,000 richer. You cannot buy back yesterday, but today is the earliest day you have left. Start now, even small, and give your money time to run.",
+  "words": [
+    {
+      "word": "How",
+      "start": 0.0,
+      "end": 0.18,
+      "frame": 0
+    },
+    {
+      "word": "can",
+      "start": 0.18,
+      "end": 0.32,
+      "frame": 11
+    },
+    {
+      "word": "someone",
+      "start": 0.32,
+      "end": 0.66,
+      "frame": 19
+    },
+    {
+      "word": "who",
+      "start": 0.66,
+      "end": 0.82,
+      "frame": 40
+    },
+    {
+      "word": "invests",
+      "start": 0.82,
+      "end": 1.28,
+      "frame": 49
+    },
+    {
+      "word": "for",
+      "start": 1.28,
+      "end": 1.36,
+      "frame": 77
+    },
+    {
+      "word": "10",
+      "start": 1.36,
+      "end": 1.66,
+      "frame": 82
+    },
+    {
+      "word": "years",
+      "start": 1.66,
+      "end": 1.9,
+      "frame": 100
+    },
+    {
+      "word": "and",
+      "start": 1.9,
+      "end": 2.16,
+      "frame": 114
+    },
+    {
+      "word": "stop,",
+      "start": 2.16,
+      "end": 2.52,
+      "frame": 130
+    },
+    {
+      "word": "beat",
+      "start": 2.92,
+      "end": 3.06,
+      "frame": 175
+    },
+    {
+      "word": "someone",
+      "start": 3.06,
+      "end": 3.42,
+      "frame": 184
+    },
+    {
+      "word": "who",
+      "start": 3.42,
+      "end": 3.6,
+      "frame": 205
+    },
+    {
+      "word": "invests",
+      "start": 3.6,
+      "end": 4.1,
+      "frame": 216
+    },
+    {
+      "word": "for",
+      "start": 4.1,
+      "end": 4.18,
+      "frame": 246
+    },
+    {
+      "word": "30",
+      "start": 4.18,
+      "end": 4.62,
+      "frame": 251
+    },
+    {
+      "word": "years",
+      "start": 4.62,
+      "end": 4.82,
+      "frame": 277
+    },
+    {
+      "word": "straight?",
+      "start": 4.82,
+      "end": 5.26,
+      "frame": 289
+    },
+    {
+      "word": "Picture",
+      "start": 5.7,
+      "end": 5.9,
+      "frame": 342
+    },
+    {
+      "word": "two",
+      "start": 5.9,
+      "end": 6.22,
+      "frame": 354
+    },
+    {
+      "word": "savers",
+      "start": 6.22,
+      "end": 6.62,
+      "frame": 373
+    },
+    {
+      "word": "putting",
+      "start": 6.62,
+      "end": 6.92,
+      "frame": 397
+    },
+    {
+      "word": "$500",
+      "start": 6.92,
+      "end": 7.56,
+      "frame": 415
+    },
+    {
+      "word": "a",
+      "start": 7.56,
+      "end": 8.0,
+      "frame": 454
+    },
+    {
+      "word": "month",
+      "start": 8.0,
+      "end": 8.16,
+      "frame": 480
+    },
+    {
+      "word": "into",
+      "start": 8.16,
+      "end": 8.48,
+      "frame": 490
+    },
+    {
+      "word": "the",
+      "start": 8.48,
+      "end": 8.66,
+      "frame": 509
+    },
+    {
+      "word": "same",
+      "start": 8.66,
+      "end": 9.0,
+      "frame": 520
+    },
+    {
+      "word": "index",
+      "start": 9.0,
+      "end": 9.36,
+      "frame": 540
+    },
+    {
+      "word": "fund.",
+      "start": 9.36,
+      "end": 9.72,
+      "frame": 562
+    },
+    {
+      "word": "Maya",
+      "start": 10.12,
+      "end": 10.3,
+      "frame": 607
+    },
+    {
+      "word": "starts",
+      "start": 10.3,
+      "end": 10.64,
+      "frame": 618
+    },
+    {
+      "word": "at",
+      "start": 10.64,
+      "end": 10.78,
+      "frame": 638
+    },
+    {
+      "word": "25,",
+      "start": 10.78,
+      "end": 11.28,
+      "frame": 647
+    },
+    {
+      "word": "invests",
+      "start": 11.62,
+      "end": 12.0,
+      "frame": 697
+    },
+    {
+      "word": "for",
+      "start": 12.0,
+      "end": 12.08,
+      "frame": 720
+    },
+    {
+      "word": "10",
+      "start": 12.08,
+      "end": 12.32,
+      "frame": 725
+    },
+    {
+      "word": "years,",
+      "start": 12.32,
+      "end": 12.6,
+      "frame": 739
+    },
+    {
+      "word": "and",
+      "start": 12.82,
+      "end": 12.9,
+      "frame": 769
+    },
+    {
+      "word": "stops",
+      "start": 12.9,
+      "end": 13.14,
+      "frame": 774
+    },
+    {
+      "word": "forever",
+      "start": 13.14,
+      "end": 13.54,
+      "frame": 788
+    },
+    {
+      "word": "at",
+      "start": 13.54,
+      "end": 13.8,
+      "frame": 812
+    },
+    {
+      "word": "35.",
+      "start": 13.8,
+      "end": 14.18,
+      "frame": 828
+    },
+    {
+      "word": "That",
+      "start": 14.62,
+      "end": 14.74,
+      "frame": 877
+    },
+    {
+      "word": "is",
+      "start": 14.74,
+      "end": 14.84,
+      "frame": 884
+    },
+    {
+      "word": "$60",
+      "start": 14.84,
+      "end": 15.24,
+      "frame": 890
+    },
+    {
+      "word": ",000",
+      "start": 15.24,
+      "end": 15.92,
+      "frame": 914
+    },
+    {
+      "word": "out",
+      "start": 15.92,
+      "end": 16.12,
+      "frame": 955
+    },
+    {
+      "word": "of",
+      "start": 16.12,
+      "end": 16.18,
+      "frame": 967
+    },
+    {
+      "word": "pocket.",
+      "start": 16.18,
+      "end": 16.46,
+      "frame": 971
+    },
+    {
+      "word": "Leo",
+      "start": 16.86,
+      "end": 17.08,
+      "frame": 1012
+    },
+    {
+      "word": "waits",
+      "start": 17.08,
+      "end": 17.42,
+      "frame": 1025
+    },
+    {
+      "word": "until",
+      "start": 17.42,
+      "end": 17.64,
+      "frame": 1045
+    },
+    {
+      "word": "35,",
+      "start": 17.64,
+      "end": 18.04,
+      "frame": 1058
+    },
+    {
+      "word": "then",
+      "start": 18.36,
+      "end": 18.52,
+      "frame": 1102
+    },
+    {
+      "word": "puts",
+      "start": 18.52,
+      "end": 18.68,
+      "frame": 1111
+    },
+    {
+      "word": "in",
+      "start": 18.68,
+      "end": 18.86,
+      "frame": 1121
+    },
+    {
+      "word": "$500",
+      "start": 18.86,
+      "end": 19.34,
+      "frame": 1132
+    },
+    {
+      "word": "every",
+      "start": 19.34,
+      "end": 20.0,
+      "frame": 1160
+    },
+    {
+      "word": "single",
+      "start": 20.0,
+      "end": 20.3,
+      "frame": 1200
+    },
+    {
+      "word": "month",
+      "start": 20.3,
+      "end": 20.56,
+      "frame": 1218
+    },
+    {
+      "word": "until",
+      "start": 20.56,
+      "end": 20.82,
+      "frame": 1234
+    },
+    {
+      "word": "65.",
+      "start": 20.82,
+      "end": 21.26,
+      "frame": 1249
+    },
+    {
+      "word": "He",
+      "start": 21.74,
+      "end": 21.92,
+      "frame": 1304
+    },
+    {
+      "word": "invests",
+      "start": 21.92,
+      "end": 22.36,
+      "frame": 1315
+    },
+    {
+      "word": "$180",
+      "start": 22.36,
+      "end": 23.06,
+      "frame": 1342
+    },
+    {
+      "word": ",000,",
+      "start": 23.06,
+      "end": 23.74,
+      "frame": 1384
+    },
+    {
+      "word": "three",
+      "start": 23.9,
+      "end": 24.28,
+      "frame": 1434
+    },
+    {
+      "word": "times",
+      "start": 24.28,
+      "end": 24.62,
+      "frame": 1457
+    },
+    {
+      "word": "as",
+      "start": 24.62,
+      "end": 24.72,
+      "frame": 1477
+    },
+    {
+      "word": "much",
+      "start": 24.72,
+      "end": 24.9,
+      "frame": 1483
+    },
+    {
+      "word": "cash.",
+      "start": 24.9,
+      "end": 25.14,
+      "frame": 1494
+    },
+    {
+      "word": "Here",
+      "start": 25.58,
+      "end": 25.96,
+      "frame": 1535
+    },
+    {
+      "word": "is",
+      "start": 25.96,
+      "end": 26.16,
+      "frame": 1558
+    },
+    {
+      "word": "why",
+      "start": 26.16,
+      "end": 26.32,
+      "frame": 1570
+    },
+    {
+      "word": "Leo",
+      "start": 26.32,
+      "end": 26.56,
+      "frame": 1579
+    },
+    {
+      "word": "still",
+      "start": 26.56,
+      "end": 26.94,
+      "frame": 1594
+    },
+    {
+      "word": "loses.",
+      "start": 26.94,
+      "end": 27.34,
+      "frame": 1616
+    },
+    {
+      "word": "Money",
+      "start": 27.34,
+      "end": 27.9,
+      "frame": 1640
+    },
+    {
+      "word": "invested",
+      "start": 27.9,
+      "end": 28.38,
+      "frame": 1674
+    },
+    {
+      "word": "early",
+      "start": 28.38,
+      "end": 28.7,
+      "frame": 1703
+    },
+    {
+      "word": "does",
+      "start": 28.7,
+      "end": 28.96,
+      "frame": 1722
+    },
+    {
+      "word": "not",
+      "start": 28.96,
+      "end": 29.22,
+      "frame": 1738
+    },
+    {
+      "word": "grow",
+      "start": 29.22,
+      "end": 29.5,
+      "frame": 1753
+    },
+    {
+      "word": "in",
+      "start": 29.5,
+      "end": 29.66,
+      "frame": 1770
+    },
+    {
+      "word": "a",
+      "start": 29.66,
+      "end": 29.72,
+      "frame": 1780
+    },
+    {
+      "word": "straight",
+      "start": 29.72,
+      "end": 29.92,
+      "frame": 1783
+    },
+    {
+      "word": "line.",
+      "start": 29.92,
+      "end": 30.24,
+      "frame": 1795
+    },
+    {
+      "word": "At",
+      "start": 30.66,
+      "end": 30.76,
+      "frame": 1840
+    },
+    {
+      "word": "normal",
+      "start": 30.76,
+      "end": 31.0,
+      "frame": 1846
+    },
+    {
+      "word": "market",
+      "start": 31.0,
+      "end": 31.32,
+      "frame": 1860
+    },
+    {
+      "word": "returns,",
+      "start": 31.32,
+      "end": 31.74,
+      "frame": 1879
+    },
+    {
+      "word": "dollars",
+      "start": 32.02,
+      "end": 32.26,
+      "frame": 1921
+    },
+    {
+      "word": "double",
+      "start": 32.26,
+      "end": 32.54,
+      "frame": 1936
+    },
+    {
+      "word": "roughly",
+      "start": 32.54,
+      "end": 32.92,
+      "frame": 1952
+    },
+    {
+      "word": "every",
+      "start": 32.92,
+      "end": 33.22,
+      "frame": 1975
+    },
+    {
+      "word": "nine",
+      "start": 33.22,
+      "end": 33.52,
+      "frame": 1993
+    },
+    {
+      "word": "years,",
+      "start": 33.52,
+      "end": 33.86,
+      "frame": 2011
+    },
+    {
+      "word": "so",
+      "start": 34.18,
+      "end": 34.26,
+      "frame": 2051
+    },
+    {
+      "word": "Maya's",
+      "start": 34.26,
+      "end": 34.64,
+      "frame": 2056
+    },
+    {
+      "word": "early",
+      "start": 34.64,
+      "end": 34.9,
+      "frame": 2078
+    },
+    {
+      "word": "money",
+      "start": 34.9,
+      "end": 35.14,
+      "frame": 2094
+    },
+    {
+      "word": "sits",
+      "start": 35.14,
+      "end": 35.38,
+      "frame": 2108
+    },
+    {
+      "word": "at",
+      "start": 35.38,
+      "end": 35.54,
+      "frame": 2123
+    },
+    {
+      "word": "the",
+      "start": 35.54,
+      "end": 35.64,
+      "frame": 2132
+    },
+    {
+      "word": "top",
+      "start": 35.64,
+      "end": 35.86,
+      "frame": 2138
+    },
+    {
+      "word": "of",
+      "start": 35.86,
+      "end": 35.98,
+      "frame": 2152
+    },
+    {
+      "word": "the",
+      "start": 35.98,
+      "end": 36.1,
+      "frame": 2159
+    },
+    {
+      "word": "hill",
+      "start": 36.1,
+      "end": 36.24,
+      "frame": 2166
+    },
+    {
+      "word": "longest.",
+      "start": 36.24,
+      "end": 36.66,
+      "frame": 2174
+    },
+    {
+      "word": "At",
+      "start": 37.14,
+      "end": 37.22,
+      "frame": 2228
+    },
+    {
+      "word": "65,",
+      "start": 37.22,
+      "end": 37.62,
+      "frame": 2233
+    },
+    {
+      "word": "Leo",
+      "start": 38.16,
+      "end": 38.28,
+      "frame": 2290
+    },
+    {
+      "word": "has",
+      "start": 38.28,
+      "end": 38.5,
+      "frame": 2297
+    },
+    {
+      "word": "over",
+      "start": 38.5,
+      "end": 38.66,
+      "frame": 2310
+    },
+    {
+      "word": "$745",
+      "start": 38.66,
+      "end": 39.7,
+      "frame": 2320
+    },
+    {
+      "word": ",000.",
+      "start": 39.7,
+      "end": 40.48,
+      "frame": 2382
+    },
+    {
+      "word": "Maya,",
+      "start": 40.8,
+      "end": 41.36,
+      "frame": 2448
+    },
+    {
+      "word": "over",
+      "start": 41.72,
+      "end": 42.04,
+      "frame": 2503
+    },
+    {
+      "word": "1",
+      "start": 42.04,
+      "end": 42.46,
+      "frame": 2522
+    },
+    {
+      "word": "million,",
+      "start": 42.46,
+      "end": 42.76,
+      "frame": 2548
+    },
+    {
+      "word": "she",
+      "start": 42.98,
+      "end": 43.54,
+      "frame": 2579
+    },
+    {
+      "word": "put",
+      "start": 43.54,
+      "end": 43.7,
+      "frame": 2612
+    },
+    {
+      "word": "in",
+      "start": 43.7,
+      "end": 43.82,
+      "frame": 2622
+    },
+    {
+      "word": "three",
+      "start": 43.82,
+      "end": 44.16,
+      "frame": 2629
+    },
+    {
+      "word": "times",
+      "start": 44.16,
+      "end": 44.48,
+      "frame": 2650
+    },
+    {
+      "word": "less",
+      "start": 44.48,
+      "end": 44.68,
+      "frame": 2669
+    },
+    {
+      "word": "cash,",
+      "start": 44.68,
+      "end": 45.02,
+      "frame": 2681
+    },
+    {
+      "word": "stopped",
+      "start": 45.4,
+      "end": 45.56,
+      "frame": 2724
+    },
+    {
+      "word": "adding",
+      "start": 45.56,
+      "end": 45.78,
+      "frame": 2734
+    },
+    {
+      "word": "a",
+      "start": 45.78,
+      "end": 45.9,
+      "frame": 2747
+    },
+    {
+      "word": "dime",
+      "start": 45.9,
+      "end": 46.16,
+      "frame": 2754
+    },
+    {
+      "word": "at",
+      "start": 46.16,
+      "end": 46.28,
+      "frame": 2770
+    },
+    {
+      "word": "35,",
+      "start": 46.28,
+      "end": 46.6,
+      "frame": 2777
+    },
+    {
+      "word": "and",
+      "start": 46.98,
+      "end": 47.22,
+      "frame": 2819
+    },
+    {
+      "word": "ended",
+      "start": 47.22,
+      "end": 47.44,
+      "frame": 2833
+    },
+    {
+      "word": "up",
+      "start": 47.44,
+      "end": 47.62,
+      "frame": 2846
+    },
+    {
+      "word": "over",
+      "start": 47.62,
+      "end": 47.8,
+      "frame": 2857
+    },
+    {
+      "word": "$255",
+      "start": 47.8,
+      "end": 48.96,
+      "frame": 2868
+    },
+    {
+      "word": ",000",
+      "start": 48.96,
+      "end": 49.5,
+      "frame": 2938
+    },
+    {
+      "word": "richer.",
+      "start": 49.5,
+      "end": 49.92,
+      "frame": 2970
+    },
+    {
+      "word": "You",
+      "start": 50.38,
+      "end": 50.58,
+      "frame": 3023
+    },
+    {
+      "word": "cannot",
+      "start": 50.58,
+      "end": 50.9,
+      "frame": 3035
+    },
+    {
+      "word": "buy",
+      "start": 50.9,
+      "end": 51.2,
+      "frame": 3054
+    },
+    {
+      "word": "back",
+      "start": 51.2,
+      "end": 51.48,
+      "frame": 3072
+    },
+    {
+      "word": "yesterday,",
+      "start": 51.48,
+      "end": 51.9,
+      "frame": 3089
+    },
+    {
+      "word": "but",
+      "start": 52.34,
+      "end": 52.5,
+      "frame": 3140
+    },
+    {
+      "word": "today",
+      "start": 52.5,
+      "end": 52.86,
+      "frame": 3150
+    },
+    {
+      "word": "is",
+      "start": 52.86,
+      "end": 53.24,
+      "frame": 3172
+    },
+    {
+      "word": "the",
+      "start": 53.24,
+      "end": 53.36,
+      "frame": 3194
+    },
+    {
+      "word": "earliest",
+      "start": 53.36,
+      "end": 53.8,
+      "frame": 3202
+    },
+    {
+      "word": "day",
+      "start": 53.8,
+      "end": 54.02,
+      "frame": 3228
+    },
+    {
+      "word": "you",
+      "start": 54.02,
+      "end": 54.18,
+      "frame": 3241
+    },
+    {
+      "word": "have",
+      "start": 54.18,
+      "end": 54.34,
+      "frame": 3251
+    },
+    {
+      "word": "left.",
+      "start": 54.34,
+      "end": 54.58,
+      "frame": 3260
+    },
+    {
+      "word": "Start",
+      "start": 54.58,
+      "end": 55.3,
+      "frame": 3275
+    },
+    {
+      "word": "now,",
+      "start": 55.3,
+      "end": 55.66,
+      "frame": 3318
+    },
+    {
+      "word": "even",
+      "start": 55.9,
+      "end": 56.24,
+      "frame": 3354
+    },
+    {
+      "word": "small,",
+      "start": 56.24,
+      "end": 56.6,
+      "frame": 3374
+    },
+    {
+      "word": "and",
+      "start": 56.9,
+      "end": 57.12,
+      "frame": 3414
+    },
+    {
+      "word": "give",
+      "start": 57.12,
+      "end": 57.32,
+      "frame": 3427
+    },
+    {
+      "word": "your",
+      "start": 57.32,
+      "end": 57.52,
+      "frame": 3439
+    },
+    {
+      "word": "money",
+      "start": 57.52,
+      "end": 57.76,
+      "frame": 3451
+    },
+    {
+      "word": "time",
+      "start": 57.76,
+      "end": 58.16,
+      "frame": 3466
+    },
+    {
+      "word": "to",
+      "start": 58.16,
+      "end": 58.36,
+      "frame": 3490
+    },
+    {
+      "word": "run.",
+      "start": 58.36,
+      "end": 58.62,
+      "frame": 3502
+    }
+  ]
+}

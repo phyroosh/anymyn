@@ -1,0 +1,266 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "tax-timing-paradox",
+    "narration": "A 401(k) gets taxed at the end. A Roth IRA gets taxed at the start,",
+    "visual_intent": "Pure dark void typographic hook contrasting 401(k) exit tax vs Roth IRA entry tax gates",
+    "luminance": "dark",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 2,
+    "slug": "taxed-zero-times",
+    "narration": "but there is one hidden account in America that gets taxed zero times.",
+    "visual_intent": "Polished stainless steel and brass combination bank vault dial mechanism",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "stainless steel combination safe dial",
+        "context_keywords": ["vault", "dial", "safe", "steel"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 500,
+        "min_height": 450,
+        "callouts": [
+          {
+            "id": "zero_tax_gate",
+            "label": "0x TAX",
+            "sublabel": "Untouched across all 3 gates",
+            "trigger_frame_offset": 250,
+            "anchor_x": 0.56,
+            "anchor_y": 0.42,
+            "dx": 180,
+            "dy": -70,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 3,
+    "slug": "the-hsa-reveal",
+    "narration": "It is called an HSA, or Health Savings Account.",
+    "visual_intent": "Deep emerald jewel crest introducing HSA Health Savings Account",
+    "luminance": "accent",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 4,
+    "slug": "the-cash-card-trap",
+    "narration": "If your health plan qualifies, you can open one, yet most people swipe it like a debit card, leaving over 80% of accounts in cash.",
+    "visual_intent": "Minimalist plastic healthcare debit payment card floating beside stagnant cash meter",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "minimalist plastic debit payment card",
+        "context_keywords": ["debit", "card", "payment"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 550,
+        "min_height": 380,
+        "callouts": [
+          {
+            "id": "cash_trap_ebri",
+            "label": "82% IN CASH",
+            "sublabel": "Uninvested • EBRI HSA Data",
+            "trigger_frame_offset": 350,
+            "anchor_x": 0.55,
+            "anchor_y": 0.46,
+            "dx": 180,
+            "dy": -75,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 5,
+    "slug": "what-they-miss",
+    "narration": "Here is what they miss.",
+    "visual_intent": "Dark void precision aperture interrupt with electric cyan reticle",
+    "luminance": "dark",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 6,
+    "slug": "skips-taxes-three-times",
+    "narration": "If you invest that money inside an index fund, it skips taxes three times in a row.",
+    "visual_intent": "Deep emerald exponential arc vaulting over three tax toll barriers",
+    "luminance": "accent",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 7,
+    "slug": "triple-gate-proof",
+    "narration": "Zero tax going in, zero tax while it grows, and zero tax coming out from medical bills.",
+    "visual_intent": "Solid brushed gold bullion treasury ingot angled in studio light representing tax-exempt growth",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "brushed gold bullion ingot bar",
+        "context_keywords": ["gold", "bullion", "bar", "ingot"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 550,
+        "min_height": 360
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "the-30-year-input",
+    "narration": "Look at the math. Take $4,400 a year from your paycheck for 30 years.",
+    "visual_intent": "Strapped bundle of crisp US 100 dollar cash bills representing $4,400 annual paycheck input",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "strapped cash bundle",
+        "context_keywords": ["cash", "bundle", "dollar"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 600,
+        "min_height": 400,
+        "callouts": [
+          {
+            "id": "irs_2026_limit",
+            "label": "$4,400 / YR",
+            "sublabel": "2026 IRS Self-Only Limit",
+            "trigger_frame_offset": 86,
+            "anchor_x": 0.52,
+            "anchor_y": 0.44,
+            "dx": 185,
+            "dy": -75,
+            "accent_color": "#00E5FF"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 9,
+    "slug": "half-million-gap",
+    "narration": "In a normal brokerage, taxes leave around $340,000. In an HSA, over $546,000.",
+    "visual_intent": "Twin architectural columns contrasting $340,702 taxable brokerage vs $546,465 invested HSA",
+    "luminance": "light",
+    "composition_mode": "pure_svg",
+    "layers": []
+  },
+  {
+    "scene_id": 10,
+    "slug": "receipt-time-capsule",
+    "narration": "Even better, pay small bills out of pocket and save your receipts. You can cash them in tax-free decades later.",
+    "visual_intent": "Neat stack of archival white paper medical receipts clipped together",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "dark charcoal leather receipt holder clip with stacked medical receipts",
+        "context_keywords": ["receipt", "clip", "ledger", "medical"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 500,
+        "min_height": 450,
+        "callouts": [
+          {
+            "id": "no_expiration",
+            "label": "NO EXPIRATION",
+            "sublabel": "0% Tax Reimbursement",
+            "trigger_frame_offset": 308,
+            "anchor_x": 0.54,
+            "anchor_y": 0.44,
+            "dx": 180,
+            "dy": -70,
+            "accent_color": "#00E5FF"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 11,
+    "slug": "age-65-unlock",
+    "narration": "And after 65, any extra works just like a normal retirement account.",
+    "visual_intent": "Heavy unlocked brushed brass security padlock symbolizing penalty-free access at age 65",
+    "luminance": "accent",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "unlocked brushed brass padlock",
+        "context_keywords": ["padlock", "brass", "unlocked"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 500,
+        "min_height": 450,
+        "callouts": [
+          {
+            "id": "penalty_waived",
+            "label": "AGE 65+",
+            "sublabel": "20% Penalty Waived",
+            "trigger_frame_offset": 28,
+            "anchor_x": 0.54,
+            "anchor_y": 0.42,
+            "dx": 175,
+            "dy": -65,
+            "accent_color": "#38E1E5"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 12,
+    "slug": "stealth-retirement-vault",
+    "narration": "Stop spending your HSA like cash, invest it, guard the receipts, and turn medical savings into a stealth retirement vault.",
+    "visual_intent": "Heavy steel architectural bank vault door glowing with warm light",
+    "luminance": "dark",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "steel bank vault door safe",
+        "context_keywords": ["vault", "bank", "safe", "door"],
+        "needs_cutout": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.45
+      }
+    ]
+  }
+]
