@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_594037794525",
+  "partNumber": 14,
+  "projectSlug": "money-management-part-14",
+  "episodeTitle": "The Subscription Leak: Why Tiny Monthly Charges Drain Your Wallet",
+  "centralTopic": "Forgotten monthly subscriptions, the consumer blind-spot gap (6 guessed vs 19 actual), autopay invisibility, and the Cancel-First rule",
+  "uniqueAngle": "The Leaky Bucket vs. Cancel-First Switch: consumers guess 6/mo on subscriptions when the real total hits 19/mo—a 33/mo (,596/yr) blind spot hiding under autopay",
+  "hook": "Think you only spend eighty bucks a month on apps and streaming? Check your bank statement.",
+  "mainTakeaway": "Autopay hides tiny monthly drips until they drain over fifteen hundred bucks a year—do a two-minute bank check and turn off auto-renew the second you start a free trial.",
+  "topicsCovered": [],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-14",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-14/script/script.md",
+    "storyboardPath": "videos/money-management-part-14/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-14/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-14/research/research_notes.md",
+      "videos/money-management-part-14/research/verified_calculations.json",
+      "videos/money-management-part-14/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-14/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-14/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-koda",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/money-management-part-14/renders/money_management_part_14_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-14/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "EQ1bbSlgnxc",
+    "url": "https://youtu.be/EQ1bbSlgnxc",
+    "publicationStatus": "published",
+    "playlistId": null
+  },
+  "status": "published",
+  "statusLabel": "Published",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-07T13:22:05.382Z",
+  "updatedAt": "2026-12-08T09:33:26.374Z",
+  "completedAt": "2026-12-07T13:42:13.430Z"
+}

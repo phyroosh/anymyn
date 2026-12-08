@@ -1,0 +1,47 @@
+{
+  "episode": "learn-money-part-1",
+  "title": "What Money Actually Is (The Pizza-Ticket Trick)",
+  "currency": "USD",
+  "sources": [
+    {
+      "name": "Board of Governors of the Federal Reserve System \u2014 Currency Operating Budget",
+      "fact": "Variable printing costs: $0.041 per $1/$2 note, $0.073 per $20 note, $0.113 per $100 note."
+    },
+    {
+      "name": "Federal Reserve Bank of St. Louis (FRED / Economic Education)",
+      "fact": "Money as a medium of exchange solves barter's double coincidence of wants; quantity theory MV = PY."
+    },
+    {
+      "name": "U.S. Bureau of Engraving and Printing (BEP)",
+      "fact": "US Federal Reserve notes are printed on 75% cotton, 25% linen paper blend."
+    }
+  ],
+  "bill_intrinsic_vs_face": {
+    "twenty_bill_face_usd": "20.00",
+    "twenty_bill_variable_print_cost_usd": "0.073",
+    "twenty_bill_print_cost_cents": "7.3",
+    "twenty_bill_value_to_paper_cost_ratio": "273.97",
+    "one_bill_face_usd": "1.00",
+    "one_bill_variable_print_cost_usd": "0.041",
+    "one_bill_value_to_paper_cost_ratio": "24.39"
+  },
+  "barter_vs_money_prices": {
+    "sample_goods_in_town": 10,
+    "barter_exchange_pairs": 45,
+    "money_prices_needed": 9,
+    "reduction_multiplier": "5.00"
+  },
+  "pizza_ticket_quantity_demo": {
+    "pizzas_baked": 10,
+    "baseline_tickets": 10,
+    "baseline_tickets_per_pizza": 1,
+    "baseline_pizza_price_usd": "20.00",
+    "overprinted_tickets": 100,
+    "overprinted_tickets_per_pizza": 10,
+    "price_multiplier": 10,
+    "inflated_pizza_price_usd": "200.00",
+    "ticket_purchasing_power_before_pizzas": "1.00",
+    "ticket_purchasing_power_after_pizzas": "0.10",
+    "purchasing_power_loss_pct": "90.00"
+  }
+}

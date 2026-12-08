@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_951b2db673fb",
+  "seriesSlug": "the-hidden-rules-of-how-life-actually-works",
+  "seriesTitle": "The Hidden Rules of How Life Actually Works",
+  "episodeId": "ep_a957db49c5e3",
+  "partNumber": 4,
+  "projectSlug": "lifethings-part-4",
+  "episodeTitle": "The Open-Tab Brain Trap: Why Unfinished Tasks Won't Leave You Alone",
+  "centralTopic": "The Zeigarnik Effect (1927) and Masicampo & Baumeister (2011) Plan-Making Antidote: why unfinished tasks stick ~2x stronger in memory and nag your focus until you write a concrete plan",
+  "uniqueAngle": "The Flashing Brain Tab vs. The 10-Second Paper Parking Spot: your brain keeps unfinished chores screaming ~2x louder than finished ones—writing a tiny when-and-where plan closes the alarm without finishing tonight",
+  "hook": "Ever try to relax at night, while one tiny unfinished chore keeps yelling inside your head?",
+  "mainTakeaway": "Your brain keeps unfinished tasks buzzing almost twice as loud as finished ones—write a quick 10-second plan for tomorrow so your brain closes the tab and lets you rest.",
+  "topicsCovered": [],
+  "episodeSummary": "",
+  "projectDir": "videos/lifethings-part-4",
+  "artifacts": {
+    "scriptPath": "videos/lifethings-part-4/script/script.md",
+    "storyboardPath": "videos/lifethings-part-4/storyboard/storyboard.md",
+    "retentionMapPath": "videos/lifethings-part-4/retention_map.md",
+    "researchRecords": [
+      "videos/lifethings-part-4/research/research_notes.md",
+      "videos/lifethings-part-4/research/verified_calculations.json",
+      "videos/lifethings-part-4/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/lifethings-part-4/research/verified_calculations.json",
+    "voiceoverPath": "videos/lifethings-part-4/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-arlo",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/lifethings-part-4/renders/lifethings_part_4_master.mp4",
+    "youtubeMetadataPath": "videos/lifethings-part-4/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "jVVizRuUM7A",
+    "url": "https://youtu.be/jVVizRuUM7A",
+    "publicationStatus": "scheduled",
+    "playlistId": null
+  },
+  "status": "scheduled",
+  "statusLabel": "Scheduled",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-07T13:23:20.119Z",
+  "updatedAt": "2026-12-08T09:33:26.276Z",
+  "completedAt": "2026-12-07T13:42:52.993Z"
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_951b2db673fb",
+  "seriesSlug": "the-hidden-rules-of-how-life-actually-works",
+  "seriesTitle": "The Hidden Rules of How Life Actually Works",
+  "episodeId": "ep_d1222519ea3b",
+  "partNumber": 5,
+  "projectSlug": "lifethings-part-5",
+  "episodeTitle": "The Sticky-Bubblegum Brain Trap: Why One Mean Comment Ruins Ten Nice Ones",
+  "centralTopic": "Negativity bias (Baumeister et al. 2001; Rozin & Royzman 2001), the 5:1 positivity-to-negativity balance ratio (Gottman 1994), and why deliberately savoring positive moments for 10+ seconds locks them into memory",
+  "uniqueAngle": "The Slippery Raincoat vs. Sticky Purple Bubblegum Trap: ten nice compliments slide straight off your brain while one grumpy comment sticks like gum on your shoe—it takes 5 good moments to outweigh 1 bad one unless you pause 10 seconds to save good wins",
+  "hook": "Someone gives you ten awesome compliments... then one person makes one grumpy comment. Guess which one keeps you awake tonight?",
+  "mainTakeaway": "Your survival brain acts like Velcro for grumpy moments and a slippery slide for nice ones—pause for ten seconds to savor good wins so they actually stick.",
+  "topicsCovered": [],
+  "episodeSummary": "",
+  "projectDir": "videos/lifethings-part-5",
+  "artifacts": {
+    "scriptPath": "videos/lifethings-part-5/script/script.md",
+    "storyboardPath": "videos/lifethings-part-5/storyboard/storyboard.md",
+    "retentionMapPath": "videos/lifethings-part-5/retention_map.md",
+    "researchRecords": [
+      "videos/lifethings-part-5/research/research_notes.md",
+      "videos/lifethings-part-5/research/verified_calculations.json",
+      "videos/lifethings-part-5/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/lifethings-part-5/research/verified_calculations.json",
+    "voiceoverPath": "videos/lifethings-part-5/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-arlo",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/lifethings-part-5/renders/lifethings_part_5_master.mp4",
+    "youtubeMetadataPath": "videos/lifethings-part-5/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "vFd44XwTumk",
+    "url": "https://youtu.be/vFd44XwTumk",
+    "publicationStatus": "scheduled",
+    "playlistId": null
+  },
+  "status": "scheduled",
+  "statusLabel": "Scheduled",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-08T07:47:15.223Z",
+  "updatedAt": "2026-12-08T09:33:26.280Z",
+  "completedAt": "2026-12-08T08:27:19.899Z"
+}

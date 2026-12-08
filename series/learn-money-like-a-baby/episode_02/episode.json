@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_d9c14b45546d",
+  "seriesSlug": "learn-money-like-a-baby",
+  "seriesTitle": "Learn Money Like a Baby",
+  "episodeId": "ep_dfe0cfefd267",
+  "partNumber": 2,
+  "projectSlug": "learn-money-part-2",
+  "episodeTitle": "How Banks Actually Work (The Cookie-Jar Lending Trick)",
+  "centralTopic": "How banks work: deposit lending, the interest rate spread between borrowers and savers, and why banks only keep a slice of cash on the shelf",
+  "uniqueAngle": "The Cookie-Jar Lending Trick: banks keep ~$10 on the shelf, lend ~$90 to a neighbor's lemonade stand, collect ~$12 in loan rent while sharing ~$0.40 with savers, and rely on a federal safety shield if everyone knocks at once",
+  "hook": "When you drop a hundred bucks into a bank... does it sit in a locked box waiting for you?",
+  "mainTakeaway": "A bank isn't a dusty treasure chest—it's a lending machine that rents your money out and keeps most of the profit unless you pick a better deal.",
+  "topicsCovered": [
+    "How Banks Work",
+    "Bank Deposits",
+    "Lending & Loans",
+    "Interest Rate Spread",
+    "Bank Run & FDIC Safety"
+  ],
+  "episodeSummary": "",
+  "projectDir": "videos/learn-money-part-2",
+  "artifacts": {
+    "scriptPath": "videos/learn-money-part-2/script/script.md",
+    "storyboardPath": "videos/learn-money-part-2/storyboard/storyboard.md",
+    "retentionMapPath": "videos/learn-money-part-2/retention_map.md",
+    "researchRecords": [
+      "videos/learn-money-part-2/research/research_notes.md",
+      "videos/learn-money-part-2/research/verified_calculations.json",
+      "videos/learn-money-part-2/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/learn-money-part-2/research/verified_calculations.json",
+    "voiceoverPath": "videos/learn-money-part-2/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-koda",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/learn-money-part-2/renders/learn_money_part_2_master.mp4",
+    "youtubeMetadataPath": "videos/learn-money-part-2/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "YbqMIQaHY-w",
+    "url": "https://youtu.be/YbqMIQaHY-w",
+    "publicationStatus": "published",
+    "playlistId": null
+  },
+  "status": "published",
+  "statusLabel": "Published",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-07T11:30:17.440Z",
+  "updatedAt": "2026-12-08T09:33:26.292Z",
+  "completedAt": "2026-12-07T12:19:00.966Z"
+}

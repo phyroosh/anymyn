@@ -1,0 +1,179 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "s01_green_paper_pizza_hook",
+    "narration": "Why can a tiny piece of green paper buy a whole hot cheesy pizza?",
+    "visual_intent": "US twenty dollar paper bill compared side by side with a whole hot cheesy pepperoni pizza",
+    "luminance": "dark",
+    "composition_mode": "split_compare",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "single crisp US twenty dollar bill front view isolated",
+        "context_keywords": ["dollar", "bill", "twenty", "currency"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 450,
+        "min_height": 260,
+        "callouts": []
+      },
+      {
+        "role": "supporting_prop",
+        "entity_type": "object",
+        "query": "whole hot cheesy pepperoni pizza top view isolated",
+        "context_keywords": ["pizza", "cheese", "pepperoni", "pie"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 2,
+    "slug": "s02_seven_cents_paper",
+    "narration": "You can't eat that paper. It won't keep you warm. It only costs about seven cents to print!",
+    "visual_intent": "Single crisp US twenty dollar bill lying flat on studio background",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "single crisp US twenty dollar bill studio isolated",
+        "context_keywords": ["dollar", "twenty", "bill", "paper"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 480,
+        "min_height": 260,
+        "callouts": [
+          {
+            "id": "print_cost_tag",
+            "label": "7.3¢",
+            "sublabel": "Cost To Print",
+            "trigger_frame_offset": 282,
+            "anchor_x": 0.56,
+            "anchor_y": 0.44,
+            "dx": 170,
+            "dy": -70,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 4,
+    "slug": "s04_barter_chicken_puzzle",
+    "narration": "Say you want pizza, and all you've got is a chicken. Tough luck if the pizza guy hates chickens!",
+    "visual_intent": "Friendly live brown farm chicken hen standing sideways isolated",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "brown farm hen chicken standing isolated studio",
+        "context_keywords": ["chicken", "hen", "rooster", "bird"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420,
+        "callouts": [
+          {
+            "id": "no_chickens_tag",
+            "label": "NO SWAP",
+            "sublabel": "Baker Wants Shoes",
+            "trigger_frame_offset": 348,
+            "anchor_x": 0.52,
+            "anchor_y": 0.36,
+            "dx": 165,
+            "dy": -65,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 6,
+    "slug": "s06_trusted_ticket_game",
+    "narration": "Help someone out, and earn a trusted ticket. Pass that ticket to anyone else, and grab what you need!",
+    "visual_intent": "Friendly local neighborhood bakery counter warm shop exchange",
+    "luminance": "accent",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "warm friendly local bakery shop counter smiling baker",
+        "context_keywords": ["bakery", "shop", "counter", "warm"],
+        "needs_cutout": false,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.4,
+        "callouts": [
+          {
+            "id": "trusted_ticket_tag",
+            "label": "1 TICKET",
+            "sublabel": "Works Everywhere",
+            "trigger_frame_offset": 327,
+            "anchor_x": 0.54,
+            "anchor_y": 0.44,
+            "dx": 170,
+            "dy": -65,
+            "accent_color": "#FFF0BD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "s08_pizza_costs_10x_tickets",
+    "narration": "So now one pizza costs ten times more tickets.",
+    "visual_intent": "Hot cheesy pepperoni pizza pie isolated studio overhead angle",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "whole hot cheesy pepperoni pizza isolated",
+        "context_keywords": ["pizza", "pepperoni", "cheese", "pie"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 460,
+        "min_height": 420,
+        "callouts": [
+          {
+            "id": "ten_x_price_tag",
+            "label": "10× COST",
+            "sublabel": "Same 1 Pizza",
+            "trigger_frame_offset": 135,
+            "anchor_x": 0.40,
+            "anchor_y": 0.24,
+            "dx": -165,
+            "dy": -55,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  }
+]

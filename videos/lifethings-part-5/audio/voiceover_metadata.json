@@ -1,0 +1,29 @@
+{
+  "projectSlug": "lifethings-part-5",
+  "channelKey": "lifethingsxd",
+  "voicePreset": "arlo_self_improvement",
+  "provider": "gemini-tts",
+  "modelId": "gemini-3.8-flash-tts",
+  "voiceId": "en-us-arlo",
+  "voiceName": "Arlo \u2014 Confident and clear, Deep pitch",
+  "style": "Speak in a grounded, relaxed, and conversational tone\u2014like a smart friend explaining a topic on a podcast. Keep a brisk, tight, continuous flow with minimal pauses between sentences. Do not linger on periods or commas\u2014keep the momentum moving forward for a short-form video.",
+  "temperature": 2.0,
+  "languageCode": "en-US",
+  "mimeType": "audio/wav",
+  "scriptSource": "videos/lifethings-part-5/voiceover/elevenlabs_script.txt",
+  "scriptFingerprint": "3cbcc1c965283b2abd39d822ea1915d4733f0ff189325f771d8c05dd137f7560",
+  "characterCount": 1021,
+  "wordCount": 181,
+  "duration": 69.74,
+  "durationSec": 69.74,
+  "audioFormat": "mp3_44100_192",
+  "qc": {
+    "codec": "mp3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "duration": 69.74,
+    "sizeBytes": 1675224
+  },
+  "status": "ready",
+  "generatedAt": "2026-12-08T07:50:07.537962+00:00"
+}

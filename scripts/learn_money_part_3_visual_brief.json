@@ -1,0 +1,98 @@
+[
+  {
+    "scene_id": 2,
+    "slug": "s02_ice_cream_slice_reveal",
+    "narration": "Nope! You're buying a real slice of a busy ice cream shop! Picture your friend running the best ice cream shop on the block.",
+    "visual_intent": "Colorful waffle ice cream cone with scoops on clean bright background",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "waffle ice cream cone scoops dessert",
+        "context_keywords": ["ice cream", "cone", "scoop", "waffle", "dessert"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420,
+        "min_relevance": 0.35,
+        "callouts": [
+          {
+            "id": "real_shop_tag",
+            "label": "REAL SHOP",
+            "sublabel": "You Own a Slice",
+            "trigger_frame_offset": 163,
+            "anchor_x": 0.54,
+            "anchor_y": 0.42,
+            "dx": 165,
+            "dy": -65,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 6,
+    "slug": "s06_way_two_thirty_bucks",
+    "narration": "Second, if their carts sell out every week, everybody wants in. Now, folks might pay thirty bucks just to buy your slice.",
+    "visual_intent": "Bright sunny ice cream shop parlor counter or ice cream truck serving customers",
+    "luminance": "accent",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "ice cream shop summer counter colorful",
+        "context_keywords": ["ice cream", "shop", "summer", "store"],
+        "needs_cutout": false,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "s08_five_hundred_shop_basket",
+    "narration": "That's why smart savers don't bet it all on just one shop. They grab one giant picnic basket holding tiny slices of five hundred shops, called an index fund.",
+    "visual_intent": "Woven wicker picnic basket outdoor sunlit",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "wicker picnic basket",
+        "context_keywords": ["picnic", "basket", "wicker"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420,
+        "min_relevance": 0.35,
+        "callouts": [
+          {
+            "id": "index_basket_tag",
+            "label": "500 SHOPS",
+            "sublabel": "Index Fund Basket",
+            "trigger_frame_offset": 553,
+            "anchor_x": 0.56,
+            "anchor_y": 0.42,
+            "dx": 165,
+            "dy": -65,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  }
+]

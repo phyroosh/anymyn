@@ -1,0 +1,131 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "s01_locked_box_hook",
+    "narration": "Drop a hundred bucks into a bank. Think it just sits in a locked box?",
+    "visual_intent": "Heavy stainless steel bank safe combination lock dial isolated",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "stainless steel combination safe lock dial isolated",
+        "context_keywords": ["safe", "lock", "vault", "steel"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420,
+        "callouts": [
+          {
+            "id": "deposit_100_tag",
+            "label": "$100",
+            "sublabel": "Your Deposit",
+            "trigger_frame_offset": 8,
+            "anchor_x": 0.56,
+            "anchor_y": 0.42,
+            "dx": 165,
+            "dy": -65,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 3,
+    "slug": "s03_shelf_and_lemonade_stand",
+    "narration": "The bank leaves just ten bucks on the shelf. Then it hands ninety to a neighbor for a lemonade stand.",
+    "visual_intent": "Bright sunny wooden neighborhood lemonade stand with fresh lemons and pitcher isolated",
+    "luminance": "accent",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "wooden kids lemonade stand with yellow lemons pitcher isolated studio",
+        "context_keywords": ["lemonade", "stand", "lemons", "wooden"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420,
+        "callouts": [
+          {
+            "id": "lent_90_tag",
+            "label": "$90 LENT",
+            "sublabel": "Only $10 on Shelf",
+            "trigger_frame_offset": 189,
+            "anchor_x": 0.54,
+            "anchor_y": 0.38,
+            "dx": 165,
+            "dy": -65,
+            "accent_color": "#FFF0BD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 5,
+    "slug": "s05_eleven_extra_bucks",
+    "narration": "Your neighbor pays the bank back, plus eleven extra bucks just for borrowing it.",
+    "visual_intent": "Neat green stack of US dollar cash bills tied cleanly isolated",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "neat stack of US dollar cash bills isolated studio",
+        "context_keywords": ["cash", "dollar", "stack", "bills"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 460,
+        "min_height": 300,
+        "callouts": [
+          {
+            "id": "loan_rent_11_tag",
+            "label": "+$11",
+            "sublabel": "Loan Rent Earned",
+            "trigger_frame_offset": 132,
+            "anchor_x": 0.55,
+            "anchor_y": 0.42,
+            "dx": 165,
+            "dy": -65,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "s08_government_safety_shield",
+    "narration": "Good thing real banks have a giant government safety shield watching your money.",
+    "visual_intent": "Classic grand American stone bank building facade with columns warm daylight",
+    "luminance": "light",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "grand classic American bank building columns marble facade daylight",
+        "context_keywords": ["bank", "building", "columns", "architecture"],
+        "needs_cutout": false,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.4,
+        "callouts": []
+      }
+    ]
+  }
+]

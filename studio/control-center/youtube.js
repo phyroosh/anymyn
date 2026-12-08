@@ -14,7 +14,7 @@ const completedOAuthNonces = new Map(); // nonce -> { channelKey, channel, expir
 const NICHE_CHANNEL_DEFAULTS = {
   finance: {
     accentColor: '#085B3A',
-    voicePresetId: 'mako_finance',
+    voicePresetId: 'koda_finance',
     defaultCategoryId: '27',
     defaultHashtags: ['#PersonalFinance', '#FinancialLiteracy', '#MoneyManagement'],
     defaultTags: ['personal finance', 'financial literacy', 'money management'],

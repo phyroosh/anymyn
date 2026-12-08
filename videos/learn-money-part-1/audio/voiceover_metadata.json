@@ -1,0 +1,29 @@
+{
+  "projectSlug": "learn-money-part-1",
+  "channelKey": "anymyn-finance",
+  "voicePreset": "eli10_storyteller",
+  "provider": "gemini-tts",
+  "modelId": "gemini-3.8-flash-tts",
+  "voiceId": "en-us-arlo",
+  "voiceName": "Arlo \u2014 Confident and clear, Deep pitch",
+  "style": "Speak like a fun, curious older sibling explaining a wild secret to a ten-year-old at a kitchen table. Warm, expressive, playful, and crystal clear\u2014never like a serious news anchor or boring textbook.",
+  "temperature": 1.6,
+  "languageCode": "en-US",
+  "mimeType": "audio/wav",
+  "scriptSource": "videos/learn-money-part-1/voiceover/elevenlabs_script.txt",
+  "scriptFingerprint": "d4c433cfef5ba974c1b9c92cccd05648e21a9a9730be60c07bc0c5912b843499",
+  "characterCount": 1006,
+  "wordCount": 181,
+  "duration": 73.22,
+  "durationSec": 73.22,
+  "audioFormat": "mp3_44100_192",
+  "qc": {
+    "codec": "mp3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "duration": 73.22,
+    "sizeBytes": 1758607
+  },
+  "status": "ready",
+  "generatedAt": "2026-12-05T10:43:46.485845+00:00"
+}

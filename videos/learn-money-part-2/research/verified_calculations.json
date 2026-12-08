@@ -1,0 +1,47 @@
+{
+  "episode": "learn-money-part-2",
+  "title": "How Banks Actually Work (The Cookie-Jar Lending Trick)",
+  "currency": "USD",
+  "sources": [
+    {
+      "name": "Federal Deposit Insurance Corporation (FDIC) \u2014 National Rates & Deposit Insurance",
+      "fact": "FDIC national average savings account rate ~0.39% APY (2026); standard maximum deposit insurance limit is $250,000 per depositor, per insured bank, per ownership category."
+    },
+    {
+      "name": "Board of Governors of the Federal Reserve System \u2014 G.19 Consumer Credit / FRED TERMCBPER24NS",
+      "fact": "Commercial bank 24-month personal loan finance rate reported at 11.90% APR (mid-2026)."
+    },
+    {
+      "name": "Board of Governors of the Federal Reserve System \u2014 Reserve Requirements",
+      "fact": "Statutory reserve requirement ratio reduced to 0% effective March 2020; banks still hold liquid reserves and vault cash (~10% illustrative shelf buffer) to meet daily withdrawals while lending deposits."
+    }
+  ],
+  "deposit_split_demo": {
+    "deposit_usd": "100.00",
+    "illustrative_shelf_share_pct": "10.00",
+    "shelf_cash_usd": "10.00",
+    "illustrative_lent_share_pct": "90.00",
+    "lent_cash_usd": "90.00"
+  },
+  "interest_spread_demo": {
+    "fdic_avg_savings_apy_pct": "0.39",
+    "saver_earned_1yr_usd": "0.39",
+    "saver_earned_1yr_cents": "39.00",
+    "fed_personal_loan_apr_pct": "11.90",
+    "borrower_interest_1yr_on_100_usd": "11.90",
+    "borrower_interest_1yr_on_90_usd": "10.71",
+    "bank_net_spread_on_90_1yr_usd": "10.32",
+    "bank_vs_saver_rate_multiplier": "30.51",
+    "bank_vs_saver_dollar_multiplier_on_90": "27.46",
+    "amortized_24m_monthly_payment_on_90_usd": "4.23",
+    "amortized_24m_total_interest_on_90_usd": "11.58"
+  },
+  "hysa_comparison": {
+    "hysa_apy_pct": "4.00",
+    "hysa_earned_1yr_on_100_usd": "4.00",
+    "hysa_vs_fdic_avg_multiplier": "10.26"
+  },
+  "fdic_protection": {
+    "insured_limit_usd": "250000.00"
+  }
+}

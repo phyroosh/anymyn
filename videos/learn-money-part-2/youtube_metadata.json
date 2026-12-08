@@ -1,0 +1,101 @@
+{
+  "slug": "learn-money-part-2",
+  "channelKey": "anymyn-finance",
+  "version": "1.0",
+  "stage": "STAGE_B_FINAL",
+  "status": "ai_generated",
+  "isApproved": false,
+  "isEditedByHuman": false,
+  "generatedAt": "2026-12-07T12:23:34.190Z",
+  "updatedAt": "2026-12-07T12:23:34.190Z",
+  "title": "Learn Money Like a Baby — Part 2: How Banks Actually Work (The Cookie-Jar Lending Trick)",
+  "recommendedTitle": "Learn Money Like a Baby — Part 2: How Banks Actually Work (The Cookie-Jar Lending Trick)",
+  "alternativeTitles": [
+    "Learn Money Like a Baby — Part 2",
+    "How Banks Actually Work (The Cookie-Jar Lending Trick) (Learn Money Like a Baby Part 2)"
+  ],
+  "description": "When you drop a hundred bucks into a bank... does it sit in a locked box waiting for you?\n\nA bank isn't a dusty treasure chest—it's a lending machine that rents your money out and keeps most of the profit unless you pick a better deal.\n\nSERIES: Learn Money Like a Baby — Part 2\nPrevious Episode (Part 1): What Money Actually Is (The Pizza-Ticket Trick) (https://youtu.be/9l1GanlXGw8)\nUp Next: Part 3 in the Learn Money Like a Baby series\n\nTIMESTAMPS:\n00:00 S01_Locked_Box_Hook\n00:03 S02_Sneaks_Back_Door\n00:06 S03_Shelf_And_Lemonade_Stand\n00:12 S04_Gets_Rich_From_It\n00:17 S05_Eleven_Extra_Bucks\n00:22 S06_Forty_Cents_Crumb\n00:27 S07_Everybody_Knocks_Bank_Run\n00:35 S08_Government_Safety_Shield\n00:39 S09_Lending_Machine_Pocket_Rule\n\nRESEARCH & DATA SOURCES:\n• Official Economic and Financial Data Archives\n\nDISCLAIMER:\nThis video is produced for educational and informational purposes only. It does not constitute individual financial, investment, or tax advice.\n\n#LearnMoneyLikeaBaby #Part2 #PersonalFinance #MoneyManagement #FinancialLiteracy #ANYMYN",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "S01_Locked_Box_Hook",
+      "sec": 0
+    },
+    {
+      "time": "00:03",
+      "title": "S02_Sneaks_Back_Door",
+      "sec": 3.267
+    },
+    {
+      "time": "00:06",
+      "title": "S03_Shelf_And_Lemonade_Stand",
+      "sec": 6.75
+    },
+    {
+      "time": "00:12",
+      "title": "S04_Gets_Rich_From_It",
+      "sec": 12.233
+    },
+    {
+      "time": "00:17",
+      "title": "S05_Eleven_Extra_Bucks",
+      "sec": 17.683
+    },
+    {
+      "time": "00:22",
+      "title": "S06_Forty_Cents_Crumb",
+      "sec": 22.167
+    },
+    {
+      "time": "00:27",
+      "title": "S07_Everybody_Knocks_Bank_Run",
+      "sec": 27.133
+    },
+    {
+      "time": "00:35",
+      "title": "S08_Government_Safety_Shield",
+      "sec": 35.75
+    },
+    {
+      "time": "00:39",
+      "title": "S09_Lending_Machine_Pocket_Rule",
+      "sec": 39.583
+    }
+  ],
+  "tags": [
+    "learn money like a baby",
+    "learn money like a baby part 2",
+    "how banks work: deposit lending, the interest rate spread between borrowers and savers, and why banks only keep a slice of cash on the shelf",
+    "personal finance",
+    "financial literacy",
+    "money management"
+  ],
+  "category": "27",
+  "language": "en",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en-US",
+  "targetMarket": "United States",
+  "currency": "USD",
+  "localizationProfile": "usa",
+  "hashtags": [
+    "#LearnMoneyLikeaBaby",
+    "#Part2",
+    "#PersonalFinance",
+    "#MoneyManagement",
+    "#FinancialLiteracy",
+    "#ANYMYN"
+  ],
+  "sources": [
+    "Official Economic and Financial Data Archives"
+  ],
+  "disclaimer": "This video is produced for educational and informational purposes only. It does not constitute individual financial, investment, or tax advice.",
+  "isSynthetic": true,
+  "series": {
+    "seriesId": "ser_d9c14b45546d",
+    "seriesSlug": "learn-money-like-a-baby",
+    "seriesTitle": "Learn Money Like a Baby",
+    "episodeId": "ep_dfe0cfefd267",
+    "partNumber": 2,
+    "youtubePlaylistId": null
+  }
+}

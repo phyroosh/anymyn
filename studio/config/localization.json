@@ -3,6 +3,18 @@
   "activeProfile": "usa",
   "defaultProfile": "usa",
   "voicePresets": {
+    "koda_finance": {
+      "id": "koda_finance",
+      "label": "Koda — Finance / Sharp Creator",
+      "niche": "finance",
+      "provider": "gemini-tts",
+      "modelId": "gemini-3.8-flash-tts",
+      "voiceId": "en-us-koda",
+      "voiceName": "Koda — Direct and helpful, Medium-low pitch",
+      "style": "Speak in a warm, grounded, and conversational style—like a sharp creator talking directly to the viewer, not a slow TV commercial. Keep a brisk, tight, continuous pace with almost zero pause between sentences. Roll straight through periods and commas to keep the energy high and snappy for a short-form video.",
+      "temperature": null,
+      "languageCode": "en-US"
+    },
     "mako_finance": {
       "id": "mako_finance",
       "label": "Mako — Finance / High-Stakes Explainer",
@@ -23,7 +35,7 @@
       "modelId": "gemini-3.8-flash-tts",
       "voiceId": "en-us-arlo",
       "voiceName": "Arlo — Confident and clear, Deep pitch",
-      "style": "Speak in a grounded, relaxed, and conversational tone—like a smart friend explaining a topic clearly on a podcast. Keep the pacing natural and steady without sounding like a hyped-up commercial announcer.",
+      "style": "Speak in a grounded, relaxed, and conversational tone—like a smart friend explaining a topic on a podcast. Keep a brisk, tight, continuous flow with minimal pauses between sentences. Do not linger on periods or commas—keep the momentum moving forward for a short-form video.",
       "temperature": 2.0,
       "languageCode": "en-US"
     },

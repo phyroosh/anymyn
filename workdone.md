@@ -1734,3 +1734,227 @@ Produce **Part 3** of *The Hidden Rules of How Life Actually Works* (`the-hidden
 
 ### 5. Next Steps
 - Review `lifethings-part-3` in ANYMYN Studio at `http://127.0.0.1:4242` (`Publish to YouTube`) to upload or schedule on `Lifethingsxd`.
+
+---
+
+## [Task #34] `ANYMYN Finance` New Series *Learn Money Like a Baby* Part 1 — *What Money Actually Is (The Pizza-Ticket Trick)* (`learn-money-part-1`)
+**Date:** 2026-12-05  
+**Status:** Produced, QC Verified & Ready to Publish in Localhost Studio (`127.0.0.1:4242`)  
+
+### 1. Objective & Scope
+Launch the brand-new **Learn Money Like a Baby** series (`learn-money-like-a-baby`) on the **ANYMYN Finance** (`anymyn-finance`) channel and produce Part 1 end-to-end: explaining *what money actually is* (barter's double coincidence of wants, money as a trusted "thank-you ticket", and why printing `10x` extra tickets without baking extra pizza raises prices `10x`) at true ELI10 clarity (`100/100`), with real-world visual assets, 60 FPS Remotion kinetic choreography, `-13.7 LUFS` broadcast loudness, and Localhost Studio readiness.
+
+### 2. Changes Implemented
+- **Series Registration & Primary US Research (`series/learn-money-like-a-baby/`, `videos/learn-money-part-1/`):**
+  - Registered series `learn-money-like-a-baby` (`ser_d9c14b45546d`) and Part 1 `learn-money-part-1` (`ep_8a52fcb6fa89`) under channel `anymyn-finance` via `studio/control-center/series_cli.js`.
+  - Authored [`videos/learn-money-part-1/research/verify_calculations.py`](file:///home/phyroosh/anymyn/videos/learn-money-part-1/research/verify_calculations.py), [`verified_calculations.json`](file:///home/phyroosh/anymyn/videos/learn-money-part-1/research/verified_calculations.json), and [`research_notes.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-1/research/research_notes.md) (with Phase 2B ELI10 Translation Table) grounded in Federal Reserve Currency Operating Budget (`$0.073` variable print cost per `$20` note), U.S. BEP (`75%` cotton / `25%` linen), and St. Louis Fed barter / `MV = PY` quantity theory (`10` pizzas / `10` -> `100` tickets = `10x` price jump, `90%` purchasing power drop).
+  - Authored ELI10 story script [`script/script.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-1/script/script.md), [`retention_map.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-1/retention_map.md), and [`voiceover/elevenlabs_script.txt`](file:///home/phyroosh/anymyn/videos/learn-money-part-1/voiceover/elevenlabs_script.txt) (+ direction/map/pronunciation notes).
+- **Automated Voiceover, Whisper Alignment & Smart Audio Mastering:**
+  - Synthesized [`videos/learn-money-part-1/audio/voiceover_gemini_original.mp3`](file:///home/phyroosh/anymyn/videos/learn-money-part-1/audio/voiceover_gemini_original.mp3) (`73.22s`, `en-us-arlo`, `gemini-3.8-flash-tts`, preset `eli10_storyteller`, temperature `1.6`) via `scripts/generate_gemini_tts.py`.
+  - Extracted real 60 FPS word alignment (`183` words, `22` breath pauses `>=200ms`) to [`voiceover_alignment.json`](file:///home/phyroosh/anymyn/videos/learn-money-part-1/audio/voiceover_alignment.json) & [`vocal_score.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-1/audio/vocal_score.md).
+  - Created [`scripts/build_learn_money_part_1_audio.py`](file:///home/phyroosh/anymyn/scripts/build_learn_money_part_1_audio.py) (`74.40s` / `4,464` frames, 88 BPM playful Rhodes bed in Fmaj7/Dm9/Bbmaj7/C6 + Whisper-locked SFX) outputting `public/audio/learn-money-part-1/master_audio.mp3` & `.wav`.
+- **Creative Director Blueprint, Real-World Assets & Remotion Composition (`src/learn-money-part-1/`):**
+  - Authored Phase 0–5 storyboard at [`videos/learn-money-part-1/storyboard/storyboard.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-1/storyboard/storyboard.md) across 9 alternating-luminance scenes (`dark -> light -> accent -> dark -> light -> accent -> dark -> light -> dark`).
+  - Configured [`scripts/learn_money_part_1_visual_brief.json`](file:///home/phyroosh/anymyn/scripts/learn_money_part_1_visual_brief.json) and prepared 6 real-world visual assets (`$20` cotton-paper bill prop cutout, hot cheesy pepperoni pizza cutouts, brown farm hen cutout, and sunlit bakery counter plate) into [`src/learn-money-part-1/assetManifest.ts`](file:///home/phyroosh/anymyn/src/learn-money-part-1/assetManifest.ts).
+  - Implemented [`src/learn-money-part-1/constants.ts`](file:///home/phyroosh/anymyn/src/learn-money-part-1/constants.ts), [`SceneProps.tsx`](file:///home/phyroosh/anymyn/src/learn-money-part-1/SceneProps.tsx), and [`LearnMoneyPart1.tsx`](file:///home/phyroosh/anymyn/src/learn-money-part-1/LearnMoneyPart1.tsx); registered `LearnMoneyPart1` in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx).
+  - Created [`scripts/audit_learn_money_part_1_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_learn_money_part_1_stills.py), rendered [`out/learn-money-part-1-master.mp4`](file:///home/phyroosh/anymyn/out/learn-money-part-1-master.mp4) (`18.6 MB` raw / `17.73 MB` synced master), generated 12-frame [`qc/contact_sheet.png`](file:///home/phyroosh/anymyn/videos/learn-money-part-1/qc/contact_sheet.png), and refined Stage B metadata [`youtube_metadata.json`](file:///home/phyroosh/anymyn/videos/learn-money-part-1/youtube_metadata.json).
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Cutout & Visual Inspection Fixes:** Closed interior cream-paper alpha holes on the `$20` bill cutout via convex-hull masking (`fg=52.6%`), flipped S04 Pizza Shop to the left to match the left-facing hen, switched S04 `BLOCKED` from `shatter` to `slam` for solid box readability, resized S05 `HAS SHOES` node and bottom pill to prevent text overflow, moved S08 `10× COST` callout to upper-left open space (`anchor_x: 0.40`, `dx: -165`), and shifted S09 `REAL STUFF` label beneath its heavy pan to clear the balance beam.
+- **Channel & Voice Override:** Used channel `anymyn-finance` (`#085B3A` Jewel Emerald accent theme) paired with the user-selected `eli10_storyteller` (`en-us-arlo`) Gemini 3.8 Flash TTS preset via `--channel anymyn-finance --voice-preset eli10_storyteller`.
+
+### 4. Verification & Evidence
+- `python3 scripts/audit_script.py videos/learn-money-part-1/script/script.md` & `--tts-only`: `[PASS]` (`100/100`, Grade `3.35`, `8.62w` avg sentence, `3` distinct numbers, `0` errors/warnings).
+- `python3 scripts/build_learn_money_part_1_audio.py`: `Integrated Loudness: -13.6 LUFS`, `Master True Peak: -0.91 dBFS`, `Voice-to-Music: +30.4 dB`, `Voice-to-SFX: +20.4 dB`, `Intelligibility QA: [PASS]`, `Loudness QA: [PASS]`.
+- `python3 scripts/audit_assets.py src/learn-money-part-1/assetManifest.ts`: `[ALL PASS]` (6 prepared assets verified; cutouts have valid RGBA alpha).
+- `npm run lint` (`eslint src && tsc`): exited `0` (zero errors, zero warnings).
+- `python3 scripts/audit_learn_money_part_1_stills.py`: `[ALL PASS]` across all 9 mid-scene peaks and 9 `localFrame=0` entry stills.
+- `python3 scripts/finalize_episode.py --slug learn-money-part-1 --topic learn-money-part-1 --mp4 out/learn-money-part-1-master.mp4 --certify-qc --strict-eli10`: `1080x1920 @ 60.0 FPS`, `74.411s`, `-13.7 LUFS` (`-0.90 dBFS` Peak), `qc_report.md` & `contact_sheet.png` visually inspected & certified `PASS`, episode marked `produced` (`qcPassed: true`, `isEligibleToUpload: true`, `publishStatus: "ready_to_upload"`) on `http://127.0.0.1:4242`.
+- `node studio/control-center/localization_manager.js audit learn-money-part-1` (run after final metadata refinement): `✅ PASS` (`0` errors, `0` warnings).
+
+### 5. Next Steps
+- Open ANYMYN Studio at `http://127.0.0.1:4242` (`ANYMYN Finance` / `learn-money-part-1`) to preview the render, check Stage B metadata, and publish/schedule Part 1 to YouTube.
+- Continue the series with Part 2 (e.g., *Why Money Quietly Shrinks — The Invisible Price Mouse* or *How Banks Actually Work*).
+
+
+---
+
+## [Task #35] Update Gemini TTS Voice Style Prompt for `arlo_self_improvement` & `lifethingsxd`
+**Date/Timestamp:** 2026-12-07 16:25:55 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective & Scope
+Update the Gemini 3.8 Flash TTS voice style prompt for the `arlo_self_improvement` preset and the `lifethingsxd` channel (`en-us-arlo`) to enforce a brisk, tight, continuous short-form podcast delivery while keeping `mako_finance` (`anymyn-finance` / `"Intense dramatic"`) and `eli10_storyteller` unchanged.
+
+### 2. Changes Implemented
+- [`studio/config/localization.json`](file:///home/phyroosh/anymyn/studio/config/localization.json): Updated `voicePresets.arlo_self_improvement.style` to:
+  `"Speak in a grounded, relaxed, and conversational tone—like a smart friend explaining a topic on a podcast. Keep a brisk, tight, continuous flow with minimal pauses between sentences. Do not linger on periods or commas—keep the momentum moving forward for a short-form video."`
+- [`studio/control-center/data/anymyn_studio.db`](file:///home/phyroosh/anymyn/studio/control-center/data/anymyn_studio.db): Updated `channels.tts_style` for `id = 'lifethingsxd'` to match the new `arlo_self_improvement` style prompt.
+- [`studio/control-center/test_multichannel_suite.js`](file:///home/phyroosh/anymyn/studio/control-center/test_multichannel_suite.js): Updated `arloStyle` test fixture and `generate_gemini_tts.py` style assertion to verify the updated prompt.
+
+### 3. Architectural Decisions & Invariants Preserved
+- Preserved `mako_finance` (`anymyn-finance`), `eli10_storyteller`, `profiles.usa.geminiTts`, `scripts/generate_gemini_tts.py` `DEFAULT_STYLE`, and `studio/control-center/db.js` defaults per user selection.
+- Note: Existing episodes already synthesized with the previous style prompt (`lifethings-part-1`..`3`) keep their cached `voiceover_metadata.json`; passing `--force` to `scripts/generate_gemini_tts.py` (or editing a script) will trigger re-synthesis with the new SHA-256 style fingerprint.
+
+### 4. Verification & Evidence
+- `node /home/phyroosh/anymyn/studio/control-center/test_multichannel_suite.js`: `15 passed, 0 failed` (exit code 0).
+- `node /home/phyroosh/anymyn/studio/control-center/test_localization_suite.js`: `8 Passed, 0 Failed` (exit code 0).
+- Verified `scripts/generate_gemini_tts.py` `load_tts_defaults()` via Python for `voice_preset='arlo_self_improvement'`, `channel_key='lifethingsxd'`, and `channel_key='anymyn-finance'`: confirmed `lifethingsxd` and `arlo_self_improvement` return the updated style prompt (`temperature: 2.0`, `en-us-arlo`), while `anymyn-finance` remains `"Intense dramatic"` (`en-us-mako`).
+
+### 5. Next Steps
+- Any new `lifethingsxd` or `arlo_self_improvement` voiceover run via `scripts/generate_gemini_tts.py` will automatically use the updated brisk podcast style prompt.
+
+
+---
+
+## [Task #36] Switch `ANYMYN Finance` (`anymyn-finance`) to Gemini TTS Speaker `Koda` (`en-us-koda`) & Sharp Creator Style Prompt
+**Date/Timestamp:** 2026-12-07 16:44:00 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective & Scope
+Add a `koda_finance` voice preset using Gemini 3.8 Flash TTS speaker `Koda` (`en-us-koda`, *Direct and helpful, Medium-low pitch*) and switch the `ANYMYN Finance` (`anymyn-finance`) channel from `Mako` (`"Intense dramatic"`) to `Koda` with the new brisk, warm, conversational short-form creator style prompt (leaving `temperature` at the model default `null`).
+
+### 2. Changes Implemented
+- [`studio/config/localization.json`](file:///home/phyroosh/anymyn/studio/config/localization.json): Added `voicePresets.koda_finance` (`voiceId: "en-us-koda"`, `voiceName: "Koda — Direct and helpful, Medium-low pitch"`, `temperature: null`, `languageCode: "en-US"`) with style:
+  `"Speak in a warm, grounded, and conversational style—like a sharp creator talking directly to the viewer, not a slow TV commercial. Keep a brisk, tight, continuous pace with almost zero pause between sentences. Roll straight through periods and commas to keep the energy high and snappy for a short-form video."`
+- [`studio/control-center/data/anymyn_studio.db`](file:///home/phyroosh/anymyn/studio/control-center/data/anymyn_studio.db): Updated `channels` row `id = 'anymyn-finance'` to `voice_preset_id = 'koda_finance'`, `tts_voice_id = 'en-us-koda'`, `tts_voice_name = 'Koda — Direct and helpful, Medium-low pitch'`, `tts_style = <new style>`, `tts_temperature = NULL`.
+- [`studio/control-center/db.js`](file:///home/phyroosh/anymyn/studio/control-center/db.js) & [`studio/control-center/youtube.js`](file:///home/phyroosh/anymyn/studio/control-center/youtube.js): Updated default `anymyn-finance` DB seed and `NICHE_CHANNEL_DEFAULTS.finance.voicePresetId` to `koda_finance` / `en-us-koda`.
+- [`studio/control-center/test_multichannel_suite.js`](file:///home/phyroosh/anymyn/studio/control-center/test_multichannel_suite.js): Updated default `anymyn-finance` seed check to `en-us-koda` / `koda_finance` and added `koda_finance` checks in `generate_gemini_tts.py` resolution and `GET /api/voice-presets`.
+
+### 3. Architectural Decisions & Invariants Preserved
+- Verified live `en-us-koda` acceptance against `gemini-3.8-flash-tts` (`audio/wav`, `39440` bytes) before finalizing configs.
+- Preserved `mako_finance` in `voicePresets`, `arlo_self_improvement` (`lifethingsxd`), and `eli10_storyteller` intact.
+
+### 4. Verification & Evidence
+- Live `gemini-3.8-flash-tts` probe with `voice="en-us-koda"` and the new style prompt: `OK: en-us-koda bytes= 39440 mime= audio/wav`.
+- `node /home/phyroosh/anymyn/studio/control-center/test_multichannel_suite.js`: `15 passed, 0 failed` (exit code 0).
+- `node /home/phyroosh/anymyn/studio/control-center/test_localization_suite.js`: `8 Passed, 0 Failed` (exit code 0).
+- `node /home/phyroosh/anymyn/studio/control-center/test_series_suite.js`: `15 passed, 0 failed` (exit code 0).
+- Verified `scripts/generate_gemini_tts.py` `load_tts_defaults()` for `koda_finance`, `anymyn-finance` (`en-us-koda`, `temperature: null`), and `lifethingsxd` (`en-us-arlo`, `temperature: 2.0`).
+
+### 5. Next Steps
+- Future `ANYMYN Finance` voiceovers generated via `scripts/generate_gemini_tts.py` will automatically use `en-us-koda` with the new sharp creator style prompt.
+
+
+---
+
+## [Task #37] Produce *Learn Money Like a Baby — Part 2: How Banks Actually Work (The Cookie-Jar Lending Trick)* (`learn-money-part-2`)
+**Date/Timestamp:** 2026-12-07 17:55:00 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective & Scope
+Produce Episode Part 2 of the `Learn Money Like a Baby` series for the `ANYMYN Finance` (`anymyn-finance`) channel end-to-end: primary US FDIC & Federal Reserve research, Python `Decimal` math verification, ELI10 script & USA localization audits, automated Gemini 3.8 Flash TTS (`en-us-koda`), Whisper word-level alignment, smart-mixed `-13.9 LUFS` audio, hybrid real-world cutouts/cards + SVG motion graphics in Remotion 60 FPS, QC contact sheet inspection, and Localhost Studio (`http://127.0.0.1:4242`) onboarding.
+
+### 2. Changes Implemented
+- **Episode Research & Math (`videos/learn-money-part-2/research/`):**
+  - [`verify_calculations.py`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/research/verify_calculations.py) & [`verified_calculations.json`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/research/verified_calculations.json): Verified `$100` illustrative split (`$10` shelf / `$90` lent), FDIC `0.39%` avg savings APY (`$0.39`/yr) vs. Federal Reserve G.19 / FRED `TERMCBPER24NS` `11.90%` personal loan APR (`$10.71`/yr simple on `$90`; `$11.58` over 24m amortized), HYSA `4.00%` contrast (`10.26x`), and `$250,000` FDIC insurance limit.
+  - [`research_notes.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/research/research_notes.md): Phase 1 audience modeling & Phase 2B ELI10 Translation Table.
+- **Script, Retention Map & Voiceover (`videos/learn-money-part-2/`):**
+  - [`script.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/script/script.md), [`retention_map.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/retention_map.md), [`elevenlabs_script.txt`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/voiceover/elevenlabs_script.txt), [`voiceover_direction.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/voiceover/voiceover_direction.md), [`scene_narration_map.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/voiceover/scene_narration_map.md), [`pronunciation_notes.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/voiceover/pronunciation_notes.md).
+  - Synthesized `videos/learn-money-part-2/audio/voiceover_gemini_original.mp3` (`49.30s`, `en-us-koda`) and extracted [`voiceover_alignment.json`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/audio/voiceover_alignment.json) & [`vocal_score.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/audio/vocal_score.md) (`156` words, `22` breath pauses).
+- **Storyboard, Smart Audio & Visual Assets:**
+  - [`storyboard.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/storyboard/storyboard.md): Phase 0–5 9-scene Luminance Pendulum blueprint (`3,048` frames @ 60 FPS).
+  - [`scripts/build_learn_money_part_2_audio.py`](file:///home/phyroosh/anymyn/scripts/build_learn_money_part_2_audio.py): 92 BPM Rhodes music bed + Whisper-locked SFX + `smart_mix_stems` -> `public/audio/learn-money-part-2/master_audio.mp3` & `.wav`.
+  - [`scripts/learn_money_part_2_visual_brief.json`](file:///home/phyroosh/anymyn/scripts/learn_money_part_2_visual_brief.json) & [`src/learn-money-part-2/assetManifest.ts`](file:///home/phyroosh/anymyn/src/learn-money-part-2/assetManifest.ts): Prepared 3 `rembg` RGBA cutouts (steel vault dial, wooden lemonade stand, crisp `$100` stack) + 1 masked classic US bank facade card.
+- **Remotion Composition & Verification (`src/learn-money-part-2/`):**
+  - [`constants.ts`](file:///home/phyroosh/anymyn/src/learn-money-part-2/constants.ts), [`SceneProps.tsx`](file:///home/phyroosh/anymyn/src/learn-money-part-2/SceneProps.tsx), [`LearnMoneyPart2.tsx`](file:///home/phyroosh/anymyn/src/learn-money-part-2/LearnMoneyPart2.tsx), registered `LearnMoneyPart2` in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx).
+  - [`scripts/audit_learn_money_part_2_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_learn_money_part_2_stills.py): Verified mid-scene peaks and `localFrame = 0` entry stills across all 9 scenes.
+- **Finalized Artifacts & Studio Handoff:**
+  - Rendered `out/learn-money-part-2-master.mp4` (`11.3 MB`), bridged via `scripts/finalize_episode.py` to [`videos/learn-money-part-2/renders/learn_money_part_2_master.mp4`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/renders/learn_money_part_2_master.mp4) and `studio/renders/learn_money_part_2_master.mp4`, with [`contact_sheet.png`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/qc/contact_sheet.png), [`qc_report.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/qc/qc_report.md), and [`youtube_metadata.json`](file:///home/phyroosh/anymyn/videos/learn-money-part-2/youtube_metadata.json).
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Zero-Blank-Frame & Safe-Zone Compliance:** Verified `HeroStd > 6.5`, `TextStd > 6.5`, `TopRowStd < 15.0`, and `BotRowStd < 15.0` across all 9 entry (`localFrame = 0`) and mid-scene peak stills.
+- **ELI10 Clarity & 3-Number Diet:** Achieved `100/100` (`Grade 1.83`, `7.38` words/sentence, `5` distinct numeric anchors, `0%` claims, `0` jargon flags).
+- **Audio Hierarchy:** Maintained `-13.8 / -13.9 LUFS` integrated loudness, `-0.50 dBFS` True Peak, `+27.0 dB` Voice-to-Music, and `+20.6 dB` Voice-to-SFX.
+- **Localhost Studio (`127.0.0.1:4242`):** Preserved default bind host/port for YouTube OAuth.
+
+### 4. Verification & Evidence
+- `python3 scripts/audit_script.py videos/learn-money-part-2/script/script.md`: `[PASS] 10-Year-Old Ready (Grade 1.83)`, `100/100`, `0` errors/warnings (exit code 0).
+- `python3 scripts/audit_script.py videos/learn-money-part-2/voiceover/elevenlabs_script.txt --tts-only`: `[PASS]`, `100/100` (exit code 0).
+- `node studio/control-center/localization_manager.js audit learn-money-part-2`: `PASS`, `0` errors, `0` warnings (exit code 0).
+- `python3 scripts/build_learn_money_part_2_audio.py`: `-13.8 LUFS`, `-0.50 dBFS`, `Voice-to-Music: +27.0 dB`, `Voice-to-SFX: +20.6 dB`, `[PASS] OPTIMAL VOCAL CLARITY`, `[PASS] OPTIMAL YOUTUBE SHORTS LOUDNESS` (exit code 0).
+- `python3 scripts/audit_assets.py src/learn-money-part-2/assetManifest.ts`: `4/4 [PASS]` (exit code 0).
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit code 0).
+- `python3 scripts/audit_learn_money_part_2_stills.py`: `18/18 [ALL PASS]` (9 mid-scene peaks + 9 `localFrame = 0` entry stills, exit code 0).
+- `npx remotion render LearnMoneyPart2 out/learn-money-part-2-master.mp4 --gl=angle`: Rendered `3048/3048` frames (`1080×1920 @ 60 FPS`, exit code 0).
+- `python3 scripts/finalize_episode.py --slug learn-money-part-2 --topic learn-money-part-2 --mp4 out/learn-money-part-2-master.mp4 --certify-qc` + visual inspection of `contact_sheet.png`: `1080×1920 @ 60.0 FPS`, `50.816s`, `-13.9 LUFS`, `-0.5 dBFS`, `qcPassed: true`, `isEligibleToUpload: true`, `publishStatus: "ready_to_upload"`.
+
+### 5. Next Steps
+- Review & 1-click publish/schedule `learn-money-part-2` in ANYMYN Studio at `http://127.0.0.1:4242`.
+- Continue the *Learn Money Like a Baby* series with Part 3 (e.g., *Why Prices Jump & Drop* or *Why Sleeping Cash Shrinks*).
+
+---
+
+## [Task #38] Daily Multi-Channel Automation (`anymyn-daily-video-scheduler`) + Test Run Production & 12:00 AM Scheduled Uploads (`money-management-part-14`, `lifethings-part-4`)
+**Date/Timestamp:** 2026-12-07 19:15:00 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective & Scope
+Configure the daily `12:00 PM` (`Asia/Kolkata`) Antigravity scheduled automation (`Daily ANYMYN Video Generator & Scheduler`) to automatically generate videos for every YouTube-connected channel using recommended options and schedule uploads at `12:00 AM` (`Asia/Kolkata`) via the localhost Studio UI API (`http://127.0.0.1:4242`), and execute a full live end-to-end test run across both currently connected channels (`anymyn-finance` and `lifethingsxd`).
+
+### 2. Changes Implemented
+- **Scheduled Automation Configuration:**
+  - Created and verified `/home/phyroosh/.gemini/config/sidecars/anymyn-daily-video-scheduler/sidecar.json` (`CRON_TZ=Asia/Kolkata 0 12 * * *`) with scoped workspace and command permissions discovered during the test run.
+- **Channel 1 (`anymyn-finance`) — *Money Management Skills You Need to Know — Part 14: The Subscription Leak* (`money-management-part-14`):**
+  - Research & math: [`videos/money-management-part-14/research/verify_calculations.py`](file:///home/phyroosh/anymyn/videos/money-management-part-14/research/verify_calculations.py), [`verified_calculations.json`](file:///home/phyroosh/anymyn/videos/money-management-part-14/research/verified_calculations.json), [`research_notes.md`](file:///home/phyroosh/anymyn/videos/money-management-part-14/research/research_notes.md).
+  - Script, retention & voiceover: [`script.md`](file:///home/phyroosh/anymyn/videos/money-management-part-14/script/script.md), [`retention_map.md`](file:///home/phyroosh/anymyn/videos/money-management-part-14/retention_map.md), [`elevenlabs_script.txt`](file:///home/phyroosh/anymyn/videos/money-management-part-14/voiceover/elevenlabs_script.txt), Gemini TTS (`en-us-koda`, `59.0s`), Whisper alignment (`182` words, `22` pauses), [`storyboard.md`](file:///home/phyroosh/anymyn/videos/money-management-part-14/storyboard/storyboard.md).
+  - Audio, visual assets & Remotion: [`scripts/build_money_management_part_14_audio.py`](file:///home/phyroosh/anymyn/scripts/build_money_management_part_14_audio.py), [`scripts/money_management_part_14_visual_brief.json`](file:///home/phyroosh/anymyn/scripts/money_management_part_14_visual_brief.json), [`src/money-management-part-14/`](file:///home/phyroosh/anymyn/src/money-management-part-14/MoneyManagementPart14.tsx), [`scripts/audit_money_management_part_14_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_money_management_part_14_stills.py), registered `MoneyManagementPart14` in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx).
+  - Finalized & scheduled: `out/money-management-part-14-master.mp4` -> `videos/money-management-part-14/renders/money_management_part_14_master.mp4`, QC certified, uploaded and scheduled via `http://127.0.0.1:4242/api/youtube/upload/money-management-part-14` -> `https://youtu.be/EQ1bbSlgnxc` (`2026-12-08T00:00:00+05:30` / `2026-12-07T18:30:00Z`).
+- **Channel 2 (`lifethingsxd`) — *The Hidden Rules of How Life Actually Works — Part 4: The Open-Tab Brain Trap* (`lifethings-part-4`):**
+  - Research & math: [`videos/lifethings-part-4/research/verify_calculations.py`](file:///home/phyroosh/anymyn/videos/lifethings-part-4/research/verify_calculations.py), [`verified_calculations.json`](file:///home/phyroosh/anymyn/videos/lifethings-part-4/research/verified_calculations.json), [`research_notes.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-4/research/research_notes.md).
+  - Script, retention & voiceover: [`script.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-4/script/script.md), [`retention_map.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-4/retention_map.md), [`elevenlabs_script.txt`](file:///home/phyroosh/anymyn/videos/lifethings-part-4/voiceover/elevenlabs_script.txt), Gemini TTS (`en-us-arlo`, `65.85s`), Whisper alignment (`191` words, `22` pauses), [`storyboard.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-4/storyboard/storyboard.md).
+  - Audio, visual assets & Remotion: [`scripts/build_lifethings_part_4_audio.py`](file:///home/phyroosh/anymyn/scripts/build_lifethings_part_4_audio.py), [`scripts/lifethings_part_4_visual_brief.json`](file:///home/phyroosh/anymyn/scripts/lifethings_part_4_visual_brief.json), [`src/lifethings-part-4/`](file:///home/phyroosh/anymyn/src/lifethings-part-4/LifethingsPart4.tsx), [`scripts/audit_lifethings_part_4_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_lifethings_part_4_stills.py), registered `LifethingsPart4` in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx).
+  - Finalized & scheduled: `out/lifethings-part-4-master.mp4` -> `videos/lifethings-part-4/renders/lifethings_part_4_master.mp4`, QC certified, uploaded and scheduled via `http://127.0.0.1:4242/api/youtube/upload/lifethings-part-4` -> `https://youtu.be/jVVizRuUM7A` (`2026-12-08T00:00:00+05:30` / `2026-12-07T18:30:00Z`).
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Unattended Recommended-Option Automation:** Confirmed `uv run --project scripts/media python` requires inserting `scripts/media` into `sys.path` (or `PYTHONPATH`) so `media.cli` resolves cleanly in automated runs.
+- **Audio & Visual Invariants:** Both videos verified at `-13.6 LUFS` / `-13.8 LUFS`, True Peak `<= -0.5 dBFS`, Voice-to-Music `>= +26 dB`, ELI10 scores `100/100` (`Grade 3.71`) and `96/100` (`Grade 4.18`), Safe-Zone and Zero-Blank-Frame `20/20` still audits passed, and `npm run lint` exited `0`.
+
+### 4. Verification & Evidence
+- `python3 scripts/audit_script.py videos/money-management-part-14/script/script.md`: `[PASS]` `100/100` (exit 0).
+- `python3 scripts/audit_script.py videos/lifethings-part-4/script/script.md`: `[PASS]` `96/100` (exit 0).
+- `node studio/control-center/localization_manager.js audit money-management-part-14` & `lifethings-part-4`: `PASS`, `0` errors (exit 0).
+- `python3 scripts/build_money_management_part_14_audio.py`: `-13.6 LUFS`, `-0.50 dBFS` Peak, `[PASS]` (exit 0).
+- `python3 scripts/build_lifethings_part_4_audio.py`: `-13.8 LUFS`, `-1.10 dBFS` Peak, `[PASS]` (exit 0).
+- `python3 scripts/audit_assets.py` on both manifests: `[ALL PASS]` (exit 0).
+- `npm run lint` (`eslint src && tsc`): `0` errors, `0` warnings (exit 0).
+- `python3 scripts/audit_money_management_part_14_stills.py` & `python3 scripts/audit_lifethings_part_4_stills.py`: `20/20 [ALL PASS]` each (exit 0).
+- `python3 scripts/finalize_episode.py ... --certify-qc` + visual inspection of `contact_sheet.png`: `PRODUCED (QC verified)` for both.
+- YouTube scheduled upload via `POST http://127.0.0.1:4242/api/youtube/upload/<slug>`: `money-management-part-14` (`EQ1bbSlgnxc`, `scheduled`) and `lifethings-part-4` (`jVVizRuUM7A`, `scheduled`) for `2026-12-08T00:00:00+05:30`.
+
+### 5. Next Steps
+- Enable **Daily ANYMYN Video Generator & Scheduler** in the Automations dashboard so daily `12:00 PM IST` runs proceed unattended.
+
+---
+
+## [Task #39] — Daily Unattended Production & Scheduled Upload (`learn-money-part-3` & `lifethings-part-5`)
+
+### 1. Objective
+Execute the end-to-end unattended daily production pipeline (Phases 1–14, QC certification, and localhost Studio API upload/scheduling for the upcoming `12:00 AM` `Asia/Kolkata` slot `2026-12-09T00:00:00+05:30` / `2026-12-08T18:30:00Z`) across every active YouTube-connected channel (`anymyn-finance` and `lifethingsxd`).
+
+### 2. Changes Implemented
+- **Channel 1 (`anymyn-finance` / Finance Sensei) — `learn-money-part-3` (`ep_28333258f08c`, *Learn Money Like a Baby — Part 3: How Stocks Actually Work (The Ice-Cream-Slice Trick)*):**
+  - Created research math verification & notes (`videos/learn-money-part-3/research/verify_calculations.py`, `verified_calculations.json`, `research_notes.md`), ELI10 script & metadata (`videos/learn-money-part-3/script/script.md`, `retention_map.md`, `youtube_metadata.json`), Gemini TTS (`en-us-koda`) + Whisper alignment + storyboard (`videos/learn-money-part-3/storyboard/storyboard.md`).
+  - Built smart audio (`scripts/build_learn_money_part_3_audio.py`), visual asset brief/manifest (`scripts/learn_money_part_3_visual_brief.json`, `src/learn-money-part-3/assetManifest.ts`), Remotion composition (`src/learn-money-part-3/constants.ts`, `SceneProps.tsx`, `LearnMoneyPart3.tsx`, registered in `src/Root.tsx`), and stills audit (`scripts/audit_learn_money_part_3_stills.py`), rendering `out/learn-money-part-3-master.mp4`.
+- **Channel 2 (`lifethingsxd` / Life Things) — `lifethings-part-5` (`ep_d1222519ea3b`, *The Sticky-Bubblegum Brain Trap: Why One Mean Comment Ruins Ten Nice Ones*):**
+  - Created research math verification & notes (`videos/lifethings-part-5/research/verify_calculations.py`, `verified_calculations.json`, `research_notes.md`), ELI10 script & metadata (`videos/lifethings-part-5/script/script.md`, `retention_map.md`, `youtube_metadata.json`), Gemini TTS (`en-us-arlo`) + Whisper alignment + storyboard (`videos/lifethings-part-5/storyboard/storyboard.md`).
+  - Built smart audio (`scripts/build_lifethings_part_5_audio.py`), visual asset brief/manifest (`scripts/lifethings_part_5_visual_brief.json`, `src/lifethings-part-5/assetManifest.ts`), Remotion composition (`src/lifethings-part-5/constants.ts`, `SceneProps.tsx`, `LifethingsPart5.tsx`, registered in `src/Root.tsx`), and stills audit (`scripts/audit_lifethings_part_5_stills.py`), rendering `out/lifethings-part-5-master.mp4`.
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Zero-Blank-Frame, Safe-Zone (`Y: 280–1280px`) & Optical Kit:** Preserved immediate frame-0 visibility and replaced weak/off-topic stock candidates cleanly with verified assets or dedicated `pure_svg` scene props (`assetManifest.ts`).
+- **Smart Audio Loudness & Vocal Clarity:** Enforced pre-normalized voiceover, vocal-pocket notch EQ, deep sidechain ducking, soft-knee limiting, and EBU R128 normalization targeting `-13.5 LUFS` (`<= -0.5 dBFS` True Peak).
+- **ELI10 & USA-First Localization:** Verified scripts hit `100 / 100` ELI10 clarity (`<= 5.5` grade cap) and passed USA localization audit with `0` errors prior to voiceover/finalization.
+- **Unattended Studio Scheduling (`127.0.0.1:4242`):** Left Studio server configuration untouched and bypassed shell proxy (`NO_PROXY` / `ProxyHandler({})`) when polling Studio APIs.
+
+### 4. Verification & Evidence
+- **`learn-money-part-3` (`anymyn-finance`):**
+  - Script & Localization: `audit_script.py` `[PASS] 100 / 100` (`Grade 2.04`, `8.79 words` avg, `4` distinct numbers, `0` errors); `localization_manager.js audit` `PASS` (`0` errors).
+  - Audio & Visual Gates: `build_learn_money_part_3_audio.py` `[PASS]` (`-13.8 LUFS`, `-0.50 dBFS` Peak, Voice-to-Music `+27.4 dB`, Voice-to-SFX `+21.7 dB`); `audit_assets.py` `[ALL PASS]`; `audit_learn_money_part_3_stills.py` `18/18 [ALL PASS]`; `npm run lint` exit `0`.
+  - Render, QC & Upload: `1080 × 1920 @ 60.0 FPS` (`4308` frames, `71.808s`), `videos/learn-money-part-3/qc/qc_report.md` **PASS (Approved / Broadcast-Ready)**; Studio upload `up_1796715157472_83mj` `status=scheduled`, YouTube ID `B4YZCcrCGe8` (`https://youtu.be/B4YZCcrCGe8`), `scheduledPublishTime: 2026-12-08T18:30:00Z` (`2026-12-09T00:00:00+05:30` `Asia/Kolkata`).
+- **`lifethings-part-5` (`lifethingsxd`):**
+  - Script & Localization: `audit_script.py` `[PASS] 100 / 100` (`Grade 2.55`, `8.36 words` avg, `3` distinct numbers, `0` errors); `localization_manager.js audit` `PASS` (`0` errors).
+  - Audio & Visual Gates: `build_lifethings_part_5_audio.py` `[PASS]` (`-13.1 LUFS`, `-0.50 dBFS` Peak, Voice-to-Music `+27.1 dB`, Voice-to-SFX `+26.1 dB`); `audit_assets.py` `[ALL PASS]`; `audit_lifethings_part_5_stills.py` `18/18 [ALL PASS]`; `npm run lint` exit `0`.
+  - Render, QC & Upload: `1080 × 1920 @ 60.0 FPS` (`4260` frames, `71.019s`), `finalize_episode.py --skip-whisper --certify-qc --no-start-studio` exit `0`, `videos/lifethings-part-5/qc/qc_report.md` **PASS (Approved / Broadcast-Ready)**; Studio upload `up_1796718453860_bboy` `status=scheduled`, YouTube ID `vFd44XwTumk` (`https://youtu.be/vFd44XwTumk`), `scheduledPublishTime: 2026-12-08T18:30:00Z` (`2026-12-09T00:00:00+05:30` `Asia/Kolkata`).
+
+### 5. Next Steps
+- Both channels (`anymyn-finance` and `lifethingsxd`) have their next parts produced, QC-certified, and scheduled on YouTube for `2026-12-09T00:00:00+05:30` (`Asia/Kolkata`). Continue advancing subsequent series parts on the next scheduled daily run.

@@ -1,5 +1,17 @@
 import React from "react";
 import { Composition } from "remotion";
+import { LifethingsPart5 } from "./lifethings-part-5/LifethingsPart5";
+import { VIDEO_CONFIG as LIFETHINGS_PART_5_CONFIG } from "./lifethings-part-5/constants";
+import { LearnMoneyPart3 } from "./learn-money-part-3/LearnMoneyPart3";
+import { VIDEO_CONFIG as LEARN_MONEY_PART_3_CONFIG } from "./learn-money-part-3/constants";
+import { LifethingsPart4 } from "./lifethings-part-4/LifethingsPart4";
+import { VIDEO_CONFIG as LIFETHINGS_PART_4_CONFIG } from "./lifethings-part-4/constants";
+import { MoneyManagementPart14 } from "./money-management-part-14/MoneyManagementPart14";
+import { VIDEO_CONFIG as MONEY_MANAGEMENT_PART_14_CONFIG } from "./money-management-part-14/constants";
+import { LearnMoneyPart2 } from "./learn-money-part-2/LearnMoneyPart2";
+import { VIDEO_CONFIG as LEARN_MONEY_PART_2_CONFIG } from "./learn-money-part-2/constants";
+import { LearnMoneyPart1 } from "./learn-money-part-1/LearnMoneyPart1";
+import { VIDEO_CONFIG as LEARN_MONEY_PART_1_CONFIG } from "./learn-money-part-1/constants";
 import { KineticShowcase } from "./kinetic-showcase/KineticShowcase";
 import { VIDEO_CONFIG as KINETIC_SHOWCASE_CONFIG } from "./kinetic-showcase/constants";
 import { LifethingsPart3 } from "./lifethings-part-3/LifethingsPart3";
@@ -36,6 +48,54 @@ import { MyComposition } from "./Composition";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="LifethingsPart5"
+        component={LifethingsPart5}
+        durationInFrames={LIFETHINGS_PART_5_CONFIG.totalFrames}
+        fps={LIFETHINGS_PART_5_CONFIG.fps}
+        width={LIFETHINGS_PART_5_CONFIG.width}
+        height={LIFETHINGS_PART_5_CONFIG.height}
+      />
+      <Composition
+        id="LearnMoneyPart3"
+        component={LearnMoneyPart3}
+        durationInFrames={LEARN_MONEY_PART_3_CONFIG.totalFrames}
+        fps={LEARN_MONEY_PART_3_CONFIG.fps}
+        width={LEARN_MONEY_PART_3_CONFIG.width}
+        height={LEARN_MONEY_PART_3_CONFIG.height}
+      />
+      <Composition
+        id="MoneyManagementPart14"
+        component={MoneyManagementPart14}
+        durationInFrames={MONEY_MANAGEMENT_PART_14_CONFIG.totalFrames}
+        fps={MONEY_MANAGEMENT_PART_14_CONFIG.fps}
+        width={MONEY_MANAGEMENT_PART_14_CONFIG.width}
+        height={MONEY_MANAGEMENT_PART_14_CONFIG.height}
+      />
+      <Composition
+        id="LifethingsPart4"
+        component={LifethingsPart4}
+        durationInFrames={LIFETHINGS_PART_4_CONFIG.totalFrames}
+        fps={LIFETHINGS_PART_4_CONFIG.fps}
+        width={LIFETHINGS_PART_4_CONFIG.width}
+        height={LIFETHINGS_PART_4_CONFIG.height}
+      />
+      <Composition
+        id="LearnMoneyPart2"
+        component={LearnMoneyPart2}
+        durationInFrames={LEARN_MONEY_PART_2_CONFIG.totalFrames}
+        fps={LEARN_MONEY_PART_2_CONFIG.fps}
+        width={LEARN_MONEY_PART_2_CONFIG.width}
+        height={LEARN_MONEY_PART_2_CONFIG.height}
+      />
+      <Composition
+        id="LearnMoneyPart1"
+        component={LearnMoneyPart1}
+        durationInFrames={LEARN_MONEY_PART_1_CONFIG.totalFrames}
+        fps={LEARN_MONEY_PART_1_CONFIG.fps}
+        width={LEARN_MONEY_PART_1_CONFIG.width}
+        height={LEARN_MONEY_PART_1_CONFIG.height}
+      />
       <Composition
         id="KineticShowcase"
         component={KineticShowcase}

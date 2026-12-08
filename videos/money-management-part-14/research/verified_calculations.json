@@ -1,0 +1,29 @@
+{
+  "topic": "Forgotten Monthly Subscriptions & Autopay Blind Spot",
+  "currency": "USD",
+  "sources": [
+    "C+R Research Subscription Service Statistics Study (US consumers: $86 estimated vs $219 actual monthly spend, 42% forgotten subscriptions, 74% say recurring charges fly under the radar)",
+    "Federal Trade Commission (FTC) Negative Option / Click-to-Cancel Rulemaking & Enforcement Records on dark-pattern subscription friction",
+    "Historical S&P 500 Nominal Total Return Benchmark (~10% annualized pre-inflation)"
+  ],
+  "monthly_spend_usd": {
+    "estimated_guess": 86.0,
+    "actual_itemized": 219.0,
+    "hidden_blind_spot": 133.0,
+    "actual_to_guess_ratio": 2.55
+  },
+  "annual_totals_usd": {
+    "actual_annual_spend": 2628.0,
+    "hidden_annual_leak": 1596.0
+  },
+  "survey_percentages": {
+    "forgot_paid_unused_subscription_pct": 42,
+    "easy_to_forget_recurring_charges_pct": 74
+  },
+  "reinvested_blind_spot_10pct_annual": {
+    "monthly_contribution_usd": 133.0,
+    "10_year_value_usd": 27471.42,
+    "20_year_value_usd": 101837.69,
+    "30_year_value_usd": 303150.27
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "learn-money-part-1",
+  "channelKey": "anymyn-finance",
+  "version": "1.0",
+  "stage": "STAGE_B_FINAL",
+  "status": "ai_generated",
+  "isApproved": false,
+  "isEditedByHuman": false,
+  "generatedAt": "2026-12-05T11:59:14.951Z",
+  "updatedAt": "2026-12-05T12:00:00.000Z",
+  "title": "Learn Money Like a Baby — Part 1: What Money Actually Is",
+  "recommendedTitle": "Learn Money Like a Baby — Part 1: What Money Actually Is",
+  "alternativeTitles": [
+    "Why a 7-Cent Piece of Paper Buys a $20 Pizza (Learn Money Like a Baby Part 1)",
+    "What Money Actually Is — Explained Like You're 10 (Part 1)"
+  ],
+  "description": "Why can a tiny piece of green paper that costs ~7 cents to print buy a whole $20 cheesy pizza?\n\nMoney isn't treasure—it's a trusted thank-you ticket for helping people. And when someone prints 10x more tickets without baking more pizza, each pizza just costs 10x more tickets.\n\nSERIES: Learn Money Like a Baby — Part 1\nUp Next: Part 2 in the Learn Money Like a Baby series\n\nTIMESTAMPS:\n00:00 Green Paper vs. Hot Pizza\n00:05 7 Cents to Print\n00:12 The Thank-You Ticket\n00:22 Before Money: The Chicken Puzzle\n00:31 3 People for 1 Trade\n00:37 The Smart Ticket Game\n00:47 Printing 10x More Tickets\n00:57 Pizza Now Costs 10x Tickets\n01:01 The Pocket Rule\n\nRESEARCH & DATA SOURCES:\n• Board of Governors of the Federal Reserve System — Currency Operating Budget ($0.073 variable print cost per $20 note)\n• U.S. Bureau of Engraving and Printing (BEP) — 75% Cotton / 25% Linen Currency Paper\n• Federal Reserve Bank of St. Louis (FRED / Economic Education) — Barter Double Coincidence of Wants & MV = PY\n\nDISCLAIMER:\nThis video is produced for educational and informational purposes only. It does not constitute individual financial, investment, or tax advice.\n\n#LearnMoneyLikeaBaby #Part1 #WhatIsMoney #PersonalFinance #FinancialLiteracy #ANYMYN",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "Green Paper vs. Hot Pizza",
+      "sec": 0
+    },
+    {
+      "time": "00:05",
+      "title": "7 Cents to Print",
+      "sec": 5.917
+    },
+    {
+      "time": "00:12",
+      "title": "The Thank-You Ticket",
+      "sec": 12.25
+    },
+    {
+      "time": "00:22",
+      "title": "Before Money: The Chicken Puzzle",
+      "sec": 22.333
+    },
+    {
+      "time": "00:31",
+      "title": "3 People for 1 Trade",
+      "sec": 31
+    },
+    {
+      "time": "00:37",
+      "title": "The Smart Ticket Game",
+      "sec": 37.267
+    },
+    {
+      "time": "00:47",
+      "title": "Printing 10x More Tickets",
+      "sec": 47.067
+    },
+    {
+      "time": "00:57",
+      "title": "Pizza Now Costs 10x Tickets",
+      "sec": 57.133
+    },
+    {
+      "time": "01:01",
+      "title": "The Pocket Rule",
+      "sec": 61.367
+    }
+  ],
+  "tags": [
+    "learn money like a baby",
+    "learn money like a baby part 1",
+    "what is money",
+    "how money works",
+    "barter system explained",
+    "why printing money causes inflation",
+    "personal finance",
+    "financial literacy",
+    "money management"
+  ],
+  "category": "27",
+  "language": "en",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en-US",
+  "targetMarket": "United States",
+  "currency": "USD",
+  "localizationProfile": "usa",
+  "hashtags": [
+    "#LearnMoneyLikeaBaby",
+    "#Part1",
+    "#WhatIsMoney",
+    "#PersonalFinance",
+    "#FinancialLiteracy",
+    "#ANYMYN"
+  ],
+  "sources": [
+    "Board of Governors of the Federal Reserve System — Currency Operating Budget ($0.073 variable print cost per $20 note)",
+    "U.S. Bureau of Engraving and Printing (BEP) — 75% Cotton / 25% Linen Currency Paper",
+    "Federal Reserve Bank of St. Louis (FRED / Economic Education) — Barter Double Coincidence of Wants & MV = PY"
+  ],
+  "disclaimer": "This video is produced for educational and informational purposes only. It does not constitute individual financial, investment, or tax advice.",
+  "isSynthetic": true,
+  "series": {
+    "seriesId": "ser_d9c14b45546d",
+    "seriesSlug": "learn-money-like-a-baby",
+    "seriesTitle": "Learn Money Like a Baby",
+    "episodeId": "ep_8a52fcb6fa89",
+    "partNumber": 1,
+    "youtubePlaylistId": null
+  }
+}

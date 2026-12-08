@@ -1,0 +1,17 @@
+{
+  "topic": "The Zeigarnik Effect & Cognitive Plan-Making Closure",
+  "sources": [
+    "Zeigarnik, B. (1927). \u00dcber das Behalten von erledigten und unerledigten Handlungen (On Finished and Unfinished Tasks). Psychologische Forschung, 9, 1-85 (~1.9:1 interrupted-to-completed recall ratio).",
+    "Masicampo, E. J., & Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. Journal of Personality and Social Psychology, 101(4), 667-683."
+  ],
+  "zeigarnik_1927": {
+    "interrupted_to_completed_recall_ratio": 1.9,
+    "approx_multiplier": 2,
+    "relative_recall_increase_pct": 90,
+    "caveat": "Modern meta-analyses note general recall size varies by condition, while intrusive goal persistence and urge-to-resume effects remain robust."
+  },
+  "masicampo_baumeister_2011": {
+    "finding": "Formulating a specific plan (when, where, how) eliminates intrusive thoughts and restores unrelated executive task performance without completing the goal immediately.",
+    "plan_time_seconds_illustrative": 10
+  }
+}

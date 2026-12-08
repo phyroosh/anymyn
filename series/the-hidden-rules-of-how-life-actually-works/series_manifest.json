@@ -14,15 +14,15 @@
   "currency": "USD",
   "localizationProfile": "usa",
   "status": "active",
-  "producedCount": 3,
-  "latestCompletedPart": 3,
-  "nextPartNumber": 4,
+  "producedCount": 5,
+  "latestCompletedPart": 5,
+  "nextPartNumber": 6,
   "youtubePlaylistId": null,
   "visualIdentityNotes": "Unified 3-luminance studio (Dark #080808 / Light #EBEBEB / Channel Accent), tactile physical metaphors, zero clutter",
   "narrativeIdentityNotes": "Curious 10-Year-Old standard, spoken delivery, retention-engineered open loops",
   "educationalRoadmap": [],
   "createdAt": "2026-12-03T08:22:00.896Z",
-  "updatedAt": "2026-12-04T20:43:22.122Z",
+  "updatedAt": "2026-12-08T09:33:26.280Z",
   "episodes": [
     {
       "episodeId": "ep_ad2d4ecd2c27",
@@ -71,7 +71,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-03T08:22:01.035Z",
-      "updatedAt": "2026-12-04T20:04:13.461Z",
+      "updatedAt": "2026-12-08T09:33:26.261Z",
       "completedAt": "2026-12-03T08:36:25.555Z"
     },
     {
@@ -116,7 +116,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-04T15:46:42.685Z",
-      "updatedAt": "2026-12-04T20:04:13.607Z",
+      "updatedAt": "2026-12-08T09:33:26.267Z",
       "completedAt": "2026-12-04T16:16:58.575Z"
     },
     {
@@ -149,20 +149,110 @@
         "youtubeMetadataPath": "videos/lifethings-part-3/youtube_metadata.json"
       },
       "youtube": {
-        "videoId": null,
-        "url": null,
-        "publicationStatus": "not_uploaded",
+        "videoId": "rk8OgqgiuFY",
+        "url": "https://youtu.be/rk8OgqgiuFY",
+        "publicationStatus": "scheduled",
         "playlistId": null
       },
-      "status": "produced",
-      "statusLabel": "Produced",
+      "status": "scheduled",
+      "statusLabel": "Scheduled",
       "isProduced": true,
       "isInProgress": false,
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-04T20:04:32.530Z",
-      "updatedAt": "2026-12-04T20:43:22.121Z",
+      "updatedAt": "2026-12-08T09:33:26.272Z",
       "completedAt": "2026-12-04T20:43:22.120Z"
+    },
+    {
+      "episodeId": "ep_a957db49c5e3",
+      "seriesId": "ser_951b2db673fb",
+      "partNumber": 4,
+      "projectSlug": "lifethings-part-4",
+      "episodeTitle": "The Open-Tab Brain Trap: Why Unfinished Tasks Won't Leave You Alone",
+      "centralTopic": "The Zeigarnik Effect (1927) and Masicampo & Baumeister (2011) Plan-Making Antidote: why unfinished tasks stick ~2x stronger in memory and nag your focus until you write a concrete plan",
+      "uniqueAngle": "The Flashing Brain Tab vs. The 10-Second Paper Parking Spot: your brain keeps unfinished chores screaming ~2x louder than finished ones—writing a tiny when-and-where plan closes the alarm without finishing tonight",
+      "hook": "Ever try to relax at night, while one tiny unfinished chore keeps yelling inside your head?",
+      "mainTakeaway": "Your brain keeps unfinished tasks buzzing almost twice as loud as finished ones—write a quick 10-second plan for tomorrow so your brain closes the tab and lets you rest.",
+      "topicsCovered": [],
+      "episodeSummary": "",
+      "projectDir": "videos/lifethings-part-4",
+      "artifacts": {
+        "scriptPath": "videos/lifethings-part-4/script/script.md",
+        "storyboardPath": "videos/lifethings-part-4/storyboard/storyboard.md",
+        "retentionMapPath": "videos/lifethings-part-4/retention_map.md",
+        "researchRecords": [
+          "videos/lifethings-part-4/research/research_notes.md",
+          "videos/lifethings-part-4/research/verified_calculations.json",
+          "videos/lifethings-part-4/research/verify_calculations.py"
+        ],
+        "calculationsPath": "videos/lifethings-part-4/research/verified_calculations.json",
+        "voiceoverPath": "videos/lifethings-part-4/audio/voiceover_gemini_original.mp3",
+        "voiceId": "en-us-arlo",
+        "voiceModel": "gemini-3.8-flash-tts",
+        "finalVideoPath": "videos/lifethings-part-4/renders/lifethings_part_4_master.mp4",
+        "youtubeMetadataPath": "videos/lifethings-part-4/youtube_metadata.json"
+      },
+      "youtube": {
+        "videoId": "jVVizRuUM7A",
+        "url": "https://youtu.be/jVVizRuUM7A",
+        "publicationStatus": "scheduled",
+        "playlistId": null
+      },
+      "status": "scheduled",
+      "statusLabel": "Scheduled",
+      "isProduced": true,
+      "isInProgress": false,
+      "qcPassed": true,
+      "lastError": null,
+      "createdAt": "2026-12-07T13:23:20.119Z",
+      "updatedAt": "2026-12-08T09:33:26.276Z",
+      "completedAt": "2026-12-07T13:42:52.993Z"
+    },
+    {
+      "episodeId": "ep_d1222519ea3b",
+      "seriesId": "ser_951b2db673fb",
+      "partNumber": 5,
+      "projectSlug": "lifethings-part-5",
+      "episodeTitle": "The Sticky-Bubblegum Brain Trap: Why One Mean Comment Ruins Ten Nice Ones",
+      "centralTopic": "Negativity bias (Baumeister et al. 2001; Rozin & Royzman 2001), the 5:1 positivity-to-negativity balance ratio (Gottman 1994), and why deliberately savoring positive moments for 10+ seconds locks them into memory",
+      "uniqueAngle": "The Slippery Raincoat vs. Sticky Purple Bubblegum Trap: ten nice compliments slide straight off your brain while one grumpy comment sticks like gum on your shoe—it takes 5 good moments to outweigh 1 bad one unless you pause 10 seconds to save good wins",
+      "hook": "Someone gives you ten awesome compliments... then one person makes one grumpy comment. Guess which one keeps you awake tonight?",
+      "mainTakeaway": "Your survival brain acts like Velcro for grumpy moments and a slippery slide for nice ones—pause for ten seconds to savor good wins so they actually stick.",
+      "topicsCovered": [],
+      "episodeSummary": "",
+      "projectDir": "videos/lifethings-part-5",
+      "artifacts": {
+        "scriptPath": "videos/lifethings-part-5/script/script.md",
+        "storyboardPath": "videos/lifethings-part-5/storyboard/storyboard.md",
+        "retentionMapPath": "videos/lifethings-part-5/retention_map.md",
+        "researchRecords": [
+          "videos/lifethings-part-5/research/research_notes.md",
+          "videos/lifethings-part-5/research/verified_calculations.json",
+          "videos/lifethings-part-5/research/verify_calculations.py"
+        ],
+        "calculationsPath": "videos/lifethings-part-5/research/verified_calculations.json",
+        "voiceoverPath": "videos/lifethings-part-5/audio/voiceover_gemini_original.mp3",
+        "voiceId": "en-us-arlo",
+        "voiceModel": "gemini-3.8-flash-tts",
+        "finalVideoPath": "videos/lifethings-part-5/renders/lifethings_part_5_master.mp4",
+        "youtubeMetadataPath": "videos/lifethings-part-5/youtube_metadata.json"
+      },
+      "youtube": {
+        "videoId": "vFd44XwTumk",
+        "url": "https://youtu.be/vFd44XwTumk",
+        "publicationStatus": "scheduled",
+        "playlistId": null
+      },
+      "status": "scheduled",
+      "statusLabel": "Scheduled",
+      "isProduced": true,
+      "isInProgress": false,
+      "qcPassed": true,
+      "lastError": null,
+      "createdAt": "2026-12-08T07:47:15.223Z",
+      "updatedAt": "2026-12-08T09:33:26.280Z",
+      "completedAt": "2026-12-08T08:27:19.899Z"
     }
   ]
 }

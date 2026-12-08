@@ -111,7 +111,9 @@ async function run() {
     const def = ChannelsDAO.getDefault();
     assert(def && def.id === 'anymyn-finance');
     assert.strictEqual(def.niche, 'finance');
-    assert.strictEqual(def.tts_voice_id, 'en-us-mako');
+    assert.strictEqual(def.tts_voice_id, 'en-us-koda');
+    assert.strictEqual(def.voice_preset_id, 'koda_finance');
+    assert(def.tts_style.includes('sharp creator talking directly to the viewer'));
     assert.strictEqual(def.default_publish_time, '00:00');
   });
 
@@ -130,7 +132,7 @@ async function run() {
       clientSecret: 'secret-second-222'
     });
 
-    const arloStyle = 'Speak in a grounded, relaxed, and conversational tone—like a smart friend explaining a topic clearly on a podcast. Keep the pacing natural and steady without sounding like a hyped-up commercial announcer.';
+    const arloStyle = 'Speak in a grounded, relaxed, and conversational tone—like a smart friend explaining a topic on a podcast. Keep a brisk, tight, continuous flow with minimal pauses between sentences. Do not linger on periods or commas—keep the momentum moving forward for a short-form video.';
     ChannelsDAO.upsert({
       id: 'self-improvement',
       name: 'Self Improvement',
@@ -216,7 +218,8 @@ sys.path.insert(0, ${JSON.stringify(path.resolve(__dirname, '../../scripts'))})
 import generate_gemini_tts as g
 d_preset = g.load_tts_defaults(Path(${JSON.stringify(tmpRoot)}), voice_preset="arlo_self_improvement")
 d_chan = g.load_tts_defaults(Path(${JSON.stringify(tmpRoot)}), slug="habit-systems-part-1", db_path=${JSON.stringify(dbPath)})
-print(json.dumps({"preset": d_preset, "chan": d_chan}))
+d_koda = g.load_tts_defaults(Path(${JSON.stringify(tmpRoot)}), voice_preset="koda_finance")
+print(json.dumps({"preset": d_preset, "chan": d_chan, "koda": d_koda}))
 `;
     const out = execFileSync('python3', ['-c', pyCheck], { encoding: 'utf8' });
     const parsed = JSON.parse(out);
@@ -224,8 +227,12 @@ print(json.dumps({"preset": d_preset, "chan": d_chan}))
       assert.strictEqual(parsed[key].voice, 'en-us-arlo');
       assert.strictEqual(parsed[key].temperature, 2.0);
       assert(parsed[key].style.includes('grounded, relaxed, and conversational tone—like a smart friend'));
-      assert(parsed[key].style.includes('without sounding like a hyped-up commercial announcer.'));
+      assert(parsed[key].style.includes('keep the momentum moving forward for a short-form video.'));
     }
+    assert.strictEqual(parsed.koda.voice, 'en-us-koda');
+    assert.strictEqual(parsed.koda.temperature, null);
+    assert(parsed.koda.style.includes('sharp creator talking directly to the viewer'));
+    assert(parsed.koda.style.includes('keep the energy high and snappy for a short-form video.'));
   });
 
   // 5. HTTP Server endpoints: channels, voice-presets, ui-state, channel-scoped projects, cross-channel upload block
@@ -242,9 +249,10 @@ print(json.dumps({"preset": d_preset, "chan": d_chan}))
 
     const presetsRes = await httpReq(port, 'GET', '/api/voice-presets');
     assert.strictEqual(presetsRes.status, 200);
+    assert(presetsRes.body.presets.some(p => p.id === 'koda_finance' && p.voiceId === 'en-us-koda'));
     assert(presetsRes.body.presets.some(p => p.id === 'arlo_self_improvement' && p.temperature === 2.0));
     assert(presetsRes.body.presets.some(p => p.id === 'eli10_storyteller'));
-    ok('HTTP GET /api/voice-presets returns Arlo, Mako & ELI10 Storyteller presets');
+    ok('HTTP GET /api/voice-presets returns Koda, Arlo, Mako & ELI10 Storyteller presets');
 
     // ELI10 script-audit API verification
     fs.mkdirSync(path.join(projDir, 'script'), { recursive: true });

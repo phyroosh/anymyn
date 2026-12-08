@@ -1,0 +1,92 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "s01_hook_bill",
+    "narration": "Think you only spend 80 bucks a month on apps and streaming? Go check your bank bill right now.",
+    "visual_intent": "Person looking down at smartphone checking banking or payment transactions",
+    "luminance": "dark",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "person checking smartphone banking app close up",
+        "context_keywords": ["smartphone", "phone", "app", "screen", "hand"],
+        "needs_cutout": false,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.35
+      }
+    ]
+  },
+  {
+    "scene_id": 3,
+    "slug": "s03_water_bucket",
+    "narration": "Here's the sneaky trick hiding your cash. Picture your wallet like a big water bucket.",
+    "visual_intent": "Clean galvanized metal water bucket on studio background",
+    "luminance": "accent",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "metal bucket isolated studio",
+        "context_keywords": ["bucket", "metal", "pail", "water"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420
+      }
+    ]
+  },
+  {
+    "scene_id": 5,
+    "slug": "s05_autopay_asleep",
+    "narration": "You don't even feel it leave because auto pay pays while you're asleep.",
+    "visual_intent": "Person sleeping peacefully in dark cozy bedroom at night",
+    "luminance": "light",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "person sleeping in bed peacefully bedroom night",
+        "context_keywords": ["sleeping", "bed", "night", "sleep"],
+        "needs_cutout": false,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.35
+      }
+    ]
+  },
+  {
+    "scene_id": 9,
+    "slug": "s09_bank_bill_cut",
+    "narration": "Want to plug the leak in two minutes? Try this simple cheat code. First, scroll your last bank bill and cut anything you didn't open twice this month.",
+    "visual_intent": "Clean sharp scissors isolated on plain surface",
+    "luminance": "accent",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "metal scissors isolated",
+        "context_keywords": ["scissors", "cut", "shears", "metal"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420
+      }
+    ]
+  }
+]

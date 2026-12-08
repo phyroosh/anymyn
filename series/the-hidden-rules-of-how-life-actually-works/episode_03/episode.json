@@ -31,18 +31,18 @@
     "youtubeMetadataPath": "videos/lifethings-part-3/youtube_metadata.json"
   },
   "youtube": {
-    "videoId": null,
-    "url": null,
-    "publicationStatus": "not_uploaded",
+    "videoId": "rk8OgqgiuFY",
+    "url": "https://youtu.be/rk8OgqgiuFY",
+    "publicationStatus": "scheduled",
     "playlistId": null
   },
-  "status": "produced",
-  "statusLabel": "Produced",
+  "status": "scheduled",
+  "statusLabel": "Scheduled",
   "isProduced": true,
   "isInProgress": false,
   "qcPassed": true,
   "lastError": null,
   "createdAt": "2026-12-04T20:04:32.530Z",
-  "updatedAt": "2026-12-04T20:43:22.121Z",
+  "updatedAt": "2026-12-08T09:33:26.272Z",
   "completedAt": "2026-12-04T20:43:22.120Z"
 }

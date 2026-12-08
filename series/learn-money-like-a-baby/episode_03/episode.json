@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_d9c14b45546d",
+  "seriesSlug": "learn-money-like-a-baby",
+  "seriesTitle": "Learn Money Like a Baby",
+  "episodeId": "ep_28333258f08c",
+  "partNumber": 3,
+  "projectSlug": "learn-money-part-3",
+  "episodeTitle": "How Stocks Actually Work (The Ice-Cream-Slice Trick)",
+  "centralTopic": "What a stock actually is: fractional company ownership shares, how businesses raise expansion cash, dividends and rising share value, and why owning a 500-company basket lowers single-business risk",
+  "uniqueAngle": "The Ice-Cream-Slice Trick: instead of borrowing from a bank, a busy ice cream shop cuts itself into 10 slices—your $10 buys 1 real slice of profits and growth, while a 500-shop picnic basket keeps one rainy day from wiping you out",
+  "hook": "Think the stock market is just a giant casino? Nope—it's actually ten slices of an ice cream shop!",
+  "mainTakeaway": "A stock isn't a lottery ticket—it's a tiny piece of a real business, and owning a big basket of hundreds of shops beats betting everything on one.",
+  "topicsCovered": [],
+  "episodeSummary": "",
+  "projectDir": "videos/learn-money-part-3",
+  "artifacts": {
+    "scriptPath": "videos/learn-money-part-3/script/script.md",
+    "storyboardPath": "videos/learn-money-part-3/storyboard/storyboard.md",
+    "retentionMapPath": "videos/learn-money-part-3/retention_map.md",
+    "researchRecords": [
+      "videos/learn-money-part-3/research/research_notes.md",
+      "videos/learn-money-part-3/research/verified_calculations.json",
+      "videos/learn-money-part-3/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/learn-money-part-3/research/verified_calculations.json",
+    "voiceoverPath": "videos/learn-money-part-3/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-koda",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/learn-money-part-3/renders/learn_money_part_3_master.mp4",
+    "youtubeMetadataPath": "videos/learn-money-part-3/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "B4YZCcrCGe8",
+    "url": "https://youtu.be/B4YZCcrCGe8",
+    "publicationStatus": "scheduled",
+    "playlistId": null
+  },
+  "status": "scheduled",
+  "statusLabel": "Scheduled",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-08T07:00:17.755Z",
+  "updatedAt": "2026-12-08T09:33:26.295Z",
+  "completedAt": "2026-12-08T07:30:04.379Z"
+}
