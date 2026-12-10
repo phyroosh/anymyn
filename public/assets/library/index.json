@@ -1015,15 +1015,15 @@
   },
   {
     "asset_id": "s05_glass_jar_coins_savings_money_0",
-    "title": "Clear glass jar filled with coins and savings money",
-    "original_path": "assets/learn-money-part-3/s05_glass_jar_coins_savings_money_0.jpg",
-    "cutout_path": "assets/learn-money-part-3/s05_glass_jar_coins_savings_money_0_cutout.png",
+    "title": "Clear glass jar filled with coins savings isolated",
+    "original_path": "assets/learn-money-long-part-1/s05_glass_jar_coins_savings_money_0.jpg",
+    "cutout_path": "assets/learn-money-long-part-1/s05_glass_jar_coins_savings_money_0_cutout.png",
     "tags": [
+      "glass",
       "jar",
       "coins",
-      "money",
       "savings",
-      "glass"
+      "money"
     ],
     "license_name": "Unsplash License",
     "attribution": "Photo by Ricardo D\u00edaz on Unsplash",
@@ -1113,5 +1113,418 @@
     "license_name": "Unsplash License",
     "attribution": "Photo by Natanni on Unsplash",
     "is_ai_generated": false
+  },
+  {
+    "asset_id": "s05_calendar_planner_desk_reminder_b_0",
+    "title": "Desk calendar or paper monthly bill with pen on clean bright tabletop",
+    "original_path": "assets/money-management-part-15/s05_calendar_planner_desk_reminder_b_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "calendar",
+      "desk",
+      "date",
+      "bill",
+      "schedule",
+      "planner",
+      "reminder"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Eric Rothermel on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s08_modern_smartphone_screen_upright_0",
+    "title": "Modern smartphone upright screen glowing clean on white background",
+    "original_path": "assets/money-management-part-15/s08_modern_smartphone_screen_upright_0.jpg",
+    "cutout_path": "assets/money-management-part-15/s08_modern_smartphone_screen_upright_0_cutout.png",
+    "tags": [
+      "smartphone",
+      "phone",
+      "mobile",
+      "screen",
+      "modern",
+      "upright",
+      "isolated"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by G on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s02_modern_bicycle_road_bike_side_vi_0",
+    "title": "Clean shiny modern bicycle side profile on bright studio background",
+    "original_path": "assets/money-management-part-15/s02_modern_bicycle_road_bike_side_vi_0.jpg",
+    "cutout_path": "assets/money-management-part-15/s02_modern_bicycle_road_bike_side_vi_0_cutout.png",
+    "tags": [
+      "bicycle",
+      "bike",
+      "wheel",
+      "frame",
+      "modern",
+      "road",
+      "side",
+      "view",
+      "isolated"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s01_smartphone_face_down_wooden_desk_0",
+    "title": "Smartphone placed face down on clean wooden desk workspace",
+    "original_path": "assets/lifethings-part-6/s01_smartphone_face_down_wooden_desk_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "smartphone",
+      "phone",
+      "desk",
+      "table",
+      "face",
+      "down",
+      "wooden",
+      "workspace"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Vista Wei on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s06_cute_puppy_sitting_looking_up_is_0",
+    "title": "Cute golden puppy dog sitting alert looking up on clean neutral background",
+    "original_path": "assets/lifethings-part-6/s06_cute_puppy_sitting_looking_up_is_0.jpg",
+    "cutout_path": "assets/lifethings-part-6/s06_cute_puppy_sitting_looking_up_is_0_cutout.png",
+    "tags": [
+      "puppy",
+      "dog",
+      "sitting",
+      "cute",
+      "looking",
+      "isolated"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s01_united_states_ten_dollar_bill_0",
+    "title": "United States ten dollar bill currency isolated on clean background",
+    "original_path": "assets/learn-money-part-4/s01_united_states_ten_dollar_bill_0.jpg",
+    "cutout_path": "assets/learn-money-part-4/s01_united_states_ten_dollar_bill_0_cutout.png",
+    "tags": [
+      "dollar",
+      "bill",
+      "ten",
+      "currency",
+      "money",
+      "banknotes",
+      "united states ten-dollar bill"
+    ],
+    "license_name": "Wikimedia / Wikipedia",
+    "attribution": "Wikipedia (United States ten-dollar bill)",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s03_modern_bicycle_studio_side_view_0",
+    "title": "Modern bicycle side view isolated on clean background",
+    "original_path": "assets/learn-money-part-4/s03_modern_bicycle_studio_side_view_0.jpg",
+    "cutout_path": "assets/learn-money-part-4/s03_modern_bicycle_studio_side_view_0_cutout.png",
+    "tags": [
+      "bicycle",
+      "bike",
+      "wheels",
+      "cycling",
+      "modern",
+      "studio",
+      "side",
+      "view"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Margo Evardson on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s04_glass_jar_coins_savings_money_0",
+    "title": "Glass jar filled with coins savings money",
+    "original_path": "assets/learn-money-part-4/s04_glass_jar_coins_savings_money_0.jpg",
+    "cutout_path": "assets/learn-money-part-4/s04_glass_jar_coins_savings_money_0_cutout.png",
+    "tags": [
+      "glass",
+      "jar",
+      "coins",
+      "money",
+      "savings"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Ricardo D\u00edaz on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s05_tax_form_paycheck_calculator_des_0",
+    "title": "Paycheck stub or tax calculator paper desk scene with pen",
+    "original_path": "assets/money-management-part-16/s05_tax_form_paycheck_calculator_des_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "tax",
+      "calculator",
+      "paper",
+      "desk",
+      "budget",
+      "form",
+      "paycheck",
+      "pen"
+    ],
+    "license_name": "Unsplash License",
+    "attribution": "Photo by Cht Gsml on Unsplash",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s02_pink_ceramic_piggy_bank_isolated_0",
+    "title": "Classic pink ceramic piggy bank isolated on clean studio background",
+    "original_path": "assets/money-management-part-16/s02_pink_ceramic_piggy_bank_isolated_0.jpg",
+    "cutout_path": "assets/money-management-part-16/s02_pink_ceramic_piggy_bank_isolated_0_cutout.png",
+    "tags": [
+      "piggy",
+      "bank",
+      "savings",
+      "ceramic",
+      "coin",
+      "pink",
+      "isolated"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s08_silver_stopwatch_timer_isolated__0",
+    "title": "Classic stopwatch timer isolated on clean white background",
+    "original_path": "assets/money-management-part-16/s08_silver_stopwatch_timer_isolated__0.jpg",
+    "cutout_path": "assets/money-management-part-16/s08_silver_stopwatch_timer_isolated__0_cutout.png",
+    "tags": [
+      "stopwatch",
+      "timer",
+      "clock",
+      "minutes",
+      "silver",
+      "isolated",
+      "white",
+      "background"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s05_colorful_toy_building_blocks_tow_0",
+    "title": "Colorful interlocking plastic toy building blocks castle tower isolated",
+    "original_path": "assets/lifethings-part-7/s05_colorful_toy_building_blocks_tow_0.jpg",
+    "cutout_path": "assets/lifethings-part-7/s05_colorful_toy_building_blocks_tow_0_cutout.png",
+    "tags": [
+      "blocks",
+      "toy",
+      "bricks",
+      "castle",
+      "build",
+      "colorful",
+      "building",
+      "tower",
+      "isolated"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s07_hands_preparing_fresh_food_cooki_0",
+    "title": "Person hands cooking fresh ingredients at clean wooden kitchen counter",
+    "original_path": "assets/lifethings-part-7/s07_hands_preparing_fresh_food_cooki_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "cooking",
+      "hands",
+      "kitchen",
+      "prep",
+      "fresh",
+      "preparing",
+      "food",
+      "table"
+    ],
+    "license_name": "PDM",
+    "attribution": "joachim353 (PDM)",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s02_green_origami_paper_frog_folded__0",
+    "title": "Green folded origami paper frog isolated on clean white studio background",
+    "original_path": "assets/lifethings-part-7/s02_green_origami_paper_frog_folded__0.jpg",
+    "cutout_path": "assets/lifethings-part-7/s02_green_origami_paper_frog_folded__0_cutout.png",
+    "tags": [
+      "origami",
+      "paper",
+      "frog",
+      "folded",
+      "green",
+      "isolated"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s01_united_states_one_hundred_dollar_0",
+    "title": "United States hundred dollar bill isolated clean studio",
+    "original_path": "assets/learn-money-long-part-1/s01_united_states_one_hundred_dollar_0.jpg",
+    "cutout_path": "assets/learn-money-long-part-1/s01_united_states_one_hundred_dollar_0_cutout.png",
+    "tags": [
+      "dollar",
+      "bill",
+      "hundred",
+      "currency",
+      "money",
+      "isolated",
+      "united states one-hundred-dollar bill"
+    ],
+    "license_name": "Wikimedia / Wikipedia",
+    "attribution": "Wikipedia (United States two-hundred-fifty dollar bill)",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s02_shopping_cart_groceries_food_iso_0",
+    "title": "Modern shopping cart with groceries isolated studio",
+    "original_path": "assets/learn-money-long-part-1/s02_shopping_cart_groceries_food_iso_0.jpg",
+    "cutout_path": "assets/learn-money-long-part-1/s02_shopping_cart_groceries_food_iso_0_cutout.png",
+    "tags": [
+      "shopping",
+      "cart",
+      "grocery",
+      "food",
+      "groceries",
+      "isolated"
+    ],
+    "license_name": "Local / User Provided",
+    "attribution": "Local Project Asset",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s07_bank_building_columns_architectu_0",
+    "title": "Classic American bank building columns exterior architecture",
+    "original_path": "assets/learn-money-long-part-1/s07_bank_building_columns_architectu_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "bank",
+      "building",
+      "columns",
+      "architecture",
+      "finance",
+      "exterior"
+    ],
+    "license_name": "Local / User Provided",
+    "attribution": "Local Project Asset",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s08_modern_wireless_gaming_controlle_0",
+    "title": "Modern video game controller isolated studio",
+    "original_path": "assets/learn-money-long-part-1/s08_modern_wireless_gaming_controlle_0.jpg",
+    "cutout_path": "assets/learn-money-long-part-1/s08_modern_wireless_gaming_controlle_0_cutout.png",
+    "tags": [
+      "gaming",
+      "controller",
+      "console",
+      "gamepad",
+      "modern",
+      "wireless",
+      "isolated"
+    ],
+    "license_name": "Local / User Provided",
+    "attribution": "Local Project Asset",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s11_fresh_lemonade_stand_pitcher_sum_0",
+    "title": "Summer neighborhood wooden lemonade stand fresh lemons",
+    "original_path": "assets/learn-money-long-part-1/s11_fresh_lemonade_stand_pitcher_sum_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "lemonade",
+      "stand",
+      "lemons",
+      "summer",
+      "drink",
+      "fresh",
+      "pitcher"
+    ],
+    "license_name": "Local / User Provided",
+    "attribution": "Local Project Asset",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s01_us_hundred_dollar_bill_banknotes_0",
+    "title": "United States hundred dollar bill stack isolated clean studio",
+    "original_path": "assets/learn-money-long-part-1/s01_us_hundred_dollar_bill_banknotes_0.jpg",
+    "cutout_path": "assets/learn-money-long-part-1/s01_us_hundred_dollar_bill_banknotes_0_cutout.png",
+    "tags": [
+      "dollar",
+      "bill",
+      "hundred",
+      "currency",
+      "money",
+      "banknotes",
+      "cash"
+    ],
+    "license_name": "Local / User Provided",
+    "attribution": "Local Project Asset",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s04_pink_ceramic_piggy_bank_isolated_0",
+    "title": "Classic pink ceramic piggy bank isolated studio",
+    "original_path": "assets/learn-money-long-part-1/s04_pink_ceramic_piggy_bank_isolated_0.jpg",
+    "cutout_path": "assets/learn-money-long-part-1/s04_pink_ceramic_piggy_bank_isolated_0_cutout.png",
+    "tags": [
+      "piggy",
+      "bank",
+      "savings",
+      "ceramic",
+      "pink",
+      "isolated"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s05_glass_jar_us_dollar_coins_saving_0",
+    "title": "Clear glass jar filled with US coins and dollar bills isolated",
+    "original_path": "assets/learn-money-long-part-1/s05_glass_jar_us_dollar_coins_saving_0.jpg",
+    "cutout_path": "assets/learn-money-long-part-1/s05_glass_jar_us_dollar_coins_saving_0_cutout.png",
+    "tags": [
+      "glass",
+      "jar",
+      "coins",
+      "savings",
+      "money",
+      "dollar"
+    ],
+    "license_name": "Local / User Provided",
+    "attribution": "Local Project Asset",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s12_woven_wicker_picnic_basket_isola_0",
+    "title": "Woven wooden picnic basket isolated studio",
+    "original_path": "assets/learn-money-long-part-1/s12_woven_wicker_picnic_basket_isola_0.jpg",
+    "cutout_path": "assets/learn-money-long-part-1/s12_woven_wicker_picnic_basket_isola_0_cutout.png",
+    "tags": [
+      "basket",
+      "picnic",
+      "wicker",
+      "woven",
+      "isolated"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
   }
 ]

@@ -1,12 +1,22 @@
 [
   {
-    "asset_id": "s08_wicker_picnic_basket_0",
-    "scene_id": 8,
-    "slug": "s08_five_hundred_shop_basket",
+    "asset_id": "s04_pink_ceramic_piggy_bank_isolated_0",
+    "scene_id": 4,
+    "slug": "s04_normal_bank_drip",
     "role": "subject_cutout",
-    "prompt": "Editorial studio photograph of wicker picnic basket, crisp sharp focus, clean solid neutral studio backdrop for clean subject isolation, natural lighting, photorealistic, high detail, no text or watermarks. Context: Woven wicker picnic basket outdoor sunlit",
+    "prompt": "Editorial studio photograph of pink ceramic piggy bank isolated, crisp sharp focus, clean solid neutral studio backdrop for clean subject isolation, natural lighting, photorealistic, high detail, no text or watermarks. Context: Classic pink ceramic piggy bank isolated studio",
     "preferred_aspect": "square",
     "needs_cutout": true,
-    "target_inbox_path": "assets_inbox/ai_s08_wicker_picnic_basket_0.png"
+    "target_inbox_path": "assets_inbox/ai_s04_pink_ceramic_piggy_bank_isolated_0.png"
+  },
+  {
+    "asset_id": "s12_woven_wicker_picnic_basket_isola_0",
+    "scene_id": 12,
+    "slug": "s12_five_hundred_basket",
+    "role": "subject_cutout",
+    "prompt": "Editorial studio photograph of woven wicker picnic basket isolated, crisp sharp focus, clean solid neutral studio backdrop for clean subject isolation, natural lighting, photorealistic, high detail, no text or watermarks. Context: Woven wooden picnic basket isolated studio",
+    "preferred_aspect": "square",
+    "needs_cutout": true,
+    "target_inbox_path": "assets_inbox/ai_s12_woven_wicker_picnic_basket_isola_0.png"
   }
 ]
