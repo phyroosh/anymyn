@@ -16,12 +16,20 @@ interface SafeZoneContainerProps {
   cameraImpulses?: CameraImpulse[];
   accentGlowColor?: string;
   brandTheme?: BrandTheme;
+  width?: number;
+  height?: number;
+  safeMarginX?: number;
+  safeMarginTop?: number;
+  safeBoxWidth?: number;
+  safeBoxHeight?: number;
+  bloomTop?: number;
+  bloomLeft?: number;
   children: React.ReactNode;
 }
 
 /**
- * 1080x1920 YouTube Shorts safe-zone container restricting foreground visuals
- * strictly within the Golden Action Box (X: 90-990px, Y: 280-1280px).
+ * Safe-zone container (defaults to 1080x1920 YouTube Shorts Golden Action Box;
+ * parameterized for 1920x1080 Widescreen Long-Form compositions).
  */
 export const SafeZoneContainer: React.FC<SafeZoneContainerProps> = ({
   luminance,
@@ -30,8 +38,17 @@ export const SafeZoneContainer: React.FC<SafeZoneContainerProps> = ({
   cameraImpulses,
   accentGlowColor,
   brandTheme,
+  width = 1080,
+  height = 1920,
+  safeMarginX = 90,
+  safeMarginTop = 280,
+  safeBoxWidth,
+  safeBoxHeight = 1000,
+  bloomTop = 540,
+  bloomLeft = 540,
   children,
 }) => {
+  const resolvedBoxWidth = safeBoxWidth ?? width - safeMarginX * 2;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -50,34 +67,46 @@ export const SafeZoneContainer: React.FC<SafeZoneContainerProps> = ({
   let cameraTranslateX = 0;
   let cameraTranslateY = 0;
 
+  const isWidescreen = width > 1080;
+
   switch (cameraMotion) {
     case "slow_push":
-      cameraScale = 1 + frame * 0.00035;
+      cameraScale = isWidescreen
+        ? interpolate(frame, [0, Math.max(1, durationFrames)], [1.0, 1.035], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })
+        : 1 + frame * 0.00035;
       break;
     case "gentle_pullback":
-      cameraScale = interpolate(frame, [0, durationFrames], [1.03, 0.98], {
+      cameraScale = interpolate(frame, [0, Math.max(1, durationFrames)], [1.03, 0.985], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       });
       break;
     case "pan_lr":
-      cameraTranslateX = interpolate(frame, [0, durationFrames], [-14, 14], {
+      cameraTranslateX = interpolate(frame, [0, Math.max(1, durationFrames)], [-14, 14], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       });
       break;
     case "pan_rl":
-      cameraTranslateX = interpolate(frame, [0, durationFrames], [14, -14], {
+      cameraTranslateX = interpolate(frame, [0, Math.max(1, durationFrames)], [14, -14], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       });
       break;
     case "float_rise":
-      cameraTranslateY = interpolate(frame, [0, durationFrames], [8, -10], {
+      cameraTranslateY = interpolate(frame, [0, Math.max(1, durationFrames)], [8, -10], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       });
-      cameraScale = 1 + frame * 0.00025;
+      cameraScale = isWidescreen
+        ? interpolate(frame, [0, Math.max(1, durationFrames)], [1.0, 1.025], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })
+        : 1 + frame * 0.00025;
       break;
     case "static":
     default:
@@ -101,8 +130,8 @@ export const SafeZoneContainer: React.FC<SafeZoneContainerProps> = ({
     <AbsoluteFill
       style={{
         backgroundColor: bgColor,
-        width: 1080,
-        height: 1920,
+        width,
+        height,
         overflow: "hidden",
       }}
     >
@@ -118,15 +147,15 @@ export const SafeZoneContainer: React.FC<SafeZoneContainerProps> = ({
         />
       )}
 
-      {/* Studio Lighting Bloom in Upper Hero Area */}
+      {/* Studio Lighting Bloom in Hero Area */}
       <div
         style={{
           position: "absolute",
-          top: 540,
-          left: 540,
+          top: bloomTop,
+          left: bloomLeft,
           transform: "translate(-50%, -50%)",
-          width: 900,
-          height: 900,
+          width: Math.max(900, Math.round(width * 0.72)),
+          height: Math.max(760, Math.round(height * 0.65)),
           background: `radial-gradient(closest-side, ${accentGlowColor || radialBloom} 0%, rgba(0,0,0,0) 100%)`,
           pointerEvents: "none",
         }}
@@ -160,14 +189,14 @@ export const SafeZoneContainer: React.FC<SafeZoneContainerProps> = ({
         }}
       />
 
-      {/* Golden Action Box Constraint (Y: 280px to 1280px, X: 90px to 990px) */}
+      {/* Safe-Zone Action Box Constraint */}
       <div
         style={{
           position: "absolute",
-          top: 280,
-          left: 90,
-          width: 900,
-          height: 1000,
+          top: safeMarginTop,
+          left: safeMarginX,
+          width: resolvedBoxWidth,
+          height: safeBoxHeight,
           overflow: "visible",
           transform: impulseTransform,
           transformOrigin: "center center",

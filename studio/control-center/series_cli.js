@@ -18,6 +18,7 @@ const {
   failEpisode,
   discoverChannelsForNextVideo,
   buildChannelAskQuestionPayload,
+  buildFormatAskQuestionPayload,
   buildAskQuestionPayload,
   discoverSeriesForFreshChat,
   getSeriesContinuityContext,
@@ -97,6 +98,9 @@ function main() {
       const channelAskQuestion = detection.needsChannelSelection
         ? buildChannelAskQuestionPayload(channels, allSeries)
         : null;
+      const formatAskQuestion = detection.needsFormatSelection
+        ? buildFormatAskQuestionPayload()
+        : null;
       const seriesAskQuestion = detection.needsSeriesSelection
         ? buildAskQuestionPayload(detection.candidates && detection.candidates.length ? detection.candidates : existing, detection.matchedChannel || null)
         : null;
@@ -119,11 +123,13 @@ function main() {
         };
       }
 
-      if (asJson) return printJson({ success: true, detection, conflictInfo, channelAskQuestion, seriesAskQuestion });
+      if (asJson) return printJson({ success: true, detection, conflictInfo, channelAskQuestion, formatAskQuestion, seriesAskQuestion });
       console.log('Intent:', detection.intent);
       console.log('Is Series Request:', detection.isSeriesRequest);
       if (detection.channelKey) console.log('Channel Key:', detection.channelKey);
       if (detection.needsChannelSelection) console.log('Channel Selection Needed:', true);
+      if (detection.videoFormat) console.log('Video Format:', detection.videoFormat);
+      if (detection.needsFormatSelection) console.log('Format Selection Needed:', true);
       if (detection.canonicalSeriesTitle) console.log('Series Title:', detection.canonicalSeriesTitle);
       if (detection.partNumber) console.log('Part Number:', detection.partNumber);
       if (detection.episodeSubtitle) console.log('Episode Subtitle:', detection.episodeSubtitle);
@@ -208,7 +214,8 @@ function main() {
         scaffoldDirs: flags['no-scaffold'] ? false : true,
         linkExistingProject: !!flags['link-existing'],
         allowWhileInProgress: !!flags['allow-concurrent'],
-        allowArchived: !!flags['allow-archived']
+        allowArchived: !!flags['allow-archived'],
+        videoFormat: flags.format || 'short'
       });
       if (asJson) {
         printJson(res);

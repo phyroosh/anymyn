@@ -1,0 +1,86 @@
+{
+  "episodeId": "sample-kinematics-ep01",
+  "courseSlug": "sample-kinematics",
+  "compositionId": "StudySampleKinematicsEp01",
+  "pillLabel": "Ep 01",
+  "title": "Ep 01: Acceleration From Scratch",
+  "subtitle": "Toy car speed ticks, Delta (Δ) notation, m/s² units, and the constant-speed exam trap.",
+  "fps": 30,
+  "durationSec": 28,
+  "durationFrames": 840,
+  "draftMp4Path": "out/study/sample-kinematics/sample-kinematics-ep01.mp4",
+  "requiredPrereqIds": [
+    "math.algebra.slope_as_rate",
+    "math.notation.delta_symbol",
+    "physics.kinematics.units_ms2"
+  ],
+  "formalTermsIntroduced": [
+    "Delta v",
+    "acceleration"
+  ],
+  "recallPrompts": [
+    "If a car stays at a steady 50 m/s for 10 seconds, what is its acceleration?",
+    "Why does acceleration have seconds squared on the bottom (m/s²)?"
+  ],
+  "pauseCheckpoints": [
+    {
+      "prompt": "If a car stays at 50 m/s for 10 seconds, what is its acceleration?",
+      "startSec": 19.2,
+      "durationSec": 3.4
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "math.algebra.slope_as_rate",
+      "name": "Slope as Rate of Change",
+      "timestamps": [
+        {
+          "startSec": 5,
+          "endSec": 11,
+          "startFrame": 150,
+          "endFrame": 330
+        }
+      ],
+      "cheatCard": {
+        "intuition": "Slope asks: for every 1 step across in time, how much did the speed climb?",
+        "formula": "slope = rise / run = (y₂ − y₁) / (x₂ − x₁)",
+        "example": "Gaining 8 m/s across 2 seconds gives a climb of 8 ÷ 2 = 4 each second."
+      }
+    },
+    {
+      "id": "math.notation.delta_symbol",
+      "name": "Delta (Δ) Means 'Change In'",
+      "timestamps": [
+        {
+          "startSec": 11,
+          "endSec": 17,
+          "startFrame": 330,
+          "endFrame": 510
+        }
+      ],
+      "cheatCard": {
+        "intuition": "The triangle Δ is simply shorthand for 'ending value minus starting value'.",
+        "formula": "Δv = v_final − v_start",
+        "example": "Speeding up from 0 m/s to 8 m/s means Δv = 8 − 0 = 8 m/s."
+      }
+    },
+    {
+      "id": "physics.kinematics.units_ms2",
+      "name": "Why Acceleration Units Are m/s²",
+      "timestamps": [
+        {
+          "startSec": 14.5,
+          "endSec": 23,
+          "startFrame": 435,
+          "endFrame": 690
+        }
+      ],
+      "cheatCard": {
+        "intuition": "You divide 'meters per second' by 'seconds' again, so seconds sits on the bottom twice.",
+        "formula": "(m / s) / s = m / s²",
+        "example": "Adding 4 m/s every single second is written as 4 m/s²."
+      }
+    }
+  ],
+  "watched": false
+}

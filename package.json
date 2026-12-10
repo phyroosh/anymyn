@@ -28,6 +28,8 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
+    "study": "bash ./study.sh",
+    "study:dev": "remotion studio src/study/index.ts",
     "studio": "node studio/control-center/server.js",
     "studio:build": "cd studio/control-center && npm run build"
   },

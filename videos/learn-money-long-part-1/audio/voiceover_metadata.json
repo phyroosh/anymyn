@@ -1,0 +1,30 @@
+{
+  "projectSlug": "learn-money-long-part-1",
+  "channelKey": "anymyn-finance",
+  "voicePreset": "koda_finance",
+  "provider": "gemini-tts",
+  "modelId": "gemini-3.8-flash-tts",
+  "voiceId": "en-us-koda",
+  "voiceName": "Koda \u2014 Direct and helpful, Medium-low pitch",
+  "style": "Speak in a warm, grounded, and conversational style\u2014like a sharp, enthusiastic older sibling explaining a wild money secret at the kitchen table. Keep an engaging, steady, natural long-form pace with brief crisp breaths between chapters and zero robotic drag.",
+  "temperature": null,
+  "languageCode": "en-US",
+  "mimeType": "audio/wav",
+  "chunkCount": 3,
+  "scriptSource": "videos/learn-money-long-part-1/voiceover/elevenlabs_script.txt",
+  "scriptFingerprint": "ccb6e3010ff1b565fd88ead6eaa21aaaf41cd7203b3b215e78efafe03359137a",
+  "characterCount": 5319,
+  "wordCount": 938,
+  "duration": 333.48,
+  "durationSec": 333.48,
+  "audioFormat": "mp3_44100_192",
+  "qc": {
+    "codec": "mp3",
+    "sampleRate": 44100,
+    "channels": 2,
+    "duration": 333.48,
+    "sizeBytes": 8005425
+  },
+  "status": "ready",
+  "generatedAt": "2026-12-09T07:54:24.179568+00:00"
+}

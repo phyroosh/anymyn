@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_7d9ef734c161",
+  "partNumber": 15,
+  "projectSlug": "money-management-part-15",
+  "episodeTitle": "The Trust Report Card: Why One Tiny Number Saves You $100,000",
+  "centralTopic": "Credit scores (FICO), payment history (35%), credit utilization under 10% (30%), and how a 760+ vs 620 score changes 30-year US home loan interest by over $100,000",
+  "uniqueAngle": "The Bike-Lending Trust Sticker Book: lending your friend a bike—bringing it back clean and on time vs late and muddy—shows why paying on time and spending under $10 out of every $100 limit drives 65% of your score",
+  "hook": "Two neighbors buy the exact same house on the exact same street. One pays an extra hundred thousand bucks... just for a tiny three-digit number!",
+  "mainTakeaway": "A credit score is just a bank trust report card—never miss a bill and keep card spending under ten bucks out of every hundred to save over a hundred thousand bucks on big loans.",
+  "topicsCovered": [
+    "Credit Score",
+    "Payment History",
+    "Credit Utilization",
+    "FICO Score",
+    "Mortgage Rates"
+  ],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-15",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-15/script/script.md",
+    "storyboardPath": "videos/money-management-part-15/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-15/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-15/research/research_notes.md",
+      "videos/money-management-part-15/research/verified_calculations.json",
+      "videos/money-management-part-15/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-15/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-15/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-koda",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/money-management-part-15/renders/money_management_part_15_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-15/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "MZWQxk0XTgs",
+    "url": "https://youtu.be/MZWQxk0XTgs",
+    "publicationStatus": "scheduled",
+    "playlistId": null
+  },
+  "status": "scheduled",
+  "statusLabel": "Scheduled",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-09T01:15:31.337Z",
+  "updatedAt": "2026-12-09T22:07:06.851Z",
+  "completedAt": "2026-12-09T01:26:01.023Z"
+}

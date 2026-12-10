@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "stuffRoot": "Stuff",
+  "defaultTargetPartMinutes": 25,
+  "updatedAt": "2026-12-09T22:29:13Z",
+  "subjects": {
+    "chemistry": {
+      "folderName": "Chemistry",
+      "displayName": "Chemistry",
+      "chapters": []
+    },
+    "computer_science": {
+      "folderName": "Computer_Science",
+      "displayName": "Computer Science",
+      "chapters": []
+    },
+    "english": {
+      "folderName": "English",
+      "displayName": "English",
+      "chapters": []
+    },
+    "math": {
+      "folderName": "Math",
+      "displayName": "Math",
+      "chapters": []
+    },
+    "physics": {
+      "folderName": "Physics",
+      "displayName": "Physics",
+      "chapters": []
+    }
+  }
+}

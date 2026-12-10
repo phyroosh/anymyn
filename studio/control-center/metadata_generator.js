@@ -222,8 +222,14 @@ function extractChaptersFromProject(projectDir) {
           const sec = typeof scene.start_sec === 'number' ? scene.start_sec : (scene.start_frame ? scene.start_frame / fpsVal : 0);
           const time = formatTimestamp(sec);
           let title = scene.name || `Part ${idx + 1}`;
-          // Clean up technical artifacts if any
-          title = title.replace(/^Beat \d+ — /i, '').replace(/^Scene \d+ — /i, '').trim();
+          // Clean up technical artifacts (S01_, Beat 1 —, underscores) for public chapters
+          title = title
+            .replace(/^Beat \d+\s*[—-]\s*/i, '')
+            .replace(/^Scene \d+\s*[—-]\s*/i, '')
+            .replace(/^S\d+[_\s-]+/i, '')
+            .replace(/_/g, ' ')
+            .replace(/\s{2,}/g, ' ')
+            .trim();
           return { time, title, sec };
         });
       }
@@ -304,15 +310,40 @@ function buildDescription({ hookSummary, takeaway, chapters, sources, disclaimer
   return lines.join('\n');
 }
 
+/**
+ * Strip internal production format qualifiers (Long-Form, Short-Form, 16:9, 9:16)
+ * so public YouTube titles, descriptions, tags, and hashtags read naturally.
+ */
+function stripFormatQualifiers(raw) {
+  if (!raw || typeof raw !== 'string') return '';
+  return raw
+    .replace(/\(\s*(?:long[- ]?form|short[- ]?form|16:9|9:16|widescreen|vertical)(?:\s+edition)?\s*\)/gi, '')
+    .replace(/\[\s*(?:long[- ]?form|short[- ]?form|16:9|9:16|widescreen|vertical)(?:\s+edition)?\s*\]/gi, '')
+    .replace(/(?:^|[\s—–|-])(?:long[- ]?form|short[- ]?form)(?:\s+edition)?(?=$|[\s—–|:-])/gi, ' ')
+    .replace(/\s*[—–-]\s*$/g, '')
+    .replace(/^\s*[—–-]\s*/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 function buildSeriesAwareTitle(seriesTitle, partNumber, episodeTitle) {
-  const cleanEp = (episodeTitle || '').trim();
-  const base = `${seriesTitle} — Part ${partNumber}`;
+  const cleanSeries = stripFormatQualifiers(seriesTitle) || String(seriesTitle || '').trim();
+  const cleanEp = stripFormatQualifiers(episodeTitle);
+  const base = `${cleanSeries} — Part ${partNumber}`;
   if (!cleanEp || cleanEp.toLowerCase() === base.toLowerCase() || cleanEp.toLowerCase().includes(`part ${partNumber}`)) {
-    return (cleanEp && cleanEp.toLowerCase().includes(seriesTitle.toLowerCase()))
+    return (cleanEp && cleanEp.toLowerCase().includes(cleanSeries.toLowerCase()))
       ? cleanEp.slice(0, 100)
       : base.slice(0, 100);
   }
   const withSub = `${base}: ${cleanEp}`;
+  if (withSub.length <= 80) {
+    return withSub;
+  }
+  // Drop trailing parenthetical sub-clause when that yields a crisp human title
+  const epNoParen = cleanEp.replace(/\s*\([^)]*\)\s*$/g, '').trim();
+  if (epNoParen && `${base}: ${epNoParen}`.length <= 80) {
+    return `${base}: ${epNoParen}`;
+  }
   return withSub.length <= 100 ? withSub : base.slice(0, 100);
 }
 
@@ -366,11 +397,30 @@ function generateProjectMetadata(slug, options = {}) {
   const channelNiche = channelRow?.niche || 'general';
   const channelDisclaimer = channelRow?.disclaimer_text || 'This video is produced for educational and informational purposes only.';
   const channelSourcesLabel = channelRow?.default_sources_label || 'Verified Primary Research & Published Literature';
+  // Detect longform (16:9 widescreen / >120s) vs short (9:16 vertical)
+  let isLongform = options.format === 'longform';
+  if (!isLongform) {
+    const manifestPath = path.join(projectDir, 'production_manifest.json');
+    if (fs.existsSync(manifestPath)) {
+      try {
+        const mf = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+        if (mf.format === 'longform' || mf.aspectRatio === '16:9' || mf.aspectRatio === '16x9') {
+          isLongform = true;
+        }
+      } catch (_) {}
+    }
+  }
+  if (!isLongform && chapters.length > 0) {
+    const lastSec = chapters[chapters.length - 1]?.sec || 0;
+    if (lastSec > 120) isLongform = true;
+  }
+
   const channelCategory = channelRow?.default_category_id || '27';
-  const channelTagHandle = channelRow?.name ? `#${channelRow.name.replace(/[^a-zA-Z0-9]/g, '')}` : '#Shorts';
+  const channelTagHandle = channelRow?.name ? `#${channelRow.name.replace(/[^a-zA-Z0-9]/g, '')}` : (isLongform ? '#Explained' : '#Shorts');
 
   let seriesContext = null;
   if (episodeRow && seriesRow) {
+    const publicSeriesTitle = stripFormatQualifiers(seriesRow.canonical_title) || seriesRow.canonical_title;
     const allSeriesEps = SeriesEpisodesDAO.getBySeries(seriesRow.id);
     const prevEp = allSeriesEps
       .filter(e => e.part_number < episodeRow.part_number)
@@ -382,48 +432,58 @@ function generateProjectMetadata(slug, options = {}) {
     seriesContext = {
       seriesId: seriesRow.id,
       seriesSlug: seriesRow.slug,
-      seriesTitle: seriesRow.canonical_title,
+      seriesTitle: publicSeriesTitle,
       episodeId: episodeRow.id,
       partNumber: episodeRow.part_number,
       youtubePlaylistId: episodeRow.youtube_playlist_id || seriesRow.youtube_playlist_id || null,
-      previousEpisode: prevEp,
+      previousEpisode: prevEp ? {
+        ...prevEp,
+        episode_title: stripFormatQualifiers(prevEp.episode_title) || prevEp.episode_title
+      } : null,
       nextTeaser: nextEp
-        ? `Part ${nextEp.part_number}: ${nextEp.episode_title}`
-        : (options.nextTeaser || `Part ${episodeRow.part_number + 1} in the ${seriesRow.canonical_title} series`)
+        ? `Part ${nextEp.part_number}: ${stripFormatQualifiers(nextEp.episode_title) || nextEp.episode_title}`
+        : (options.nextTeaser || `Part ${episodeRow.part_number + 1} in the ${publicSeriesTitle} series`)
     };
   }
 
   // Look up topic profile or derive from series/episode record and channel profile
   let profile = TOPIC_METADATA_PROFILES[slug];
   if (!profile) {
-    const readable = slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    const readable = stripFormatQualifiers(slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
     const isFinance = channelNiche === 'finance';
     const fallbackTags = channelDefaultTags.length > 0
-      ? channelDefaultTags
-      : (isFinance ? ["personal finance", "financial literacy", "money management"] : [channelNiche.replace(/_/g, ' '), "explained", "shorts"]);
-    const fallbackHashtags = channelDefaultHashtags.length > 0
+      ? (isLongform ? channelDefaultTags.filter(t => String(t).toLowerCase() !== 'shorts') : channelDefaultTags)
+      : (isFinance ? ["personal finance", "financial literacy", "money management"] : [channelNiche.replace(/_/g, ' '), "explained", isLongform ? "deep dive" : "shorts"]);
+    const rawHashtags = channelDefaultHashtags.length > 0
       ? channelDefaultHashtags
       : (isFinance ? ["#PersonalFinance", "#ANYMYN"] : [`#${channelNiche.replace(/[^a-zA-Z0-9]/g, '') || 'Education'}`, channelTagHandle]);
+    const fallbackHashtags = isLongform
+      ? rawHashtags.filter(h => String(h).toLowerCase() !== '#shorts')
+      : rawHashtags;
 
     if (episodeRow && seriesRow) {
-      const recTitle = buildSeriesAwareTitle(seriesRow.canonical_title, episodeRow.part_number, episodeRow.episode_title);
-      const topicTag = (episodeRow.central_topic || seriesRow.general_topic || seriesRow.canonical_title).toLowerCase();
+      const publicSeriesTitle = seriesContext.seriesTitle;
+      const cleanEpTitle = stripFormatQualifiers(episodeRow.episode_title) || episodeRow.episode_title;
+      const recTitle = buildSeriesAwareTitle(publicSeriesTitle, episodeRow.part_number, cleanEpTitle);
+      const ellipsisTitle = `${publicSeriesTitle}... Part ${episodeRow.part_number}`;
+      const topicTag = stripFormatQualifiers(episodeRow.central_topic || seriesRow.general_topic || publicSeriesTitle).toLowerCase();
       profile = {
         recommendedTitle: recTitle,
-        altTitles: [
-          `${seriesRow.canonical_title} — Part ${episodeRow.part_number}`,
-          episodeRow.episode_title ? `${episodeRow.episode_title} (${seriesRow.canonical_title} Part ${episodeRow.part_number})` : recTitle
-        ],
-        hookSummary: episodeRow.hook || episodeRow.episode_summary || `Part ${episodeRow.part_number} of ${seriesRow.canonical_title}: how ${episodeRow.central_topic || episodeRow.episode_title} actually works—explained so simply anyone can picture it in 60 seconds.`,
-        takeaway: episodeRow.main_takeaway || `In this episode of ${seriesRow.canonical_title}, we turn ${episodeRow.central_topic || episodeRow.episode_title} into a simple everyday story you'll never forget.`,
+        altTitles: Array.from(new Set([
+          ellipsisTitle,
+          cleanEpTitle ? `${cleanEpTitle} (${publicSeriesTitle}, Part ${episodeRow.part_number})`.slice(0, 100) : ellipsisTitle,
+          `${publicSeriesTitle} — Part ${episodeRow.part_number}`
+        ])).filter(t => t && t !== recTitle),
+        hookSummary: episodeRow.hook || episodeRow.episode_summary || `Part ${episodeRow.part_number} of ${publicSeriesTitle}: how ${episodeRow.central_topic || cleanEpTitle} actually works—explained so simply anyone can picture it${isLongform ? '.' : ' in 60 seconds.'}`,
+        takeaway: episodeRow.main_takeaway || `In this episode of ${publicSeriesTitle}, we turn ${episodeRow.central_topic || cleanEpTitle} into a simple everyday story you'll never forget.`,
         tags: Array.from(new Set([
-          seriesRow.canonical_title.toLowerCase(),
-          `${seriesRow.canonical_title.toLowerCase()} part ${episodeRow.part_number}`,
+          publicSeriesTitle.toLowerCase(),
+          `${publicSeriesTitle.toLowerCase()} part ${episodeRow.part_number}`,
           topicTag,
           ...fallbackTags
-        ])).filter(Boolean),
+        ].map(t => stripFormatQualifiers(t).toLowerCase()))).filter(Boolean),
         hashtags: Array.from(new Set([
-          `#${seriesRow.canonical_title.replace(/[^a-zA-Z0-9]/g, '')}`,
+          `#${publicSeriesTitle.replace(/[^a-zA-Z0-9]/g, '')}`,
           `#Part${episodeRow.part_number}`,
           ...fallbackHashtags
         ])).filter(Boolean),
@@ -438,7 +498,9 @@ function generateProjectMetadata(slug, options = {}) {
           `Why Nobody Explains ${readable} This Simply`
         ],
         hookSummary: `Ever wonder how ${readable.toLowerCase()} really works without all the confusing jargon? Let's break it down with one simple picture.`,
-        takeaway: `In 60 seconds, we turn ${readable.toLowerCase()} into a fun, crystal-clear story anyone can remember and share.`,
+        takeaway: isLongform
+          ? `We turn ${readable.toLowerCase()} into a clear, step-by-step visual story anyone can remember and share.`
+          : `In 60 seconds, we turn ${readable.toLowerCase()} into a fun, crystal-clear story anyone can remember and share.`,
         tags: Array.from(new Set([slug.replace(/-/g, ' '), ...fallbackTags])).filter(Boolean),
         hashtags: fallbackHashtags,
         sources: [channelSourcesLabel],
@@ -585,6 +647,8 @@ module.exports = {
   generateAllMetadata,
   extractChaptersFromProject,
   buildDescription,
+  stripFormatQualifiers,
+  buildSeriesAwareTitle,
   TOPIC_METADATA_PROFILES
 };
 

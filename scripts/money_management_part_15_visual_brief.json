@@ -1,0 +1,98 @@
+[
+  {
+    "scene_id": 2,
+    "slug": "s02_shiny_bike_lending",
+    "narration": "Wait, how can one tiny number cost so much? Picture lending your friend your shiny new bike.",
+    "visual_intent": "Clean shiny modern bicycle side profile on bright studio background",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "modern bicycle road bike side view isolated",
+        "context_keywords": ["bicycle", "bike", "wheel", "frame"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 500,
+        "min_height": 380,
+        "min_relevance": 0.35,
+        "callouts": [
+          {
+            "id": "bike_trust_tag",
+            "label": "TRUST TEST",
+            "sublabel": "Bring It Back Clean",
+            "trigger_frame_offset": 210,
+            "anchor_x": 0.56,
+            "anchor_y": 0.42,
+            "dx": 155,
+            "dy": -70,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 5,
+    "slug": "s05_late_bill_mistake",
+    "narration": "Here's what messes folks up. First, they pay a bill late, even once. That muddies up your trust card fast.",
+    "visual_intent": "Desk calendar or paper monthly bill with pen on clean bright tabletop",
+    "luminance": "light",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "calendar planner desk reminder bill",
+        "context_keywords": ["calendar", "desk", "date", "bill", "schedule"],
+        "needs_cutout": false,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "s08_reminder_and_ten_bucks",
+    "narration": "First, set a phone reminder so you never miss a bill. Second, spend under 10 bucks out of every hundred you're allowed.",
+    "visual_intent": "Modern smartphone upright screen glowing clean on white background",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "modern smartphone screen upright isolated",
+        "context_keywords": ["smartphone", "phone", "mobile", "screen"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "portrait",
+        "min_width": 400,
+        "min_height": 450,
+        "min_relevance": 0.35,
+        "callouts": [
+          {
+            "id": "ten_percent_tag",
+            "label": "< $10 / $100",
+            "sublabel": "Tiny Slice Rule",
+            "trigger_frame_offset": 252,
+            "anchor_x": 0.56,
+            "anchor_y": 0.44,
+            "dx": 165,
+            "dy": -55,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  }
+]

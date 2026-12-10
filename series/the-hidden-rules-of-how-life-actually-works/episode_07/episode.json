@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_951b2db673fb",
+  "seriesSlug": "the-hidden-rules-of-how-life-actually-works",
+  "seriesTitle": "The Hidden Rules of How Life Actually Works",
+  "episodeId": "ep_1c0fe032283e",
+  "partNumber": 7,
+  "projectSlug": "lifethings-part-7",
+  "episodeTitle": "The Crooked-Frog Trick: Why Making Something Yourself Makes You Love It 5x More",
+  "centralTopic": "The IKEA Effect (Norton, Mochon & Ariely 2012, Journal of Consumer Psychology): why putting personal effort into building origami frogs ($0.27 vs $0.05 = 5.4x) or self-assembled boxes (+63%) boosts attachment and pride",
+  "uniqueAngle": "The Lumpy Paper Frog vs. Store-Bought Toy: builders value their own crooked paper frogs ~5x higher than outsiders—harness small hands-on effort to love healthy habits while guarding against blind pride in flawed ideas",
+  "hook": "Why do you love a lumpy paper frog you folded yourself... five times more than a neat store-bought toy?",
+  "mainTakeaway": "Effort creates love: build one tiny piece yourself to hook your brain onto good habits, and ask an honest friend when judging your own crooked creations.",
+  "topicsCovered": [
+    "IKEA Effect",
+    "Effort Justification",
+    "Habit Motivation",
+    "Behavioral Psychology",
+    "Blind Spots"
+  ],
+  "episodeSummary": "",
+  "projectDir": "videos/lifethings-part-7",
+  "artifacts": {
+    "scriptPath": "videos/lifethings-part-7/script/script.md",
+    "storyboardPath": "videos/lifethings-part-7/storyboard/storyboard.md",
+    "retentionMapPath": "videos/lifethings-part-7/retention_map.md",
+    "researchRecords": [
+      "videos/lifethings-part-7/research/research_notes.md",
+      "videos/lifethings-part-7/research/verified_calculations.json",
+      "videos/lifethings-part-7/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/lifethings-part-7/research/verified_calculations.json",
+    "voiceoverPath": "videos/lifethings-part-7/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-arlo",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/lifethings-part-7/renders/lifethings_part_7_master.mp4",
+    "youtubeMetadataPath": "videos/lifethings-part-7/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "J8xItybjhwA",
+    "url": "https://youtu.be/J8xItybjhwA",
+    "publicationStatus": "scheduled",
+    "playlistId": null
+  },
+  "status": "scheduled",
+  "statusLabel": "Scheduled",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-09T07:16:46.732Z",
+  "updatedAt": "2026-12-09T22:07:06.897Z",
+  "completedAt": "2026-12-09T07:33:22.394Z"
+}

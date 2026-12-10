@@ -27,6 +27,8 @@ export interface MaskedPhotoCardProps {
   showAttribution?: boolean;
   useBlurredPlate?: boolean;
   borderRadius?: number;
+  containerWidth?: number;
+  containerHeight?: number;
 }
 
 /**
@@ -49,11 +51,13 @@ export const MaskedPhotoCard: React.FC<MaskedPhotoCardProps> = ({
   showAttribution = false,
   useBlurredPlate = false,
   borderRadius = 22,
+  containerWidth = 900,
+  containerHeight = 460,
 }) => {
   const frame = useCurrentFrame();
 
-  const resolvedLeft = left ?? Math.round((900 - cardWidth) / 2);
-  const resolvedTop = top ?? Math.round((460 - cardHeight) / 2);
+  const resolvedLeft = left ?? Math.round((containerWidth - cardWidth) / 2);
+  const resolvedTop = top ?? Math.round((containerHeight - cardHeight) / 2);
 
   // Reveal starts partially open at frame 0 (Zero-Blank-Frame invariant) and completes smoothly
   const revealP = interpolate(frame, [0, 22], [0, 1], {

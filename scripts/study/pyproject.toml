@@ -1,0 +1,18 @@
+[project]
+name = "anymyn-study"
+version = "0.1.0"
+description = "Personal Study Mode ('Learn Concepts like a Baby') PDF ingestion, dependency resolver, Zero Black-Box verifier, and audio/render utilities."
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "pillow>=10.4",
+  "pymupdf>=1.24.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

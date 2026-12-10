@@ -14,15 +14,15 @@
   "currency": "USD",
   "localizationProfile": "usa",
   "status": "active",
-  "producedCount": 5,
-  "latestCompletedPart": 5,
-  "nextPartNumber": 6,
+  "producedCount": 7,
+  "latestCompletedPart": 7,
+  "nextPartNumber": 8,
   "youtubePlaylistId": null,
   "visualIdentityNotes": "Unified 3-luminance studio (Dark #080808 / Light #EBEBEB / Channel Accent), tactile physical metaphors, zero clutter",
   "narrativeIdentityNotes": "Curious 10-Year-Old standard, spoken delivery, retention-engineered open loops",
   "educationalRoadmap": [],
   "createdAt": "2026-12-03T08:22:00.896Z",
-  "updatedAt": "2026-12-08T09:33:26.280Z",
+  "updatedAt": "2026-12-09T22:07:06.897Z",
   "episodes": [
     {
       "episodeId": "ep_ad2d4ecd2c27",
@@ -71,7 +71,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-03T08:22:01.035Z",
-      "updatedAt": "2026-12-08T09:33:26.261Z",
+      "updatedAt": "2026-12-09T22:07:06.881Z",
       "completedAt": "2026-12-03T08:36:25.555Z"
     },
     {
@@ -116,7 +116,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-04T15:46:42.685Z",
-      "updatedAt": "2026-12-08T09:33:26.267Z",
+      "updatedAt": "2026-12-09T22:07:06.884Z",
       "completedAt": "2026-12-04T16:16:58.575Z"
     },
     {
@@ -161,7 +161,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-04T20:04:32.530Z",
-      "updatedAt": "2026-12-08T09:33:26.272Z",
+      "updatedAt": "2026-12-09T22:07:06.887Z",
       "completedAt": "2026-12-04T20:43:22.120Z"
     },
     {
@@ -206,7 +206,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-07T13:23:20.119Z",
-      "updatedAt": "2026-12-08T09:33:26.276Z",
+      "updatedAt": "2026-12-09T22:07:06.889Z",
       "completedAt": "2026-12-07T13:42:52.993Z"
     },
     {
@@ -251,8 +251,110 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-08T07:47:15.223Z",
-      "updatedAt": "2026-12-08T09:33:26.280Z",
+      "updatedAt": "2026-12-09T22:07:06.892Z",
       "completedAt": "2026-12-08T08:27:19.899Z"
+    },
+    {
+      "episodeId": "ep_b338a84705fb",
+      "seriesId": "ser_951b2db673fb",
+      "partNumber": 6,
+      "projectSlug": "lifethings-part-6",
+      "episodeTitle": "The Silent Phone Magnet: Why a Face-Down Phone Still Steals Your Focus",
+      "centralTopic": "Smartphone Brain Drain (Ward et al. 2017 JACR; Thornton et al. 2014): why the mere presence of a silent, face-down phone on your desk drains attention compared to placing it in another room",
+      "uniqueAngle": "The Puppy-Under-the-Chair Trap: even when a silent phone sits face-down, part of your brain stays stuck guarding it like a puppy eyeing your snacks—putting it in another room gives your full focus back",
+      "hook": "Put your phone face-down and silent on your desk. Think it's leaving your brain alone? Nope—it's still stealing your smarts!",
+      "mainTakeaway": "Flipping your phone upside down isn't enough—its mere presence drains focus while your brain silently monitors it, so put it in another room for deep work.",
+      "topicsCovered": [
+        "Brain Drain",
+        "Attention",
+        "Smartphone Distraction",
+        "Deep Focus",
+        "Behavioral Science"
+      ],
+      "episodeSummary": "",
+      "projectDir": "videos/lifethings-part-6",
+      "artifacts": {
+        "scriptPath": "videos/lifethings-part-6/script/script.md",
+        "storyboardPath": "videos/lifethings-part-6/storyboard/storyboard.md",
+        "retentionMapPath": "videos/lifethings-part-6/retention_map.md",
+        "researchRecords": [
+          "videos/lifethings-part-6/research/research_notes.md",
+          "videos/lifethings-part-6/research/verified_calculations.json",
+          "videos/lifethings-part-6/research/verify_calculations.py"
+        ],
+        "calculationsPath": "videos/lifethings-part-6/research/verified_calculations.json",
+        "voiceoverPath": "videos/lifethings-part-6/audio/voiceover_gemini_original.mp3",
+        "voiceId": "en-us-arlo",
+        "voiceModel": "gemini-3.8-flash-tts",
+        "finalVideoPath": "videos/lifethings-part-6/renders/lifethings_part_6_master.mp4",
+        "youtubeMetadataPath": "videos/lifethings-part-6/youtube_metadata.json"
+      },
+      "youtube": {
+        "videoId": "q3OuFqaOvOU",
+        "url": "https://youtu.be/q3OuFqaOvOU",
+        "publicationStatus": "scheduled",
+        "playlistId": null
+      },
+      "status": "scheduled",
+      "statusLabel": "Scheduled",
+      "isProduced": true,
+      "isInProgress": false,
+      "qcPassed": true,
+      "lastError": null,
+      "createdAt": "2026-12-09T01:27:01.108Z",
+      "updatedAt": "2026-12-09T22:07:06.894Z",
+      "completedAt": "2026-12-09T01:35:59.698Z"
+    },
+    {
+      "episodeId": "ep_1c0fe032283e",
+      "seriesId": "ser_951b2db673fb",
+      "partNumber": 7,
+      "projectSlug": "lifethings-part-7",
+      "episodeTitle": "The Crooked-Frog Trick: Why Making Something Yourself Makes You Love It 5x More",
+      "centralTopic": "The IKEA Effect (Norton, Mochon & Ariely 2012, Journal of Consumer Psychology): why putting personal effort into building origami frogs ($0.27 vs $0.05 = 5.4x) or self-assembled boxes (+63%) boosts attachment and pride",
+      "uniqueAngle": "The Lumpy Paper Frog vs. Store-Bought Toy: builders value their own crooked paper frogs ~5x higher than outsiders—harness small hands-on effort to love healthy habits while guarding against blind pride in flawed ideas",
+      "hook": "Why do you love a lumpy paper frog you folded yourself... five times more than a neat store-bought toy?",
+      "mainTakeaway": "Effort creates love: build one tiny piece yourself to hook your brain onto good habits, and ask an honest friend when judging your own crooked creations.",
+      "topicsCovered": [
+        "IKEA Effect",
+        "Effort Justification",
+        "Habit Motivation",
+        "Behavioral Psychology",
+        "Blind Spots"
+      ],
+      "episodeSummary": "",
+      "projectDir": "videos/lifethings-part-7",
+      "artifacts": {
+        "scriptPath": "videos/lifethings-part-7/script/script.md",
+        "storyboardPath": "videos/lifethings-part-7/storyboard/storyboard.md",
+        "retentionMapPath": "videos/lifethings-part-7/retention_map.md",
+        "researchRecords": [
+          "videos/lifethings-part-7/research/research_notes.md",
+          "videos/lifethings-part-7/research/verified_calculations.json",
+          "videos/lifethings-part-7/research/verify_calculations.py"
+        ],
+        "calculationsPath": "videos/lifethings-part-7/research/verified_calculations.json",
+        "voiceoverPath": "videos/lifethings-part-7/audio/voiceover_gemini_original.mp3",
+        "voiceId": "en-us-arlo",
+        "voiceModel": "gemini-3.8-flash-tts",
+        "finalVideoPath": "videos/lifethings-part-7/renders/lifethings_part_7_master.mp4",
+        "youtubeMetadataPath": "videos/lifethings-part-7/youtube_metadata.json"
+      },
+      "youtube": {
+        "videoId": "J8xItybjhwA",
+        "url": "https://youtu.be/J8xItybjhwA",
+        "publicationStatus": "scheduled",
+        "playlistId": null
+      },
+      "status": "scheduled",
+      "statusLabel": "Scheduled",
+      "isProduced": true,
+      "isInProgress": false,
+      "qcPassed": true,
+      "lastError": null,
+      "createdAt": "2026-12-09T07:16:46.732Z",
+      "updatedAt": "2026-12-09T22:07:06.897Z",
+      "completedAt": "2026-12-09T07:33:22.394Z"
     }
   ]
 }

@@ -20,6 +20,8 @@ export interface CalloutOverlayProps {
   callouts: CalloutSpec[];
   subjectRect: FittedFrameRect;
   luminance: LuminanceType;
+  containerWidth?: number;
+  containerHeight?: number;
 }
 
 /**
@@ -30,6 +32,8 @@ export const CalloutOverlay: React.FC<CalloutOverlayProps> = ({
   callouts,
   subjectRect,
   luminance,
+  containerWidth = 900,
+  containerHeight = 460,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -62,9 +66,9 @@ export const CalloutOverlay: React.FC<CalloutOverlayProps> = ({
         const ax = Math.round(subjectRect.left + c.anchor.x * subjectRect.width);
         const ay = Math.round(subjectRect.top + c.anchor.y * subjectRect.height);
 
-        // Keep pill and leader inside the 900x460 Hero Action Box
-        const targetX = Math.max(180, Math.min(710, ax + c.labelOffset.dx));
-        const targetY = Math.max(42, Math.min(404, ay + c.labelOffset.dy));
+        // Keep pill and leader inside the Hero Action Box
+        const targetX = Math.max(180, Math.min(containerWidth - 190, ax + c.labelOffset.dx));
+        const targetY = Math.max(42, Math.min(containerHeight - 56, ay + c.labelOffset.dy));
         const elbowX = Math.round((ax + targetX) / 2);
 
         const accent = c.accentColor ?? getDefaultAccentForLuminance(luminance);
@@ -86,9 +90,9 @@ export const CalloutOverlay: React.FC<CalloutOverlayProps> = ({
         return (
           <React.Fragment key={c.id}>
             <svg
-              width={900}
-              height={460}
-              viewBox="0 0 900 460"
+              width={containerWidth}
+              height={containerHeight}
+              viewBox={`0 0 ${containerWidth} ${containerHeight}`}
               fill="none"
               style={{
                 position: "absolute",
@@ -125,7 +129,7 @@ export const CalloutOverlay: React.FC<CalloutOverlayProps> = ({
               style={{
                 position: "absolute",
                 left: alignRight ? undefined : targetX + 8,
-                right: alignRight ? 900 - targetX + 8 : undefined,
+                right: alignRight ? containerWidth - targetX + 8 : undefined,
                 top: targetY - 22,
                 opacity: frame >= start + 4 ? badgeSpring : 0,
                 transform: `scale(${0.86 + badgeSpring * 0.14})`,

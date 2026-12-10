@@ -1,5 +1,18 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
+import { LearnMoneyLongPart1 } from "./learn-money-long-part-1/LearnMoneyLongPart1";
+import { LearnMoneyLongPart1Thumbnail } from "./learn-money-long-part-1/Thumbnail";
+import { VIDEO_CONFIG as LEARN_MONEY_LONG_PART_1_CONFIG } from "./learn-money-long-part-1/constants";
+import { LongformShowcase } from "./longform-showcase/LongformShowcase";
+import { VIDEO_CONFIG as LONGFORM_SHOWCASE_CONFIG } from "./longform-showcase/constants";
+import { LifethingsPart7 } from "./lifethings-part-7/LifethingsPart7";
+import { VIDEO_CONFIG as LIFETHINGS_PART_7_CONFIG } from "./lifethings-part-7/constants";
+import { MoneyManagementPart16 } from "./money-management-part-16/MoneyManagementPart16";
+import { VIDEO_CONFIG as MONEY_MANAGEMENT_PART_16_CONFIG } from "./money-management-part-16/constants";
+import { LifethingsPart6 } from "./lifethings-part-6/LifethingsPart6";
+import { VIDEO_CONFIG as LIFETHINGS_PART_6_CONFIG } from "./lifethings-part-6/constants";
+import { MoneyManagementPart15 } from "./money-management-part-15/MoneyManagementPart15";
+import { VIDEO_CONFIG as MONEY_MANAGEMENT_PART_15_CONFIG } from "./money-management-part-15/constants";
 import { LifethingsPart5 } from "./lifethings-part-5/LifethingsPart5";
 import { VIDEO_CONFIG as LIFETHINGS_PART_5_CONFIG } from "./lifethings-part-5/constants";
 import { LearnMoneyPart3 } from "./learn-money-part-3/LearnMoneyPart3";
@@ -48,6 +61,60 @@ import { MyComposition } from "./Composition";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="LearnMoneyLongPart1"
+        component={LearnMoneyLongPart1}
+        durationInFrames={LEARN_MONEY_LONG_PART_1_CONFIG.totalFrames}
+        fps={LEARN_MONEY_LONG_PART_1_CONFIG.fps}
+        width={LEARN_MONEY_LONG_PART_1_CONFIG.width}
+        height={LEARN_MONEY_LONG_PART_1_CONFIG.height}
+      />
+      <Still
+        id="LearnMoneyLongPart1Thumb"
+        component={LearnMoneyLongPart1Thumbnail}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="MoneyManagementPart16"
+        component={MoneyManagementPart16}
+        durationInFrames={MONEY_MANAGEMENT_PART_16_CONFIG.totalFrames}
+        fps={MONEY_MANAGEMENT_PART_16_CONFIG.fps}
+        width={MONEY_MANAGEMENT_PART_16_CONFIG.width}
+        height={MONEY_MANAGEMENT_PART_16_CONFIG.height}
+      />
+      <Composition
+        id="LifethingsPart7"
+        component={LifethingsPart7}
+        durationInFrames={LIFETHINGS_PART_7_CONFIG.totalFrames}
+        fps={LIFETHINGS_PART_7_CONFIG.fps}
+        width={LIFETHINGS_PART_7_CONFIG.width}
+        height={LIFETHINGS_PART_7_CONFIG.height}
+      />
+      <Composition
+        id="LongformShowcase"
+        component={LongformShowcase}
+        durationInFrames={LONGFORM_SHOWCASE_CONFIG.totalFrames}
+        fps={LONGFORM_SHOWCASE_CONFIG.fps}
+        width={LONGFORM_SHOWCASE_CONFIG.width}
+        height={LONGFORM_SHOWCASE_CONFIG.height}
+      />
+      <Composition
+        id="LifethingsPart6"
+        component={LifethingsPart6}
+        durationInFrames={LIFETHINGS_PART_6_CONFIG.totalFrames}
+        fps={LIFETHINGS_PART_6_CONFIG.fps}
+        width={LIFETHINGS_PART_6_CONFIG.width}
+        height={LIFETHINGS_PART_6_CONFIG.height}
+      />
+      <Composition
+        id="MoneyManagementPart15"
+        component={MoneyManagementPart15}
+        durationInFrames={MONEY_MANAGEMENT_PART_15_CONFIG.totalFrames}
+        fps={MONEY_MANAGEMENT_PART_15_CONFIG.fps}
+        width={MONEY_MANAGEMENT_PART_15_CONFIG.width}
+        height={MONEY_MANAGEMENT_PART_15_CONFIG.height}
+      />
       <Composition
         id="LifethingsPart5"
         component={LifethingsPart5}

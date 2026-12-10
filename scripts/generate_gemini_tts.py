@@ -22,8 +22,10 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import urllib.error
 import urllib.request
+import wave
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -322,6 +324,104 @@ def synthesize_gemini_tts(
     return b"".join(audio_chunks), mime_type
 
 
+def split_narration_chunks(text: str, max_chars: int = 1800) -> list[str]:
+    """Split long-form narration into paragraph/sentence chunks <= max_chars."""
+    clean = re.sub(r"\r\n", "\n", text.strip())
+    if len(clean) <= max_chars:
+        return [clean]
+
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n+", clean) if p.strip()]
+    chunks: list[str] = []
+    current = ""
+
+    def flush_current() -> None:
+        nonlocal current
+        if current.strip():
+            chunks.append(current.strip())
+            current = ""
+
+    for para in paragraphs:
+        if len(para) <= max_chars:
+            candidate = f"{current}\n\n{para}" if current else para
+            if len(candidate) <= max_chars:
+                current = candidate
+            else:
+                flush_current()
+                current = para
+            continue
+
+        # Split oversized paragraph at sentence boundaries
+        flush_current()
+        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", para) if s.strip()]
+        for sent in sentences:
+            if len(sent) > max_chars:
+                # Word-level wrap fallback for ultra-long run-on sentences
+                words = sent.split()
+                for w in words:
+                    cand = f"{current} {w}".strip() if current else w
+                    if len(cand) <= max_chars:
+                        current = cand
+                    else:
+                        flush_current()
+                        current = w
+            else:
+                cand = f"{current} {sent}".strip() if current else sent
+                if len(cand) <= max_chars:
+                    current = cand
+                else:
+                    flush_current()
+                    current = sent
+        flush_current()
+
+    flush_current()
+    return chunks or [clean]
+
+
+def concatenate_wav_chunks(wav_paths: list[Path], out_wav: Path, pause_ms: int = 160) -> None:
+    """Concatenate PCM WAV chunks with brief natural silence padding via ffmpeg/wave."""
+    if len(wav_paths) == 1:
+        shutil.copy2(wav_paths[0], out_wav)
+        return
+
+    with wave.open(str(wav_paths[0]), "rb") as w0:
+        params = w0.getparams()
+        nchannels, sampwidth, framerate = params.nchannels, params.sampwidth, params.framerate
+
+    silence_frames = int(framerate * (pause_ms / 1000.0))
+    silence_bytes = b"\x00" * (silence_frames * nchannels * sampwidth)
+
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(out_wav), "wb") as out_f:
+        out_f.setnchannels(nchannels)
+        out_f.setsampwidth(sampwidth)
+        out_f.setframerate(framerate)
+        for idx, p in enumerate(wav_paths):
+            with wave.open(str(p), "rb") as wi:
+                if (
+                    wi.getnchannels() == nchannels
+                    and wi.getsampwidth() == sampwidth
+                    and wi.getframerate() == framerate
+                ):
+                    out_f.writeframes(wi.readframes(wi.getnframes()))
+                else:
+                    # Normalize mismatched chunk format cleanly via ffmpeg
+                    norm_wav = p.with_name(p.stem + "_norm.wav")
+                    subprocess.run(
+                        [
+                            "ffmpeg", "-y", "-i", str(p),
+                            "-ar", str(framerate), "-ac", str(nchannels),
+                            "-sample_fmt", "s16", str(norm_wav),
+                        ],
+                        check=True,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                    )
+                    with wave.open(str(norm_wav), "rb") as wn:
+                        out_f.writeframes(wn.readframes(wn.getnframes()))
+            if idx < len(wav_paths) - 1 and silence_bytes:
+                out_f.writeframes(silence_bytes)
+
+
 def convert_wav_to_mp3(wav_path: Path, mp3_path: Path, sample_rate: int = 44100) -> None:
     """Convert raw Gemini WAV into stereo 44.1 kHz 192 kbps MP3."""
     mp3_path.parent.mkdir(parents=True, exist_ok=True)
@@ -443,18 +543,41 @@ def generate_for_project(args: argparse.Namespace) -> dict[str, Any]:
         shutil.copy2(out_mp3, archive_dir / f"{out_mp3.stem}_{ts}{out_mp3.suffix}")
 
     api_key = resolve_api_key(root, args.api_key)
-    audio_bytes, mime_type = synthesize_gemini_tts(
-        api_key=api_key,
-        text=script_text,
-        model=model,
-        voice=voice,
-        style=style,
-        language_code=language_code,
-        temperature=temperature,
-    )
+    chunk_chars = max(400, int(getattr(args, "chunk_chars", 1800) or 1800))
+    chunks = split_narration_chunks(script_text, max_chars=chunk_chars)
 
     out_wav.parent.mkdir(parents=True, exist_ok=True)
-    out_wav.write_bytes(audio_bytes)
+    if len(chunks) == 1:
+        audio_bytes, mime_type = synthesize_gemini_tts(
+            api_key=api_key,
+            text=chunks[0],
+            model=model,
+            voice=voice,
+            style=style,
+            language_code=language_code,
+            temperature=temperature,
+        )
+        out_wav.write_bytes(audio_bytes)
+    else:
+        mime_type = "audio/wav"
+        with tempfile.TemporaryDirectory(prefix="anymyn_tts_") as tmpdir:
+            chunk_wavs: list[Path] = []
+            for idx, chunk_text in enumerate(chunks, start=1):
+                chunk_bytes, chunk_mime = synthesize_gemini_tts(
+                    api_key=api_key,
+                    text=chunk_text,
+                    model=model,
+                    voice=voice,
+                    style=style,
+                    language_code=language_code,
+                    temperature=temperature,
+                )
+                mime_type = chunk_mime
+                c_path = Path(tmpdir) / f"chunk_{idx:03d}.wav"
+                c_path.write_bytes(chunk_bytes)
+                chunk_wavs.append(c_path)
+            concatenate_wav_chunks(chunk_wavs, out_wav, pause_ms=160)
+
     convert_wav_to_mp3(out_wav, out_mp3)
     qc = probe_audio_stream(out_mp3)
 
@@ -470,6 +593,7 @@ def generate_for_project(args: argparse.Namespace) -> dict[str, Any]:
         "temperature": temperature,
         "languageCode": language_code,
         "mimeType": mime_type,
+        "chunkCount": len(chunks),
         "scriptSource": script_source,
         "scriptFingerprint": fingerprint,
         "characterCount": len(script_text),
@@ -513,6 +637,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--style", help=f"SpeechMetadata style directive (default: '{DEFAULT_STYLE}').")
     parser.add_argument("--temperature", type=float, help="Optional Gemini TTS sampling temperature (e.g. 2.0 for Arlo).")
     parser.add_argument("--language", help=f"BCP-47 language code (default: {DEFAULT_LANGUAGE}).")
+    parser.add_argument("--chunk-chars", type=int, default=1800, help="Max characters per TTS request for long-form chunking (default: 1800).")
     parser.add_argument("--api-key", help="Optional explicit Gemini API key.")
     parser.add_argument("--force", action="store_true", help="Force regeneration even if fingerprint matches.")
     parser.add_argument("--json", action="store_true", help="Print structured JSON result.")

@@ -36,9 +36,13 @@ SFX and BGM must NEVER overpower or compete with the voiceover. The voiceover ca
    - **NEVER** do `master *= 0.96 / peak`! If an SFX hit spikes, dividing the entire master by peak squashes the voiceover down into a whisper.
    - **ALWAYS** use `soft_knee_limiter` from `scripts/audio_mixer.py` (C1 continuous soft saturation above 0.90 amplitude). Voiceover dynamics and volume remain 100% uncompromised.
 6. **Implementation Requirement**:
+   - **Curated Studio SFX Library (`public/audio/sfx/`)**: Prefer the 23 curated 48 kHz stereo `.wav` effects in `public/audio/sfx/` over raw synthesized beeps/whooshes (`c01_transitions`, `c02_tactile_clicks`, `c03_ui_pops`, `c04_data_ticks`, `c05_payoff_chimes`, `c06_subtle_impacts`).
    - In Python audio generation scripts (`scripts/build_<topic>_audio.py`):
      ```python
      from audio_mixer import smart_mix_stems, print_telemetry_report
+     from sfx_library import place_sfx, place_transition_sfx
+     place_sfx(sfx_left, sfx_right, "pop", t_sec=0.45, sr=sample_rate)
+     place_transition_sfx(sfx_left, sfx_right, "whip_pan_right", t_sec=5.74, sr=sample_rate)
      master_stereo, telemetry = smart_mix_stems(
          voice=aligned_voice,
          music=music_stem,
@@ -52,10 +56,11 @@ SFX and BGM must NEVER overpower or compete with the voiceover. The voiceover ca
    - In Remotion JSX `<Audio>` components:
      ```tsx
      import { SMART_VOLUMES } from "../../audio/volumeConfig";
+     import { getSfxSrc, getSfxDefaultVolume } from "../../audio/sfxCatalog";
      <Audio src={staticFile("audio/voiceover.mp3")} volume={SMART_VOLUMES.VOICE} />
      <Audio src={staticFile("audio/ambient_bed.wav")} volume={SMART_VOLUMES.BGM_PAUSE} />
-     <Audio src={staticFile("audio/click.wav")} volume={SMART_VOLUMES.SFX_ACCENT} />
-     <Audio src={staticFile("audio/whoosh.wav")} volume={SMART_VOLUMES.SFX_TRANSITION} />
+     <Audio src={getSfxSrc("keycapThock")} volume={getSfxDefaultVolume("keycapThock")} />
+     <Audio src={getSfxSrc("whoosh")} volume={getSfxDefaultVolume("whoosh")} />
      ```
 7. **Commercial YouTube Shorts Integrated Loudness & Vocal Leveling Invariant**:
    - Master audio volume in mobile vertical video must NEVER be too low or quiet (the "half volume" symptom caused by raw uncompressed speech peaks).
@@ -122,7 +127,7 @@ This repository hosts the complete end-to-end production pipeline:
 
 1. **Series Memory & Next-Video Workflow (`.agents/skills/video-series-director/SKILL.md`):**
    - Never rely on chat memory for series history. Always inspect the SQLite registry (`studio/control-center/data/anymyn_studio.db`) via:
-     `node studio/control-center/series_cli.js list --json` (and `ask_question` with clickable options on fresh continuation requests) or `series_cli.js detect "<request>"`.
+     `node studio/control-center/series_cli.js channels --json`, `list --json`, or `detect "<request>" --json`, and always ask unresolved **channel**, **format (`Short-Form 9:16` vs `Long-Form 16:9`)**, and **series** via `ask_question` before starting production.
    - Enforce USA-first localization (`studio/config/localization.json`, `node studio/control-center/localization_manager.js audit <slug>`).
    - **Automated Gemini 3.8 Flash TTS (Default at Phase 9):** Generate voiceovers automatically via `python3 scripts/generate_gemini_tts.py --slug <slug>` (`gemini-3.8-flash-tts`, speaker `en-us-mako` / **Mako**, style `Intense dramatic`, `en-US`, keyed via `.env` `GEMINI_API_KEY`) without stopping for manual ElevenLabs copy-paste unless explicitly requested.
 2. **Real Whisper Alignment & Creative Director Blueprint (`.agents/skills/creative-director-blueprint/SKILL.md`):**
@@ -146,3 +151,24 @@ Scripts MUST NOT sound like a serious documentary, school textbook, or dry finan
    - **Kitchen-Table Voice:** Target Flesch-Kincaid Grade `<= 4.5` (`<= 5.5` hard cap), `7–11` words per sentence, natural contractions (`don't`, `it's`, `you're`), and zero stiff corporate vocabulary.
 2. **Mandatory Pre-Voiceover Script Gate:**
    - Before running `generate_gemini_tts.py`, run `python3 scripts/audit_script.py videos/<slug>/script/script.md` and resolve every `ERROR` until it outputs `[PASS]` (exit code `0`).
+
+---
+
+## 8. LONG-FORM 16:9 VIDEO PIPELINE (ADAPTED FROM SHORT-FORM PIPELINE)
+
+When producing **16:9 Widescreen Long-Form** videos (`1920×1080` @ 60 FPS):
+
+1. **Follow the Long-Form, Creative Director & Thumbnail Skills:**
+   - Orchestration: `.agents/skills/longform-video-director/SKILL.md`
+   - Visual Editing Direction (same Vox/Apple Luminance Pendulum, 4-Typeface Engine, Kinetic Choreography, Camera Impulses & Optical Transitions adapted to 16:9): `.agents/skills/creative-director-blueprint/SKILL.md`
+   - Eye-Catching YouTube Thumbnail (`1280×720`, VidIQ-backed 3-Element Rule & mobile squint test): `.agents/skills/longform-thumbnail-director/SKILL.md`
+2. **Human-Sounding Public Titles & 16:9 Widescreen Composition (`src/kit/longform/`):**
+   - **Never** write `"Long-Form"`, `"Long Form"`, `"Short-Form"`, or `"16:9"` in public-facing YouTube video titles, series lines, tags, or hashtags; use human-sounding titles such as `Learn Money Like a Baby... Part 1`.
+   - Build scenes with [`LongformSceneRenderer`](src/kit/longform/LongformSceneRenderer.tsx) (`LongformSceneMeta`), reusing [`SafeZoneContainer`](src/kit/scene/SafeZoneContainer.tsx) (`1920×1080`, safe box `X: 120–1800px`, `Y: 80–1000px`), [`TypographyStack`](src/kit/scene/Typography.tsx), [`SmartHeroSlot`](src/kit/media/SmartHeroSlot.tsx), and [`SceneTransitionOverlay`](src/kit/scene/Transitions.tsx) across `split_hero_left`, `split_hero_right`, `stacked_cinema`, and `typo_hero` layouts while preserving Zero-Blank-Frame (`localFrame = 0` visible).
+3. **Long-Form Pipeline Gates:**
+   - Script audit: `python3 scripts/audit_script.py videos/<slug>/script/script.md --format longform`
+   - Chunked Gemini TTS: `python3 scripts/generate_gemini_tts.py --slug "<slug>" --channel "<channel-key>"` (auto-chunks >1,800 chars and stitches WAVs cleanly)
+   - Stills verification: `python3 scripts/audit_longform_stills.py --composition <CompositionId> --frames ...`
+   - Custom Thumbnail (`1280×720` `< 2 MB`): render via `<Still>` / [`ThumbnailStage`](src/kit/longform/ThumbnailStage.tsx) and run `python3 scripts/audit_thumbnail.py videos/<slug>/qc/thumbnail.png --slug <slug> --register`
+   - Finalization & 16:9 QC: `python3 scripts/finalize_episode.py --slug <slug> --topic <topic> --mp4 out/<topic>-master.mp4 --format longform`
+

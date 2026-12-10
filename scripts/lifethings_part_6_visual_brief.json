@@ -1,0 +1,62 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "s01_face_down_hook",
+    "narration": "Put your phone face-down and silent on your desk? Think it's leaving your brain alone?",
+    "visual_intent": "Smartphone placed face down on clean wooden desk workspace",
+    "luminance": "dark",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "smartphone face down wooden desk workspace",
+        "context_keywords": ["smartphone", "phone", "desk", "table"],
+        "needs_cutout": false,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 6,
+    "slug": "s06_puppy_under_chair",
+    "narration": "Now picture a puppy sitting right under your chair, eyeing your snacks! Even if that puppy never barks once, half your brain keeps peeking down.",
+    "visual_intent": "Cute golden puppy dog sitting alert looking up on clean neutral background",
+    "luminance": "accent",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "cute puppy sitting looking up isolated",
+        "context_keywords": ["puppy", "dog", "sitting", "cute"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420,
+        "min_relevance": 0.35,
+        "callouts": [
+          {
+            "id": "puppy_brain_tag",
+            "label": "HALF YOUR BRAIN",
+            "sublabel": "Silently Peeking",
+            "trigger_frame_offset": 570,
+            "anchor_x": 0.56,
+            "anchor_y": 0.44,
+            "dx": 165,
+            "dy": -55,
+            "accent_color": "#FFF0BD"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -14,6 +14,9 @@ export interface SplitCompareVisualProps {
   luminance: LuminanceType;
   durationFrames: number;
   accentColor?: string;
+  containerWidth?: number;
+  containerHeight?: number;
+  showFrameReticles?: boolean;
 }
 
 /**
@@ -27,6 +30,9 @@ export const SplitCompareVisual: React.FC<SplitCompareVisualProps> = ({
   luminance,
   durationFrames,
   accentColor: customAccentColor,
+  containerWidth = 900,
+  containerHeight = 460,
+  showFrameReticles = true,
 }) => {
   const frame = useCurrentFrame();
 
@@ -37,41 +43,48 @@ export const SplitCompareVisual: React.FC<SplitCompareVisualProps> = ({
   });
 
   const accentColor = customAccentColor ?? getDefaultAccentForLuminance(luminance);
+  const halfWidth = Math.round((containerWidth - 80) / 2);
+  const halfHeight = containerHeight - 40;
+  const maxCutoutW = halfWidth - 50;
+  const maxCutoutH = halfHeight - 40;
+  const cardW = halfWidth - 15;
+  const cardH = halfHeight - 40;
+  const rightLeft = containerWidth - 20 - halfWidth;
 
   return (
     <div
       style={{
         position: "relative",
-        width: 900,
-        height: 460,
+        width: containerWidth,
+        height: containerHeight,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
       }}
     >
       {/* Left Half */}
-      <div style={{ position: "absolute", left: 20, top: 20, width: 410, height: 420 }}>
+      <div style={{ position: "absolute", left: 20, top: 20, width: halfWidth, height: halfHeight }}>
         {leftAsset.isCutout ? (
           <CutoutSubject
             asset={leftAsset}
             luminance={luminance}
             entrance="slide_left"
-            maxWidth={360}
-            maxHeight={380}
-            containerWidth={410}
-            containerHeight={420}
+            maxWidth={maxCutoutW}
+            maxHeight={maxCutoutH}
+            containerWidth={halfWidth}
+            containerHeight={halfHeight}
           />
         ) : (
           <MaskedPhotoCard
             asset={leftAsset}
             luminance={luminance}
             revealStyle="diagonal_wipe"
-            cardWidth={395}
-            cardHeight={380}
+            cardWidth={cardW}
+            cardHeight={cardH}
             left={8}
             top={20}
             durationFrames={durationFrames}
-            showFrameReticles={true}
+            showFrameReticles={showFrameReticles}
           />
         )}
       </div>
@@ -80,10 +93,10 @@ export const SplitCompareVisual: React.FC<SplitCompareVisualProps> = ({
       <div
         style={{
           position: "absolute",
-          left: 449,
+          left: Math.round(containerWidth / 2) - 1,
           top: 40,
           width: 3,
-          height: 380,
+          height: containerHeight - 80,
           backgroundColor: accentColor,
           borderRadius: 2,
           transformOrigin: "center center",
@@ -94,29 +107,29 @@ export const SplitCompareVisual: React.FC<SplitCompareVisualProps> = ({
       />
 
       {/* Right Half */}
-      <div style={{ position: "absolute", left: 470, top: 20, width: 410, height: 420 }}>
+      <div style={{ position: "absolute", left: rightLeft, top: 20, width: halfWidth, height: halfHeight }}>
         {rightAsset ? (
           rightAsset.isCutout ? (
             <CutoutSubject
               asset={rightAsset}
               luminance={luminance}
               entrance="slide_right"
-              maxWidth={360}
-              maxHeight={380}
-              containerWidth={410}
-              containerHeight={420}
+              maxWidth={maxCutoutW}
+              maxHeight={maxCutoutH}
+              containerWidth={halfWidth}
+              containerHeight={halfHeight}
             />
           ) : (
             <MaskedPhotoCard
               asset={rightAsset}
               luminance={luminance}
               revealStyle="split_curtain"
-              cardWidth={395}
-              cardHeight={380}
+              cardWidth={cardW}
+              cardHeight={cardH}
               left={8}
               top={20}
               durationFrames={durationFrames}
-              showFrameReticles={true}
+              showFrameReticles={showFrameReticles}
             />
           )
         ) : (

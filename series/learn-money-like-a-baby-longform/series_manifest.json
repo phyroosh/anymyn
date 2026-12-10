@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "sourceOfTruth": "studio/control-center/data/anymyn_studio.db",
+  "seriesId": "ser_010874d5ef26",
+  "slug": "learn-money-like-a-baby-longform",
+  "channelKey": "anymyn-finance",
+  "canonicalTitle": "Learn Money Like a Baby (Long-Form)",
+  "description": "5-to-6-minute Light-Theme Editorial deep dives explaining how money, banking, inflation, debt, and investing actually work from zero—using playful physical toys, verified US data, and zero jargon.",
+  "generalTopic": "Complete Money Fundamentals from Scratch (Long-Form 5-6 Min Editions)",
+  "targetAudience": "Curious 10-year-olds and everyday US learners starting from zero financial background",
+  "language": "en",
+  "languageLocale": "en-US",
+  "targetMarket": "United States",
+  "currency": "USD",
+  "localizationProfile": "usa",
+  "status": "active",
+  "producedCount": 1,
+  "latestCompletedPart": 1,
+  "nextPartNumber": 2,
+  "youtubePlaylistId": null,
+  "visualIdentityNotes": "Unified 3-luminance studio (Dark #080808 / Light #EBEBEB / Channel Accent), tactile toy-first physical metaphors, zero clutter",
+  "narrativeIdentityNotes": "Explain-Like-I-m-10 (ELI10) storytelling: toy-first analogies, zero textbook attribution, 3-number diet, kitchen-table spoken English, scripts/audit_script.py PASS",
+  "educationalRoadmap": [],
+  "createdAt": "2026-12-09T07:49:48.437Z",
+  "updatedAt": "2026-12-09T22:07:06.904Z",
+  "episodes": [
+    {
+      "episodeId": "ep_259f41adb9a8",
+      "seriesId": "ser_010874d5ef26",
+      "partNumber": 1,
+      "projectSlug": "learn-money-long-part-1",
+      "episodeTitle": "The Whole Money Game From Zero (4 Rules Nobody Taught You)",
+      "centralTopic": "How cash shrinks over time, why normal bank accounts lag behind, how credit card debt snowballs backward, and how a simple 3-jar system + 500-company basket builds wealth",
+      "uniqueAngle": "The 4-Part Money Engine: Shrinking Grocery Cart -> Bank Drip vs Shield -> Uphill Debt Snowball -> 500-Company Rolling Snowball -> 3 Kitchen Jars",
+      "hook": "Imagine locking a crisp hundred-dollar bill inside a glass box for ten years. Nobody steals a single penny—yet half your snacks vanish anyway. Wait... how?",
+      "mainTakeaway": "Cash sitting still slowly melts, debt makes snowballs roll over you, and splitting every dollar into three simple jars puts time on your side.",
+      "topicsCovered": [
+        "Inflation",
+        "High-Yield Savings",
+        "Credit Card Debt",
+        "Index Fund Compounding",
+        "Three-Jar Budgeting"
+      ],
+      "episodeSummary": "",
+      "projectDir": "videos/learn-money-long-part-1",
+      "artifacts": {
+        "scriptPath": "videos/learn-money-long-part-1/script/script.md",
+        "storyboardPath": "videos/learn-money-long-part-1/storyboard/storyboard.md",
+        "retentionMapPath": "videos/learn-money-long-part-1/retention_map.md",
+        "researchRecords": [
+          "videos/learn-money-long-part-1/research/research_notes.md",
+          "videos/learn-money-long-part-1/research/verified_calculations.json",
+          "videos/learn-money-long-part-1/research/verify_calculations.py"
+        ],
+        "calculationsPath": "videos/learn-money-long-part-1/research/verified_calculations.json",
+        "voiceoverPath": "videos/learn-money-long-part-1/audio/voiceover_gemini_original.mp3",
+        "voiceId": "en-us-koda",
+        "voiceModel": "gemini-3.8-flash-tts",
+        "finalVideoPath": "videos/learn-money-long-part-1/renders/learn_money_long_part_1_master.mp4",
+        "youtubeMetadataPath": "videos/learn-money-long-part-1/youtube_metadata.json"
+      },
+      "youtube": {
+        "videoId": null,
+        "url": null,
+        "publicationStatus": "not_uploaded",
+        "playlistId": null
+      },
+      "status": "produced",
+      "statusLabel": "Produced",
+      "isProduced": true,
+      "isInProgress": false,
+      "qcPassed": true,
+      "lastError": null,
+      "createdAt": "2026-12-09T07:50:06.564Z",
+      "updatedAt": "2026-12-09T22:07:06.903Z",
+      "completedAt": "2026-12-09T14:28:02.875Z"
+    }
+  ]
+}

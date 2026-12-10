@@ -1,0 +1,82 @@
+{
+  "episode": "learn-money-long-part-1",
+  "sources": [
+    "U.S. Bureau of Labor Statistics (BLS): CPI-U Historical Annual Inflation (~3.0% long-run benchmark)",
+    "FDIC National Rates and Rate Caps: National Savings Average (~0.40% APY) vs High-Yield Savings Benchmark (~4.00% APY)",
+    "Federal Reserve G.19 Consumer Credit Report: Commercial Bank Credit Card APR Assessed Interest (~21.5% benchmark)",
+    "S&P Dow Jones Indices: Historical S&P 500 Total Return (~10% nominal, ~7% real inflation-adjusted annualized benchmark)"
+  ],
+  "chapter1_inflation_box": {
+    "starting_cash": "100.00",
+    "annual_inflation_pct": "3.00",
+    "purchasing_power_after_10y": "74.41",
+    "purchasing_power_after_25y": "47.76",
+    "lost_power_pct_25y": "52.24",
+    "same_cart_price_after_25y": "209.38"
+  },
+  "chapter2_bank_shelf": {
+    "one_year_100_at_0_4_pct": "0.40",
+    "one_year_100_at_4_0_pct": "4.00",
+    "ten_thousand_10y_fdic": "10407.28",
+    "ten_thousand_10y_hysa": "14802.44",
+    "hysa_vs_fdic_interest_ratio": "11.79"
+  },
+  "chapter3_debt_snowball": {
+    "cc_500_at_15_per_mo": {
+      "principal": "500.00",
+      "apr_pct": "21.50",
+      "monthly_payment": "15.00",
+      "months_to_payoff": 52,
+      "years_to_payoff": "4.33",
+      "total_paid": "768.14",
+      "total_interest": "268.14",
+      "paid_multiple": "1.54"
+    },
+    "cc_1000_at_25_per_mo": {
+      "principal": "1000.00",
+      "apr_pct": "21.50",
+      "monthly_payment": "25.00",
+      "months_to_payoff": 72,
+      "years_to_payoff": "6.00",
+      "total_paid": "1775.53",
+      "total_interest": "775.53",
+      "paid_multiple": "1.78"
+    }
+  },
+  "chapter4_good_snowball": {
+    "dca_100_mo_10y_nominal_10pct": {
+      "monthly_contribution": "100.00",
+      "annual_rate_pct": "10.00",
+      "years": 10,
+      "total_contributed": "12000.00",
+      "ending_balance": "20655.20",
+      "compound_growth": "8655.20",
+      "growth_multiple": "1.72"
+    },
+    "dca_100_mo_30y_nominal_10pct": {
+      "monthly_contribution": "100.00",
+      "annual_rate_pct": "10.00",
+      "years": 30,
+      "total_contributed": "36000.00",
+      "ending_balance": "227932.53",
+      "compound_growth": "191932.53",
+      "growth_multiple": "6.33"
+    },
+    "dca_100_mo_30y_real_7pct": {
+      "monthly_contribution": "100.00",
+      "annual_rate_pct": "7.00",
+      "years": 30,
+      "total_contributed": "36000.00",
+      "ending_balance": "122708.75",
+      "compound_growth": "86708.75",
+      "growth_multiple": "3.41"
+    }
+  },
+  "chapter5_three_jars": {
+    "sample_paycheck": "100.00",
+    "jar1_bills_and_fun": "50.00",
+    "jar2_rainy_day_shield": "30.00",
+    "jar3_snowball_machine": "20.00",
+    "twenty_per_hundred_note": "20% saved/invested first before lifestyle spending"
+  }
+}

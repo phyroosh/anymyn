@@ -37,34 +37,36 @@ ANYMYN tracks recurring series in SQLite (`studio/control-center/data/anymyn_stu
 
 **Rule 0 — Never Rely on Chat Memory:** Always query the persistent registry via `series_cli.js` before responding.
 
-### 1. Fresh-Chat Next-Video & Series Continuation Protocol (2-Step Channel-First Funnel)
+### 1. Fresh-Chat Next-Video & Series Continuation Protocol (Channel + Format + Series Funnel)
 Whenever a user asks `"Let's create next video"`, `"Let's create next episode"`, `"Continue my series"`, `"Make the next part"`, or similar:
-1. **Step 1 — Channel Selection First (MANDATORY INTERACTIVE `ask_question`):**
+1. **Step 1 — Channel & Format Selection First (MANDATORY INTERACTIVE `ask_question`):**
    - Run:
      ```bash
      node studio/control-center/series_cli.js channels --json
      ```
-   - **Always ask which channel first via `ask_question`** using the returned `askQuestion` payload (skip Step 1 only if the user explicitly named a registered target channel in their prompt):
-     - `questions: [{ question: channelDiscovery.askQuestion.question, options: channelDiscovery.askQuestion.options, is_multi_select: false }]`
+   - **Always ask which channel AND which video format (`Short-Form 9:16` vs `Long-Form 16:9`) via `ask_question`** using the returned `askQuestion` and `formatAskQuestion` payloads (skip only the question(s) the user already explicitly specified in their prompt):
+     - `questions`: include `{ question: channelDiscovery.askQuestion.question, options: channelDiscovery.askQuestion.options, is_multi_select: false }` (if channel wasn't named) AND `{ question: channelDiscovery.formatAskQuestion.question, options: channelDiscovery.formatAskQuestion.options, is_multi_select: false }` (if Short-Form vs Long-Form wasn't named).
    - If the user picks `"Create a brand-new niche channel"`, guide/create the channel via `POST /api/channels` (or `ChannelsDAO`) with its niche, voice preset, and OAuth setup before proceeding.
-   - Wait for the user's clicked channel selection before inspecting series.
+   - Wait for the user's clicked channel & format selections before inspecting series.
 2. **Step 2 — Channel-Scoped Series / Standalone Decision (`ask_question`):**
    - Run:
      ```bash
      node studio/control-center/series_cli.js list --channel "<selected-channel-key>" --json
      ```
-   - **MANDATORY INTERACTIVE PROMPT (`ask_question` tool):** Do NOT ask the user to type a series name in plain text. Immediately call `ask_question` with the channel-scoped `askQuestion` payload returned by `series_cli.js list --channel "<selected-channel-key>" --json`:
+   - **MANDATORY INTERACTIVE PROMPT (`ask_question` tool):** Do NOT ask the user to type a series name in plain text. Immediately call `ask_question` with the channel-scoped `askQuestion` payload returned by `series_cli.js list --channel "<selected-channel-key>" --json` (and include `discovery.formatAskQuestion` if format was not already chosen in Step 1):
      - `questions: [{ question: discovery.askQuestion.question, options: discovery.askQuestion.options, is_multi_select: false }]`
    - Wait for the user's clicked selection (resume/continue an existing series, start a new multi-part series, or create a one-off standalone video) before inspecting or registering anything.
 
-### 2. Automatic Series & Channel Detection (Specific Topic Request)
+### 2. Automatic Series, Format & Channel Detection (Specific Topic Request)
 Whenever the user specifies a topic or title directly:
 ```bash
 node studio/control-center/series_cli.js detect "<exact user request>" --json
 ```
-- **Channel Disambiguation Gate:** If `detection.needsChannelSelection === true` and `channelAskQuestion` is returned (e.g., multiple active channels exist and the topic didn't match an existing series or name a channel), **immediately call `ask_question` with `channelAskQuestion`** before scoping series or starting research. Once chosen, re-run `series_cli.js detect "<exact user request>" --channel "<selected-channel-key>" --json`.
+- **Channel, Format & Series Disambiguation Gate (`ask_question`):**
+  - If `detection.needsChannelSelection === true` (`channelAskQuestion`), `detection.needsFormatSelection === true` (`formatAskQuestion` — Short-Form 9:16 vs Long-Form 16:9), or `detection.needsSeriesSelection === true` (`seriesAskQuestion`), **immediately call `ask_question`** with the returned clickable payloads before starting research or scripting. Once channel is chosen, re-run `series_cli.js detect "<exact user request>" --channel "<selected-channel-key>" --json` if series matching was unscoped.
 - Never auto-create a series for a clear one-off standalone video.
 - If series membership is ambiguous (`detection.needsSeriesSelection === true` or `seriesAskQuestion`), call `ask_question` with clickable options (`seriesAskQuestion` or `["(Recommended) Add as Part <N> of \"<Series Title>\"", "Create as a standalone one-off video", "Start a new multi-part series"]`).
+- **Format Branching & Public Title Rule:** Once resolved, pass `--format <short|longform>` to `series_cli.js start-episode`. If **Long-Form (`16:9`)** is chosen, execute the production workflow via [`.agents/skills/longform-video-director/SKILL.md`](../longform-video-director/SKILL.md), [`.agents/skills/creative-director-blueprint/SKILL.md`](../creative-director-blueprint/SKILL.md), and [`.agents/skills/longform-thumbnail-director/SKILL.md`](../longform-thumbnail-director/SKILL.md); if **Short-Form (`9:16`)** is chosen, proceed with the Shorts workflow below. **NEVER** include `"Long-Form"`, `"Long Form"`, `"Short-Form"`, or `"16:9"` in public-facing YouTube video titles, series lines, tags, or hashtags — keep titles natural and human-sounding (e.g. `Learn Money Like a Baby... Part 1`).
 
 ### 3. Continuity & Non-Repetitive Planning (After Series Selection)
 1. Run:
@@ -80,6 +82,7 @@ node studio/control-center/series_cli.js detect "<exact user request>" --json
    node studio/control-center/series_cli.js start-episode \
      --channel "<channel-key>" \
      --series "<series-slug>" \
+     --format "<short|longform>" \
      --part <N> \
      --title "<Episode Title>" \
      --slug "<video-slug>" \
@@ -152,7 +155,7 @@ Immediately after Phase 9 generates `voiceover_gemini_original.mp3` (or if the c
 ### STAGE 3 — Smart Audio, Real-World Assets & Remotion Production (Phases 12–13)
 
 1. **PHASE 12A — Smart Audio Mixing (`-13.5 LUFS`):**
-   - Author `scripts/build_<topic>_audio.py` using `scripts/audio_mixer.py` (`smart_mix_stems`, `print_telemetry_report`) to produce `public/audio/<topic>/master_audio.mp3` & `.wav`.
+   - Author `scripts/build_<topic>_audio.py` using `scripts/audio_mixer.py` (`smart_mix_stems`, `print_telemetry_report`) and the curated studio SFX library `public/audio/sfx/` via `scripts/sfx_library.py` (`place_sfx`, `place_transition_sfx`) to produce `public/audio/<topic>/master_audio.mp3` & `.wav`.
    - Verify `Intelligibility: [PASS]`, `Loudness QA: [PASS]`, `-13.0 to -14.0 LUFS`, True Peak `<= -0.5 dBFS`, Voice-to-Music `>= +14 dB`, Voice-to-SFX `>= +10 dB`.
 2. **PHASE 12B — Real-World Visual Assets & Cutouts:**
    - Follow `.agents/skills/real-world-visual-assets/SKILL.md`: write `scripts/<topic>_visual_brief.json` and run:
@@ -192,7 +195,8 @@ Immediately after Phase 9 generates `voiceover_gemini_original.mp3` (or if the c
    - Extracts 12 milestone frames (`videos/<slug>/qc/frames/`), generates 4×3 `videos/<slug>/qc/contact_sheet.png`, and saves `studio/control-center/data/thumb_<slug>.png`.
    - Writes `videos/<slug>/qc/qc_report.md` (with pending visual review flag until you inspect `contact_sheet.png`).
    - **MANDATORY VISUAL INSPECTION:** Open and inspect `videos/<slug>/qc/contact_sheet.png` via `read_file` for Safe-Zone compliance, contrast, USD localization, and zero visual clutter, then confirm `PASS` in `qc_report.md`.
-   - Runs `node studio/control-center/metadata_generator.js <slug>` (refining Stage B `youtube_metadata.json` with Whisper chapters, verified numbers, and sources) + `node studio/control-center/localization_manager.js audit <slug>`.
+   - **Long-Form Custom Thumbnail Gate:** For all `longform` (`16:9`) episodes, generate and audit a bespoke `1280×720` high-CTR thumbnail via [`.agents/skills/longform-thumbnail-director/SKILL.md`](../longform-thumbnail-director/SKILL.md) + `python3 scripts/audit_thumbnail.py videos/<slug>/qc/thumbnail.png --slug <slug> --register` before running finalization/upload.
+   - Runs `node studio/control-center/metadata_generator.js <slug>` (refining Stage B `youtube_metadata.json` with human-sounding titles free of format qualifiers, Whisper chapters, verified numbers, and sources) + `node studio/control-center/localization_manager.js audit <slug>`.
    - Updates series registry:
      ```bash
      node studio/control-center/series_cli.js update-episode --episode "<slug>" --status produced --qc-passed

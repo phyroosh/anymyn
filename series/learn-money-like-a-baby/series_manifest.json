@@ -14,15 +14,15 @@
   "currency": "USD",
   "localizationProfile": "usa",
   "status": "active",
-  "producedCount": 3,
-  "latestCompletedPart": 3,
-  "nextPartNumber": 4,
+  "producedCount": 4,
+  "latestCompletedPart": 4,
+  "nextPartNumber": 5,
   "youtubePlaylistId": null,
   "visualIdentityNotes": "Unified 3-luminance studio (Dark #080808 / Light #EBEBEB / Channel Accent), tactile toy-first physical metaphors, zero clutter",
   "narrativeIdentityNotes": "Explain-Like-I-m-10 (ELI10) storytelling: toy-first analogies, zero textbook attribution, 3-number diet, kitchen-table spoken English, scripts/audit_script.py PASS",
   "educationalRoadmap": [],
   "createdAt": "2026-12-05T10:40:28.875Z",
-  "updatedAt": "2026-12-08T09:33:26.296Z",
+  "updatedAt": "2026-12-09T22:07:06.872Z",
   "episodes": [
     {
       "episodeId": "ep_8a52fcb6fa89",
@@ -72,7 +72,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-05T10:40:29.151Z",
-      "updatedAt": "2026-12-08T09:33:26.288Z",
+      "updatedAt": "2026-12-09T22:07:06.861Z",
       "completedAt": "2026-12-05T11:59:15.810Z"
     },
     {
@@ -123,7 +123,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-07T11:30:17.440Z",
-      "updatedAt": "2026-12-08T09:33:26.292Z",
+      "updatedAt": "2026-12-09T22:07:06.865Z",
       "completedAt": "2026-12-07T12:19:00.966Z"
     },
     {
@@ -158,18 +158,63 @@
       "youtube": {
         "videoId": "B4YZCcrCGe8",
         "url": "https://youtu.be/B4YZCcrCGe8",
-        "publicationStatus": "scheduled",
+        "publicationStatus": "published",
         "playlistId": null
       },
-      "status": "scheduled",
-      "statusLabel": "Scheduled",
+      "status": "published",
+      "statusLabel": "Published",
       "isProduced": true,
       "isInProgress": false,
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-08T07:00:17.755Z",
-      "updatedAt": "2026-12-08T09:33:26.295Z",
+      "updatedAt": "2026-12-09T22:07:06.868Z",
       "completedAt": "2026-12-08T07:30:04.379Z"
+    },
+    {
+      "episodeId": "ep_d9f646334f56",
+      "seriesId": "ser_d9c14b45546d",
+      "partNumber": 4,
+      "projectSlug": "learn-money-part-4",
+      "episodeTitle": "How Insurance Actually Works (The Shared-Umbrella Jar Trick)",
+      "centralTopic": "What insurance actually is: risk pooling across a large group, why premiums feel wasted on sunny days, how insurers pay sudden huge claims from the shared pool and invest held float, and why insurance protects against giant wipeouts rather than small scratches",
+      "uniqueAngle": "The Shared-Umbrella Jar Trick: instead of every neighbor hoarding ,000 under their mattress for a sudden storm, 100 neighbors each drop 0 into one giant glass umbrella jar—when 1 bike/car gets smashed, the jar covers the whole ,000 bill in one shot while the jar-keeper earns tiny interest on the waiting cash",
+      "hook": "Pay ten bucks every month... and hope you get ZERO dollars back? Sounds like a scam—until you see the giant umbrella jar!",
+      "mainTakeaway": "Insurance isn't a piggy bank meant to pay you back—it's a giant shared umbrella that keeps one huge surprise storm from wiping you out.",
+      "topicsCovered": [],
+      "episodeSummary": "",
+      "projectDir": "videos/learn-money-part-4",
+      "artifacts": {
+        "scriptPath": "videos/learn-money-part-4/script/script.md",
+        "storyboardPath": "videos/learn-money-part-4/storyboard/storyboard.md",
+        "retentionMapPath": "videos/learn-money-part-4/retention_map.md",
+        "researchRecords": [
+          "videos/learn-money-part-4/research/research_notes.md",
+          "videos/learn-money-part-4/research/verified_calculations.json",
+          "videos/learn-money-part-4/research/verify_calculations.py"
+        ],
+        "calculationsPath": "videos/learn-money-part-4/research/verified_calculations.json",
+        "voiceoverPath": "videos/learn-money-part-4/audio/voiceover_gemini_original.mp3",
+        "voiceId": "en-us-koda",
+        "voiceModel": "gemini-3.8-flash-tts",
+        "finalVideoPath": "videos/learn-money-part-4/renders/learn_money_part_4_master.mp4",
+        "youtubeMetadataPath": "videos/learn-money-part-4/youtube_metadata.json"
+      },
+      "youtube": {
+        "videoId": null,
+        "url": null,
+        "publicationStatus": "not_uploaded",
+        "playlistId": null
+      },
+      "status": "produced",
+      "statusLabel": "Produced",
+      "isProduced": true,
+      "isInProgress": false,
+      "qcPassed": true,
+      "lastError": null,
+      "createdAt": "2026-12-09T05:40:59.834Z",
+      "updatedAt": "2026-12-09T22:07:06.871Z",
+      "completedAt": "2026-12-09T07:05:09.211Z"
     }
   ]
 }

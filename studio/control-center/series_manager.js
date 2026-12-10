@@ -976,7 +976,8 @@ function startEpisode({
   scaffoldDirs = true,
   linkExistingProject = false,
   allowWhileInProgress = false,
-  allowArchived = false
+  allowArchived = false,
+  videoFormat = 'short'
 }) {
   return runInTransaction(() => {
     // 1. Resolve or create series
@@ -1099,6 +1100,29 @@ function startEpisode({
     const resolvedTitle = (episodeTitle && episodeTitle.trim())
       ? episodeTitle.trim()
       : `${seriesRow.canonical_title} — Part ${targetPartNumber}`;
+    const normalizedFormat = String(videoFormat || 'short').toLowerCase() === 'longform'
+      ? 'longform'
+      : 'short';
+    const manifestPath = path.join(targetDir, 'production_manifest.json');
+    if (scaffoldDirs && !fs.existsSync(manifestPath)) {
+      fs.writeFileSync(
+        manifestPath,
+        JSON.stringify(
+          {
+            slug: baseSlug,
+            title: resolvedTitle,
+            format: normalizedFormat,
+            aspectRatio: normalizedFormat === 'longform' ? '16:9' : '9:16',
+            fps: 60,
+            width: normalizedFormat === 'longform' ? 1920 : 1080,
+            height: normalizedFormat === 'longform' ? 1080 : 1920
+          },
+          null,
+          2
+        ),
+        'utf8'
+      );
+    }
 
     let safeStatus = normalizeEpisodeStatus(initialStatus);
     if (PRODUCED_STATUSES.has(safeStatus) && !(prodState.hasValidRender && prodState.qcPassed)) {
@@ -1348,6 +1372,18 @@ function failEpisode(episodeIdOrSlug, errorMessage) {
   });
 }
 
+function buildFormatAskQuestionPayload(preferredFormat = 'short') {
+  const isLong = String(preferredFormat || 'short').toLowerCase() === 'longform';
+  return {
+    question: 'Which video format would you like to create?',
+    is_multi_select: false,
+    options: [
+      `${isLong ? '' : '(Recommended) '}Short-Form (9:16 Vertical · ~60s YouTube Shorts)`,
+      `${isLong ? '(Recommended) ' : ''}Long-Form (16:9 Widescreen · Full ANYMYN Motion & Storyboard)`
+    ]
+  };
+}
+
 /**
  * Discovers all active channels and builds a clickable ask_question payload
  * so multi-channel creators choose the target channel before picking a series/topic.
@@ -1427,7 +1463,8 @@ function discoverChannelsForNextVideo({ includeArchived = false } = {}) {
     totalChannels: enrichedChannels.length,
     channels: enrichedChannels,
     promptDisplay: formatChannelDiscoveryDisplay(enrichedChannels, seriesList),
-    askQuestion: buildChannelAskQuestionPayload(enrichedChannels, seriesList)
+    askQuestion: buildChannelAskQuestionPayload(enrichedChannels, seriesList),
+    formatAskQuestion: buildFormatAskQuestionPayload()
   };
 }
 
@@ -1492,7 +1529,8 @@ function discoverSeriesForFreshChat({ includeArchived = false, channelKey = null
     totalSeries: seriesList.length,
     series: seriesList,
     promptDisplay: formatFreshChatPromptDisplay(seriesList),
-    askQuestion: buildAskQuestionPayload(seriesList, channelObj)
+    askQuestion: buildAskQuestionPayload(seriesList, channelObj),
+    formatAskQuestion: buildFormatAskQuestionPayload()
   };
 }
 
@@ -1694,6 +1732,7 @@ module.exports = {
   failEpisode,
   discoverChannelsForNextVideo,
   buildChannelAskQuestionPayload,
+  buildFormatAskQuestionPayload,
   discoverSeriesForFreshChat,
   formatFreshChatPromptDisplay,
   buildAskQuestionPayload,

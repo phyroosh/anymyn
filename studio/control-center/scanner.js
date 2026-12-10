@@ -165,6 +165,14 @@ function resolveThumbnailPath(slug, dbMeta, projectDir, masterRenderPath) {
     }
   }
 
+  // 2. Dedicated episode thumbnail in videos/<slug>/qc/thumbnail.{png,jpg,jpeg,webp}
+  for (const ext of ['png', 'jpg', 'jpeg', 'webp']) {
+    const qcThumb = path.join(projectDir, 'qc', `thumbnail.${ext}`);
+    if (fs.existsSync(qcThumb)) {
+      return { path: qcThumb, source: 'custom_qc' };
+    }
+  }
+
   // 2. Pre-rendered single QC milestone frame (clean single frame, instant serve)
   const preferredFrame = findPreferredFramePath(projectDir);
   if (preferredFrame) {

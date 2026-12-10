@@ -14,6 +14,12 @@ interface TypographyStackProps {
   scene: SceneMeta;
   luminance: LuminanceType;
   brandTheme?: BrandTheme;
+  top?: number;
+  left?: number;
+  right?: number;
+  width?: number;
+  height?: number;
+  align?: "left" | "center" | "right";
 }
 
 const EASE_OUT_QUART = (t: number): number =>
@@ -23,7 +29,17 @@ export const TypographyStack: React.FC<TypographyStackProps> = ({
   scene,
   luminance,
   brandTheme,
+  top = 540,
+  left = 0,
+  right = 0,
+  width,
+  height = 420,
+  align = "center",
 }) => {
+  const flexJustify =
+    align === "left" ? "flex-start" : align === "right" ? "flex-end" : "center";
+  const flexAlign =
+    align === "left" ? "flex-start" : align === "right" ? "flex-end" : "center";
   const frame = useCurrentFrame();
 
   let activeLines: SceneLine = scene.lines;
@@ -205,9 +221,9 @@ export const TypographyStack: React.FC<TypographyStackProps> = ({
           style={{
             display: "flex",
             flexWrap: "wrap",
-            justifyContent: "center",
+            justifyContent: flexJustify,
             alignItems: "baseline",
-            textAlign: "center",
+            textAlign: align,
             marginBottom: lineIndex < 3 ? 16 : 0,
           }}
         >
@@ -229,9 +245,9 @@ export const TypographyStack: React.FC<TypographyStackProps> = ({
       <div
         style={{
           display: "flex",
-          justifyContent: "center",
+          justifyContent: flexJustify,
           alignItems: "baseline",
-          textAlign: "center",
+          textAlign: align,
           marginBottom: lineIndex < 3 ? 16 : 0,
         }}
       >
@@ -253,14 +269,15 @@ export const TypographyStack: React.FC<TypographyStackProps> = ({
     <div
       style={{
         position: "absolute",
-        top: 540,
-        left: 0,
-        right: 0,
-        height: 420,
+        top,
+        left,
+        right: width !== undefined ? undefined : right,
+        width,
+        height,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        alignItems: "center",
+        alignItems: flexAlign,
         transform: `translateY(${driftY}px) rotate(${driftRot}deg)`,
         opacity: subBeatOpacity,
         filter: subBeatBlur > 0.15 ? `blur(${subBeatBlur}px)` : "none",

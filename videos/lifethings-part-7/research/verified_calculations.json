@@ -1,0 +1,22 @@
+{
+  "episode": "lifethings-part-7",
+  "title": "The Crooked-Frog Trick: Why Making Something Yourself Makes You Love It 5x More",
+  "topic": "The IKEA Effect: Effort-Driven Valuation, Motivation, and Creator Blind Spots",
+  "currency": "USD",
+  "sources": [
+    {
+      "citation": "Norton, M. I., Mochon, D., & Ariely, D. (2012). The IKEA Effect: When Labor Leads to Love. Journal of Consumer Psychology, 22(3), 453-460.",
+      "finding": "Builders who assembled plain IKEA boxes were willing to pay 63% more than non-builders; amateur origami builders valued their own crooked paper frogs/cranes at $0.27 vs $0.05 from non-builders (~5.4x), almost matching expert-folded origami."
+    }
+  ],
+  "origami_experiment": {
+    "builder_willingness_to_pay_usd": 0.27,
+    "outsider_willingness_to_pay_usd": 0.05,
+    "multiplier_builder_over_outsider": 5.4,
+    "rounded_spoken_multiplier": 5
+  },
+  "ikea_box_experiment": {
+    "builder_premium_pct": 63.0,
+    "caveat": "The IKEA effect vanishes when people fail to finish building or destroy their creation\u2014completion of personal effort is required."
+  }
+}

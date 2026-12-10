@@ -1,0 +1,43 @@
+{
+  "episode": "learn-money-part-4",
+  "title": "How Insurance Actually Works (The Shared-Umbrella Jar Trick)",
+  "currency": "USD",
+  "sources": [
+    {
+      "name": "National Association of Insurance Commissioners (NAIC) \u2014 Auto Insurance Database Report",
+      "fact": "Average U.S. personal auto collision claim severity rose to $7,191 in 2022 (up 17.6% from $6,113 in 2021), while countrywide average auto insurance expenditure reached $1,282/year (~$106.83/month) in 2023."
+    },
+    {
+      "name": "Insurance Information Institute (Triple-I) \u2014 Auto Collision Claim Frequency",
+      "fact": "Personal auto collision claim frequency historically averages ~4.5% to 5.0% per insured vehicle year (~1 in 20 drivers filing a collision claim annually), while ~95% do not."
+    },
+    {
+      "name": "National Association of Insurance Commissioners (NAIC) \u2014 2024 Property & Casualty Statutory Report",
+      "fact": "The U.S. P&C insurance industry posted a 96.9% combined ratio in 2024 (after 101.7% in 2023) and earned $84.67 billion in net investment income (3.65% yield) by investing held premium and loss reserve float."
+    }
+  ],
+  "shared_umbrella_jar_demo": {
+    "neighbors_count": 100,
+    "monthly_drop_usd": "10.00",
+    "shared_jar_total_usd": "1000.00",
+    "emergency_repair_bill_usd": "1000.00",
+    "town_cash_locked_if_unpooled_usd": "100000.00",
+    "claims_in_storm": 1,
+    "unclaimed_neighbors": 99,
+    "payout_to_monthly_drop_multiple": "100.00",
+    "combined_ratio_match_pct": "96.90",
+    "underwriting_margin_usd": "31.00",
+    "float_yield_on_jar_usd": "36.50"
+  },
+  "us_industry_benchmarks": {
+    "naic_2022_avg_collision_claim_usd": "7191.00",
+    "naic_2021_avg_collision_claim_usd": "6113.00",
+    "naic_2023_avg_auto_annual_expenditure_usd": "1282.00",
+    "naic_2023_avg_auto_monthly_equiv_usd": "106.83",
+    "collision_claim_to_annual_spend_multiple": "5.61",
+    "naic_2024_combined_ratio_pct": "96.90",
+    "naic_2023_combined_ratio_pct": "101.70",
+    "naic_2024_net_investment_income_billions_usd": "84.67",
+    "naic_2024_investment_yield_pct": "3.65"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "version": "1.0",
+  "baselinePolicy": "middle_school_only",
+  "baselineDescription": "Assumes arithmetic, fractions, ratios, and basic percentages only. Everything from 8th-grade formulas and 9th-grade+ math, physics, chemistry, English rhetoric, and CS starts unseen until mastered.",
+  "updatedAt": "2026-12-09T23:21:00Z",
+  "concepts": {}
+}

@@ -1,0 +1,107 @@
+{
+  "slug": "learn-money-part-4",
+  "channelKey": "anymyn-finance",
+  "version": "1.0",
+  "stage": "STAGE_B_FINAL",
+  "status": "ai_generated",
+  "isApproved": false,
+  "isEditedByHuman": true,
+  "generatedAt": "2026-12-09T07:10:43.094Z",
+  "updatedAt": "2026-12-09T07:10:43.674Z",
+  "title": "Learn Money Like a Baby — Part 4: How Insurance Actually Works (The Shared-Umbrella Jar Trick)",
+  "recommendedTitle": "Learn Money Like a Baby — Part 4: How Insurance Actually Works (The Shared-Umbrella Jar Trick)",
+  "alternativeTitles": [
+    "Learn Money Like a Baby — Part 4",
+    "How Insurance Actually Works (The Shared-Umbrella Jar Trick) (Learn Money Like a Baby Part 4)"
+  ],
+  "description": "Pay ten bucks every month... and hope you get ZERO dollars back? Sounds like a terrible deal—until you see the giant shared umbrella jar!\n\nIn Part 4 of Learn Money Like a Baby, we explain how insurance actually works without any confusing jargon: 100 neighbors drop $10 into one Shared Umbrella Jar ($1,000), why 99 sunny days feel wasted until one $1,000 crash happens, and how insurers invest the waiting pile.\n\nSERIES: Learn Money Like a Baby — Part 4\nPrevious Episode (Part 3): How Stocks Actually Work (The Ice-Cream-Slice Trick) (https://youtu.be/B4YZCcrCGe8)\nUp Next: Part 5 in the Learn Money Like a Baby series\n\nTIMESTAMPS:\n00:00 The Zero-Return Puzzle\n00:05 The Giant Shared Umbrella\n00:09 One Hundred Kids and One Big Crash\n00:19 The Shared Umbrella Jar\n00:31 Sunny Rides vs One Storm\n00:41 Paid in One Shot\n00:47 The Waiting Pile Trick\n00:55 Not a Piggy Bank\n00:58 Shared Umbrella Pocket Rule\n\nRESEARCH & DATA SOURCES:\n• National Association of Insurance Commissioners (NAIC) — Auto Insurance Database Report ($7,191 avg collision claim; $1,282/yr avg expenditure)\n• Insurance Information Institute (Triple-I) — Auto Collision Claim Frequency (~4.5%–5.0% annual claim frequency)\n• National Association of Insurance Commissioners (NAIC) — 2024 Property & Casualty Statutory Report (96.9% combined ratio; $84.67B net investment income)\n\nDISCLAIMER:\nThis video is produced for educational and informational purposes only. It does not constitute individual financial, investment, or tax advice.\n\n#LearnMoneyLikeaBaby #Part4 #PersonalFinance #MoneyManagement #FinancialLiteracy #ANYMYN",
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "The Zero-Return Puzzle",
+      "sec": 0
+    },
+    {
+      "time": "00:05",
+      "title": "The Giant Shared Umbrella",
+      "sec": 5.84
+    },
+    {
+      "time": "00:09",
+      "title": "One Hundred Kids and One Big Crash",
+      "sec": 9.94
+    },
+    {
+      "time": "00:19",
+      "title": "The Shared Umbrella Jar",
+      "sec": 19.62
+    },
+    {
+      "time": "00:31",
+      "title": "Sunny Rides vs One Storm",
+      "sec": 31.27
+    },
+    {
+      "time": "00:41",
+      "title": "Paid in One Shot",
+      "sec": 41.91
+    },
+    {
+      "time": "00:47",
+      "title": "The Waiting Pile Trick",
+      "sec": 47.28
+    },
+    {
+      "time": "00:55",
+      "title": "Not a Piggy Bank",
+      "sec": 55.08
+    },
+    {
+      "time": "00:58",
+      "title": "Shared Umbrella Pocket Rule",
+      "sec": 58.96
+    }
+  ],
+  "tags": [
+    "how insurance works",
+    "insurance explained",
+    "learn money like a baby",
+    "learn money like a baby part 4",
+    "risk pooling",
+    "insurance basics",
+    "personal finance",
+    "financial literacy",
+    "money management",
+    "insurance float"
+  ],
+  "category": "27",
+  "language": "en",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en-US",
+  "targetMarket": "United States",
+  "currency": "USD",
+  "localizationProfile": "usa",
+  "hashtags": [
+    "#LearnMoneyLikeaBaby",
+    "#Part4",
+    "#PersonalFinance",
+    "#MoneyManagement",
+    "#FinancialLiteracy",
+    "#ANYMYN"
+  ],
+  "sources": [
+    "National Association of Insurance Commissioners (NAIC) — Auto Insurance Database Report ($7,191 avg collision claim; $1,282/yr avg expenditure)",
+    "Insurance Information Institute (Triple-I) — Auto Collision Claim Frequency (~4.5%–5.0% annual claim frequency)",
+    "National Association of Insurance Commissioners (NAIC) — 2024 Property & Casualty Statutory Report (96.9% combined ratio; $84.67B net investment income)"
+  ],
+  "disclaimer": "This video is produced for educational and informational purposes only. It does not constitute individual financial, investment, or tax advice.",
+  "isSynthetic": true,
+  "series": {
+    "seriesId": "ser_d9c14b45546d",
+    "seriesSlug": "learn-money-like-a-baby",
+    "seriesTitle": "Learn Money Like a Baby",
+    "episodeId": "ep_d9f646334f56",
+    "partNumber": 4,
+    "youtubePlaylistId": null
+  }
+}

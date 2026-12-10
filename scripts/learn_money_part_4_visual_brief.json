@@ -1,0 +1,123 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "s01_zero_return_puzzle",
+    "narration": "Pay 10 bucks every month and hope you get $0 back?",
+    "visual_intent": "United States ten dollar bill currency isolated on clean background",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "US ten dollar bill banknotes currency",
+        "specific_entity": "United States ten-dollar bill",
+        "context_keywords": ["dollar", "bill", "ten", "currency", "money"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 450,
+        "min_height": 220,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 2,
+    "slug": "s02_shared_umbrella_flip",
+    "narration": "Nope! You're actually buying a spot under a giant shared umbrella.",
+    "visual_intent": "Bright open umbrella on clean background",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "open yellow umbrella isolated studio",
+        "context_keywords": ["umbrella", "open", "rain", "shelter"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 3,
+    "slug": "s03_hundred_bikes_thousand_fear",
+    "narration": "Picture 100 kids riding shiny bikes across town. Everyone's scared of one huge crash costing a thousand bucks.",
+    "visual_intent": "Modern bicycle side view isolated on clean background",
+    "luminance": "accent",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "modern bicycle studio side view",
+        "context_keywords": ["bicycle", "bike", "wheels", "cycling"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 500,
+        "min_height": 320,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 4,
+    "slug": "s04_giant_glass_jar_pool",
+    "narration": "Every month, each kid drops just 10 bucks into a giant glass jar. Boom! Now that shared jar holds a thousand bucks right on the table.",
+    "visual_intent": "Glass jar filled with coins savings money",
+    "luminance": "dark",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "glass jar coins savings money",
+        "context_keywords": ["glass", "jar", "coins", "money", "savings"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "s08_not_a_piggy_bank",
+    "narration": "Here's the pocket rule. Insurance isn't a piggy bank to make you rich.",
+    "visual_intent": "Classic pink ceramic piggy bank isolated",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "pink ceramic piggy bank isolated",
+        "context_keywords": ["piggy", "bank", "savings", "ceramic"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 400,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  }
+]

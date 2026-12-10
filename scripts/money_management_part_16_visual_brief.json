@@ -1,0 +1,98 @@
+[
+  {
+    "scene_id": 2,
+    "slug": "s02_neighbor_piggy_bank",
+    "narration": "Picture handing your neighbor 60 bucks from your allowance every Friday. They lock your cash inside their piggy bank for one whole year.",
+    "visual_intent": "Classic pink ceramic piggy bank isolated on clean studio background",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "pink ceramic piggy bank isolated",
+        "context_keywords": ["piggy", "bank", "savings", "ceramic", "coin"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 380,
+        "min_relevance": 0.35,
+        "callouts": [
+          {
+            "id": "weekly_60_tag",
+            "label": "$60 / FRIDAY",
+            "sublabel": "Locked 1 Full Year",
+            "trigger_frame_offset": 100,
+            "anchor_x": 0.56,
+            "anchor_y": 0.38,
+            "dx": 150,
+            "dy": -65,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 5,
+    "slug": "s05_payday_tax_guess",
+    "narration": "Every payday, your job guesses how much tax you owe. Most jobs take a bit too much out of every check.",
+    "visual_intent": "Paycheck stub or tax calculator paper desk scene with pen",
+    "luminance": "light",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "tax form paycheck calculator desk paper pen",
+        "context_keywords": ["tax", "calculator", "paper", "desk", "budget"],
+        "needs_cutout": false,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "s08_five_minute_w4_fix",
+    "narration": "Take five minutes to update your work tax form.",
+    "visual_intent": "Classic stopwatch timer isolated on clean white background",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "silver stopwatch timer isolated white background",
+        "context_keywords": ["stopwatch", "timer", "clock", "minutes"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 400,
+        "min_height": 400,
+        "min_relevance": 0.35,
+        "callouts": [
+          {
+            "id": "five_min_tag",
+            "label": "FORM W-4",
+            "sublabel": "5-Min Paycheck Fix",
+            "trigger_frame_offset": 35,
+            "anchor_x": 0.56,
+            "anchor_y": 0.42,
+            "dx": 155,
+            "dy": -55,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -25,7 +25,7 @@ You are given either:
 
 *(Note: If the creator supplies a pre-generated external Gemini Neon Phase 0–5 blueprint, treat it as the baseline creative direction while locking timestamps to real Whisper audio.)*
 
-Your job: transform that script + audio into an exhaustive, frame-accurate, 60 FPS production-ready visual editing blueprint that compiles cleanly onto `src/kit/` (`UnifiedSceneRenderer`, `SmartHeroSlot`) and `scripts/media/` without ever needing a clarifying question.
+Your job: transform that script + audio into an exhaustive, frame-accurate, 60 FPS production-ready visual editing blueprint that compiles cleanly onto `src/kit/` (`UnifiedSceneRenderer` for 9:16 Shorts or `LongformSceneRenderer` for 16:9 Long-Form, paired with `SmartHeroSlot`) and `scripts/media/` without ever needing a clarifying question.
 
 ---
 
@@ -137,11 +137,14 @@ Max **one** non-neutral accent color per scene:
 - Electric Cyan `#00E5FF` (mastery/revelation)
 - Resolution Cyan `#38E1E5` + Warm Glow `#FFF0BD` (final resolution)
 
-### 2.5 Safe-Zone & Zero-Blank-Frame Invariants (`src/kit/scene/SafeZoneContainer.tsx`)
-- Canvas: `1080×1920` @ **60 FPS**.
-- Top Dead-Zone (`Y: 0–260px`) & Bottom Dead-Zone (`Y: 1350–1920px`) must remain clean background only.
-- All Hero visuals (`Y: 300–780px`) and Typography (`Y: 820–1240px`) stay strictly inside the Golden Action Box (`X: 90–990px`, `Y: 280–1280px`).
-- **Zero-Blank-Frame:** At `localFrame = 0` of every scene, both the Hero prop/asset AND Typography Line 1 (or initial visible span) MUST be visible (`opacity > 0`).
+### 2.5 Safe-Zone & Zero-Blank-Frame Invariants (`src/kit/scene/SafeZoneContainer.tsx` & `src/kit/longform/LongformSceneRenderer.tsx`)
+- **9:16 Vertical Shorts (`1080×1920` @ 60 FPS):**
+  - Top Dead-Zone (`Y: 0–260px`) & Bottom Dead-Zone (`Y: 1350–1920px`) must remain clean background only.
+  - All Hero visuals (`Y: 300–780px`) and Typography (`Y: 820–1240px`) stay strictly inside the Golden Action Box (`X: 90–990px`, `Y: 280–1280px`).
+- **16:9 Widescreen Long-Form (`1920×1080` @ 60 FPS):**
+  - Outer Safe Margins (`X: 0–120px`, `X: 1800–1920px`, `Y: 0–80px`, `Y: 1000–1080px`) remain clean studio canvas only.
+  - Active Widescreen Action Box (`X: 120–1800px` [1680px], `Y: 80–1000px` [920px]) renders via `LongformSceneRenderer` using `widescreenLayout` (`split_hero_left`, `split_hero_right`, `stacked_cinema`, or `typo_hero`) and optional `chapterTitle` for YouTube chapters.
+- **Zero-Blank-Frame (Both Formats):** At `localFrame = 0` of every scene, both the Hero prop/asset (unless `typo_hero`) AND Typography Line 1 (or initial visible span) MUST be visible (`opacity > 0`).
 
 ### 2.6 Expressive Kinetic Word Choreography & Selective Impact (`src/kit/scene/kinetic/`)
 Treat peak words as **physical actors** rather than uniform captions, locked tightly to Whisper rhythm:
@@ -175,11 +178,11 @@ Treat peak words as **physical actors** rather than uniform captions, locked tig
 
 ---
 
-# PHASE 4 — SOUND DESIGN AS NARRATIVE (`scripts/audio_mixer.py`)
+# PHASE 4 — SOUND DESIGN AS NARRATIVE (`scripts/audio_mixer.py` + `scripts/sfx_library.py`)
 
 - **Master Target:** **`-13.5 LUFS`** (±0.5 LUFS), True Peak **`<= -0.5 dBFS`**, `level_vocal_dynamics`, `soft_knee_limiter`.
 - **BGM:** Single harmonic center, vocal pocket EQ (`-4.5 dB` @ `2.2 kHz`), `-14 dB` sidechain ducking under speech (`-32 dBFS` ducked / `-18 dBFS` pauses).
-- **SFX:** Word-snap ticks/plucks (`<= -18 dBFS` during speech), transition whooshes/impacts inside `[▮]` pauses (`<= -9 dBFS`), reverb tail on final word.
+- **SFX (`public/audio/sfx/`):** Prefer the curated studio WAVs via `scripts/sfx_library.py` (`place_sfx`, `place_transition_sfx`) / `src/audio/sfxCatalog.ts` (`thock`/`pop`/`blip`/`odometer`/`riser_ticks`/`error_buzz` at `<= -18 dBFS` during speech; `whoosh`/`whip`/`paper_glide`/`shimmer_swipe`/`sub_hit`/`chord_swell` inside `[▮]` pauses at `<= -9 dBFS`), plus reverb tail on final word.
 
 ---
 
@@ -191,7 +194,7 @@ Generate all 5 sections cleanly in order:
 3. **OUTPUT SECTION C: CHRONOLOGICAL SHOT-BY-SHOT PRODUCTION STORYBOARD** — for EVERY scene include:
    - `TIMELINE` (Frames, Timestamp, Narration, Vocal Score)
    - `NARRATIVE BEAT` & `LUMINANCE`
-   - `ENVIRONMENT` & `COMPOSITION & CAMERA` (`cameraMotion`, Z-Depth planes, >=65–70% negative space, `Y: 280–1280px`)
+   - `ENVIRONMENT` & `COMPOSITION & CAMERA` (`cameraMotion`, Z-Depth planes, >=65–70% negative space, `Y: 280–1280px` for 9:16 OR `widescreenLayout` + `X: 120–1800px, Y: 80–1000px` for 16:9)
    - `VISUAL ASSETS & PROPS` + **`KIT / MEDIA SPEC`** (`pure_svg` vs `hero_cutout` / `masked_card` / `parallax_composite` / `split_compare`, exact search intent / `specific_entity`, `needs_cutout`, SVG overlay/midground accents)
    - `TYPOGRAPHY STACK` (Line/Spans with Font `authority`/`prestige`/`human`/`monument`, exact hex, tracking, `sceneFrameOffset` leading vocal onset by 1–2f, plus `kinetic` / `kineticConfig` / `emphasisTier` for max 1–2 `"peak"` actors per scene and matching `cameraImpulses`)
    - `MOTION & ANIMATION` (Zero-Blank-Frame `localFrame = 0` state guaranteed!)
@@ -211,5 +214,5 @@ Generate all 5 sections cleanly in order:
 8. NEVER use 3D extruded/beveled text (text glyphs stay crisp flat 2D, though flat 2D glyphs may perform CSS 3D perspective swings like `hinge_3d` on peak beats).
 9. NEVER hold any visual static >1.5s without drift/camera motion.
 10. NEVER render passive subtitles repeating narration.
-11. NEVER violate `Y: 280–1280px` Safe-Zone or `localFrame = 0` Zero-Blank-Frame.
+11. NEVER violate the format Safe-Zone (`Y: 280–1280px` on 9:16; `X: 120–1800px, Y: 80–1000px` on 16:9) or `localFrame = 0` Zero-Blank-Frame.
 12. NEVER omit SFX timing or ignore audio loudness invariants.

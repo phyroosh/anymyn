@@ -1,0 +1,38 @@
+{
+  "episode": "money-management-part-15",
+  "title": "The Trust Report Card: Why One Tiny Number Saves You $100,000",
+  "topic": "FICO Credit Scores, On-Time Payment History (35%), Low Credit Utilization <10% (30%), and Lifetime Borrowing Savings",
+  "currency": "USD",
+  "sources": [
+    "myFICO / Fair Isaac Corporation \u2014 What's in My FICO Scores (35% Payment History, 30% Amounts Owed, 15% Length, 10% New Credit, 10% Credit Mix)",
+    "myFICO Loan Savings Calculator & Freddie Mac Primary Mortgage Market Survey \u2014 30-Year Fixed APR spread across 760+ vs 620\u2013639 FICO tiers (~1.5%\u20131.6% APR gap)",
+    "Consumer Financial Protection Bureau (CFPB) \u2014 Credit Reports & Scores Consumer Guidance (paying on time & keeping revolving utilization low, ideally single digits / under 30%)"
+  ],
+  "mortgage_comparison_30yr_300k": {
+    "loan_principal_usd": 300000.0,
+    "term_years": 30,
+    "high_score_760_plus_apr_pct": 6.0,
+    "low_score_620_tier_apr_pct": 7.6,
+    "high_score_monthly_pi_usd": 1798.65,
+    "low_score_monthly_pi_usd": 2118.22,
+    "extra_monthly_cost_usd": 319.57,
+    "high_score_total_interest_usd": 347514.0,
+    "low_score_total_interest_usd": 462559.2,
+    "extra_30yr_lifetime_cost_usd": 115045.2
+  },
+  "fico_weights_pct": {
+    "payment_history": 35,
+    "amounts_owed_utilization": 30,
+    "top_two_habits_combined": 65,
+    "length_of_history": 15,
+    "new_credit": 10,
+    "credit_mix": 10
+  },
+  "card_utilization_scale": {
+    "card_limit_usd": 100.0,
+    "ideal_spend_usd": 10.0,
+    "ideal_utilization_pct": 10,
+    "edge_spend_usd": 95.0,
+    "edge_utilization_pct": 95
+  }
+}

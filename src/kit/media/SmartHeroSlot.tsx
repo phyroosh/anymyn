@@ -26,6 +26,9 @@ export interface SmartHeroSlotProps {
   accentColor?: string;
   cutoutMaxWidth?: number;
   cutoutMaxHeight?: number;
+  containerWidth?: number;
+  containerHeight?: number;
+  showFrameReticles?: boolean;
   showAttribution?: boolean;
   fallback: React.ReactNode;
 }
@@ -47,6 +50,9 @@ export const SmartHeroSlot: React.FC<SmartHeroSlotProps> = ({
   accentColor: customAccentColor,
   cutoutMaxWidth = 540,
   cutoutMaxHeight = 420,
+  containerWidth = 900,
+  containerHeight = 460,
+  showFrameReticles = true,
   showAttribution = false,
   fallback,
 }) => {
@@ -69,6 +75,8 @@ export const SmartHeroSlot: React.FC<SmartHeroSlotProps> = ({
         entrance={entranceStyle}
         midgroundAccents={midgroundAccents}
         showOutline={showOutline}
+        containerWidth={containerWidth}
+        containerHeight={containerHeight}
       />
     );
   }
@@ -82,6 +90,9 @@ export const SmartHeroSlot: React.FC<SmartHeroSlotProps> = ({
         luminance={luminance}
         durationFrames={durationFrames}
         accentColor={accentColor}
+        containerWidth={containerWidth}
+        containerHeight={containerHeight}
+        showFrameReticles={showFrameReticles}
       />
     );
   }
@@ -91,27 +102,33 @@ export const SmartHeroSlot: React.FC<SmartHeroSlotProps> = ({
       primary.width,
       primary.height,
       cutoutMaxWidth,
-      cutoutMaxHeight
+      cutoutMaxHeight,
+      containerWidth,
+      containerHeight
     );
+    const cx = Math.round(containerWidth / 2);
+    const cy = Math.round(containerHeight / 2);
+    const outerR = Math.round(Math.min(containerWidth, containerHeight) * 0.38);
+    const innerR = Math.round(Math.min(containerWidth, containerHeight) * 0.28);
     return (
-      <div style={{ position: "relative", width: 900, height: 460, overflow: "visible" }}>
+      <div style={{ position: "relative", width: containerWidth, height: containerHeight, overflow: "visible" }}>
         {/* Optional SVG Graphic Backdrop behind Cutout */}
         <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
           {midgroundAccents ?? (
-            <svg width={900} height={460} viewBox="0 0 900 460" fill="none">
+            <svg width={containerWidth} height={containerHeight} viewBox={`0 0 ${containerWidth} ${containerHeight}`} fill="none">
               <circle
-                cx="450"
-                cy="230"
-                r="175"
+                cx={cx}
+                cy={cy}
+                r={outerR}
                 stroke={accentColor}
                 strokeOpacity="0.24"
                 strokeWidth="2"
                 strokeDasharray="8 12"
               />
               <circle
-                cx="450"
-                cy="230"
-                r="128"
+                cx={cx}
+                cy={cy}
+                r={innerR}
                 fill={accentColor}
                 fillOpacity={luminance === "light" ? "0.06" : "0.08"}
               />
@@ -125,6 +142,8 @@ export const SmartHeroSlot: React.FC<SmartHeroSlotProps> = ({
           entrance={entranceStyle}
           maxWidth={cutoutMaxWidth}
           maxHeight={cutoutMaxHeight}
+          containerWidth={containerWidth}
+          containerHeight={containerHeight}
           outlineColor={outlineColor}
           outlineWidth={showOutline ? 3 : 0}
         />
@@ -139,30 +158,35 @@ export const SmartHeroSlot: React.FC<SmartHeroSlotProps> = ({
           callouts={callouts}
           subjectRect={fittedRect}
           luminance={luminance}
+          containerWidth={containerWidth}
+          containerHeight={containerHeight}
         />
       </div>
     );
   }
 
   // Masked photographic editorial card (masked_card / non-cutout hybrid)
-  const cardWidth = 760;
-  const cardHeight = 420;
+  const cardWidth = Math.min(760, containerWidth - 100);
+  const cardHeight = Math.min(containerHeight - 40, 560);
   const cardRect = {
-    left: Math.round((900 - cardWidth) / 2),
-    top: Math.round((460 - cardHeight) / 2),
+    left: Math.round((containerWidth - cardWidth) / 2),
+    top: Math.round((containerHeight - cardHeight) / 2),
     width: cardWidth,
     height: cardHeight,
   };
 
   return (
-    <div style={{ position: "relative", width: 900, height: 460, overflow: "visible" }}>
+    <div style={{ position: "relative", width: containerWidth, height: containerHeight, overflow: "visible" }}>
       <MaskedPhotoCard
         asset={primary}
         luminance={luminance}
         revealStyle={revealStyle}
         cardWidth={cardWidth}
         cardHeight={cardHeight}
+        containerWidth={containerWidth}
+        containerHeight={containerHeight}
         durationFrames={durationFrames}
+        showFrameReticles={showFrameReticles}
         showAttribution={showAttribution}
       />
       {midgroundAccents && (
@@ -170,10 +194,17 @@ export const SmartHeroSlot: React.FC<SmartHeroSlotProps> = ({
           {midgroundAccents}
         </div>
       )}
+      {foregroundOverlay && (
+        <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 8 }}>
+          {foregroundOverlay}
+        </div>
+      )}
       <CalloutOverlay
         callouts={callouts}
         subjectRect={cardRect}
         luminance={luminance}
+        containerWidth={containerWidth}
+        containerHeight={containerHeight}
       />
     </div>
   );

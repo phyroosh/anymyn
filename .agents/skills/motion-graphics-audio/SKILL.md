@@ -36,7 +36,19 @@ This skill provides standard operating procedures and code utilities for mixing 
    - The master output passes an EBU R128 loudness normalization filter (`loudnorm=I=-13.5:TP=-0.5:LRA=7.0`), achieving an integrated loudness of **`-13.5 LUFS` (±0.5 LUFS)** and True Peak of **`-0.5 dBFS`**.
    - This ensures full broadcast loudness parity with mobile vertical video standards without squashing vocal clarity.
 
-## Python Integration (`scripts/audio_mixer.py`)
+## Curated Studio SFX Library (`public/audio/sfx/`)
+
+All 23 studio-grade 48 kHz stereo `.wav` sound effects live in `public/audio/sfx/` (prefer these over raw synthesized beeps/whooshes):
+- **Transitions (`c01_transitions`)**: `whoosh` (`silk_air_whoosh_fast`), `paper_glide`, `shimmer_swipe`, `whip` (`clean_whip_cut`)
+- **Tactile Clicks (`c02_tactile_clicks`)**: `thock` (`ceramic_keycap_thock`), `rotary` (`braun_rotary_detent`), `clack` (`split_flap_double_clack`), `shutter` (`camera_shutter_snap`)
+- **UI Pops (`c03_ui_pops`)**: `pop` (`soft_wooden_pop`), `blip` (`water_droplet_blip`), `bubble` (`double_bubble_stagger`), `stamp` (`brutalist_sticker_stamp`)
+- **Data Ticks (`c04_data_ticks`)**: `odometer` (`precision_odometer_roll`), `riser_ticks` (`velvet_chart_riser_ticks`), `spotlight` (`code_spotlight_glide`), `terminal` (`terminal_burst_type`)
+- **Payoff Chimes (`c05_payoff_chimes`)**: `warm_chime` (`warm_glass_fifth`), `confirm` (`teenage_eng_synth_confirm`), `spark` (`emerald_success_spark`), `bell` (`minimal_bell_ping`)
+- **Subtle Impacts (`c06_subtle_impacts`)**: `sub_hit` (`clean_keynote_sub_hit`), `error_buzz` (`soft_analog_error_buzz`), `chord_swell` (`warm_editorial_chord_swell`)
+
+Run `python3 scripts/sfx_library.py` to list all IDs, aliases, and durations.
+
+## Python Integration (`scripts/audio_mixer.py` + `scripts/sfx_library.py`)
 
 When generating audio in `scripts/build_<topic>_audio.py`:
 
@@ -44,6 +56,11 @@ When generating audio in `scripts/build_<topic>_audio.py`:
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from audio_mixer import smart_mix_stems, print_telemetry_report
+from sfx_library import place_sfx, place_transition_sfx
+
+# Place curated studio SFX onto stereo stem (auto-resamples 48 kHz -> sample_rate)
+place_sfx(sfx_left, sfx_right, "pop", t_sec=0.45, sr=sample_rate)
+place_transition_sfx(sfx_left, sfx_right, "whip_pan_right", t_sec=5.74, sr=sample_rate)
 
 master_stereo, telemetry = smart_mix_stems(
     voice=aligned_voice,
@@ -56,13 +73,14 @@ master_stereo, telemetry = smart_mix_stems(
 print_telemetry_report(telemetry)
 ```
 
-## Remotion JSX Integration (`src/audio/volumeConfig.ts`)
+## Remotion JSX Integration (`src/audio/volumeConfig.ts` + `src/audio/sfxCatalog.ts`)
 
 When layering audio directly in Remotion components:
 
 ```tsx
 import { Audio, staticFile } from "remotion";
 import { SMART_VOLUMES } from "../../audio/volumeConfig";
+import { getSfxSrc, getSfxDefaultVolume } from "../../audio/sfxCatalog";
 
 export const SoundDesign = () => (
   <>
@@ -73,10 +91,10 @@ export const SoundDesign = () => (
     <Audio src={staticFile("audio/ambient_bed.wav")} volume={SMART_VOLUMES.BGM_PAUSE} />
 
     {/* Speech-synchronous SFX accents */}
-    <Audio src={staticFile("audio/click.wav")} volume={SMART_VOLUMES.SFX_ACCENT} />
+    <Audio src={getSfxSrc("keycapThock")} volume={getSfxDefaultVolume("keycapThock")} />
 
     {/* Scene transitions in pauses */}
-    <Audio src={staticFile("audio/whoosh.wav")} volume={SMART_VOLUMES.SFX_TRANSITION} />
+    <Audio src={getSfxSrc("whoosh")} volume={getSfxDefaultVolume("whoosh")} />
   </>
 );
 ```

@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "courseSlug": "sample-kinematics",
+  "chapterSlug": "ch01_motion",
+  "updatedAt": "2026-12-09T17:50:22.314Z",
+  "queue": [
+    {
+      "episodeId": "sample-kinematics-ep01",
+      "kind": "chapter_episode",
+      "conceptIds": [
+        "physics.kinematics.acceleration"
+      ],
+      "title": "Acceleration From Scratch (Toy Car Intuition)",
+      "targetMinutes": "3-6",
+      "prereqs": [
+        "math.algebra.slope_as_rate",
+        "math.notation.delta_symbol",
+        "physics.kinematics.units_ms2"
+      ],
+      "status": "ready"
+    }
+  ]
+}

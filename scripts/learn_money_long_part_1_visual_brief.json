@@ -1,0 +1,202 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "s01_glass_box_hook",
+    "narration": "Imagine locking a crisp hundred-dollar bill inside a glass box.",
+    "visual_intent": "United States hundred dollar bill stack isolated clean studio",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "US hundred dollar bill banknotes cash",
+        "custom_asset_path": "public/assets/bnpl-trap/s05_hundred_dollar_bills_stack_cash_0.jpg",
+        "context_keywords": ["dollar", "bill", "hundred", "currency", "money"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "landscape",
+        "min_width": 500,
+        "min_height": 250,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 2,
+    "slug": "s02_shrinking_cart",
+    "narration": "On day one, that bill filled a whole grocery cart with snacks. Years later, it barely fills half the cart.",
+    "visual_intent": "Modern shopping cart with groceries isolated studio",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "shopping cart groceries food isolated",
+        "custom_asset_path": "assets_inbox/ai_s02_shopping_cart_groceries_isolated_0.png",
+        "context_keywords": ["shopping", "cart", "grocery", "food"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "square",
+        "min_width": 500,
+        "min_height": 400,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 4,
+    "slug": "s04_normal_bank_drip",
+    "narration": "Okay, so you drop your cash in a normal bank instead. Safe now, right? Nope.",
+    "visual_intent": "Classic pink ceramic piggy bank isolated studio",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "pink ceramic piggy bank isolated",
+        "custom_asset_path": "assets_inbox/ai_s04_pink_ceramic_piggy_bank_isolated_0.png",
+        "context_keywords": ["piggy", "bank", "savings", "ceramic"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 400,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 5,
+    "slug": "s05_shield_jar_fix",
+    "narration": "Park emergency cash inside a high-yield savings jar. Think of it like a shield jar.",
+    "visual_intent": "Clear glass jar filled with US coins and dollar bills isolated",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "glass jar US dollar coins savings money",
+        "custom_asset_path": "public/assets/learn-money-part-4/s04_glass_jar_dollar_coins_0.jpg",
+        "context_keywords": ["glass", "jar", "coins", "savings", "money"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 7,
+    "slug": "s07_bank_flip_question",
+    "narration": "If banks only pay you four bucks, how do they get rich? They lend money out for way more.",
+    "visual_intent": "Classic American bank building columns exterior architecture",
+    "luminance": "light",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "location",
+        "query": "bank building columns architecture exterior",
+        "custom_asset_path": "public/assets/learn-money-long-part-1/s07_bank_building_columns_architectu_0.jpg",
+        "context_keywords": ["bank", "building", "columns", "architecture", "finance"],
+        "needs_cutout": false,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 500,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "s08_credit_card_spoon",
+    "narration": "You want a cool thousand-dollar gaming setup today. Your wallet's empty, so you swipe a shiny plastic card.",
+    "visual_intent": "Modern video game controller isolated studio",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "modern wireless gaming controller isolated",
+        "custom_asset_path": "public/assets/learn-money-long-part-1/s08_modern_wireless_gaming_controlle_0.jpg",
+        "context_keywords": ["gaming", "controller", "console", "gamepad"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "landscape",
+        "min_width": 450,
+        "min_height": 300,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 11,
+    "slug": "s11_flip_to_owner",
+    "narration": "Don't bet your whole piggy bank on one risky lemonade stand. One rainy summer and you're wiped out.",
+    "visual_intent": "Summer neighborhood wooden lemonade stand fresh lemons",
+    "luminance": "light",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "location",
+        "query": "fresh lemonade stand pitcher summer",
+        "custom_asset_path": "public/assets/learn-money-long-part-1/s11_fresh_lemonade_stand_pitcher_sum_0.jpg",
+        "context_keywords": ["lemonade", "stand", "lemons", "summer", "drink"],
+        "needs_cutout": false,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 500,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 12,
+    "slug": "s12_five_hundred_basket",
+    "narration": "Picture one giant picnic basket instead. It holds tiny pieces of five hundred huge companies all at once.",
+    "visual_intent": "Woven wooden picnic basket isolated studio",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "woven wicker picnic basket isolated",
+        "custom_asset_path": "assets_inbox/ai_s12_woven_wicker_picnic_basket_isola_0.png",
+        "context_keywords": ["basket", "picnic", "wicker", "woven"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "square",
+        "min_width": 480,
+        "min_height": 400,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  }
+]

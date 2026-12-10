@@ -1958,3 +1958,471 @@ Execute the end-to-end unattended daily production pipeline (Phases 1–14, QC c
 
 ### 5. Next Steps
 - Both channels (`anymyn-finance` and `lifethingsxd`) have their next parts produced, QC-certified, and scheduled on YouTube for `2026-12-09T00:00:00+05:30` (`Asia/Kolkata`). Continue advancing subsequent series parts on the next scheduled daily run.
+
+
+---
+
+## [Task #40] — Daily Unattended Production & Scheduled Upload (`money-management-part-15` & `lifethings-part-6`)
+**Date/Timestamp:** 2026-12-09 07:07:00 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective & Scope
+Execute the unattended daily ANYMYN production pipeline (Phases 1–14, visual QC certification, and localhost Studio API upload/scheduling for the upcoming `12:00 AM` `Asia/Kolkata` slot `2026-12-10T00:00:00+05:30` / `2026-12-09T18:30:00Z`) sequentially across every active YouTube-connected channel (`anymyn-finance` and `lifethingsxd`), automatically choosing the `(Recommended)` non-repetitive active series continuation.
+
+### 2. Changes Implemented
+- **Channel 1 (`anymyn-finance` / Finance Sensei) — `money-management-part-15` (`ep_7d9ef734c161`, *Money Management Skills You Need to Know — Part 15: The Trust Report Card: Why One Tiny Number Saves You $100,000*):**
+  - Research & Decimal math: [`videos/money-management-part-15/research/verify_calculations.py`](file:///home/phyroosh/anymyn/videos/money-management-part-15/research/verify_calculations.py), [`verified_calculations.json`](file:///home/phyroosh/anymyn/videos/money-management-part-15/research/verified_calculations.json), [`research_notes.md`](file:///home/phyroosh/anymyn/videos/money-management-part-15/research/research_notes.md).
+  - Script, retention & voiceover: [`script.md`](file:///home/phyroosh/anymyn/videos/money-management-part-15/script/script.md), [`retention_map.md`](file:///home/phyroosh/anymyn/videos/money-management-part-15/retention_map.md), [`elevenlabs_script.txt`](file:///home/phyroosh/anymyn/videos/money-management-part-15/voiceover/elevenlabs_script.txt), [`voiceover_direction.md`](file:///home/phyroosh/anymyn/videos/money-management-part-15/voiceover/voiceover_direction.md), [`pronunciation_notes.md`](file:///home/phyroosh/anymyn/videos/money-management-part-15/voiceover/pronunciation_notes.md), Gemini TTS (`en-us-koda`, `56.78s`), Whisper alignment (`193` words, `29` pauses), [`storyboard.md`](file:///home/phyroosh/anymyn/videos/money-management-part-15/storyboard/storyboard.md), [`youtube_metadata.json`](file:///home/phyroosh/anymyn/videos/money-management-part-15/youtube_metadata.json).
+  - Audio, visual assets & Remotion: [`scripts/build_money_management_part_15_audio.py`](file:///home/phyroosh/anymyn/scripts/build_money_management_part_15_audio.py), [`scripts/money_management_part_15_visual_brief.json`](file:///home/phyroosh/anymyn/scripts/money_management_part_15_visual_brief.json), [`src/money-management-part-15/assetManifest.ts`](file:///home/phyroosh/anymyn/src/money-management-part-15/assetManifest.ts), [`constants.ts`](file:///home/phyroosh/anymyn/src/money-management-part-15/constants.ts), [`SceneProps.tsx`](file:///home/phyroosh/anymyn/src/money-management-part-15/SceneProps.tsx), [`MoneyManagementPart15.tsx`](file:///home/phyroosh/anymyn/src/money-management-part-15/MoneyManagementPart15.tsx), [`scripts/audit_money_management_part_15_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_money_management_part_15_stills.py), registered `MoneyManagementPart15` in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx), rendered `out/money-management-part-15-master.mp4` (`9.8 MB`).
+- **Channel 2 (`lifethingsxd` / Life Things) — `lifethings-part-6` (`ep_b338a84705fb`, *The Hidden Rules of How Life Actually Works — Part 6: The Silent Phone Magnet: Why a Face-Down Phone Still Steals Your Focus*):**
+  - Research & math: [`videos/lifethings-part-6/research/verify_calculations.py`](file:///home/phyroosh/anymyn/videos/lifethings-part-6/research/verify_calculations.py), [`verified_calculations.json`](file:///home/phyroosh/anymyn/videos/lifethings-part-6/research/verified_calculations.json), [`research_notes.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-6/research/research_notes.md).
+  - Script, retention & voiceover: [`script.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-6/script/script.md), [`retention_map.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-6/retention_map.md), [`elevenlabs_script.txt`](file:///home/phyroosh/anymyn/videos/lifethings-part-6/voiceover/elevenlabs_script.txt), [`voiceover_direction.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-6/voiceover/voiceover_direction.md), [`pronunciation_notes.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-6/voiceover/pronunciation_notes.md), Gemini TTS (`en-us-arlo`, `60.69s`), Whisper alignment (`169` words, `24` pauses), [`storyboard.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-6/storyboard/storyboard.md), [`youtube_metadata.json`](file:///home/phyroosh/anymyn/videos/lifethings-part-6/youtube_metadata.json).
+  - Audio, visual assets & Remotion: [`scripts/build_lifethings_part_6_audio.py`](file:///home/phyroosh/anymyn/scripts/build_lifethings_part_6_audio.py), [`scripts/lifethings_part_6_visual_brief.json`](file:///home/phyroosh/anymyn/scripts/lifethings_part_6_visual_brief.json), [`src/lifethings-part-6/assetManifest.ts`](file:///home/phyroosh/anymyn/src/lifethings-part-6/assetManifest.ts), [`constants.ts`](file:///home/phyroosh/anymyn/src/lifethings-part-6/constants.ts), [`SceneProps.tsx`](file:///home/phyroosh/anymyn/src/lifethings-part-6/SceneProps.tsx), [`LifethingsPart6.tsx`](file:///home/phyroosh/anymyn/src/lifethings-part-6/LifethingsPart6.tsx), [`scripts/audit_lifethings_part_6_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_lifethings_part_6_stills.py), registered `LifethingsPart6` in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx), rendered `out/lifethings-part-6-master.mp4` (`10.3 MB`).
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Zero-Blank-Frame & Safe-Zone (`Y: 280–1280px`):** Verified multi-character `localFrame = 0` anchor headlines (`2 NEIGHBORS`, `HABIT #1:`, `FACE-DOWN`, etc.) and real-world cutouts (`rembg`) paired with `UnifiedSceneRenderer` / `SmartHeroSlot`.
+- **Smart Audio Loudness (`-13.5 LUFS` Target):** Verified `-13.5` / `-13.7 LUFS` integrated loudness, `<= -0.59 dBFS` True Peak, and `>= +28 dB` Voice-to-Music separation.
+- **ELI10 & USA-First Localization:** Both scripts passed `audit_script.py` at `100 / 100` (`Grade 2.42` and `Grade 3.73`) and `localization_manager.js audit` with `0` errors.
+- **Localhost Studio (`127.0.0.1:4242`):** Left server configuration untouched and bypassed shell proxy (`NO_PROXY` / `ProxyHandler({})`) during API calls.
+
+### 4. Verification & Evidence
+- **`money-management-part-15` (`anymyn-finance`):**
+  - `python3 scripts/audit_script.py videos/money-management-part-15/script/script.md`: `[PASS] 100 / 100` (`Grade 2.42`, `9.1w` avg, `5` distinct numbers, `0` errors); `localization_manager.js audit`: `PASS` (`0` errors).
+  - `python3 scripts/build_money_management_part_15_audio.py`: `[PASS]` (`-13.5 LUFS`, `-0.66 dBFS` Peak, Voice-to-Music `+29.1 dB`, Voice-to-SFX `+18.3 dB`); `audit_assets.py`: `3/3 [ALL PASS]`; `audit_money_management_part_15_stills.py`: `18/18 [ALL PASS]`.
+  - `finalize_episode.py --skip-whisper --certify-qc --no-start-studio` + visual inspection of [`contact_sheet.png`](file:///home/phyroosh/anymyn/videos/money-management-part-15/qc/contact_sheet.png): `1080 × 1920 @ 60.0 FPS` (`3504` frames, `58.411s`, `-13.6 LUFS`, `-0.60 dBFS`), [`qc_report.md`](file:///home/phyroosh/anymyn/videos/money-management-part-15/qc/qc_report.md) **PASS (Approved / Broadcast-Ready)**; Studio upload `up_1796779580637_6gc6` `status=scheduled`, YouTube ID `MZWQxk0XTgs` (`https://youtu.be/MZWQxk0XTgs`), scheduled for `2026-12-09T18:30:00Z` (`2026-12-10T00:00:00+05:30` `Asia/Kolkata`).
+- **`lifethings-part-6` (`lifethingsxd`):**
+  - `python3 scripts/audit_script.py videos/lifethings-part-6/script/script.md`: `[PASS] 100 / 100` (`Grade 3.73`, `10.25w` avg, `2` distinct numbers, `0` errors); `localization_manager.js audit`: `PASS` (`0` errors).
+  - `python3 scripts/build_lifethings_part_6_audio.py`: `[PASS]` (`-13.7 LUFS`, `-0.59 dBFS` Peak, Voice-to-Music `+28.4 dB`, Voice-to-SFX `+20.3 dB`); `audit_assets.py`: `2/2 [ALL PASS]`; `audit_lifethings_part_6_stills.py`: `18/18 [ALL PASS]`.
+  - `finalize_episode.py --skip-whisper --certify-qc --no-start-studio` + visual inspection of [`contact_sheet.png`](file:///home/phyroosh/anymyn/videos/lifethings-part-6/qc/contact_sheet.png): `1080 × 1920 @ 60.0 FPS` (`3738` frames, `62.315s`, `-13.7 LUFS`, `-0.60 dBFS`), [`qc_report.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-6/qc/qc_report.md) **PASS (Approved / Broadcast-Ready)**; Studio upload `up_1796780159914_6ayb` `status=scheduled`, YouTube ID `q3OuFqaOvOU` (`https://youtu.be/q3OuFqaOvOU`), scheduled for `2026-12-09T18:30:00Z` (`2026-12-10T00:00:00+05:30` `Asia/Kolkata`).
+- **Workspace Lint & Typecheck:** `npm run lint` (`eslint src && tsc`) exited with code `0` after all additions.
+
+### 5. Next Steps
+- Both connected channels (`anymyn-finance` and `lifethingsxd`) are produced, QC-certified, and scheduled on YouTube for `2026-12-10T00:00:00+05:30` (`Asia/Kolkata`). Continue subsequent series parts on the next scheduled daily run.
+
+---
+
+## [Task #41] — Curated Studio SFX Library Setup (`public/audio/sfx/`, `scripts/sfx_library.py`, `src/audio/sfxCatalog.ts`)
+
+### 1. Objective
+Move the curated 23-file studio SFX folder (`sound_effects`) from `~/Documents/Editing-direction/AI Video Edit - Assets/AI Video Edit - Assets/Styles folder used in the video/sound_effects` into `anymyn` and integrate it across the Python smart-audio pipeline, Remotion TypeScript layer, and production skills/rules.
+
+### 2. Changes Implemented
+- **Moved SFX Assets:** Moved all 23 curated 48 kHz stereo WAV files (`c01_transitions`, `c02_tactile_clicks`, `c03_ui_pops`, `c04_data_ticks`, `c05_payoff_chimes`, `c06_subtle_impacts`) into [`public/audio/sfx/`](file:///home/phyroosh/anymyn/public/audio/sfx) with readable permissions (`0755` dir, `0644` files).
+- **Python SFX Engine & Tests:**
+  - Created [`scripts/sfx_library.py`](file:///home/phyroosh/anymyn/scripts/sfx_library.py): canonical `SFX_CATALOG` (23 sounds), ergonomic `SFX_ALIASES`, `TRANSITION_SFX_MAP`, cached `48 kHz -> target_sr` polyphase resampling (`load_sfx`), stereo-panned stem placement (`place_sfx`, `place_transition_sfx`), and CLI catalog lister.
+  - Created [`scripts/test_sfx_library.py`](file:///home/phyroosh/anymyn/scripts/test_sfx_library.py): validates WAV headers, 1:1 parity across disk / `SFX_CATALOG` / `src/audio/sfxCatalog.ts`, alias and `TransitionType` resolution, resampling/panning, and full `audio_mixer.smart_mix_stems` EBU R128 + intelligibility QA.
+- **Remotion TypeScript Catalog:** Created [`src/audio/sfxCatalog.ts`](file:///home/phyroosh/anymyn/src/audio/sfxCatalog.ts) exporting `SFX_CATALOG`, `TRANSITION_SFX_ID`, `getSfxSrc`, `getSfxDefaultVolume`, and `getTransitionSfxId` paired with [`src/audio/volumeConfig.ts`](file:///home/phyroosh/anymyn/src/audio/volumeConfig.ts).
+- **Guidelines & Skills Updated:** Updated [`AGENTS.md`](file:///home/phyroosh/anymyn/AGENTS.md), [`CLAUDE.md`](file:///home/phyroosh/anymyn/CLAUDE.md), [`GEMINI.md`](file:///home/phyroosh/anymyn/GEMINI.md), [`.agents/skills/motion-graphics-audio/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/motion-graphics-audio/SKILL.md), [`.agents/skills/creative-director-blueprint/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/creative-director-blueprint/SKILL.md), and [`.agents/skills/video-series-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/video-series-director/SKILL.md) to prefer `public/audio/sfx/` via `sfx_library.py` and `sfxCatalog.ts`.
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Zero-Pitch-Drift Resampling:** All 23 curated WAVs are 48 kHz stereo (`-3.5 dBFS` peak); `sfx_library.py` uses cached `scipy.signal.resample_poly` so 44.1 kHz episode mixes never pitch down or drift.
+- **Audio Mixing Invariant:** Placed SFX continue routing through `audio_mixer.smart_mix_stems` (`-13.5 LUFS` ± 0.5, True Peak `<= -0.5 dBFS`, speech-aware SFX ducking/ceiling) and `SMART_VOLUMES` in Remotion.
+
+### 4. Verification & Evidence
+- `python3 scripts/sfx_library.py`: exit code `0`, listed all 23 curated SFX files.
+- `python3 scripts/test_sfx_library.py`: `Ran 4 tests in 0.437s - OK` (exit code `0`).
+- `npx eslint src/audio/sfxCatalog.ts`: exit code `0` (zero errors/warnings); `npm run lint` passed `eslint src` cleanly while `tsc` reported 1 pre-existing unrelated error in `src/learn-money-part-4/assetManifest.ts:1` (`SceneAssetEntry`).
+
+### 5. Next Steps
+- Use `from sfx_library import place_sfx, place_transition_sfx` in new `scripts/build_<topic>_audio.py` scripts (and `getSfxSrc` / `getSfxDefaultVolume` in Remotion components when layering `<Audio>` directly).
+
+---
+
+## [Task #42] — Long-Form 16:9 Video Pipeline & Clean Light-Theme Editorial Skill (`light-theme-editorial-direction`, `longform-video-director`, `src/kit/longform/`)
+
+### 1. Objective
+Convert `/home/phyroosh/Documents/anymynPROMPT/README_FOR_AI_EDITOR.md` into a clean, Remotion-native `SKILL.md` (stripping creator names, `video-use`, and `HyperFrames` references while keeping the editing direction intact) and build the full Long-Form 16:9 (`1920×1080` @ 60 FPS) video production pipeline across Remotion components, Python audio/script/QC tooling, Studio metadata generation, and agent guidelines.
+
+### 2. Changes Implemented
+- **Skills Added:**
+  - [`.agents/skills/light-theme-editorial-direction/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/light-theme-editorial-direction/SKILL.md): Clean Remotion adaptation of the light-theme minimalist editing direction (`60%–70%` open grid negative space, `4%–8%` grid opacity, zero top pill badges / HUD bars / `"//"` separators, `110px–160px` 16:9 safe margins, dark charcoal `#11151C` high-contrast captions rendered last, `@remotion/google-fonts` + `document.fonts` load assertions, non-linear easing, `>= 1.2s` clean holds).
+  - [`.agents/skills/longform-video-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-video-director/SKILL.md): End-to-end 16:9 long-form orchestration workflow.
+- **16:9 Remotion Kit & Reference Composition:**
+  - Parameterized `containerWidth` and `containerHeight` (defaulting to `900×460` for 9:16 Shorts) in [`SmartHeroSlot.tsx`](file:///home/phyroosh/anymyn/src/kit/media/SmartHeroSlot.tsx), [`MaskedPhotoCard.tsx`](file:///home/phyroosh/anymyn/src/kit/media/MaskedPhotoCard.tsx), [`ParallaxComposite.tsx`](file:///home/phyroosh/anymyn/src/kit/media/ParallaxComposite.tsx), [`SplitCompareVisual.tsx`](file:///home/phyroosh/anymyn/src/kit/media/SplitCompareVisual.tsx), and [`CalloutOverlay.tsx`](file:///home/phyroosh/anymyn/src/kit/media/CalloutOverlay.tsx).
+  - Built [`src/kit/longform/`](file:///home/phyroosh/anymyn/src/kit/longform/index.ts): `types.ts`, `fonts.ts`, `LightGridStage.tsx`, `EditorialTypography.tsx`, `MetricHeroCard.tsx`, `CodeSpotlightCard.tsx`, and `LongformSceneRenderer.tsx`.
+  - Built reference composition [`src/longform-showcase/LongformShowcase.tsx`](file:///home/phyroosh/anymyn/src/longform-showcase/LongformShowcase.tsx) + [`constants.ts`](file:///home/phyroosh/anymyn/src/longform-showcase/constants.ts) and registered `LongformShowcase` (`1920×1080` @ 60 FPS) in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx).
+- **Pipeline Scripts & Studio Control Center:**
+  - [`scripts/generate_gemini_tts.py`](file:///home/phyroosh/anymyn/scripts/generate_gemini_tts.py): Added paragraph/sentence chunking (`split_narration_chunks`, `--chunk-chars`) and seamless WAV concatenation (`concatenate_wav_chunks`) for multi-minute long-form scripts.
+  - [`scripts/audit_script.py`](file:///home/phyroosh/anymyn/scripts/audit_script.py): Added `--format {short,longform}` scaling numeric budgets proportionally while preserving ELI10 readability (`Grade <= 5.5`), tone, and jargon gates.
+  - [`scripts/finalize_episode.py`](file:///home/phyroosh/anymyn/scripts/finalize_episode.py): Added `--format {auto,short,longform}`, `1920×1080` QC stream checks, `480×270` 16:9 contact-sheet tiles, and resilient `constants.ts` `chapterTitle` parsing.
+  - [`scripts/audit_longform_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_longform_stills.py): Deterministic 16:9 safe-margin, Zero-Blank-Frame, and open-grid negative space verifier.
+  - [`scripts/test_longform_pipeline.py`](file:///home/phyroosh/anymyn/scripts/test_longform_pipeline.py): Unit tests for TTS chunking/concat, long-form script audit, and finalizer format/scene parsing.
+  - [`studio/control-center/metadata_generator.js`](file:///home/phyroosh/anymyn/studio/control-center/metadata_generator.js): Auto-detects long-form projects (`production_manifest.json` or duration `> 120s`) and omits `#Shorts` / `"in 60 seconds"` copy.
+  - Updated [`AGENTS.md`](file:///home/phyroosh/anymyn/AGENTS.md), [`CLAUDE.md`](file:///home/phyroosh/anymyn/CLAUDE.md), and [`GEMINI.md`](file:///home/phyroosh/anymyn/GEMINI.md) with Section 8.
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Zero Shorts Regression:** Every existing `src/kit/media/` and `src/kit/scene/` default remains `1080×1920` / `900×460` so all existing Shorts compositions render identically.
+- **Anti-Bloat Minimalism:** `LightGridStage`, `EditorialTypography`, `MetricHeroCard`, and `CodeSpotlightCard` physically omit top pill badges, HUD chrome, and `"//"` separators while enforcing `easeOutCubic` / `easeOutExpo` motion and `140px` horizontal safe margins.
+
+### 4. Verification & Evidence
+- `npm run lint` (`eslint src && tsc`): exit code `0`.
+- `python3 scripts/test_longform_pipeline.py`: `Ran 3 tests in 0.026s - OK` (exit code `0`).
+- `python3 scripts/test_audit_script.py`: `Ran 9 tests in 0.128s - OK` (exit code `0`).
+- `uv run --project scripts/media pytest scripts/media/tests`: `6 passed in 1.36s` (exit code `0`).
+- `python3 scripts/audit_longform_stills.py --composition LongformShowcase --frames 0,60,120,180,240,300`: `6/6 [ALL PASS]` (`1920×1080`, `MarginStd=3.4–3.7`, `ActiveStd=23.0–39.2`, `OpenGrid=74.5%–81.7%`).
+
+### 5. Next Steps
+- Author and produce the first full-length 16:9 episode following `.agents/skills/longform-video-director/SKILL.md` and `.agents/skills/light-theme-editorial-direction/SKILL.md`.
+
+
+## [Task #43] — EffectCraft-Powered Episode Production (`learn-money-part-4`: *How Insurance Actually Works — The Shared-Umbrella Jar Trick*)
+
+### 1. Objective
+Produce the next episode in the `Learn Money Like a Baby` series (`anymyn-finance` channel, Part 4, slug `learn-money-part-4`) end-to-end across all ANYMYN research, ELI10 scripting, Gemini 3.8 Flash TTS, Whisper alignment, smart audio mixing (`-13.5 LUFS`), and real-world cutout isolation stages, replacing Remotion video rendering with **EffectCraft `0.26.0`** (`ai.storyteller.effectcraft` GPU compositor).
+
+### 2. Changes Implemented
+- **Series Registration & Research (`videos/learn-money-part-4/research/`):**
+  - Registered Part 4 (`ep_d9f646334f56`) in SQLite and [`series_manifest.json`](file:///home/phyroosh/anymyn/series/learn-money-like-a-baby/series_manifest.json) / [`episode.json`](file:///home/phyroosh/anymyn/series/learn-money-like-a-baby/episode_04/episode.json).
+  - Created [`verify_calculations.py`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/research/verify_calculations.py), [`verified_calculations.json`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/research/verified_calculations.json), and [`research_notes.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/research/research_notes.md) grounded in NAIC Auto Insurance Database Report (`$7,191` avg 2022 collision claim, `$1,282/yr` avg 2023 spend), Triple-I (`~4.5%–5.0%` collision claim frequency), and NAIC 2024 P&C Report (`96.9%` combined ratio, `$84.67B` investment income / `3.65%` yield) with the Phase 2B ELI10 Translation Table.
+- **ELI10 Script, Voiceover, Alignment & Smart Audio:**
+  - Authored [`script.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/script/script.md), [`retention_map.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/retention_map.md), [`elevenlabs_script.txt`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/voiceover/elevenlabs_script.txt), [`narration_script.txt`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/voiceover/narration_script.txt), [`voiceover_direction.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/voiceover/voiceover_direction.md), [`pronunciation_notes.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/voiceover/pronunciation_notes.md), and [`scene_narration_map.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/voiceover/scene_narration_map.md).
+  - Generated Gemini 3.8 Flash TTS (`en-us-koda`, `63.70s`) -> [`voiceover_gemini_original.mp3`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/audio/voiceover_gemini_original.mp3), extracted Whisper word-level timing (`178` words, `24` pauses) -> [`voiceover_alignment.json`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/audio/voiceover_alignment.json) & [`vocal_score.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/audio/vocal_score.md), and authored [`storyboard.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/storyboard/storyboard.md) + [`scene_timing.json`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/audio/scene_timing.json).
+  - Engineered smart audio mix via [`scripts/build_learn_money_part_4_audio.py`](file:///home/phyroosh/anymyn/scripts/build_learn_money_part_4_audio.py) -> `public/audio/learn-money-part-4/master_audio.wav` & `.mp3`.
+- **Real-World Cutout Assets & EffectCraft 3D Composition:**
+  - Generated and isolated 5 studio cutouts via `rembg` (`isnet-general-use` + border flood-fill precision on `$10` bill stack) in `public/assets/learn-money-part-4/` and registered [`src/learn-money-part-4/assetManifest.ts`](file:///home/phyroosh/anymyn/src/learn-money-part-4/assetManifest.ts) via [`scripts/learn_money_part_4_visual_brief.json`](file:///home/phyroosh/anymyn/scripts/learn_money_part_4_visual_brief.json).
+  - Built 9 modular `advanced3D` EffectCraft scene compositions (`S01_Hook` .. `S09_PocketRule`) sequenced in master comp `LearnMoney_Part4` (`1080×1920`, `60 FPS`, `65.40s`) via [`scripts/build_learn_money_part_4_effectcraft.py`](file:///home/phyroosh/anymyn/scripts/build_learn_money_part_4_effectcraft.py), saving editable project [`learn_money_part_4.ecproj`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/project/learn_money_part_4.ecproj) and rendering [`out/learn-money-part-4-master.mp4`](file:///home/phyroosh/anymyn/out/learn-money-part-4-master.mp4).
+  - Added [`scripts/audit_learn_money_part_4_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_learn_money_part_4_stills.py) and enriched Stage B [`youtube_metadata.json`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/youtube_metadata.json).
+
+### 3. Architectural Decisions & Invariants Preserved
+- **EffectCraft Modular Precomp Architecture:** Each of the 9 scenes runs in its own `1080×1920` `advanced3D` composition (`S01`–`S09`), eliminating cross-scene camera/light bleed while locking wipe/radial transitions cleanly inside Whisper breath-pause windows `[▮▮]` in `LearnMoney_Part4`.
+- **Safe-Zone & Zero-Blank-Frame:** Kept Top (`0–260px`) and Bottom (`1350–1900px`) Dead-Zones clean (`TopStd 2.58–13.34`, `BotStd 2.80–10.50`) and ensured Hero + Primary Typography start visible (`HeroStd 30.20–79.77`, `TextStd 9.41–72.69`) across all 9 scenes.
+- **Luminance Pendulum & ELI10 Clarity:** Alternated `dark -> light -> accent -> dark -> light -> accent -> dark -> light -> dark` with single-accent discipline and Toy-First storytelling (`Grade 3.61`, `5` numbers, `0%` claims).
+
+### 4. Verification & Evidence
+- `python3 scripts/audit_script.py videos/learn-money-part-4/script/script.md` & `--tts-only`: `[PASS] 100 / 100` (`Grade 3.61`, `8.09w` avg, `5` distinct numbers, `0` errors).
+- `python3 scripts/build_learn_money_part_4_audio.py`: `[PASS]` (`-13.5 LUFS`, `-0.50 dBFS` Peak, Voice-to-Music `+26.7 dB`, Voice-to-SFX `+18.6 dB`).
+- `python3 scripts/audit_assets.py src/learn-money-part-4/assetManifest.ts`: `5/5 [ALL PASS]`.
+- `python3 scripts/audit_learn_money_part_4_stills.py`: `18/18 ALL STILLS PASS`.
+- `python3 scripts/finalize_episode.py --slug learn-money-part-4 --mp4 out/learn-money-part-4-master.mp4 --skip-whisper --certify-qc --strict-eli10 --no-start-studio`: exit `0`; `1080×1920 @ 60.0 FPS`, `65.408s` (`3,924` frames), `-13.6 LUFS`, `-0.50 dBFS` True Peak, [`qc_report.md`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/qc/qc_report.md) **PASS (Approved / Broadcast-Ready)** after visual inspection of [`contact_sheet.png`](file:///home/phyroosh/anymyn/videos/learn-money-part-4/qc/contact_sheet.png).
+- `node studio/control-center/localization_manager.js audit learn-money-part-4`: `PASS` (`0` errors, `0` warnings).
+- `curl -s --noproxy '*' http://127.0.0.1:4242/api/projects`: `learn-money-part-4` verified `status: "READY_TO_PUBLISH"`, `publishStatus: "ready_to_upload"`, `isEligibleToUpload: true`, `qcPassed: true`.
+- `npm run lint` (`eslint src && tsc`): exit code `0`.
+
+### 5. Next Steps
+- Review and publish `learn-money-part-4` from ANYMYN Studio (`http://127.0.0.1:4242`), or continue `Learn Money Like a Baby — Part 5` on the next production run.
+
+
+---
+
+## [Task #43] — Daily Unattended Production & Scheduled Upload (`money-management-part-16` & `lifethings-part-7`)
+**Date/Timestamp:** 2026-12-09 13:05:00 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective
+Execute the unattended daily ANYMYN production pipeline (Phases 1–14, visual QC certification, and localhost Studio API scheduled YouTube upload for the upcoming `12:00 AM` `Asia/Kolkata` slot `2026-12-10T00:00:00+05:30` / `2026-12-09T18:30:00Z`) across every active YouTube-connected channel (`anymyn-finance` and `lifethingsxd`).
+
+### 2. Changes Implemented
+- **Channel 1 (`anymyn-finance` / Finance Sensei) — `money-management-part-16` (`ep_3e79f64f00e3`, *The Zero-Cookie Piggy Bank: Why a Big Tax Refund Means You Got Tricked*):**
+  - Selected active non-conflicting series `money-management-skills-you-need-to-know` (Part 16), avoiding collision with an active concurrent EffectCraft session on `learn-money-part-4`.
+  - Authored primary IRS & `Decimal` math in [`videos/money-management-part-16/research/verify_calculations.py`](file:///home/phyroosh/anymyn/videos/money-management-part-16/research/verify_calculations.py), [`verified_calculations.json`](file:///home/phyroosh/anymyn/videos/money-management-part-16/research/verified_calculations.json), and [`research_notes.md`](file:///home/phyroosh/anymyn/videos/money-management-part-16/research/research_notes.md) (`$3,366` 2026 IRS avg refund / `$280.50/mo`, `$3,439.83` 1yr `4%` HYSA vs `$0` at IRS, `$639,350.75` 30yr @ `10%`).
+  - Authored ELI10 script, retention map & voiceover package ([`script.md`](file:///home/phyroosh/anymyn/videos/money-management-part-16/script/script.md), [`retention_map.md`](file:///home/phyroosh/anymyn/videos/money-management-part-16/retention_map.md), [`elevenlabs_script.txt`](file:///home/phyroosh/anymyn/videos/money-management-part-16/voiceover/elevenlabs_script.txt)), synthesized Gemini TTS (`en-us-koda`, `58.48s`), extracted Whisper alignment (`181` words, `17` pauses), and authored [`storyboard.md`](file:///home/phyroosh/anymyn/videos/money-management-part-16/storyboard/storyboard.md).
+  - Built smart-mixed `-13.5 LUFS` audio with curated studio SFX (`scripts/build_money_management_part_16_audio.py`), prepared real-world visual assets (`scripts/money_management_part_16_visual_brief.json`, [`src/money-management-part-16/assetManifest.ts`](file:///home/phyroosh/anymyn/src/money-management-part-16/assetManifest.ts)), authored [`src/money-management-part-16/constants.ts`](file:///home/phyroosh/anymyn/src/money-management-part-16/constants.ts), [`SceneProps.tsx`](file:///home/phyroosh/anymyn/src/money-management-part-16/SceneProps.tsx), [`MoneyManagementPart16.tsx`](file:///home/phyroosh/anymyn/src/money-management-part-16/MoneyManagementPart16.tsx), registered `MoneyManagementPart16` in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx), and ran [`scripts/audit_money_management_part_16_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_money_management_part_16_stills.py).
+  - Rendered [`out/money-management-part-16-master.mp4`](file:///home/phyroosh/anymyn/out/money-management-part-16-master.mp4), certified QC via `finalize_episode.py`, and scheduled via Studio API (`up_1796800499565_dar2`) -> `https://youtu.be/PVbEuyL0tus` (`2026-12-10T00:00:00+05:30`).
+- **Channel 2 (`lifethingsxd` / Life Things) — `lifethings-part-7` (`ep_1c0fe032283e`, *The Crooked-Frog Trick: Why Making Something Yourself Makes You Love It 5x More*):**
+  - Authored Norton, Mochon & Ariely (2012) *Journal of Consumer Psychology* research & `Decimal` math ([`videos/lifethings-part-7/research/verify_calculations.py`](file:///home/phyroosh/anymyn/videos/lifethings-part-7/research/verify_calculations.py), [`verified_calculations.json`](file:///home/phyroosh/anymyn/videos/lifethings-part-7/research/verified_calculations.json), [`research_notes.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-7/research/research_notes.md)) (`$0.27` vs `$0.05` = `5.4x`, `+63%` self-built box premium).
+  - Authored ELI10 script, retention map & voiceover package ([`script.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-7/script/script.md), [`retention_map.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-7/retention_map.md), [`elevenlabs_script.txt`](file:///home/phyroosh/anymyn/videos/lifethings-part-7/voiceover/elevenlabs_script.txt)), synthesized Gemini TTS (`en-us-arlo`, `70.76s`), extracted Whisper alignment (`197` words, `25` pauses), and authored [`storyboard.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-7/storyboard/storyboard.md).
+  - Built smart-mixed `-13.7 LUFS` audio with curated studio SFX (`scripts/build_lifethings_part_7_audio.py`), prepared real-world visual assets (`scripts/lifethings_part_7_visual_brief.json`, [`src/lifethings-part-7/assetManifest.ts`](file:///home/phyroosh/anymyn/src/lifethings-part-7/assetManifest.ts)), authored [`src/lifethings-part-7/constants.ts`](file:///home/phyroosh/anymyn/src/lifethings-part-7/constants.ts), [`SceneProps.tsx`](file:///home/phyroosh/anymyn/src/lifethings-part-7/SceneProps.tsx), [`LifethingsPart7.tsx`](file:///home/phyroosh/anymyn/src/lifethings-part-7/LifethingsPart7.tsx), registered `LifethingsPart7` in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx), and ran [`scripts/audit_lifethings_part_7_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_lifethings_part_7_stills.py).
+  - Rendered [`out/lifethings-part-7-master.mp4`](file:///home/phyroosh/anymyn/out/lifethings-part-7-master.mp4), certified QC via `finalize_episode.py`, and scheduled via Studio API (`up_1796801602706_0t8m`) -> `https://youtu.be/J8xItybjhwA` (`2026-12-10T00:00:00+05:30`).
+
+### 3. Architectural Decisions & Invariants Preserved
+- **Cutout, Overlay & Safe-Zone Verification:** Restored interior dial opacity (`66,694` pixels) on the Part 16 S08 stopwatch cutout, switched Part 16 S05 overshoot overlay to `SmartHeroSlot`'s `midgroundAccents` slot for `masked_card`, shifted Part 16 S03 `BAD TRADE!` stamp clear of cards, and tuned Part 7 S07 camera motion (`pan_lr` + `impact_jolt`) so the masked photo card remained strictly below `Y = 260px` (`TopRowStd: 97.3 -> 3.6`).
+- **Curated Studio SFX Integration & `-13.5 LUFS` Loudness:** Both audio builders used `scripts/sfx_library.py` (`public/audio/sfx/`) and `audio_mixer.smart_mix_stems`, hitting `-13.5` / `-13.7` LUFS and `>= +27.8 dB` Voice-to-Music.
+- **Studio Daemon Proxy Alignment:** Restarted `./studio.sh` inside the active session environment (`127.0.0.1:4242`) after an earlier external restart left a stale proxy port on `server.js`, restoring live Google OAuth token refresh and YouTube scheduling.
+
+### 4. Verification & Evidence
+- **`money-management-part-16` (`anymyn-finance`):**
+  - `audit_script.py`: `[PASS] 100 / 100` (`Grade 3.59`, `10.17w` avg, `4` distinct numbers, `0` errors); `localization_manager.js audit`: `PASS` (`0` errors).
+  - `build_money_management_part_16_audio.py`: `[PASS]` (`-13.5 LUFS`, `-1.83 dBFS` Peak, Voice-to-Music `+29.9 dB`, Voice-to-SFX `+20.1 dB`); `audit_assets.py`: `3/3 [PASS]`; `audit_money_management_part_16_stills.py`: `18/18 [ALL PASS]`.
+  - `finalize_episode.py --skip-whisper --certify-qc --strict-eli10` + visual inspection of [`contact_sheet.png`](file:///home/phyroosh/anymyn/videos/money-management-part-16/qc/contact_sheet.png): `1080 × 1920 @ 60.0 FPS` (`3600` frames, `60.011s`, `-13.6 LUFS`, `-1.80 dBFS`), [`qc_report.md`](file:///home/phyroosh/anymyn/videos/money-management-part-16/qc/qc_report.md) **PASS (Approved / Broadcast-Ready)**; Studio upload `up_1796800499565_dar2` `status=scheduled`, YouTube ID `PVbEuyL0tus` (`https://youtu.be/PVbEuyL0tus`), `scheduledPublishTime: 2026-12-09T18:30:00Z` (`2026-12-10T00:00:00+05:30`).
+- **`lifethings-part-7` (`lifethingsxd`):**
+  - `audit_script.py`: `[PASS] 100 / 100` (`Grade 3.84`, `10.11w` avg, `2` distinct numbers, `0` errors); `localization_manager.js audit`: `PASS` (`0` errors).
+  - `build_lifethings_part_7_audio.py`: `[PASS]` (`-13.7 LUFS`, `-0.50 dBFS` Peak, Voice-to-Music `+27.8 dB`, Voice-to-SFX `+18.5 dB`); `audit_assets.py`: `3/3 [PASS]`; `audit_lifethings_part_7_stills.py`: `18/18 [ALL PASS]`.
+  - `finalize_episode.py --skip-whisper --certify-qc --strict-eli10` + visual inspection of [`contact_sheet.png`](file:///home/phyroosh/anymyn/videos/lifethings-part-7/qc/contact_sheet.png): `1080 × 1920 @ 60.0 FPS` (`4332` frames, `72.213s`, `-13.7 LUFS`, `-0.50 dBFS`), [`qc_report.md`](file:///home/phyroosh/anymyn/videos/lifethings-part-7/qc/qc_report.md) **PASS (Approved / Broadcast-Ready)**; Studio upload `up_1796801602706_0t8m` `status=scheduled`, YouTube ID `J8xItybjhwA` (`https://youtu.be/J8xItybjhwA`), `scheduledPublishTime: 2026-12-09T18:30:00Z` (`2026-12-10T00:00:00+05:30`).
+- **Workspace Lint & Typecheck:** `npm run lint` (`eslint src && tsc`) exited with code `0` after all additions.
+
+### 5. Next Steps
+- Both connected channels (`anymyn-finance` and `lifethingsxd`) are produced, QC-certified, and scheduled on YouTube for `2026-12-10T00:00:00+05:30` (`Asia/Kolkata`).
+
+---
+
+## [Task #43] — Interactive `Short-Form` vs `Long-Form` Selection in Video Creation Funnel
+
+### 1. Objective
+Add a mandatory **Video Format (`Short-Form 9:16` vs `Long-Form 16:9`)** question to ANYMYN's interactive pre-production `ask_question` funnel alongside channel and series selection, and propagate the chosen format into `production_manifest.json` and downstream skills.
+
+### 2. Changes Implemented
+- **Format Detection & `ask_question` Payloads:**
+  - [`studio/control-center/series_detector.js`](file:///home/phyroosh/anymyn/studio/control-center/series_detector.js): Added `detectFormatFromRequest()` and attached `videoFormat` (`'short' | 'longform' | null`) and `needsFormatSelection` to every `detectSeriesIntent()` result.
+  - [`studio/control-center/series_manager.js`](file:///home/phyroosh/anymyn/studio/control-center/series_manager.js): Added `buildFormatAskQuestionPayload()`, included `formatAskQuestion` in `discoverChannelsForNextVideo()` and `discoverSeriesForFreshChat()`, and updated `startEpisode()` to accept `videoFormat` and write `videos/<slug>/production_manifest.json` with `format`, `aspectRatio`, `width`, `height`, and `fps`.
+  - [`studio/control-center/series_cli.js`](file:///home/phyroosh/anymyn/studio/control-center/series_cli.js): Returned `formatAskQuestion` in `detect --json` and added `--format <short|longform>` to `start-episode`.
+  - [`studio/control-center/server.js`](file:///home/phyroosh/anymyn/studio/control-center/server.js): Exposed `formatAskQuestion` on `GET /api/series` and `POST /api/series/detect`.
+- **Skills, Guidelines & Tests:**
+  - Updated [`.agents/skills/video-series-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/video-series-director/SKILL.md), [`.agents/skills/longform-video-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-video-director/SKILL.md), [`AGENTS.md`](file:///home/phyroosh/anymyn/AGENTS.md), [`CLAUDE.md`](file:///home/phyroosh/anymyn/CLAUDE.md), and [`GEMINI.md`](file:///home/phyroosh/anymyn/GEMINI.md) to enforce asking unresolved channel, format (`Short-Form` vs `Long-Form`), and series via `ask_question` and branching to the 16:9 Light-Theme pipeline when `Long-Form` is chosen.
+  - Extended [`studio/control-center/test_multichannel_suite.js`](file:///home/phyroosh/anymyn/studio/control-center/test_multichannel_suite.js) with format detection, `formatAskQuestion`, and `production_manifest.json` assertions.
+
+### 3. Verification & Evidence
+- `node studio/control-center/test_series_suite.js`: `15 passed, 0 failed` (exit code `0`).
+- `node studio/control-center/test_multichannel_suite.js`: `15 passed, 0 failed` (exit code `0`).
+- `node studio/control-center/test_localization_suite.js`: `8 Passed, 0 Failed` (exit code `0`).
+- `node studio/control-center/series_cli.js channels --json` & `detect "Let's create next video" --json`: exited `0` and emitted `channelAskQuestion`, `formatAskQuestion`, and `seriesAskQuestion`.
+
+---
+
+## [Task #44] — Long-Form Series Launch: *Learn Money Like a Baby (Long-Form)* Ep. 1 (`learn-money-long-part-1`, 16:9 @ 60 FPS, 5m 36s)
+**Date/Timestamp:** 2026-12-09 19:09:00 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective
+Expand the *Learn Money Like a Baby* concept on `anymyn-finance` into a 5-to-6-minute `1920×1080` @ 60 FPS Light-Theme Minimalist Editorial long-form series without mixing 60s vertical Shorts and 16:9 long-form episodes in the same part sequence.
+
+### 2. Changes Implemented
+- **Series & Episode Registration:**
+  - Created companion long-form series `learn-money-like-a-baby-longform` (`ser_010874d5ef26`) on `anymyn-finance` and registered Episode 1 [`videos/learn-money-long-part-1/`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/production_manifest.json) (`ep_259f41adb9a8`, `--format longform`, `"aspectRatio": "16:9"`).
+- **Research, Decimal Math & ELI10 Script:**
+  - Verified BLS CPI-U (~3.0%/yr inflation), FDIC (~0.40% avg vs ~4.00% HYSA), Federal Reserve G.19 (~21.5% credit card APR), and S&P 500 (~10% nominal / ~7% real compounding) figures in [`verify_calculations.py`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/research/verify_calculations.py), [`verified_calculations.json`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/research/verified_calculations.json), and [`research_notes.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/research/research_notes.md).
+  - Authored 5-chapter script ([`script.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/script/script.md)), curiosity map ([`retention_map.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/retention_map.md)), and clean spoken narration ([`elevenlabs_script.txt`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/voiceover/elevenlabs_script.txt), `938` words).
+- **Chunked Gemini TTS, Whisper Alignment & Smart Audio Mix:**
+  - Generated chunked Gemini 3.8 Flash TTS (`en-us-koda`, `333.48s`) -> [`voiceover_gemini_original.mp3`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/audio/voiceover_gemini_original.mp3) and extracted 60 FPS Whisper alignment (`940` words, `136` pauses) -> [`voiceover_alignment.json`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/audio/voiceover_alignment.json) & [`vocal_score.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/audio/vocal_score.md).
+  - Built 336.00s `-13.3 LUFS` mixed audio master with curated studio SFX (`scripts/build_learn_money_long_part_1_audio.py`) -> [`public/audio/learn-money-long-part-1/master_audio.mp3`](file:///home/phyroosh/anymyn/public/audio/learn-money-long-part-1/master_audio.mp3).
+- **Light-Theme Editorial 16:9 Remotion Composition & Real-World Assets:**
+  - Authored [`storyboard.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/storyboard/storyboard.md) (`18` Whisper-locked scenes), resolved 8 real-world photos/cutouts (`scripts/learn_money_long_part_1_visual_brief.json`) -> [`assetManifest.ts`](file:///home/phyroosh/anymyn/src/learn-money-long-part-1/assetManifest.ts), built [`constants.ts`](file:///home/phyroosh/anymyn/src/learn-money-long-part-1/constants.ts), [`SceneVisuals.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-1/SceneVisuals.tsx), and [`LearnMoneyLongPart1.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-1/LearnMoneyLongPart1.tsx), and registered `LearnMoneyLongPart1` in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx).
+  - Rendered [`out/learn-money-long-part-1-master.mp4`](file:///home/phyroosh/anymyn/out/learn-money-long-part-1-master.mp4), certified QC via `finalize_episode.py --certify-qc`, and polished 5-chapter Stage B metadata in [`youtube_metadata.json`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/youtube_metadata.json).
+
+### 3. Architectural Decisions & Invariants Preserved
+- Created `learn-money-like-a-baby-longform` starting at Part 1 instead of appending Part 5 onto the 9:16 Shorts series `learn-money-like-a-baby`, preserving playlist/format separation.
+- Enforced `light-theme-editorial-direction` (`#F7F8FA` 5.5% grid, `140px` horizontal safe margins, `74.4%–81.6%` open negative space, zero pill badges/eyebrows/HUD/`//`, non-linear easing, `>= 1.2s` holds, Zero-Blank-Frame at `localFrame = 0`).
+
+### 4. Verification & Evidence
+- `python3 scripts/audit_script.py videos/learn-money-long-part-1/script/script.md --format longform` & `--tts-only`: `[PASS] 100 / 100` (`Grade 3.25`, `Avg Sentence: 8.38w`, `0` errors, `0` warnings; exit `0`).
+- `node studio/control-center/localization_manager.js audit learn-money-long-part-1`: `PASS` (`0` errors, `0` warnings; exit `0`).
+- `python3 scripts/build_learn_money_long_part_1_audio.py`: `[PASS]` (`-13.3 LUFS`, `-0.47 dBFS` peak, Voice-to-Music `+25.6 dB`, Voice-to-SFX `+26.1 dB`; exit `0`).
+- `python3 scripts/audit_assets.py src/learn-money-long-part-1/assetManifest.ts`: `8/8 [ALL PASS]` (exit `0`).
+- `npm run lint` (`eslint src && tsc`): exited `0`.
+- `python3 scripts/audit_longform_stills.py --composition LearnMoneyLongPart1`: `15/15 [ALL PASS]` (`74.4%–81.6%` open grid, `3.4–3.7` margin std; exit `0`).
+- `npx remotion render LearnMoneyLongPart1 out/learn-money-long-part-1-master.mp4 --gl=angle --concurrency=6`: rendered `20,160` frames (`52.8 MB`; exit `0`).
+- `python3 scripts/finalize_episode.py --slug learn-money-long-part-1 --topic learn-money-long-part-1 --mp4 out/learn-money-long-part-1-master.mp4 --format longform --certify-qc --skip-whisper --no-start-studio`: `PASS`, Studio API `/api/projects` confirmed `isEligibleToUpload: true`, `publishStatus: "ready_to_upload"`, `duration: "5:36.0s"`.
+
+### 5. Next Steps
+- Review `learn-money-long-part-1` in ANYMYN Studio (`http://127.0.0.1:4242`) and click Upload/Schedule when ready, or kick off Episode 2 of `learn-money-like-a-baby-longform` (e.g., *Credit Cards & Debt Snowballs* or *Paychecks & Hidden Taxes*).
+
+---
+
+## [Task #44] — Try 2: Removed `README_FOR_AI_EDITOR.md` Light-Theme Direction & Rebuilt 16:9 Long-Form Directly from Short-Form Pipeline
+
+### 1. Objective
+Remove the `README_FOR_AI_EDITOR.md`-derived light-theme editorial skill/components from the active ANYMYN pipeline and rebuild the 16:9 Long-Form pipeline (`src/kit/longform/`, skills, stills audit, and showcase) by directly adapting ANYMYN's existing Short-Form creative-director visual grammar (`Luminance Pendulum`, `4-Typeface Engine`, `Single Accent Rule`, `Optical Transition Grammar`, `Kinetic Choreography` + `cameraImpulses`, and `SmartHeroSlot` hybrid compositing) to `1920×1080` @ 60 FPS.
+
+### 2. Changes Implemented
+- **Removed `README_FOR_AI_EDITOR.md` Pipeline Artifacts:**
+  - Deleted `.agents/skills/light-theme-editorial-direction/` and removed `LightGridStage.tsx`, `EditorialTypography.tsx`, `MetricHeroCard.tsx`, `CodeSpotlightCard.tsx`, and `fonts.ts` from `src/kit/longform/`.
+  - Isolated legacy Try-1 helpers inside [`src/learn-money-long-part-1/legacyKit.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-1/legacyKit.tsx) so the previously produced `LearnMoneyLongPart1` remains compiling cleanly without polluting `src/kit/longform/`.
+- **Adapted Existing Short-Form Engine to 16:9 (`1920×1080`):**
+  - Parameterized [`SafeZoneContainer.tsx`](file:///home/phyroosh/anymyn/src/kit/scene/SafeZoneContainer.tsx) (`width`, `height`, `safeMarginX`, `safeMarginTop`, `safeBoxWidth`, `safeBoxHeight`, `bloomTop`, `bloomLeft`) and [`Typography.tsx`](file:///home/phyroosh/anymyn/src/kit/scene/Typography.tsx) (`top`, `left`, `width`, `height`, `align`), preserving exact 9:16 Shorts defaults.
+  - Rebuilt [`src/kit/longform/types.ts`](file:///home/phyroosh/anymyn/src/kit/longform/types.ts), [`LongformSceneRenderer.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/LongformSceneRenderer.tsx), and [`index.ts`](file:///home/phyroosh/anymyn/src/kit/longform/index.ts) wrapping `SafeZoneContainer`, `TypographyStack`, `SmartHeroSlot`, and `SceneTransitionOverlay` across `split_hero_left`, `split_hero_right`, `stacked_cinema`, and `typo_hero` layouts inside the `1920×1080` safe box (`X: 120–1800px`, `Y: 80–1000px`).
+  - Rebuilt [`src/longform-showcase/constants.ts`](file:///home/phyroosh/anymyn/src/longform-showcase/constants.ts) and [`LongformShowcase.tsx`](file:///home/phyroosh/anymyn/src/longform-showcase/LongformShowcase.tsx) showcasing `dark`/`light`/`accent` Luminance Pendulum, `monument`/`authority`/`prestige`/`human` fonts, `slam`/`hinge_3d`/`stretch` kinetic actors, `cameraImpulses`, and 2.5D SVGs.
+- **Updated Skills, Rules, Funnel & Stills Audit:**
+  - Updated [`.agents/skills/creative-director-blueprint/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/creative-director-blueprint/SKILL.md), [`.agents/skills/longform-video-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-video-director/SKILL.md), [`.agents/skills/video-series-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/video-series-director/SKILL.md), [`AGENTS.md`](file:///home/phyroosh/anymyn/AGENTS.md), [`CLAUDE.md`](file:///home/phyroosh/anymyn/CLAUDE.md), [`GEMINI.md`](file:///home/phyroosh/anymyn/GEMINI.md), and [`studio/control-center/series_manager.js`](file:///home/phyroosh/anymyn/studio/control-center/series_manager.js).
+  - Updated [`scripts/audit_longform_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_longform_stills.py) to mirror 9:16 Safe-Zone (`MarginStd < 16.0`) and Zero-Blank-Frame (`ActiveStd > 6.5`) invariants across dark/light/accent 16:9 canvases.
+  - Updated [`scripts/test_longform_pipeline.py`](file:///home/phyroosh/anymyn/scripts/test_longform_pipeline.py).
+
+### 3. Verification & Evidence
+- `grep` check across `.agents`, `src`, `scripts`, `studio`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`: zero stale `light-theme-editorial` or `README_FOR_AI_EDITOR` references remain (`CLEAN`).
+- `npm run lint` (`eslint src && tsc`): exited `0`.
+- `python3 scripts/audit_longform_stills.py --composition LongformShowcase --frames 0,55,120,175,240,290`: `6/6 [ALL PASS]` (`MarginStd=0.9–11.3`, `ActiveStd=16.9–39.6`), visually inspected via `read_file` ([element-055.png](file:///home/phyroosh/anymyn/out/longformshowcase-stills/element-055.png), [element-175.png](file:///home/phyroosh/anymyn/out/longformshowcase-stills/element-175.png), [element-290.png](file:///home/phyroosh/anymyn/out/longformshowcase-stills/element-290.png)).
+- `python3 scripts/test_longform_pipeline.py`: `Ran 3 tests - OK`.
+- `python3 scripts/test_audit_script.py`: `Ran 9 tests - OK`.
+- `node studio/control-center/test_series_suite.js`: `15 passed, 0 failed`.
+- `node studio/control-center/test_multichannel_suite.js`: `15 passed, 0 failed`.
+- `node studio/control-center/test_localization_suite.js`: `8 Passed, 0 Failed`.
+
+---
+
+## [Task #45] — Remade `learn-money-long-part-1` Using Short-Form-Adapted 16:9 Long-Form Pipeline (Preserving Script & Voiceover)
+**Date/Timestamp:** 2026-12-09 19:58:30 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective
+Remake [`learn_money_long_part_1_master.mp4`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/renders/learn_money_long_part_1_master.mp4) (`LearnMoneyLongPart1`, 1920×1080 @ 60 FPS, 336.00s) using the rebuilt Short-Form-adapted 16:9 pipeline ([`LongformSceneRenderer.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/LongformSceneRenderer.tsx)) while keeping the exact existing script ([`script.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/script/script.md)), voiceover ([`voiceover_gemini_original.mp3`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/audio/voiceover_gemini_original.mp3)), and Whisper alignment ([`voiceover_alignment.json`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/audio/voiceover_alignment.json)).
+
+### 2. Changes Implemented
+- **16:9 Renderer & Kit Polish:**
+  - Updated [`src/kit/longform/LongformSceneRenderer.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/LongformSceneRenderer.tsx): removed harsh cyan scene glow (`accentGlowColor`) and inset `split_hero_left` (`heroW=890`, `typoLeft=940`, `typoWidth=690`) and `split_hero_right` (`typoLeft=48`, `typoWidth=690`, `heroLeft=790`, `heroW=890`) so peak `slam`/`hinge_3d` highlight pills and camera impulses stay strictly inside the 16:9 safe box (`X >= 120`, `MarginStd < 16.0`).
+  - Bounded `slow_push` / `float_rise` zoom in [`src/kit/scene/SafeZoneContainer.tsx`](file:///home/phyroosh/anymyn/src/kit/scene/SafeZoneContainer.tsx) for widescreen canvases and enabled `foregroundOverlay` over `masked_card` in [`src/kit/media/SmartHeroSlot.tsx`](file:///home/phyroosh/anymyn/src/kit/media/SmartHeroSlot.tsx).
+- **Remade `learn-money-long-part-1` Composition, Storyboard, Props & Transitions:**
+  - Removed legacy Try-1 helpers (`legacyKit.tsx`, `SceneVisuals.tsx`).
+  - Rewrote [`videos/learn-money-long-part-1/storyboard/storyboard.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/storyboard/storyboard.md), [`src/learn-money-long-part-1/constants.ts`](file:///home/phyroosh/anymyn/src/learn-money-long-part-1/constants.ts), [`src/learn-money-long-part-1/SceneProps.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-1/SceneProps.tsx), and [`src/learn-money-long-part-1/LearnMoneyLongPart1.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-1/LearnMoneyLongPart1.tsx) across 18 Whisper-locked scenes with `dark` / `light` / `accent` Luminance Pendulum alternation, 4-Typeface hierarchy, `Single Accent Rule`, optical transitions, and all 8 vetted real-world cutouts/photos from [`assetManifest.ts`](file:///home/phyroosh/anymyn/src/learn-money-long-part-1/assetManifest.ts).
+  - Updated [`scripts/build_learn_money_long_part_1_audio.py`](file:///home/phyroosh/anymyn/scripts/build_learn_money_long_part_1_audio.py) to swap `black_hole_iris` cuts for `floor_dive` and `z_tumble` (eliminating black end-of-scene frames) and rebuilt [`public/audio/learn-money-long-part-1/master_audio.mp3`](file:///home/phyroosh/anymyn/public/audio/learn-money-long-part-1/master_audio.mp3).
+
+### 3. Invariants Preserved
+- Exact original script ([`script.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/script/script.md)), clean narration ([`elevenlabs_script.txt`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/voiceover/elevenlabs_script.txt)), Gemini TTS audio ([`voiceover_gemini_original.mp3`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/audio/voiceover_gemini_original.mp3)), and 940-word Whisper alignment preserved byte-for-byte.
+- Zero-Blank-Frame (`ActiveStd >= 14.9` at scene entry) and 16:9 Safe-Zone (`MarginStd 0.0–11.3 < 16.0`) enforced on every scene.
+
+### 4. Verification & Evidence
+- `npm run lint` (`eslint src && tsc`): exited `0`.
+- `python3 scripts/audit_assets.py src/learn-money-long-part-1/assetManifest.ts`: `8/8 [ALL PASS]`.
+- `python3 scripts/audit_longform_stills.py --composition LongformShowcase --frames 0,55,120,175,240,290`: `6/6 [ALL PASS]`.
+- `python3 scripts/audit_longform_stills.py --composition LearnMoneyLongPart1` across all 37 entry + peak frames (`0..19980`): `37/37 [ALL PASS]`.
+- `npx remotion render LearnMoneyLongPart1 out/learn-money-long-part-1-master.mp4 --gl=angle`: exited `0` (`20160/20160` frames, `58M`).
+- `python3 scripts/finalize_episode.py --slug learn-money-long-part-1 --topic learn-money-long-part-1 --mp4 out/learn-money-long-part-1-master.mp4 --format longform --skip-whisper --certify-qc`: exited `0`; [`qc_report.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/qc/qc_report.md) Verdict `PASS (Approved / Broadcast-Ready)` (`1920×1080 @ 60.0 FPS`, `336.000s`, `-13.3 LUFS`, `-0.40 dBFS` peak, `ELI10 Clarity: PASS (100/100, Grade 3.25)`, `USA Localization Audit: PASS`, visually verified [`contact_sheet.png`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/qc/contact_sheet.png), series status `PRODUCED`).
+
+---
+
+## [Task #46] — Human-Sounding Public Titles (No "Long-Form" Leaks) + VidIQ-Backed `longform-thumbnail-director` Skill & `learn-money-long-part-1` Thumbnail
+**Date/Timestamp:** 2026-12-09 21:42:00 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective
+1. Ensure public-facing YouTube video titles, descriptions (`SERIES:`, `Up Next:`), tags, and hashtags never expose internal format labels (`"Long-Form"`, `"Long Form"`, `"Short-Form"`, `"16:9"`), updating both `learn-money-long-part-1` and future title generation.
+2. Create a dedicated, VidIQ-researched long-form thumbnail skill (`longform-thumbnail-director`), deterministic `1280×720` Remotion compositor (`ThumbnailStage`), validator/mobile-previewer (`audit_thumbnail.py`), and Studio/YouTube upload wiring, then generate and register a high-CTR thumbnail for `learn-money-long-part-1`.
+
+### 2. Changes Implemented
+- **Clean Human-Sounding Public Titles Now & Future:**
+  - Updated [`studio/control-center/metadata_generator.js`](file:///home/phyroosh/anymyn/studio/control-center/metadata_generator.js): added `stripFormatQualifiers()` and updated `buildSeriesAwareTitle()`, `extractChaptersFromProject()`, `tags`, `hashtags`, and `seriesContext` so internal format markers (`(Long-Form)`, `[Short-Form]`, `16:9`) and raw scene prefixes (`S01_...`) never leak into public YouTube metadata.
+  - Updated [`.agents/skills/longform-video-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-video-director/SKILL.md), [`.agents/skills/video-series-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/video-series-director/SKILL.md), [`AGENTS.md`](file:///home/phyroosh/anymyn/AGENTS.md), [`CLAUDE.md`](file:///home/phyroosh/anymyn/CLAUDE.md), and [`GEMINI.md`](file:///home/phyroosh/anymyn/GEMINI.md) with the mandatory Public Title Rule and `longform-thumbnail-director` workflow gate.
+  - Regenerated [`videos/learn-money-long-part-1/youtube_metadata.json`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/youtube_metadata.json) (`title`: `"Learn Money Like a Baby — Part 1: The Whole Money Game From Zero"`, `alternativeTitles[0]`: `"Learn Money Like a Baby... Part 1"`, clean chapters, zero format qualifiers).
+- **VidIQ-Backed Thumbnail Skill, Kit, Audit & Studio Registration:**
+  - Created [`.agents/skills/longform-thumbnail-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-thumbnail-director/SKILL.md) incorporating VidIQ CTR & breakout thumbnail data (5–7%+ target CTR, 70%+ mobile / 160 px squint rule, 70–80% human face anchor vs ~5% extreme shock, Three-Elements Rule, 3–5 word curiosity hook with zero title echo, 89% contrast+face pattern, `1280×720` `< 2 MB`, bottom-right duration clock exclusion zone, Test & Compare variants).
+  - Created [`src/kit/longform/ThumbnailStage.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/ThumbnailStage.tsx) and exported it from [`src/kit/longform/index.ts`](file:///home/phyroosh/anymyn/src/kit/longform/index.ts).
+  - Created [`scripts/audit_thumbnail.py`](file:///home/phyroosh/anymyn/scripts/audit_thumbnail.py) (`1280×720` validation, `< 2,000,000`-byte enforcement, contrast & bottom-right clock-corner check, `160×90` mobile squint preview sheet, and `--register` SQLite `project_meta.custom_thumbnail_path` + Studio cache sync).
+  - Updated [`studio/control-center/scanner.js`](file:///home/phyroosh/anymyn/studio/control-center/scanner.js) (`resolveThumbnailPath` prioritizes `videos/<slug>/qc/thumbnail.{png,jpg,jpeg,webp}` as `custom_qc`) and [`scripts/finalize_episode.py`](file:///home/phyroosh/anymyn/scripts/finalize_episode.py) (preserves custom `qc/thumbnail.*` instead of overwriting `thumb_<slug>.png` with `frame_09`).
+- **Generated & Registered `learn-money-long-part-1` Thumbnail:**
+  - Generated studio-lit expressive portrait via `image-generator` and extracted tight RGBA cutout (`public/assets/learn-money-long-part-1/thumb_host_cutout.png`) via `rembg`.
+  - Built [`src/learn-money-long-part-1/Thumbnail.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-1/Thumbnail.tsx) and registered `<Still id="LearnMoneyLongPart1Thumb" ... width={1280} height={720} />` in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx).
+  - Rendered [`videos/learn-money-long-part-1/qc/thumbnail.png`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/qc/thumbnail.png) and [`thumbnail_mobile_preview.png`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-1/qc/thumbnail_mobile_preview.png) and visually inspected both.
+
+### 3. Verification & Evidence
+- `npm run lint` (`eslint src && tsc`): exited `0`.
+- `npx remotion still LearnMoneyLongPart1Thumb videos/learn-money-long-part-1/qc/thumbnail.png --gl=angle`: exited `0`.
+- `python3 scripts/audit_thumbnail.py videos/learn-money-long-part-1/qc/thumbnail.png --slug learn-money-long-part-1 --register`: `1280x720 -> PASS`, `1,125,386 bytes -> PASS`, `Contrast P95-P5=206.0 -> PASS`, `Bottom-Right Std=12.8 -> CLEAR`, Studio SQLite & cache synced (`http://127.0.0.1:4242/api/media/thumbnail/learn-money-long-part-1` -> HTTP `200`).
+- `node studio/control-center/localization_manager.js audit learn-money-long-part-1`: `PASS` (`0` errors, `0` warnings).
+- `node studio/control-center/test_multichannel_suite.js`: `16 passed, 0 failed` (includes new public title sanitization & `qc/thumbnail.png` resolution test).
+- `node studio/control-center/test_series_suite.js`: `15 passed, 0 failed`.
+- `node studio/control-center/test_localization_suite.js`: `8 Passed, 0 Failed`.
+- `python3 scripts/test_longform_pipeline.py`: `Ran 3 tests - OK`.
+
+---
+
+## [Task #47] — Personal Study Mode ("Learn Concepts like a Baby") Phase 1 MVP (`study/`, `src/kit/study/`, `src/study/`, `study/player/`, `study-baby-director`)
+**Date/Timestamp:** 2026-12-09 23:12:00 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective
+Implement a dedicated, strictly isolated personal learning pipeline (**"Learn Concepts like a Baby"**) in `anymyn` that ingests textbook chapter PDFs, tracks concept mastery from a `middle_school_only` baseline, prevents missing-prerequisite walls via Zero Black-Box verification and timestamped ELI9 Cheat-Cards, renders composable Remotion scenes for Physics/Chemistry/Math/English/CS, and serves instant `@remotion/player` playback synced to a live Dependency X-Ray sidebar on `http://127.0.0.1:4343` without affecting YouTube workflows.
+
+### 2. Changes Implemented
+- **Strict YouTube Separation & Knowledge/DAG Engine:**
+  - Created [`study/knowledge_state.json`](file:///home/phyroosh/anymyn/study/knowledge_state.json) (`middle_school_only` baseline) and [`scripts/study/knowledge_cli.py`](file:///home/phyroosh/anymyn/scripts/study/knowledge_cli.py).
+  - Created [`scripts/study/pyproject.toml`](file:///home/phyroosh/anymyn/scripts/study/pyproject.toml) (`uv` env with `pymupdf`, `pillow`, `pytest`).
+  - Created [`scripts/study/dep_graph.py`](file:///home/phyroosh/anymyn/scripts/study/dep_graph.py) (Kahn's topological sort, cycle detection, ledger diff, `study_queue.json` builder, idempotent `queue_primer_in_file`).
+  - Created [`scripts/study/ingest_pdf.py`](file:///home/phyroosh/anymyn/scripts/study/ingest_pdf.py) (hybrid PDF ingestion: TOC, text blocks, math/diagram signals, 150 DPI page PNGs, extracted figure crops).
+- **Zero Black-Box, Study Audio & Draft Renderer:**
+  - Created [`scripts/study/verify_zero_blackbox.py`](file:///home/phyroosh/anymyn/scripts/study/verify_zero_blackbox.py) and [`scripts/study/audit_study_script.py`](file:///home/phyroosh/anymyn/scripts/study/audit_study_script.py).
+  - Created [`scripts/study/build_study_audio.py`](file:///home/phyroosh/anymyn/scripts/study/build_study_audio.py) (calm voice + soft/optional BGM reusing `scripts/audio_mixer.py` and `scripts/sfx_library.py`).
+  - Created [`scripts/study/render_study.py`](file:///home/phyroosh/anymyn/scripts/study/render_study.py) (`draft` 1280×720 @ 24fps, `crisp` 1920×1080 @ 30fps via isolated `src/study/index.ts`).
+  - Added unit tests in [`scripts/study/tests/test_study_pipeline.py`](file:///home/phyroosh/anymyn/scripts/study/tests/test_study_pipeline.py).
+- **Subject-Agnostic Composable Study Remotion Kit & Isolated Entrypoint:**
+  - Created [`src/kit/study/`](file:///home/phyroosh/anymyn/src/kit/study/index.ts): `types.ts`, `StudySceneRenderer.tsx`, `EquationBuildStage.tsx`, `LabeledDiagramStage.tsx`, `SplitComparisonStage.tsx`, `QuoteBreakdownStage.tsx`, `DependencyMapCard.tsx`, `PauseAndPredictOverlay.tsx`.
+  - Created [`src/study/index.ts`](file:///home/phyroosh/anymyn/src/study/index.ts), [`src/study/StudyRoot.tsx`](file:///home/phyroosh/anymyn/src/study/StudyRoot.tsx), [`src/study/episodeRegistry.ts`](file:///home/phyroosh/anymyn/src/study/episodeRegistry.ts), and sample episode [`src/study/sample-kinematics/Ep01Acceleration.tsx`](file:///home/phyroosh/anymyn/src/study/sample-kinematics/Ep01Acceleration.tsx) + [`study/courses/sample-kinematics/`](file:///home/phyroosh/anymyn/study/courses/sample-kinematics/course_manifest.json).
+  - Added `"study"` and `"study:dev"` scripts to [`package.json`](file:///home/phyroosh/anymyn/package.json).
+- **Localhost Study Player UI (`127.0.0.1:4343`) & Skill:**
+  - Created [`study/player/`](file:///home/phyroosh/anymyn/study/player/src/App.jsx) (`@remotion/player` `4.0.544`, live Dependency X-Ray auto-highlight, auto-pause Cheat-Cards, `Mark Mastered`, `Queue 2-min Primer`, seamless Live vs. Draft MP4 toggle).
+  - Created [`scripts/study/server.mjs`](file:///home/phyroosh/anymyn/scripts/study/server.mjs) and [`study.sh`](file:///home/phyroosh/anymyn/study.sh).
+  - Created [`.agents/skills/study-baby-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/study-baby-director/SKILL.md) and [`study_pedagogy_playbook.md`](file:///home/phyroosh/anymyn/.agents/skills/study-baby-director/references/study_pedagogy_playbook.md).
+
+### 3. Architectural Decisions & Invariants Preserved
+- `videos/`, `series/`, `studio/control-center/`, `src/Root.tsx`, `src/index.ts`, `scripts/audit_script.py`, and existing YouTube skills were left 100% untouched.
+- `StudySceneRenderer` and all `src/kit/study/` components derive frame timing dynamically from `useVideoConfig().fps`, keeping live `30fps` `@remotion/player` preview and `24fps` draft MP4 renders frame-locked.
+
+### 4. Verification & Evidence
+- `uv run --project scripts/study pytest scripts/study/tests/ -v`: **6 passed** in 0.13s.
+- `dep_graph.py scan`, `audit_study_script.py`, and `verify_zero_blackbox.py` on `sample-kinematics`: all exited `0` (`PASS`).
+- `cd study/player && npm run build`: Vite production bundle succeeded in 1.46s.
+- `npm run lint` (`eslint src && tsc`): exited `0`.
+- `python3 scripts/test_longform_pipeline.py`: **3 tests OK**; `node studio/control-center/test_multichannel_suite.js`: **16 passed, 0 failed**; `scanner.js` verified **0 leaked study projects** across 33 YouTube projects.
+- `python3 scripts/study/render_study.py --composition StudySampleKinematicsEp01 --out out/study/sample-kinematics/sample-kinematics-ep01.mp4 --preset draft --json`: rendered `672` frames (`1280x720` @ `24/1` fps verified via `ffprobe`); `scripts/study/server.mjs` smoke test returned `Health: true`, `Courses: 1`, `Episodes: 1`, `Deps: 3`, `MP4 HTTP status: 200`.
+
+### 5. Next Steps
+- Drop a real textbook chapter PDF into `study/inbox/` and run `study-baby-director` (`./study.sh` -> `http://127.0.0.1:4343`) to study live, or proceed to Phase 2 (one-command queued primer batch generator & optional KaTeX multi-line math rendering).
+
+---
+
+## [Task #48] — Calm Obsidian Study Player UI (`example.html` Design Implemented in `study/player/`)
+**Date/Timestamp:** 2026-12-09 23:21:00 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective
+Upgrade `study/player/` to match `/home/phyroosh/Desktop/anymynSTUDYUI/example.html` ("Calm Lecture Player" dark obsidian editorial aesthetic) while keeping live `@remotion/player` playback, on-demand `720p24` MP4 toggling, and real API persistence (`knowledge_state.json` + `study_queue.json`) wired.
+
+### 2. Changes Implemented
+- Updated [`study/player/package.json`](file:///home/phyroosh/anymyn/study/player/package.json), [`study/player/vite.config.js`](file:///home/phyroosh/anymyn/study/player/vite.config.js), [`study/player/index.html`](file:///home/phyroosh/anymyn/study/player/index.html), [`study/player/src/index.css`](file:///home/phyroosh/anymyn/study/player/src/index.css), [`study/player/src/main.jsx`](file:///home/phyroosh/anymyn/study/player/src/main.jsx), and [`study/player/src/App.jsx`](file:///home/phyroosh/anymyn/study/player/src/App.jsx):
+  - Slim `h-12` topbar with brand mark, Course/Chapter & Episode dropdowns, segmented `Live | MP4` source pill, and quiet `Export 720p24` button.
+  - 70/30 split workspace: `@remotion/player` (`controls={false}`, `playbackRate={speed}`) + `<video>` MP4 fallback, custom timeline scrubber with color-coded prerequisite tick marks & hover tooltip, `-5s`/`+5s`/speed cycler/focus-theater toggle, paused Cheat-Card blur veil, and footer episode pills.
+  - Dependency X-Ray sidebar with status filter tabs (`All`, `Unseen`, `Shaky`, `Mastered`), pinned `In This Moment` card, recessed `Mastered` cards, smooth grid-row accordion Cheat-Cards, `Mark Mastered ✓`, and toggleable `Queue 2-min Primer 🎬`.
+- Updated [`scripts/study/server.mjs`](file:///home/phyroosh/anymyn/scripts/study/server.mjs) (`shortLabel` + toggleable `queue-primer`) and [`study/courses/sample-kinematics/`](file:///home/phyroosh/anymyn/study/courses/sample-kinematics/course_manifest.json) (`shortLabel`, `pillLabel`, `subtitle`).
+
+### 3. Verification & Evidence
+- `cd study/player && npm run build`: built `dist/` (`30.02 kB` CSS + JS bundle) in `2.17s`.
+- `npm run lint` (`eslint src && tsc`): exited `0`.
+- Live `scripts/study/server.mjs` smoke test: `TitleOK: true`, `ShortLabel: Physics · Ch. 1`, `PillLabel: Ep 01`, `ToggleOn: true`, `ToggleOff: true`.
+
+---
+
+## [Task #49] — Remove Pause Blur Veil & Center Modal in Study Player (`study/player/`)
+**Date/Timestamp:** 2026-12-09 23:23:15 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective
+Keep paused lecture frames 100% sharp and unobstructed so equations and diagrams remain readable when paused or auto-paused by a Cheat-Card.
+
+### 2. Changes Implemented
+- Updated [`study/player/src/App.jsx`](file:///home/phyroosh/anymyn/study/player/src/App.jsx): replaced the full-frame blurred `paused-veil` and centered overlay modal with a small, unobtrusive top-right `"Paused · Resume"` pill (`Start lecture` at `00:00`).
+- Removed `.paused-veil` from [`study/player/src/index.css`](file:///home/phyroosh/anymyn/study/player/src/index.css).
+
+### 3. Verification & Evidence
+- `cd study/player && npm run build`: Vite production bundle built cleanly in `3.00s` (`dist/assets/index-D8RSGvZ5.js`, `dist/assets/index-BHnqX0TG.css`).
+
+---
+
+## [Task #50] — Remove Floating Canvas Overlay Badges in Study Player (`study/player/`)
+**Date/Timestamp:** 2026-12-09 23:25:30 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective
+Keep the 16:9 lecture video canvas 100% free of floating overlay badges (`LIVE REMOTION CANVAS`, active concept pill, and `Paused · Resume` pill).
+
+### 2. Changes Implemented
+- Updated [`study/player/src/App.jsx`](file:///home/phyroosh/anymyn/study/player/src/App.jsx): removed all floating top-left and top-right overlay badges inside the 16:9 video container.
+
+### 3. Verification & Evidence
+- `cd study/player && npm run build`: Vite production bundle built cleanly in under 3s.
+
+---
+
+## [Task #51] — "Next Chapter" Workflow, `Stuff/` Library, Incremental Publishing & Multi-Part Study Player
+**Date/Timestamp:** 2026-12-10 04:00:00 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective
+Extend Study Mode with the `Stuff/` textbook PDF library, per-subject chapter & part progress tracking, `"Next chapter"` skill automation, modular 20–30 min `episode_scenes.json` playback (`StudyJsonEpisode`) with zero Vite rebuilds, live SSE incremental part unlocking (`Part 1: ready` while `Part 2: generating`), and multi-part Study Player UI controls.
+
+### 2. Changes Implemented
+- **`Stuff/` Textbook Library & Progress/Scene CLIs:**
+  - Created [`Stuff/`](file:///home/phyroosh/anymyn/Stuff/README.md) with subject folders (`Physics`, `Chemistry`, `Math`, `English`, `Computer_Science`) + auto-discovery of new folders.
+  - Created [`study/library_progress.json`](file:///home/phyroosh/anymyn/study/library_progress.json), [`scripts/study/library_cli.py`](file:///home/phyroosh/anymyn/scripts/study/library_cli.py) (`scan`, `init-chapter`, `set-part`, `complete-chapter`), and [`scripts/study/compile_scenes.py`](file:///home/phyroosh/anymyn/scripts/study/compile_scenes.py) (`scenes/*.json` -> `episode_scenes.json`).
+- **Modular Data-Driven Remotion Runtime:**
+  - Created [`src/study/StudyJsonEpisode.tsx`](file:///home/phyroosh/anymyn/src/study/StudyJsonEpisode.tsx) using `React.memo` stages and `premountFor={Math.round(fps)}` windowed `<Sequence>` mounting for lag-free 20–30 min lectures.
+  - Updated [`src/study/episodeRegistry.ts`](file:///home/phyroosh/anymyn/src/study/episodeRegistry.ts), [`src/study/StudyRoot.tsx`](file:///home/phyroosh/anymyn/src/study/StudyRoot.tsx), and [`scripts/study/render_study.py`](file:///home/phyroosh/anymyn/scripts/study/render_study.py) (`--scenes` via temp props file to avoid `ARG_MAX`).
+- **Live SSE Backend & Multi-Part Study Player UI:**
+  - Updated [`scripts/study/server.mjs`](file:///home/phyroosh/anymyn/scripts/study/server.mjs): added `GET /api/study/events` (SSE via debounced `fs.watch`), `GET /api/study/scenes/:episodeId`, `POST /api/study/part-status`, `POST /api/study/chapter-complete`, and chapter/part hydration in `/api/study/courses`.
+  - Updated [`study/player/src/App.jsx`](file:///home/phyroosh/anymyn/study/player/src/App.jsx): added live SSE sync, Subject -> Chapter dropdowns, Part status pills (`ready`, `generating`, `queued`, `watched`), `Mark Watched`, `Complete Chapter ✓`, `Continue to Part N` + optional 5s `Auto-next` toggle, and `StudyJsonEpisode` rendering.
+- **Skill & Tests:**
+  - Updated [`.agents/skills/study-baby-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/study-baby-director/SKILL.md) to v2.0 with the `"Next chapter"` flow, interrupted chapter resume, and incremental publishing.
+  - Added [`scripts/study/tests/test_library_and_scenes.py`](file:///home/phyroosh/anymyn/scripts/study/tests/test_library_and_scenes.py).
+
+### 3. Verification & Evidence
+- `uv run --project scripts/study pytest scripts/study/tests/ -v`: **9 passed** in `0.09s`.
+- `uv run --project scripts/study python scripts/study/library_cli.py scan --json`: auto-discovered all 5 `Stuff/` subjects cleanly.
+- `npm run lint` (`eslint src && tsc`): exited `0`.
+- `cd study/player && npm run build`: Vite bundle built in `2.07s`.
+- Live `scripts/study/server.mjs` SSE smoke test: `SSE_OK: true | Chapters: 1 | Parts: 1`, `YouTube leaked count: 0`.
+- `npx remotion still src/study/index.ts StudyJsonEpisode ... --frame=0`: rendered `323,057`-byte PNG cleanly from JSON props.

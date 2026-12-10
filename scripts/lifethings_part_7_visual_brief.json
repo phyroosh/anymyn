@@ -1,0 +1,98 @@
+[
+  {
+    "scene_id": 2,
+    "slug": "s02_lumpy_paper_frog",
+    "narration": "Scientists dared two groups of grown-ups to fold goofy paper frogs. Every frog turned out pretty lumpy.",
+    "visual_intent": "Green folded origami paper frog isolated on clean white studio background",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "green origami paper frog folded isolated",
+        "context_keywords": ["origami", "paper", "frog", "folded"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 380,
+        "min_relevance": 0.35,
+        "callouts": [
+          {
+            "id": "lumpy_frog_tag",
+            "label": "DIY FROG",
+            "sublabel": "Handmade & Lumpy",
+            "trigger_frame_offset": 195,
+            "anchor_x": 0.56,
+            "anchor_y": 0.42,
+            "dx": 150,
+            "dy": -60,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 5,
+    "slug": "s05_wobbly_block_castle",
+    "narration": "Picture snapping a wobbly block castle together with your own two hands. Because you built every piece, your brain slaps a giant gold star on it.",
+    "visual_intent": "Colorful interlocking plastic toy building blocks castle tower isolated",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "colorful toy building blocks tower castle isolated",
+        "context_keywords": ["blocks", "toy", "bricks", "castle", "build"],
+        "needs_cutout": true,
+        "prefer_ai": true,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 420,
+        "min_relevance": 0.35,
+        "callouts": [
+          {
+            "id": "gold_star_tag",
+            "label": "BUILT BY YOU",
+            "sublabel": "Instant Gold Star",
+            "trigger_frame_offset": 440,
+            "anchor_x": 0.56,
+            "anchor_y": 0.38,
+            "dx": 155,
+            "dy": -65,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 7,
+    "slug": "s07_build_one_piece_habit",
+    "narration": "First, want to stick with cooking, studying, or a tough habit? Don't buy everything ready-made! Build one tiny piece yourself so your brain actually cares.",
+    "visual_intent": "Person hands cooking fresh ingredients at clean wooden kitchen counter",
+    "luminance": "dark",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "hands preparing fresh food cooking kitchen table",
+        "context_keywords": ["cooking", "hands", "kitchen", "prep", "fresh"],
+        "needs_cutout": false,
+        "prefer_ai": false,
+        "allow_ai_fallback": true,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 450,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  }
+]

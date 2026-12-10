@@ -2278,12 +2278,14 @@ app.get('/api/series', (req, res) => {
     const activeSeries = seriesList.filter(s => s.status !== 'archived');
     const promptDisplay = seriesManager.formatFreshChatPromptDisplay(activeSeries);
     const askQuestion = seriesManager.buildAskQuestionPayload(activeSeries);
+    const formatAskQuestion = seriesManager.buildFormatAskQuestionPayload();
     res.json({
       success: true,
       count: seriesList.length,
       series: seriesList,
       promptDisplay,
-      askQuestion
+      askQuestion,
+      formatAskQuestion
     });
   } catch (err) {
     console.error('Error listing series:', err);
@@ -2303,10 +2305,13 @@ app.post('/api/series/detect', (req, res) => {
     const channelAskQuestion = detection.needsChannelSelection
       ? seriesManager.buildChannelAskQuestionPayload(channels, allSeries)
       : null;
+    const formatAskQuestion = detection.needsFormatSelection
+      ? seriesManager.buildFormatAskQuestionPayload()
+      : null;
     const seriesAskQuestion = detection.needsSeriesSelection
       ? seriesManager.buildAskQuestionPayload(detection.candidates && detection.candidates.length ? detection.candidates : existing, detection.matchedChannel || null)
       : null;
-    res.json({ success: true, detection, channelAskQuestion, seriesAskQuestion });
+    res.json({ success: true, detection, channelAskQuestion, formatAskQuestion, seriesAskQuestion });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }

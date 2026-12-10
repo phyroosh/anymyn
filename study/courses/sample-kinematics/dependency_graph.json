@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "courseSlug": "sample-kinematics",
+  "chapterSlug": "ch01_motion",
+  "nodes": [
+    {
+      "id": "math.algebra.slope_as_rate",
+      "name": "Slope as Rate of Change",
+      "domain": "math",
+      "role": "prerequisite",
+      "kind": "hidden_math_foundation",
+      "gradeLevel": "8",
+      "prereqs": [],
+      "symbols": ["rise / run", "Δy / Δx"],
+      "cheatCard": {
+        "intuition": "Slope simply asks: for every 1 step right, how many steps up did we climb?",
+        "formula": "slope = rise / run = (y₂ - y₁) / (x₂ - x₁)",
+        "example": "Climbing 8 meters in 2 seconds gives a slope of 8 / 2 = 4 per second."
+      }
+    },
+    {
+      "id": "math.notation.delta_symbol",
+      "name": "Delta (Δ) Means 'Change In'",
+      "domain": "math",
+      "role": "prerequisite",
+      "kind": "symbol",
+      "gradeLevel": "9",
+      "prereqs": [],
+      "symbols": ["Δ"],
+      "cheatCard": {
+        "intuition": "Delta (Δ) is just a lazy triangle shorthand for 'ending amount minus starting amount'.",
+        "formula": "Δx = x_final − x_start",
+        "example": "If speed jumps from 2 m/s to 10 m/s, Δv = 10 − 2 = 8 m/s."
+      }
+    },
+    {
+      "id": "physics.kinematics.units_ms2",
+      "name": "Why Acceleration Units Are m/s²",
+      "domain": "physics",
+      "role": "prerequisite",
+      "kind": "unit",
+      "gradeLevel": "9",
+      "prereqs": ["math.algebra.slope_as_rate"],
+      "units": ["m/s²"],
+      "cheatCard": {
+        "intuition": "You are dividing 'speed (m/s)' by 'seconds (s)' again — seconds appears twice on the bottom!",
+        "formula": "(m / s) / s = m / s²",
+        "example": "Gaining 4 m/s every 1 second is written as 4 m/s²."
+      }
+    },
+    {
+      "id": "physics.kinematics.acceleration",
+      "name": "Acceleration From Scratch",
+      "domain": "physics",
+      "role": "chapter_concept",
+      "episodeId": "sample-kinematics-ep01",
+      "episodeTitle": "Acceleration From Scratch (Toy Car Intuition)",
+      "prereqs": [
+        "math.algebra.slope_as_rate",
+        "math.notation.delta_symbol",
+        "physics.kinematics.units_ms2"
+      ],
+      "symbols": ["a", "v₀", "v_f", "Δv", "Δt"],
+      "units": ["m/s", "m/s²", "s"]
+    }
+  ]
+}

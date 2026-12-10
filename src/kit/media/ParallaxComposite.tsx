@@ -23,6 +23,8 @@ export interface ParallaxCompositeProps {
   entrance?: EntranceStyle;
   midgroundAccents?: React.ReactNode;
   showOutline?: boolean;
+  containerWidth?: number;
+  containerHeight?: number;
 }
 
 /**
@@ -39,6 +41,8 @@ export const ParallaxComposite: React.FC<ParallaxCompositeProps> = ({
   entrance = "spring_pop",
   midgroundAccents,
   showOutline = true,
+  containerWidth = 900,
+  containerHeight = 460,
 }) => {
   const frame = useCurrentFrame();
 
@@ -51,15 +55,24 @@ export const ParallaxComposite: React.FC<ParallaxCompositeProps> = ({
   const midShiftX = driftProgress * 16;
   const fgShiftX = driftProgress * 26;
 
-  const subjectRect = computeFittedRect(primary.width, primary.height, 520, 430);
+  const maxSubjectW = Math.round(containerWidth * 0.58);
+  const maxSubjectH = Math.round(containerHeight * 0.93);
+  const subjectRect = computeFittedRect(
+    primary.width,
+    primary.height,
+    maxSubjectW,
+    maxSubjectH,
+    containerWidth,
+    containerHeight
+  );
   const accentColor = getDefaultAccentForLuminance(luminance);
 
   return (
     <div
       style={{
         position: "relative",
-        width: 900,
-        height: 460,
+        width: containerWidth,
+        height: containerHeight,
         overflow: "visible",
       }}
     >
@@ -76,14 +89,16 @@ export const ParallaxComposite: React.FC<ParallaxCompositeProps> = ({
             asset={environmentPlate}
             luminance={luminance}
             revealStyle={revealStyle}
-            cardWidth={820}
-            cardHeight={380}
-            top={42}
+            cardWidth={containerWidth - 80}
+            cardHeight={containerHeight - 80}
+            top={40}
             left={40}
+            containerWidth={containerWidth}
+            containerHeight={containerHeight}
             durationFrames={durationFrames}
             dimOverlay={luminance === "light" ? 0.22 : 0.36}
             useBlurredPlate={Boolean(environmentPlate.plateSrc)}
-            showFrameReticles={true}
+            showFrameReticles={false}
           />
         </div>
       )}
@@ -99,25 +114,25 @@ export const ParallaxComposite: React.FC<ParallaxCompositeProps> = ({
       >
         {midgroundAccents ?? (
           <svg
-            width={900}
-            height={460}
-            viewBox="0 0 900 460"
+            width={containerWidth}
+            height={containerHeight}
+            viewBox={`0 0 ${containerWidth} ${containerHeight}`}
             fill="none"
             style={{ position: "absolute", inset: 0 }}
           >
             <circle
-              cx="450"
-              cy="230"
-              r="185"
+              cx={containerWidth / 2}
+              cy={containerHeight / 2}
+              r={Math.round(Math.min(containerWidth, containerHeight) * 0.4)}
               stroke={accentColor}
               strokeOpacity="0.22"
               strokeWidth="1.5"
               strokeDasharray="6 10"
             />
             <circle
-              cx="450"
-              cy="230"
-              r="138"
+              cx={containerWidth / 2}
+              cy={containerHeight / 2}
+              r={Math.round(Math.min(containerWidth, containerHeight) * 0.3)}
               stroke={luminance === "light" ? "rgba(25,25,25,0.12)" : "rgba(255,255,255,0.14)"}
               strokeWidth="1.5"
             />
@@ -137,8 +152,10 @@ export const ParallaxComposite: React.FC<ParallaxCompositeProps> = ({
           asset={primary}
           luminance={luminance}
           entrance={entrance}
-          maxWidth={520}
-          maxHeight={430}
+          maxWidth={maxSubjectW}
+          maxHeight={maxSubjectH}
+          containerWidth={containerWidth}
+          containerHeight={containerHeight}
           outlineWidth={showOutline ? 2.8 : 0}
           showFloorShadow={true}
         />
@@ -148,6 +165,8 @@ export const ParallaxComposite: React.FC<ParallaxCompositeProps> = ({
           callouts={callouts}
           subjectRect={subjectRect}
           luminance={luminance}
+          containerWidth={containerWidth}
+          containerHeight={containerHeight}
         />
       </div>
     </div>

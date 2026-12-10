@@ -158,12 +158,14 @@ def extract_master_mp3(mp4_path: Path, out_mp3: Path) -> None:
 
 
 def parse_scenes_from_constants(constants_path: Path) -> list[dict[str, Any]]:
-    """Extract {id, slug, startFrame, durationFrames} entries from src/<topic>/constants.ts."""
+    """Extract {id, slug, chapterTitle?, startFrame, durationFrames} entries from src/<topic>/constants.ts."""
     if not constants_path.exists():
         return []
     text = constants_path.read_text(encoding="utf-8")
     pattern = re.compile(
-        r"id:\s*(\d+)\s*,\s*slug:\s*[\"']([^\"']+)[\"']\s*,\s*startFrame:\s*(\d+)\s*,\s*durationFrames:\s*(\d+)",
+        r"id:\s*(\d+)\s*,\s*slug:\s*[\"']([^\"']+)[\"']"
+        r"(?:\s*,\s*chapterTitle:\s*[\"']([^\"']+)[\"'])?"
+        r"\s*,\s*startFrame:\s*(\d+)\s*,\s*durationFrames:\s*(\d+)",
         re.MULTILINE,
     )
     scenes: list[dict[str, Any]] = []
@@ -172,8 +174,9 @@ def parse_scenes_from_constants(constants_path: Path) -> list[dict[str, Any]]:
             {
                 "id": int(match.group(1)),
                 "slug": match.group(2),
-                "startFrame": int(match.group(3)),
-                "durationFrames": int(match.group(4)),
+                "chapterTitle": match.group(3),
+                "startFrame": int(match.group(4)),
+                "durationFrames": int(match.group(5)),
             }
         )
     return scenes
@@ -236,7 +239,7 @@ def build_scene_timing(
             scenes_out.append(
                 _make_scene_record(
                     num=sc["id"],
-                    name=sc["slug"].replace("-", " ").title(),
+                    name=sc.get("chapterTitle") or sc["slug"].replace("-", " ").title(),
                     start_sec=s_sec,
                     end_sec=e_sec,
                     start_frame=sf,
@@ -287,6 +290,7 @@ def generate_qc_contact_sheet(
     thumb_path: Path,
     slug: str,
     duration_sec: float,
+    is_widescreen: bool = False,
 ) -> Path:
     """Extract 12 milestone frames, build 4x3 contact_sheet.png, and save Studio thumbnail."""
     frames_dir = qc_dir / "frames"
@@ -325,7 +329,8 @@ def generate_qc_contact_sheet(
         extracted.append((out_frame, f"#{idx:02d} @ {t:.2f}s"))
 
     cols, rows = 4, 3
-    tile_w, tile_h, pad, header_h = 270, 480, 16, 44
+    tile_w, tile_h = (480, 270) if is_widescreen else (270, 480)
+    pad, header_h = 16, 44
     sheet_w = cols * tile_w + (cols + 1) * pad
     sheet_h = rows * tile_h + (rows + 1) * pad + header_h
 
@@ -347,22 +352,42 @@ def generate_qc_contact_sheet(
     contact_sheet_path = qc_dir / "contact_sheet.png"
     sheet.save(contact_sheet_path)
 
-    # Save representative hero frame (~75% milestone, index 8) for Studio UI thumbnail
+    # Preserve dedicated custom episode thumbnail (`qc/thumbnail.*`) if already generated;
+    # otherwise fall back to representative video frame (~75% milestone, index 8).
     thumb_path.parent.mkdir(parents=True, exist_ok=True)
-    rep_frame = extracted[8][0] if len(extracted) > 8 else extracted[0][0]
-    with Image.open(rep_frame) as im:
-        im.save(thumb_path)
+    custom_thumb = next(
+        (qc_dir / f"thumbnail.{ext}" for ext in ("png", "jpg", "jpeg", "webp") if (qc_dir / f"thumbnail.{ext}").exists()),
+        None,
+    )
+    if custom_thumb is not None:
+        with Image.open(custom_thumb) as im:
+            im.save(thumb_path)
+    else:
+        rep_frame = extracted[8][0] if len(extracted) > 8 else extracted[0][0]
+        with Image.open(rep_frame) as im:
+            im.save(thumb_path)
 
     return contact_sheet_path
 
 
-def run_eli10_script_audit(root: Path, slug: str) -> dict[str, Any] | None:
+def run_eli10_script_audit(root: Path, slug: str, format_kind: str = "short") -> dict[str, Any] | None:
     """Run scripts/audit_script.py in JSON mode when a spoken script exists."""
     audit_py = SCRIPTS_DIR / "audit_script.py"
     if not audit_py.exists():
         return None
     proc = subprocess.run(
-        [sys.executable, str(audit_py), "--slug", slug, "--root", str(root), "--warn-only", "--json"],
+        [
+            sys.executable,
+            str(audit_py),
+            "--slug",
+            slug,
+            "--root",
+            str(root),
+            "--format",
+            format_kind,
+            "--warn-only",
+            "--json",
+        ],
         capture_output=True,
         text=True,
         check=False,
@@ -373,6 +398,27 @@ def run_eli10_script_audit(root: Path, slug: str) -> dict[str, Any] | None:
         return json.loads(proc.stdout)
     except json.JSONDecodeError:
         return None
+
+
+def resolve_video_format(requested_format: str, probe: dict[str, Any], project_dir: Path) -> str:
+    """Resolve 'short' (9:16) vs 'longform' (16:9) from flag, manifest, or stream dimensions."""
+    if requested_format in ("short", "longform"):
+        return requested_format
+    manifest_path = project_dir / "production_manifest.json"
+    if manifest_path.exists():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            fmt = str(manifest.get("format", "")).lower()
+            aspect = str(manifest.get("aspectRatio", "")).lower()
+            if fmt == "longform" or aspect in ("16:9", "16x9", "widescreen"):
+                return "longform"
+            if fmt == "short" or aspect in ("9:16", "9x16", "vertical"):
+                return "short"
+        except Exception:
+            pass
+    if probe.get("width", 0) > probe.get("height", 0):
+        return "longform"
+    return "short"
 
 
 def write_qc_report(
@@ -386,11 +432,14 @@ def write_qc_report(
     speech_end_sec: float,
     certify_qc: bool,
     script_audit: dict[str, Any] | None = None,
+    format_kind: str = "short",
 ) -> bool:
     """Write qc/qc_report.md with honest technical status and optional visual certification."""
+    expected_w, expected_h = (1920, 1080) if format_kind == "longform" else (1080, 1920)
+    dim_label = "16:9 Widescreen" if format_kind == "longform" else "9:16 Vertical"
     stream_ok = (
-        probe["width"] == 1080
-        and probe["height"] == 1920
+        probe["width"] == expected_w
+        and probe["height"] == expected_h
         and probe["audio_codec"] != "none"
         and probe["duration_sec"] > 0
     )
@@ -430,7 +479,7 @@ def write_qc_report(
 
 | Parameter | Specification / Measured Value | Status |
 | :--- | :--- | :---: |
-| **Video Dimensions** | `{probe['width']} × {probe['height']}` (9:16 Vertical) | **{'PASS' if probe['width'] == 1080 and probe['height'] == 1920 else 'FAIL'}** |
+| **Video Dimensions** | `{probe['width']} × {probe['height']}` ({dim_label}) | **{'PASS' if probe['width'] == expected_w and probe['height'] == expected_h else 'FAIL'}** |
 | **Frame Rate** | `{probe['fps']} FPS` (`{probe['nb_frames']}` frames) | **PASS** |
 | **Video Codec** | `{probe['video_codec']}` (`{probe['pix_fmt']}`) | **PASS** |
 | **Audio Codec** | `{probe['audio_codec']}` ({probe['channels']}ch, {probe['sample_rate']} Hz) | **{'PASS' if probe['audio_codec'] != 'none' else 'FAIL'}** |
@@ -638,11 +687,17 @@ def finalize_episode(args: argparse.Namespace) -> int:
     print(f"[3/7] Audio & Whisper timing synced ({alignment_data.get('total_words', 0)} words)")
 
     # 5. Contact sheet + thumbnail + ELI10 clarity check + QC report
+    format_kind = resolve_video_format(getattr(args, "format", "auto"), probe, project_dir)
     thumb_path = data_dir / f"thumb_{slug}.png"
     contact_sheet_path = generate_qc_contact_sheet(
-        target_render, qc_dir, thumb_path, slug, probe["duration_sec"]
+        target_render,
+        qc_dir,
+        thumb_path,
+        slug,
+        probe["duration_sec"],
+        is_widescreen=(format_kind == "longform"),
     )
-    script_audit = run_eli10_script_audit(root, slug)
+    script_audit = run_eli10_script_audit(root, slug, format_kind=format_kind)
     qc_report_path = qc_dir / "qc_report.md"
     tech_ok = write_qc_report(
         qc_report_path=qc_report_path,
@@ -655,6 +710,7 @@ def finalize_episode(args: argparse.Namespace) -> int:
         speech_end_sec=float(alignment_data.get("speech_end_sec") or 0.0),
         certify_qc=bool(args.certify_qc),
         script_audit=script_audit,
+        format_kind=format_kind,
     )
     print(f"[4/7] QC artifacts written -> {contact_sheet_path.relative_to(root)}")
     if script_audit:
@@ -751,6 +807,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Return non-zero exit code if scripts/audit_script.py reports REVISE.",
     )
     parser.add_argument("--no-start-studio", action="store_true", help="Do not auto-start ./studio.sh on 127.0.0.1:4242.")
+    parser.add_argument(
+        "--format",
+        choices=["auto", "short", "longform"],
+        default="auto",
+        help="Target aspect/format (auto detects 1920x1080 longform vs 1080x1920 short).",
+    )
     return parser
 
 

@@ -33,7 +33,8 @@ const {
   AppStateDAO
 } = require('./db');
 const { getOAuthClient, getAuthUrl, decodeOAuthState } = require('./youtube_client');
-const { generateProjectMetadata } = require('./metadata_generator');
+const { generateProjectMetadata, stripFormatQualifiers, buildSeriesAwareTitle } = require('./metadata_generator');
+const { resolveThumbnailPath } = require('./scanner');
 const seriesManager = require('./series_manager');
 const { detectSeriesIntent } = require('./series_detector');
 const { app } = require('./server');
@@ -374,8 +375,40 @@ print(json.dumps({"preset": d_preset, "chan": d_chan, "koda": d_koda}))
     });
     const cliDetect = JSON.parse(cliDetectRaw);
     assert.strictEqual(cliDetect.detection.needsChannelSelection, true);
+    assert.strictEqual(cliDetect.detection.needsFormatSelection, true);
     assert(cliDetect.channelAskQuestion && cliDetect.channelAskQuestion.options.length >= 3);
-    ok('HTTP POST /api/series/detect and series_cli.js return channelAskQuestion payloads');
+    assert(cliDetect.formatAskQuestion && cliDetect.formatAskQuestion.options.length === 2);
+    assert(cliDetect.formatAskQuestion.options[0].includes('Short-Form'));
+    assert(cliDetect.formatAskQuestion.options[1].includes('Long-Form'));
+
+    const detLong = detectSeriesIntent('Create a 16:9 long-form video about compounding', allSeries, allChannels);
+    assert.strictEqual(detLong.videoFormat, 'longform');
+    assert.strictEqual(detLong.needsFormatSelection, false);
+
+    const detShort = detectSeriesIntent('Make a YouTube Short on budgeting', allSeries, allChannels);
+    assert.strictEqual(detShort.videoFormat, 'short');
+    assert.strictEqual(detShort.needsFormatSelection, false);
+
+    assert(cliChannels.formatAskQuestion && cliChannels.formatAskQuestion.options.length === 2);
+    assert(siList.formatAskQuestion && siList.formatAskQuestion.options.length === 2);
+    assert(httpDetectGeneric.body.formatAskQuestion && httpDetectGeneric.body.formatAskQuestion.options.length === 2);
+
+    const epLong = seriesManager.startEpisode({
+      seriesIdOrSlug: 'dopamine-reset-protocol',
+      channelKey: 'self-improvement',
+      episodeTitle: 'Deep Dive Dopamine Architecture',
+      projectSlug: 'dopamine-longform-ep1',
+      videoFormat: 'longform'
+    });
+    const manifestJson = JSON.parse(
+      fs.readFileSync(path.join(tmpRoot, 'videos', 'dopamine-longform-ep1', 'production_manifest.json'), 'utf8')
+    );
+    assert.strictEqual(epLong.episode.projectSlug, 'dopamine-longform-ep1');
+    assert.strictEqual(manifestJson.format, 'longform');
+    assert.strictEqual(manifestJson.aspectRatio, '16:9');
+    assert.strictEqual(manifestJson.width, 1920);
+    assert.strictEqual(manifestJson.height, 1080);
+    ok('HTTP POST /api/series/detect, series_cli.js, and startEpisode support formatAskQuestion & longform manifests');
 
     // 7. Standalone OAuth Client ID save (appOnly) + add_channel authUrl state roundtrip
     const origFinanceApp = YouTubeAuth.get('anymyn-finance')?.oauth_app_id;
@@ -404,6 +437,43 @@ print(json.dumps({"preset": d_preset, "chan": d_chan, "koda": d_koda}))
     assert.strictEqual(decodedAddState.niche, 'health');
     assert.strictEqual(decodedAddState.nonce, 'testnonce1');
     ok('Standalone OAuth Client ID save preserves existing channel auth & encodes add_channel Google login flow');
+
+    // 8. Public title humanization (zero format labels) + qc/thumbnail priority resolution
+    assert.strictEqual(stripFormatQualifiers('Learn Money Like a Baby (Long-Form)'), 'Learn Money Like a Baby');
+    assert.strictEqual(stripFormatQualifiers('Focus Habits [Short-Form] (16:9)'), 'Focus Habits');
+    const cleanLongTitle = buildSeriesAwareTitle('Learn Money Like a Baby (Long-Form)', 1, 'The Whole Money Game From Zero (4 Rules Nobody Taught You)');
+    assert(!/long[- ]?form|short[- ]?form|16:9/i.test(cleanLongTitle), `Public title leaked format tag: ${cleanLongTitle}`);
+    assert(cleanLongTitle.includes('Learn Money Like a Baby') && cleanLongTitle.includes('Part 1'));
+
+    const cleanSeries = seriesManager.startEpisode({
+      channelKey: 'anymyn-finance',
+      canonicalTitle: 'Money Mindset (Long-Form)',
+      seriesSlug: 'money-mindset-longform',
+      partNumber: 1,
+      episodeTitle: 'Why Most People Stay Broke',
+      projectSlug: 'money-mindset-part-1',
+      videoFormat: 'longform'
+    });
+    const fakeProjDir = path.join(tmpRoot, 'videos', 'money-mindset-part-1');
+    fs.mkdirSync(path.join(fakeProjDir, 'audio'), { recursive: true });
+    fs.mkdirSync(path.join(fakeProjDir, 'qc'), { recursive: true });
+    fs.writeFileSync(path.join(fakeProjDir, 'audio', 'scene_timing.json'), JSON.stringify({
+      video_frame_rate: 60,
+      scenes: [{ name: 'S01_Glass_Box', start_sec: 0 }]
+    }));
+    const genMeta = generateProjectMetadata('money-mindset-part-1', { force: true });
+    assert(!/long[- ]?form/i.test(genMeta.title), `Generated title leaked Long-Form: ${genMeta.title}`);
+    assert(!/long[- ]?form/i.test(genMeta.description), `Generated description leaked Long-Form`);
+    assert(genMeta.hashtags.every(h => !/longform/i.test(h)), `Generated hashtags leaked LongForm: ${genMeta.hashtags.join(',')}`);
+    assert.strictEqual(genMeta.chapters[0].title, 'Glass Box');
+
+    const qcThumbFile = path.join(fakeProjDir, 'qc', 'thumbnail.png');
+    fs.writeFileSync(qcThumbFile, Buffer.from('89504e470d0a1a0a', 'hex'));
+    const resolvedQcThumb = resolveThumbnailPath('money-mindset-part-1', {}, fakeProjDir, null);
+    assert.strictEqual(resolvedQcThumb.source, 'custom_qc');
+    assert.strictEqual(resolvedQcThumb.path, qcThumbFile);
+    assert(cleanSeries.episode.projectSlug === 'money-mindset-part-1');
+    ok('Public title sanitization strips Long-Form qualifiers & scanner prioritizes qc/thumbnail.png');
   } finally {
     server.close();
   }

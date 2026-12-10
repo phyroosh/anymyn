@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_a5ed2045a057",
+  "seriesSlug": "money-management-skills-you-need-to-know",
+  "seriesTitle": "Money Management Skills You Need to Know",
+  "episodeId": "ep_3e79f64f00e3",
+  "partNumber": 16,
+  "projectSlug": "money-management-part-16",
+  "episodeTitle": "The Zero-Cookie Piggy Bank: Why a Big Tax Refund Means You Got Tricked",
+  "centralTopic": "IRS tax refund over-withholding (avg $3,366 US refund = $280.50/month or ~$65/week zero-interest loan to the government), Form W-4 paycheck adjustment, and keeping cash working in your own wallet",
+  "uniqueAngle": "The Zero-Cookie Piggy Bank: handing a neighbor $60 every Friday to lock in their piggy bank all year, then cheering when they hand your exact $3,000+ back with zero extra cookies—fixing your Form W-4 keeps ~$280 every month working for you",
+  "hook": "Getting a three-thousand-dollar tax refund check feels like winning free money. Actually, you just got tricked!",
+  "mainTakeaway": "A giant tax refund isn't a bonus prize—it's your own paycheck coming back late at zero profit. Update your paycheck tax form so you keep hundreds working in your wallet every single month.",
+  "topicsCovered": [
+    "Tax Refund",
+    "Paycheck Withholding",
+    "Form W-4",
+    "Cashflow",
+    "Zero-Interest Loan"
+  ],
+  "episodeSummary": "",
+  "projectDir": "videos/money-management-part-16",
+  "artifacts": {
+    "scriptPath": "videos/money-management-part-16/script/script.md",
+    "storyboardPath": "videos/money-management-part-16/storyboard/storyboard.md",
+    "retentionMapPath": "videos/money-management-part-16/retention_map.md",
+    "researchRecords": [
+      "videos/money-management-part-16/research/research_notes.md",
+      "videos/money-management-part-16/research/verified_calculations.json",
+      "videos/money-management-part-16/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/money-management-part-16/research/verified_calculations.json",
+    "voiceoverPath": "videos/money-management-part-16/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-koda",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/money-management-part-16/renders/money_management_part_16_master.mp4",
+    "youtubeMetadataPath": "videos/money-management-part-16/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "PVbEuyL0tus",
+    "url": "https://youtu.be/PVbEuyL0tus",
+    "publicationStatus": "scheduled",
+    "playlistId": null
+  },
+  "status": "scheduled",
+  "statusLabel": "Scheduled",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-09T06:45:55.157Z",
+  "updatedAt": "2026-12-09T22:07:06.853Z",
+  "completedAt": "2026-12-09T07:12:23.604Z"
+}

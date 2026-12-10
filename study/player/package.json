@@ -1,0 +1,22 @@
+{
+  "name": "anymyn-study-player",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Localhost Study Player UI (@remotion/player + Dependency X-Ray) for ANYMYN Study Mode",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@remotion/player": "4.0.544",
+    "@tailwindcss/vite": "^4.3.5",
+    "express": "^4.21.2",
+    "lucide-react": "^0.475.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.1.1"
+  }
+}

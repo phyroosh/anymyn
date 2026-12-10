@@ -328,13 +328,22 @@ def audit_spoken_text(
     tts_raw_text: str | None = None,
     max_grade: float = 5.5,
     max_avg_sentence: float = 14.0,
-    max_numbers: int = 6,
+    max_numbers: int | None = None,
+    format_kind: str = "short",
 ) -> dict[str, Any]:
     """Run deterministic ELI10 clarity, tone, jargon, and number-diet checks."""
     sentences = split_sentences(spoken_text)
     words = re.findall(r"[A-Za-z0-9']+(?:-[A-Za-z0-9']+)*", spoken_text)
     word_count = len(words)
     sentence_count = max(1, len(sentences))
+
+    is_longform = format_kind == "longform"
+    resolved_max_numbers = (
+        max_numbers
+        if max_numbers is not None
+        else (max(7, round((word_count / 150.0) * 4)) if is_longform else 6)
+    )
+    resolved_max_percents = max(2, round((word_count / 300.0) * 2)) if is_longform else 2
 
     total_syllables = sum(count_word_syllables(w) for w in words)
     avg_sentence_words = round(word_count / sentence_count, 2) if word_count else 0.0
@@ -390,7 +399,7 @@ def audit_spoken_text(
             )
         )
         score -= 30
-    elif word_count > 215:
+    elif not is_longform and word_count > 215:
         findings.append(
             AuditFinding(
                 severity="warning",
@@ -524,17 +533,20 @@ def audit_spoken_text(
     findings.extend(stiff_hits)
 
     # 7. Number / stat-dump diet
-    if len(unique_numeric_keys) > max_numbers:
+    if len(unique_numeric_keys) > resolved_max_numbers:
         findings.append(
             AuditFinding(
                 severity="error",
                 category="number_overload",
                 match=f"{len(unique_numeric_keys)} unique numbers ({len(numeric_matches)} mentions)",
-                suggestion=f"Too many distinct numbers for a 60s ELI10 story ({len(unique_numeric_keys)} > {max_numbers}). Trim to 3-5 sticky numbers and turn percentages into visual stories.",
+                suggestion=(
+                    f"Too many distinct numbers ({len(unique_numeric_keys)} > {resolved_max_numbers}). "
+                    "Trim to sticky anchor numbers and turn percentages into visual stories."
+                ),
             )
         )
         score -= 15
-    elif len(numeric_matches) > 14:
+    elif len(numeric_matches) > (resolved_max_numbers * 2 + 2):
         findings.append(
             AuditFinding(
                 severity="warning",
@@ -544,7 +556,7 @@ def audit_spoken_text(
             )
         )
         score -= 5
-    if len(percent_matches) >= 3:
+    if len(percent_matches) > resolved_max_percents:
         findings.append(
             AuditFinding(
                 severity="error",
@@ -620,6 +632,7 @@ def audit_spoken_text(
         "eli10Score": score,
         "gradeLabel": grade_label,
         "metrics": {
+            "format": format_kind,
             "wordCount": word_count,
             "sentenceCount": len(sentences),
             "avgSentenceWords": avg_sentence_words,
@@ -627,8 +640,10 @@ def audit_spoken_text(
             "fleschKincaidGrade": fk_grade,
             "complexWordPct": complex_word_pct,
             "distinctNumbers": len(unique_numeric_keys),
+            "maxAllowedNumbers": resolved_max_numbers,
             "numberMentions": len(numeric_matches),
             "percentClaims": len(percent_matches),
+            "maxAllowedPercents": resolved_max_percents,
             "contractionsCount": len(contractions),
             "analogyCuesCount": len(analogy_cues),
         },
@@ -683,8 +698,8 @@ def print_human_report(result: dict[str, Any], source_label: str) -> None:
         f"Avg Sentence: {m['avgSentenceWords']}w"
     )
     print(
-        f"  Number Diet:      {m['distinctNumbers']} distinct numbers (max <= 7) | "
-        f"{m['percentClaims']} % claims (max <= 2)"
+        f"  Number Diet:      {m['distinctNumbers']} distinct numbers (max <= {m.get('maxAllowedNumbers', 7)}) | "
+        f"{m['percentClaims']} % claims (max <= {m.get('maxAllowedPercents', 2)})"
     )
     print(
         f"  Story & Voice:    {m['analogyCuesCount']} toy/story cues | "
@@ -708,6 +723,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("path", nargs="?", help="Path to script.md or elevenlabs_script.txt")
     parser.add_argument("--slug", help="Project slug under videos/<slug>/")
     parser.add_argument("--root", default=str(DEFAULT_ROOT), help="Repository root path")
+    parser.add_argument(
+        "--format",
+        choices=["short", "longform"],
+        default="short",
+        help="Target video format (longform scales number budgets proportionally to script length).",
+    )
     parser.add_argument("--tts-only", action="store_true", help="Validate TTS hygiene on spoken txt only")
     parser.add_argument("--warn-only", action="store_true", help="Exit 0 even when REVISE is flagged")
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
@@ -726,7 +747,7 @@ def main(argv: list[str] | None = None) -> int:
         raw = target.read_text(encoding="utf-8")
         tts_findings = check_tts_hygiene(raw)
         spoken = extract_spoken_text(raw, is_markdown=(target.suffix.lower() == ".md"))
-        res = audit_spoken_text(spoken, tts_raw_text=raw)
+        res = audit_spoken_text(spoken, tts_raw_text=raw, format_kind=args.format)
         source_label = str(target)
         _ = tts_findings
     else:
@@ -737,7 +758,7 @@ def main(argv: list[str] | None = None) -> int:
         raw_primary = primary.read_text(encoding="utf-8")
         spoken = extract_spoken_text(raw_primary, is_markdown=(primary.suffix.lower() == ".md"))
         tts_raw = vo_txt.read_text(encoding="utf-8") if vo_txt else None
-        res = audit_spoken_text(spoken, tts_raw_text=tts_raw)
+        res = audit_spoken_text(spoken, tts_raw_text=tts_raw, format_kind=args.format)
         source_label = args.slug or str(primary)
 
     res["source"] = source_label

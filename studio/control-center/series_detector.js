@@ -177,6 +177,18 @@ function matchChannelFromRequest(requestText, existingChannels = []) {
   return null;
 }
 
+function detectFormatFromRequest(requestText) {
+  const raw = String(requestText || '').trim();
+  if (!raw) return null;
+  if (/\b(?:long[\s-]*form|widescreen|16\s*[:x]\s*9|youtube\s+essay|full[\s-]*length|deep[\s-]*dive)\b/i.test(raw)) {
+    return 'longform';
+  }
+  if (/\b(?:short[\s-]*form|shorts?|reels?|tiktok|vertical|9\s*[:x]\s*16|60[\s-]*sec(?:ond)?s?)\b/i.test(raw)) {
+    return 'short';
+  }
+  return null;
+}
+
 function attachChannelResolution(result, requestText, existingChannels = []) {
   const matchedSerChannelKey = result.matchedSeries?.channelKey || result.matchedSeries?.channel_key || null;
   let matchedChannel = matchedSerChannelKey
@@ -187,11 +199,15 @@ function attachChannelResolution(result, requestText, existingChannels = []) {
   }
   const channelKey = matchedSerChannelKey || matchedChannel?.id || null;
   const needsChannelSelection = Boolean(!channelKey && existingChannels.length > 1);
+  const videoFormat = detectFormatFromRequest(requestText);
+  const needsFormatSelection = Boolean(!videoFormat);
   return {
     ...result,
     channelKey,
     matchedChannel,
-    needsChannelSelection
+    needsChannelSelection,
+    videoFormat,
+    needsFormatSelection
   };
 }
 
@@ -501,6 +517,7 @@ function detectSeriesIntent(requestText, existingSeries = [], existingChannels =
 
 module.exports = {
   detectSeriesIntent,
+  detectFormatFromRequest,
   matchExistingSeries,
   matchChannelFromRequest,
   stripPartMarkers,

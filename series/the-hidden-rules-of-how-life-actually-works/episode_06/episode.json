@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "ser_951b2db673fb",
+  "seriesSlug": "the-hidden-rules-of-how-life-actually-works",
+  "seriesTitle": "The Hidden Rules of How Life Actually Works",
+  "episodeId": "ep_b338a84705fb",
+  "partNumber": 6,
+  "projectSlug": "lifethings-part-6",
+  "episodeTitle": "The Silent Phone Magnet: Why a Face-Down Phone Still Steals Your Focus",
+  "centralTopic": "Smartphone Brain Drain (Ward et al. 2017 JACR; Thornton et al. 2014): why the mere presence of a silent, face-down phone on your desk drains attention compared to placing it in another room",
+  "uniqueAngle": "The Puppy-Under-the-Chair Trap: even when a silent phone sits face-down, part of your brain stays stuck guarding it like a puppy eyeing your snacks—putting it in another room gives your full focus back",
+  "hook": "Put your phone face-down and silent on your desk. Think it's leaving your brain alone? Nope—it's still stealing your smarts!",
+  "mainTakeaway": "Flipping your phone upside down isn't enough—its mere presence drains focus while your brain silently monitors it, so put it in another room for deep work.",
+  "topicsCovered": [
+    "Brain Drain",
+    "Attention",
+    "Smartphone Distraction",
+    "Deep Focus",
+    "Behavioral Science"
+  ],
+  "episodeSummary": "",
+  "projectDir": "videos/lifethings-part-6",
+  "artifacts": {
+    "scriptPath": "videos/lifethings-part-6/script/script.md",
+    "storyboardPath": "videos/lifethings-part-6/storyboard/storyboard.md",
+    "retentionMapPath": "videos/lifethings-part-6/retention_map.md",
+    "researchRecords": [
+      "videos/lifethings-part-6/research/research_notes.md",
+      "videos/lifethings-part-6/research/verified_calculations.json",
+      "videos/lifethings-part-6/research/verify_calculations.py"
+    ],
+    "calculationsPath": "videos/lifethings-part-6/research/verified_calculations.json",
+    "voiceoverPath": "videos/lifethings-part-6/audio/voiceover_gemini_original.mp3",
+    "voiceId": "en-us-arlo",
+    "voiceModel": "gemini-3.8-flash-tts",
+    "finalVideoPath": "videos/lifethings-part-6/renders/lifethings_part_6_master.mp4",
+    "youtubeMetadataPath": "videos/lifethings-part-6/youtube_metadata.json"
+  },
+  "youtube": {
+    "videoId": "q3OuFqaOvOU",
+    "url": "https://youtu.be/q3OuFqaOvOU",
+    "publicationStatus": "scheduled",
+    "playlistId": null
+  },
+  "status": "scheduled",
+  "statusLabel": "Scheduled",
+  "isProduced": true,
+  "isInProgress": false,
+  "qcPassed": true,
+  "lastError": null,
+  "createdAt": "2026-12-09T01:27:01.108Z",
+  "updatedAt": "2026-12-09T22:07:06.894Z",
+  "completedAt": "2026-12-09T01:35:59.698Z"
+}

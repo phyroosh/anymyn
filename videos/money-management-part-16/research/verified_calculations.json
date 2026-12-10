@@ -1,0 +1,37 @@
+{
+  "episode": "money-management-part-16",
+  "title": "The Zero-Cookie Piggy Bank: Why a Big Tax Refund Means You Got Tricked",
+  "topic": "IRS Tax Refund Over-Withholding, Form W-4 Paycheck Adjustment, and Cashflow Control",
+  "currency": "USD",
+  "sources": [
+    "Internal Revenue Service (IRS) \u2014 2026 Filing Season Statistics (cumulative through Oct 16, 2026: 110.802M refunds, $372.945B refunded, $3,366 average refund; 2025 comparison: $3,052 average refund)",
+    "Internal Revenue Service (IRS) \u2014 Tax Withholding Estimator & Form W-4 (Employee's Withholding Certificate) Guidance",
+    "S&P Dow Jones Indices / Historical S&P 500 Total Return Benchmark (~10% long-term nominal annualized return) & US High-Yield Savings (~4.00% APY)"
+  ],
+  "irs_refund_statistics": {
+    "avg_refund_2026_usd": 3366.0,
+    "avg_refund_2025_usd": 3052.0,
+    "total_refunds_2026_count": 110802000,
+    "total_refunded_2026_billions_usd": 372.945,
+    "monthly_over_withheld_2026_usd": 280.5,
+    "weekly_over_withheld_2026_usd": 64.73
+  },
+  "eli10_toy_scale": {
+    "weekly_allowance_handed_over_usd": 60.0,
+    "annual_52_weeks_total_usd": 3120.0,
+    "monthly_equivalent_usd": 260.0,
+    "extra_cookies_earned_at_irs": 0
+  },
+  "one_year_hysa_comparison": {
+    "hysa_apy_pct": 4.0,
+    "irs_interest_earned_usd": 0.0,
+    "hysa_ending_balance_usd": 3439.83,
+    "hysa_free_interest_earned_usd": 73.83
+  },
+  "thirty_year_investing_potential": {
+    "monthly_redirect_usd": 280.5,
+    "assumed_annual_return_pct": 10.0,
+    "total_principal_30yr_usd": 100980.0,
+    "compounded_30yr_value_usd": 639350.75
+  }
+}
