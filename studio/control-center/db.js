@@ -693,7 +693,14 @@ const ProjectMeta = {
 const YouTubeAuth = {
   get(channelKey = null) {
     if (channelKey && channelKey !== 'all') {
-      const exact = db.prepare('SELECT * FROM youtube_auth WHERE id = ? OR channel_key = ? OR channel_id = ?').get(channelKey, channelKey, channelKey);
+      const exact = db.prepare(`
+        SELECT * FROM youtube_auth
+        WHERE id = ? OR channel_key = ? OR channel_id = ?
+        ORDER BY (access_token IS NOT NULL OR refresh_token IS NOT NULL) DESC,
+                 updated_at DESC,
+                 (id = ?) DESC
+        LIMIT 1
+      `).get(channelKey, channelKey, channelKey, channelKey);
       if (exact) return exact;
       const ch = ChannelsDAO.get(channelKey);
       if (ch && ch.is_default) {
@@ -793,6 +800,9 @@ const YouTubeAuth = {
       now
     );
 
+    // Prevent legacy duplicate rows (e.g. id='default' alongside id='anymyn-finance') from shadowing fresh tokens
+    db.prepare('DELETE FROM youtube_auth WHERE id != ? AND channel_key = ?').run(targetRowId, resolvedChannelKey);
+
     if (channelInfo.id) {
       const ch = ChannelsDAO.get(resolvedChannelKey);
       if (ch) {
@@ -818,9 +828,9 @@ const YouTubeAuth = {
         channel_title = NULL,
         channel_thumbnail = NULL,
         updated_at = ?
-      WHERE id = ?
+      WHERE id = ? OR channel_key = ?
     `);
-    stmt.run(now, existing.id);
+    stmt.run(now, existing.id, existing.channel_key || existing.id);
     if (existing.channel_key) {
       db.prepare('UPDATE channels SET youtube_channel_id = NULL, updated_at = ? WHERE id = ?')
         .run(now, existing.channel_key);

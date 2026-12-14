@@ -2597,3 +2597,30 @@ Ensure the Minimalist Centered Hybrid Standard (`HybridCenteredStage`, sequentia
 
 ### 4. Next Steps
 - Both `learn-money-long-part-1` and `learn-money-long-part-2` are certified `PRODUCED` and ready for YouTube upload from the Localhost Studio Control Center (`./studio.sh` -> `http://127.0.0.1:4242`).
+
+
+---
+
+## [Task #57] — Fix Stale Duplicate `youtube_auth` Token Shadowing Uploads After Channel Reconnect
+**Date:** `2026-12-14` | **Status:** Complete & Verified
+
+### 1. Objective
+Diagnose and resolve why YouTube uploads failed with `invalid_grant` even after reconnecting channels in the Localhost Studio Control Center (`127.0.0.1:4242`).
+
+### 2. Root Cause & Changes Implemented
+- **Root Cause (`studio/control-center/db.js`):**
+  - `youtube_auth` contained a legacy row (`id = 'default'`, `channel_key = 'anymyn-finance'`, `updated_at = 2026-12-03`) with a revoked/expired refresh token alongside the newly reconnected row (`id = 'anymyn-finance'`, `updated_at = 2026-12-14`).
+  - `YouTubeAuth.get(channelKey)` queried `WHERE id = ? OR channel_key = ? OR channel_id = ?` with **no `ORDER BY`**, so SQLite returned the stale `2026-12-03` row first instead of the newly saved token.
+  - `YouTubeAuth.saveTokens` did not delete older duplicate rows for the same `channel_key`.
+- **Fix ([`studio/control-center/db.js`](file:///home/phyroosh/anymyn/studio/control-center/db.js)):**
+  - Updated `YouTubeAuth.get` to order by `(access_token IS NOT NULL OR refresh_token IS NOT NULL) DESC, updated_at DESC, (id = ?) DESC LIMIT 1`.
+  - Updated `YouTubeAuth.saveTokens` to remove stale duplicate rows (`DELETE FROM youtube_auth WHERE id != ? AND channel_key = ?`).
+  - Updated `YouTubeAuth.disconnect` to clear tokens across `WHERE id = ? OR channel_key = ?`.
+  - Removed the stale `id = 'default'` duplicate row from `studio/control-center/data/anymyn_studio.db` and restarted `./studio.sh` on `127.0.0.1:4242`.
+
+### 3. Verification & Evidence
+- `node studio/control-center/test_multichannel_suite.js`: `16 passed, 0 failed`.
+- `node studio/control-center/test_upload_first_suite.js`: `12 Passed, 0 Failed`.
+- Live YouTube Data API v3 (`youtube.channels.list({ mine: true })`) via `getOAuthClient(4242, ...)`:
+  - `anymyn-finance` -> `UCErtMW3bYySt662FiE0R3eQ` (`Green Matter`) — OK.
+  - `lifethingsxd` -> `UCsRmyC_93fGmQSk3rMJa9pA` (`Life Things`) — OK.
