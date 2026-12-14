@@ -33,16 +33,16 @@
   "youtube": {
     "videoId": "vFd44XwTumk",
     "url": "https://youtu.be/vFd44XwTumk",
-    "publicationStatus": "scheduled",
+    "publicationStatus": "published",
     "playlistId": null
   },
-  "status": "scheduled",
-  "statusLabel": "Scheduled",
+  "status": "published",
+  "statusLabel": "Published",
   "isProduced": true,
   "isInProgress": false,
   "qcPassed": true,
   "lastError": null,
   "createdAt": "2026-12-08T07:47:15.223Z",
-  "updatedAt": "2026-12-09T22:07:06.892Z",
+  "updatedAt": "2026-12-14T11:01:04.737Z",
   "completedAt": "2026-12-08T08:27:19.899Z"
 }

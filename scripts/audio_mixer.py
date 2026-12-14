@@ -485,6 +485,260 @@ def print_telemetry_report(tel: dict):
     print("=" * 70)
 
 
+def smart_mix_essay_stems(
+    voice: np.ndarray,
+    music: np.ndarray,
+    sr: int = 48000,
+    music_delay_sec: float = 10.0,
+    music_fade_in_sec: float = 1.0,
+    music_fade_out_sec: float = 0.5,
+    music_speech_offset_db: float = -13.5,
+    music_showcase_boost_db: float = 5.0,
+    silent_showcase_windows: list[tuple[float, float]] | None = None,
+    target_lufs: float = -14.2,
+    true_peak_dbfs: float = -1.0,
+    output_wav_path: str = None,
+    output_mp3_path: str = None,
+) -> tuple[np.ndarray, dict]:
+    """
+    Zero-SFX Visual Essay Mastering Engine (48 kHz stereo, -14.0 to -14.5 LUFS, -1.0 dBTP):
+    1. First 10.0s completely dry voiceover; music fades in over 1.0s (30f @ 30fps / 60f @ 60fps).
+    2. Music sits 10-15 dB below active speech (~-29 to -31 dBFS) with vocal pocket EQ.
+    3. Silent visual showcases lift music +4 to +6 dB (~-24.5 dBFS) seamlessly.
+    4. Clean 0.5s (15f @ 30fps / 30f @ 60fps) tail fade-out. Strict Zero-SFX policy.
+    """
+    max_len = max(len(voice), len(music))
+
+    def pad(arr, length):
+        if len(arr) >= length:
+            return arr[:length]
+        pad_shape = (length - len(arr),) if arr.ndim == 1 else (length - len(arr), arr.shape[1])
+        return np.concatenate([arr, np.zeros(pad_shape, dtype=arr.dtype)], axis=0)
+
+    voice = pad(voice, max_len)
+    music = pad(music, max_len)
+
+    norm_voice, _, v_metrics = normalize_voiceover(
+        voice, sr=sr, target_peak_dbfs=-1.5, apply_leveling=True
+    )
+    speech_env = compute_speech_envelope(norm_voice, sr=sr, attack_ms=40.0, release_ms=420.0)
+
+    active_mask = speech_env > 0.5
+    v_active_rms = float(np.sqrt(np.mean(norm_voice[active_mask] ** 2))) if np.any(active_mask) else db_to_linear(-15.5)
+
+    # Carve vocal pocket & RMS-normalize music bed before applying envelope
+    proc_music = carve_vocal_pocket(music, sr=sr, center_hz=2100.0, cut_db=-4.5, q=1.1)
+    m_rms_raw = float(np.sqrt(np.mean(proc_music ** 2)))
+    if m_rms_raw > 1e-6:
+        proc_music = proc_music / m_rms_raw
+
+    # Target music RMS during speech vs silent showcases
+    speech_music_rms = v_active_rms * db_to_linear(music_speech_offset_db)
+    pause_music_rms = speech_music_rms * db_to_linear(music_showcase_boost_db)
+
+    gain_curve = pause_music_rms - speech_env * (pause_music_rms - speech_music_rms)
+
+    # Explicitly smooth-lift designated silent visual showcase windows
+    if silent_showcase_windows:
+        ramp_n = max(1, int(0.45 * sr))
+        for w_start, w_end in silent_showcase_windows:
+            i0 = max(0, int(w_start * sr))
+            i1 = min(max_len, int(w_end * sr))
+            if i1 <= i0:
+                continue
+            win = np.ones(i1 - i0, dtype=np.float32)
+            r_in = min(ramp_n, len(win) // 3)
+            r_out = min(ramp_n, len(win) // 3)
+            if r_in > 0:
+                win[:r_in] = 0.5 * (1 - np.cos(np.linspace(0, np.pi, r_in)))
+            if r_out > 0:
+                win[-r_out:] = 0.5 * (1 + np.cos(np.linspace(0, np.pi, r_out)))
+            gain_curve[i0:i1] = np.maximum(
+                gain_curve[i0:i1],
+                speech_music_rms + win * (pause_music_rms - speech_music_rms),
+            )
+
+    # Apply 10.0s delayed music entry + 1.0s fade-in + 0.5s tail fade-out
+    delay_idx = min(max_len, max(0, int(music_delay_sec * sr)))
+    fade_in_n = max(1, int(music_fade_in_sec * sr))
+    fade_out_n = max(1, int(music_fade_out_sec * sr))
+
+    gate_env = np.ones(max_len, dtype=np.float32)
+    gate_env[:delay_idx] = 0.0
+    fi_end = min(max_len, delay_idx + fade_in_n)
+    if fi_end > delay_idx:
+        gate_env[delay_idx:fi_end] = 0.5 * (1 - np.cos(np.linspace(0, np.pi, fi_end - delay_idx)))
+    fo_start = max(0, max_len - fade_out_n)
+    if max_len > fo_start:
+        gate_env[fo_start:] *= 0.5 * (1 + np.cos(np.linspace(0, np.pi, max_len - fo_start)))
+
+    final_gain = gain_curve * gate_env
+    if proc_music.ndim == 1:
+        staged_music = proc_music * final_gain
+    else:
+        staged_music = proc_music * final_gain[:, None]
+
+    def to_stereo(arr):
+        if arr.ndim == 1:
+            return np.column_stack([arr, arr])
+        if arr.shape[1] == 1:
+            return np.column_stack([arr[:, 0], arr[:, 0]])
+        return arr
+
+    v_stereo = to_stereo(norm_voice)
+    m_stereo = to_stereo(staged_music)
+    raw_master = v_stereo + m_stereo
+
+    master_limited = soft_knee_limiter(
+        raw_master, threshold=SOFT_KNEE_THRESHOLD, ceiling=db_to_linear(true_peak_dbfs)
+    )
+
+    # Measure separation after 10s delay
+    post_delay_mask = active_mask & (np.arange(max_len) >= delay_idx + fade_in_n)
+    v_rms_post = float(np.sqrt(np.mean(norm_voice[post_delay_mask] ** 2))) if np.any(post_delay_mask) else v_active_rms
+    m_speech_rms = float(np.sqrt(np.mean(m_stereo[post_delay_mask] ** 2))) if np.any(post_delay_mask) else speech_music_rms
+    voice_to_music_db = linear_to_db(v_rms_post / max(m_speech_rms, 1e-6))
+
+    showcase_rms = pause_music_rms
+    if silent_showcase_windows:
+        s0, s1 = silent_showcase_windows[0]
+        si0 = max(0, int((s0 + 0.5) * sr))
+        si1 = min(max_len, int((s1 - 0.5) * sr))
+        if si1 > si0:
+            showcase_rms = float(np.sqrt(np.mean(m_stereo[si0:si1] ** 2)))
+
+    unmastered_temp_wav = "/tmp/unmastered_essay_mix_temp.wav"
+    sf.write(unmastered_temp_wav, master_limited, sr)
+
+    final_mastered_wav = output_wav_path or "/tmp/mastered_essay_mix_temp.wav"
+    os.makedirs(os.path.dirname(os.path.abspath(final_mastered_wav)), exist_ok=True)
+
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-i", unmastered_temp_wav,
+            "-af", f"loudnorm=I={target_lufs:.1f}:TP={true_peak_dbfs:.1f}:LRA=7",
+            "-ar", str(sr),
+            final_mastered_wav,
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=True,
+    )
+    if os.path.exists(unmastered_temp_wav):
+        os.remove(unmastered_temp_wav)
+
+    final_master, _ = sf.read(final_mastered_wav)
+    final_peak_dbfs = linear_to_db(float(np.max(np.abs(final_master))))
+    measured_lufs = measure_integrated_lufs(final_mastered_wav)
+
+    if output_mp3_path:
+        os.makedirs(os.path.dirname(os.path.abspath(output_mp3_path)), exist_ok=True)
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", final_mastered_wav, "-b:a", "256k", output_mp3_path],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+
+    if not output_wav_path and os.path.exists(final_mastered_wav):
+        os.remove(final_mastered_wav)
+
+    telemetry = {
+        "voice": v_metrics,
+        "music": {
+            "delay_sec": music_delay_sec,
+            "measured_speech_rms_dbfs": linear_to_db(m_speech_rms),
+            "measured_showcase_rms_dbfs": linear_to_db(showcase_rms),
+            "voice_to_music_ratio_db": voice_to_music_db,
+        },
+        "mix": {
+            "sfx_count": 0,
+            "final_peak_dbfs": final_peak_dbfs,
+            "measured_lufs": measured_lufs,
+            "target_lufs": target_lufs,
+            "separation_pass": 9.5 <= voice_to_music_db <= 16.5,
+            "loudness_pass": -14.8 <= measured_lufs <= -13.6,
+            "peak_pass": final_peak_dbfs <= -0.9,
+        },
+    }
+    return final_master, telemetry
+
+
+def print_essay_telemetry_report(tel: dict):
+    """Print Visual Essay zero-SFX audio QA summary."""
+    print("=" * 70)
+    print("VISUAL ESSAY AUDIO MIXING REPORT (ZERO-SFX / 48 kHz STEREO)")
+    print("=" * 70)
+    print(f"VOICEOVER (DRY LEAD):  Active RMS {tel['voice']['active_rms_dbfs']:+.2f} dBFS | Peak {tel['voice']['norm_peak_dbfs']:+.2f} dBFS")
+    print(f"LO-FI MUSIC BED:       Entry @ {tel['music']['delay_sec']:.2f}s | Speech RMS {tel['music']['measured_speech_rms_dbfs']:+.2f} dBFS | Showcase RMS {tel['music']['measured_showcase_rms_dbfs']:+.2f} dBFS")
+    print(f"SFX POLICY:            Zero SFX ({tel['mix']['sfx_count']} hits)")
+    print(f"VOICE-TO-MUSIC GAP:    +{tel['music']['voice_to_music_ratio_db']:.1f} dB ({'PASS' if tel['mix']['separation_pass'] else 'WARN'})")
+    print(f"INTEGRATED LOUDNESS:   {tel['mix']['measured_lufs']:.1f} LUFS (Target -14.0 to -14.5 LUFS) -> {'PASS' if tel['mix']['loudness_pass'] else 'WARN'}")
+    print(f"MASTER TRUE PEAK:      {tel['mix']['final_peak_dbfs']:+.2f} dBFS (Cap -1.0 dBTP) -> {'PASS' if tel['mix']['peak_pass'] else 'WARN'}")
+    print("=" * 70)
+
+
+def smart_mix_hybrid_longform(
+    voice: np.ndarray,
+    music: np.ndarray,
+    sfx: np.ndarray | None = None,
+    sr: int = 48000,
+    music_delay_sec: float = 0.80,
+    music_fade_in_sec: float = 0.85,
+    music_fade_out_sec: float = 0.60,
+    output_wav_path: str = None,
+    output_mp3_path: str = None,
+) -> tuple[np.ndarray, dict]:
+    """
+    Canonical Minimalist Hybrid Long-Form Mastering Engine (48 kHz stereo, -13.5 LUFS):
+    - Pre-calibrates music RMS so warm Rhodes bed sits smoothly ~15-18 dB under speech.
+    - Early 0.80s music entry + clean tail fade-out.
+    - Ultra-restrained micro-tactile SFX accents (-21 dBFS) with soft-knee headroom protection.
+    """
+    n_samples = len(voice)
+    m = music[:n_samples].copy()
+    if len(m) < n_samples:
+        pad_shape = (n_samples - len(m),) if m.ndim == 1 else (n_samples - len(m), m.shape[1])
+        m = np.concatenate([m, np.zeros(pad_shape, dtype=m.dtype)], axis=0)
+
+    m_rms = float(np.sqrt(np.mean(m ** 2)))
+    if m_rms > 1e-6:
+        m = np.clip(m * (0.22 / m_rms), -0.95, 0.95)
+
+    d_idx = min(n_samples, max(0, int(music_delay_sec * sr)))
+    fi_n = max(1, int(music_fade_in_sec * sr))
+    fo_n = max(1, int(music_fade_out_sec * sr))
+    if d_idx > 0:
+        m[:d_idx] = 0.0
+    fi_end = min(n_samples, d_idx + fi_n)
+    if fi_end > d_idx:
+        fade = 0.5 * (1.0 - np.cos(np.linspace(0.0, np.pi, fi_end - d_idx)))
+        m[d_idx:fi_end] *= fade if m.ndim == 1 else fade[:, None]
+    if fo_n < n_samples:
+        fade_out = 0.5 * (1.0 + np.cos(np.linspace(0.0, np.pi, fo_n)))
+        m[-fo_n:] *= fade_out if m.ndim == 1 else fade_out[:, None]
+
+    if sfx is None:
+        sfx_arr = np.zeros((n_samples, 2), dtype=np.float32)
+    else:
+        sfx_arr = sfx[:n_samples]
+
+    return smart_mix_stems(
+        voice=voice,
+        music=m,
+        sfx=sfx_arr,
+        sr=sr,
+        music_un_ducked_dbfs=-14.0,
+        music_ducked_dbfs=-23.5,
+        sfx_accent_dbfs=-21.0,
+        sfx_transition_dbfs=-15.0,
+        target_lufs=-13.5,
+        true_peak_dbfs=-0.5,
+        output_wav_path=output_wav_path,
+        output_mp3_path=output_mp3_path,
+    )
+
+
 if __name__ == "__main__":
     print("Testing audio_mixer module self-test...")
     sr = 44100

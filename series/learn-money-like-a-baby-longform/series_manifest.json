@@ -14,15 +14,15 @@
   "currency": "USD",
   "localizationProfile": "usa",
   "status": "active",
-  "producedCount": 1,
-  "latestCompletedPart": 1,
-  "nextPartNumber": 2,
+  "producedCount": 2,
+  "latestCompletedPart": 2,
+  "nextPartNumber": 3,
   "youtubePlaylistId": null,
   "visualIdentityNotes": "Unified 3-luminance studio (Dark #080808 / Light #EBEBEB / Channel Accent), tactile toy-first physical metaphors, zero clutter",
   "narrativeIdentityNotes": "Explain-Like-I-m-10 (ELI10) storytelling: toy-first analogies, zero textbook attribution, 3-number diet, kitchen-table spoken English, scripts/audit_script.py PASS",
   "educationalRoadmap": [],
   "createdAt": "2026-12-09T07:49:48.437Z",
-  "updatedAt": "2026-12-09T22:07:06.904Z",
+  "updatedAt": "2026-12-14T11:53:47.388Z",
   "episodes": [
     {
       "episodeId": "ep_259f41adb9a8",
@@ -72,8 +72,59 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-09T07:50:06.564Z",
-      "updatedAt": "2026-12-09T22:07:06.903Z",
+      "updatedAt": "2026-12-14T11:11:53.436Z",
       "completedAt": "2026-12-09T14:28:02.875Z"
+    },
+    {
+      "episodeId": "ep_08be3dd43934",
+      "seriesId": "ser_010874d5ef26",
+      "partNumber": 2,
+      "projectSlug": "learn-money-long-part-2",
+      "episodeTitle": "Where Every Paycheck Dollar Goes (4 Hidden Buckets)",
+      "centralTopic": "How US paychecks, payroll FICA taxes (7.65%), federal withholding, employer 401(k) match (4.7% avg per Vanguard), Roth vs Traditional tax-advantaged accounts ($7,500 2026 IRA limit), and triple-tax-free HSA ($4,400 2026 limit) work from day one",
+      "uniqueAngle": "The 4 Paycheck Buckets Toy: turning a $1,000 paycheck into a 10-slice pizza box—showing where taxes go, why skipping an employer match tears up free cash, and how acorn-vs-oak-tree tax lunchboxes protect your future",
+      "hook": "Imagine working all month for a crisp thousand-dollar paycheck... opening the envelope... and finding over two hundred bucks already missing!",
+      "mainTakeaway": "Before spending a dollar on payday, grab your boss's free match money first, shield your tax-free seed lunchbox, and spend the leftovers guilt-free.",
+      "topicsCovered": [
+        "Paycheck Breakdown",
+        "Payroll Taxes",
+        "401k Match",
+        "Roth IRA",
+        "HSA Tax Vault"
+      ],
+      "episodeSummary": "",
+      "projectDir": "videos/learn-money-long-part-2",
+      "artifacts": {
+        "scriptPath": "videos/learn-money-long-part-2/script/script.md",
+        "storyboardPath": "videos/learn-money-long-part-2/storyboard/storyboard.md",
+        "retentionMapPath": "videos/learn-money-long-part-2/retention_map.md",
+        "researchRecords": [
+          "videos/learn-money-long-part-2/research/research_notes.md",
+          "videos/learn-money-long-part-2/research/verified_calculations.json",
+          "videos/learn-money-long-part-2/research/verify_calculations.py"
+        ],
+        "calculationsPath": "videos/learn-money-long-part-2/research/verified_calculations.json",
+        "voiceoverPath": "videos/learn-money-long-part-2/audio/voiceover_gemini_original.mp3",
+        "voiceId": "en-us-koda",
+        "voiceModel": "gemini-3.8-flash-tts",
+        "finalVideoPath": "videos/learn-money-long-part-2/renders/learn_money_long_part_2_master.mp4",
+        "youtubeMetadataPath": "videos/learn-money-long-part-2/youtube_metadata.json"
+      },
+      "youtube": {
+        "videoId": null,
+        "url": null,
+        "publicationStatus": "not_uploaded",
+        "playlistId": null
+      },
+      "status": "produced",
+      "statusLabel": "Produced",
+      "isProduced": true,
+      "isInProgress": false,
+      "qcPassed": true,
+      "lastError": null,
+      "createdAt": "2026-12-10T06:55:28.484Z",
+      "updatedAt": "2026-12-14T11:53:47.387Z",
+      "completedAt": "2026-12-14T11:53:47.387Z"
     }
   ]
 }

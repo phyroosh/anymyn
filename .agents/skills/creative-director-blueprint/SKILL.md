@@ -215,4 +215,16 @@ Generate all 5 sections cleanly in order:
 9. NEVER hold any visual static >1.5s without drift/camera motion.
 10. NEVER render passive subtitles repeating narration.
 11. NEVER violate the format Safe-Zone (`Y: 280–1280px` on 9:16; `X: 120–1800px, Y: 80–1000px` on 16:9) or `localFrame = 0` Zero-Blank-Frame.
-12. NEVER omit SFX timing or ignore audio loudness invariants.
+12. NEVER omit SFX timing or ignore audio loudness invariants (Short-Form 9:16 only).
+
+---
+
+# 16:9 LONG-FORM OVERRIDE — MINIMALIST CENTERED HYBRID MODE (CUTOUTS + MANIM PRECISION)
+
+When executing a **Long-Form 16:9 (`1920×1080` @ 60 FPS)** blueprint, prioritize **minimalist centered staging and sequential clarity** (`src/kit/longform/hybrid/`):
+
+- **Center-First Layout (`HybridCenteredStage`):** Place the primary cutout/photo **dead center** with `70%+` clean negative space and **one** concise `HybridEditorialStack` headline underneath (`align="center"`). Reserve `HybridSplitPane` strictly for true 2-item comparisons — never clutter screens with unasked bar meters, equations, or corner labels.
+- **One-After-Another Reveals:** Bring objects and annotations onto screen **sequentially** one beat at a time so the viewer understands smoothly without visual noise.
+- **Studio Luminance Theming (`HybridSurface`):** Alternate `void` (`#090C18`), `studio` (`#F2F4F8`), and `emerald` (`#073E29`) across scenes with a subtle `1px` grid (`0%` grain, `0%` camera shake).
+- **Real Cutouts + Smooth Manim Motion:** Pair `HybridCutout` / `HybridMaskedCard` with `ArcSweep`, `GrowArrow`, `GhostedLayer`, and `ESSAY_EASING` deceleration curves (`8–12f` Whisper lead-in, zero bouncy springs).
+- **Audio & 10/10 Thumbnail:** Warm Rhodes/chillhop groove entering at `~0.8–1.5s` + restrained tactile cues (`<= -20 dBFS`, `-13.5` to `-14.0 LUFS`), and [`ThumbnailStage`](file:///home/phyroosh/anymyn/src/kit/longform/ThumbnailStage.tsx) for high-CTR thumbnails.

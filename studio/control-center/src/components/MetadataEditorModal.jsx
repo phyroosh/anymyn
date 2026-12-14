@@ -203,9 +203,9 @@ export default function MetadataEditorModal({
               YouTube Title
             </label>
             <span
-              className={`text-[11px] font-mono ${title.length > 90 ? 'text-amber-500' : 'opacity-55'}`}
+              className={`text-[11px] font-mono ${title.length > 60 ? 'text-amber-500' : 'opacity-55'}`}
             >
-              {title.length} / 100
+              {title.length} / 60 rec (100 max)
             </span>
           </div>
           <input

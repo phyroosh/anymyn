@@ -1,0 +1,29 @@
+{
+  "episode": "money-management-part-17",
+  "title": "The Fake-Sale Trick: Why '50% Off' Still Empties Your Wallet",
+  "topic": "Deceptive Retail Reference Pricing, Anchoring Bias, and Impulse Spending",
+  "currency": "USD",
+  "sources": [
+    "Federal Trade Commission (FTC) \u2014 Guides Against Deceptive Pricing (16 CFR Part 233: Former Price Comparisons & Fictitious Pricing)",
+    "Tversky & Kahneman (1974) / Ariely, Loewenstein & Prelec (2003, QJE) \u2014 Cognitive Anchoring & Arbitrary Valuation Coherence",
+    "S&P Dow Jones Indices \u2014 Long-Term S&P 500 Nominal Total Return Benchmark (~10% annualized)"
+  ],
+  "fake_sale_anchor_example": {
+    "actual_regular_value_usd": 50.0,
+    "inflated_anchor_sticker_usd": 100.0,
+    "advertised_discount_pct": 50.0,
+    "perceived_savings_illusion_usd": 50.0,
+    "actual_wallet_change_usd": -50.0
+  },
+  "impulse_leak_and_compounding": {
+    "deals_skipped_per_month": 2,
+    "monthly_reclaimed_usd": 100.0,
+    "annual_reclaimed_usd": 1200.0,
+    "assumed_annual_return_pct": 10.0,
+    "ten_year_value_usd": 20655.2,
+    "twenty_year_principal_usd": 24000.0,
+    "twenty_year_value_usd": 76569.69,
+    "thirty_year_principal_usd": 36000.0,
+    "thirty_year_value_usd": 227932.53
+  }
+}

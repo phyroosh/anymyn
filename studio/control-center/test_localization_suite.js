@@ -123,6 +123,11 @@ async function runAllTests() {
     const res5 = auditText('A monthly deposit of 1,20,000 was transferred.');
     assert.strictEqual(res5.passed, false);
     assert.ok(res5.errors.some(e => e.rule.includes('Indian comma number formatting')));
+
+    const res6 = auditText('Tags: personal finance india, judy insights, nifty 50');
+    assert.strictEqual(res6.passed, false);
+    assert.ok(res6.errors.some(e => e.rule.includes('India-specific finance/market tag leak')));
+    assert.ok(res6.errors.some(e => e.rule.includes('Judy Insights')));
   });
 
   // 5. Contextual Check: Allows legitimate international comparisons

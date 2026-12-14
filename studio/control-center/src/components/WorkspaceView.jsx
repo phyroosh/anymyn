@@ -367,6 +367,7 @@ export default function WorkspaceView({
 
   const chapters = project.chapters || meta.chapters || [];
   const altTitles = project.alternativeTitles || meta.alternativeTitles || [];
+  const titleAngles = project.titleAngles || meta.titleAngles || [];
   const vidWidth = project.probe?.width || project.videoStream?.width || 1080;
   const vidHeight = project.probe?.height || project.videoStream?.height || 1920;
 
@@ -573,8 +574,8 @@ export default function WorkspaceView({
                       <label className="text-[11px] uppercase tracking-wider opacity-55">
                         YouTube Title
                       </label>
-                      <span className="text-[11px] font-mono opacity-55">
-                        {formData.title.length} / 100
+                      <span className={`text-[11px] font-mono ${formData.title.length > 60 ? 'text-amber-400' : 'opacity-55'}`}>
+                        {formData.title.length} / 60 rec (100 max)
                       </span>
                     </div>
                     <input
@@ -585,7 +586,31 @@ export default function WorkspaceView({
                       placeholder="Enter high-retention title..."
                       className={`w-full ${inputCls}`}
                     />
-                    {altTitles.length > 0 && (
+                    {titleAngles.length > 0 ? (
+                      <div className="flex flex-col gap-1.5 mt-2">
+                        {titleAngles.map((item, i) => (
+                          <button
+                            key={i}
+                            type="button"
+                            onClick={() => setFormData((p) => ({ ...p, title: item.title }))}
+                            title={item.rationale || ''}
+                            className={`px-2.5 py-1.5 rounded-lg text-[11px] text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer ${
+                              formData.title === item.title ? 'bg-amber-500 text-zinc-950 font-medium' : btnSecondary
+                            }`}
+                          >
+                            <span>
+                              <strong className="uppercase tracking-wider text-[10px] opacity-75 mr-1.5">{item.angle}:</strong>
+                              {item.title}
+                            </span>
+                            {item.thumbnailHook && (
+                              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/20">
+                                Thumb: {item.thumbnailHook}
+                              </span>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    ) : altTitles.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-2">
                         {altTitles.map((alt, i) => (
                           <button

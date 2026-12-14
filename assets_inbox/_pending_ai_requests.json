@@ -1,22 +1,22 @@
 [
   {
-    "asset_id": "s04_pink_ceramic_piggy_bank_isolated_0",
-    "scene_id": 4,
-    "slug": "s04_normal_bank_drip",
+    "asset_id": "s02_denim_jacket_clothing_apparel_is_0",
+    "scene_id": 2,
+    "slug": "s02_normal_jacket",
     "role": "subject_cutout",
-    "prompt": "Editorial studio photograph of pink ceramic piggy bank isolated, crisp sharp focus, clean solid neutral studio backdrop for clean subject isolation, natural lighting, photorealistic, high detail, no text or watermarks. Context: Classic pink ceramic piggy bank isolated studio",
+    "prompt": "Editorial studio photograph of denim jacket clothing apparel isolated white background, crisp sharp focus, clean solid neutral studio backdrop for clean subject isolation, natural lighting, photorealistic, high detail, no text or watermarks. Context: Classic casual denim or bomber jacket isolated on clean studio background",
     "preferred_aspect": "square",
     "needs_cutout": true,
-    "target_inbox_path": "assets_inbox/ai_s04_pink_ceramic_piggy_bank_isolated_0.png"
+    "target_inbox_path": "assets_inbox/ai_s02_denim_jacket_clothing_apparel_is_0.png"
   },
   {
-    "asset_id": "s12_woven_wicker_picnic_basket_isola_0",
-    "scene_id": 12,
-    "slug": "s12_five_hundred_basket",
+    "asset_id": "s05_pink_ceramic_piggy_bank_isolated_0",
+    "scene_id": 5,
+    "slug": "s05_lighter_piggy_bank",
     "role": "subject_cutout",
-    "prompt": "Editorial studio photograph of woven wicker picnic basket isolated, crisp sharp focus, clean solid neutral studio backdrop for clean subject isolation, natural lighting, photorealistic, high detail, no text or watermarks. Context: Woven wooden picnic basket isolated studio",
+    "prompt": "Editorial studio photograph of pink ceramic piggy bank isolated, crisp sharp focus, clean solid neutral studio backdrop for clean subject isolation, natural lighting, photorealistic, high detail, no text or watermarks. Context: Classic pink ceramic piggy bank isolated on clean studio background",
     "preferred_aspect": "square",
     "needs_cutout": true,
-    "target_inbox_path": "assets_inbox/ai_s12_woven_wicker_picnic_basket_isola_0.png"
+    "target_inbox_path": "assets_inbox/ai_s05_pink_ceramic_piggy_bank_isolated_0.png"
   }
 ]

@@ -22,7 +22,7 @@
   "narrativeIdentityNotes": "Explain-Like-I-m-10 (ELI10) storytelling: toy-first analogies, zero textbook attribution, 3-number diet, kitchen-table spoken English, scripts/audit_script.py PASS",
   "educationalRoadmap": [],
   "createdAt": "2026-12-05T10:40:28.875Z",
-  "updatedAt": "2026-12-09T22:07:06.872Z",
+  "updatedAt": "2026-12-14T11:01:01.710Z",
   "episodes": [
     {
       "episodeId": "ep_8a52fcb6fa89",
@@ -72,7 +72,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-05T10:40:29.151Z",
-      "updatedAt": "2026-12-09T22:07:06.861Z",
+      "updatedAt": "2026-12-14T11:01:01.176Z",
       "completedAt": "2026-12-05T11:59:15.810Z"
     },
     {
@@ -123,7 +123,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-07T11:30:17.440Z",
-      "updatedAt": "2026-12-09T22:07:06.865Z",
+      "updatedAt": "2026-12-14T11:01:01.322Z",
       "completedAt": "2026-12-07T12:19:00.966Z"
     },
     {
@@ -168,7 +168,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-08T07:00:17.755Z",
-      "updatedAt": "2026-12-09T22:07:06.868Z",
+      "updatedAt": "2026-12-14T11:01:01.467Z",
       "completedAt": "2026-12-08T07:30:04.379Z"
     },
     {
@@ -213,7 +213,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-09T05:40:59.834Z",
-      "updatedAt": "2026-12-09T22:07:06.871Z",
+      "updatedAt": "2026-12-14T11:01:01.709Z",
       "completedAt": "2026-12-09T07:05:09.211Z"
     }
   ]

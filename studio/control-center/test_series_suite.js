@@ -325,9 +325,12 @@ async function runSuite() {
       assert.strictEqual(start2.episode.partNumber, 2);
       part2EpisodeId = start2.episode.episodeId;
 
-      // Generate series-aware YouTube metadata for Part 2
+      // Generate series-aware YouTube metadata for Part 2 (hook-first <=60 chars, series continuity in description)
       const meta2 = generateProjectMetadata('money-management-part-2', { stage: 'STAGE_A_DRAFT' });
-      assert.ok(meta2.title.includes('Money Management Skills You Need to Know — Part 2'));
+      assert.ok(meta2.title.length <= 60, `Expected <=60 char hook-first title, got ${meta2.title.length}: ${meta2.title}`);
+      assert.ok(!meta2.title.startsWith('Money Management Skills You Need to Know'), 'Title must front-load hook instead of series label');
+      assert.ok(meta2.title.includes('Emergency Bucket System'));
+      assert.strictEqual(meta2.titleAngles.length, 5);
       assert.ok(meta2.description.includes('SERIES: Money Management Skills You Need to Know — Part 2'));
       assert.ok(meta2.description.includes('Previous Episode (Part 1)'));
       assert.strictEqual(meta2.series.seriesId, moneySeriesId);

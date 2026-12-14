@@ -282,14 +282,22 @@ const FORBIDDEN_TOKENS = [
   { pattern: /\brupees?\b/gi, name: 'Rupee currency word', severity: 'error' },
   { pattern: /\blakhs?\b/gi, name: 'Lakh unit', severity: 'error' },
   { pattern: /\bcrores?\b/gi, name: 'Crore unit', severity: 'error' },
-  { pattern: /\b\d{1,2},\d{2},\d{3}\b/g, name: 'Indian comma number formatting (e.g. 1,00,000)', severity: 'error' }
+  { pattern: /\bpaise?\b|\bpaisa\b/gi, name: 'Paisa currency word', severity: 'error' },
+  { pattern: /\bcrorepati\b/gi, name: 'Indian regional term (crorepati)', severity: 'error' },
+  { pattern: /\b\d{1,2},\d{2},\d{3}\b/g, name: 'Indian comma number formatting (e.g. 1,00,000)', severity: 'error' },
+  { pattern: /\bpersonal finance india\b|\bindian stock market\b|\bnifty\s*50\b|\bsensex\b|\bsebi\b/gi, name: 'India-specific finance/market tag leak', severity: 'error' },
+  { pattern: /\bjudy insights\b/gi, name: 'Legacy third-party channel tag leak (Judy Insights)', severity: 'error' }
 ];
 
 const NON_US_VOCABULARY = [
   { pattern: /\bpetrol\b/gi, suggestion: 'gas / gasoline', severity: 'warning' },
   { pattern: /\bcheques?\b/gi, suggestion: 'check / checks', severity: 'warning' },
   { pattern: /\bsalary slips?\b/gi, suggestion: 'pay stub / pay stubs', severity: 'warning' },
-  { pattern: /\bmobile phones?\b/gi, suggestion: 'cellphone / cellphones', severity: 'warning' }
+  { pattern: /\bmobile phones?\b/gi, suggestion: 'cellphone / cellphones', severity: 'warning' },
+  { pattern: /\bcolour\b/gi, suggestion: 'color', severity: 'warning' },
+  { pattern: /\bbehaviour\b/gi, suggestion: 'behavior', severity: 'warning' },
+  { pattern: /\brealise\b/gi, suggestion: 'realize', severity: 'warning' },
+  { pattern: /\bfavour\b/gi, suggestion: 'favor', severity: 'warning' }
 ];
 
 const COMPARISON_INDICATORS = [

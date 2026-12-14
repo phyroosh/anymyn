@@ -1,0 +1,39 @@
+{
+  "episode": "learn-money-long-part-2",
+  "title": "Where Every Paycheck Dollar Goes (4 Hidden Buckets)",
+  "topic": "US Paycheck Breakdown, Payroll Taxes, 401(k) Employer Match, Roth vs Traditional IRA, and HSA",
+  "currency": "USD",
+  "sources": [
+    "Internal Revenue Service (IRS) \u2014 2026 Retirement Plan & HSA Contribution Limits ($24,500 401(k), $7,500 IRA, $4,400 self / $8,750 family HSA)",
+    "Social Security Administration / IRS \u2014 FICA Payroll Tax Rate (6.2% Social Security + 1.45% Medicare = 7.65%)",
+    "Vanguard \u2014 How America Saves Report (4.7% average promised employer match; 86% plan participation)",
+    "S&P Dow Jones Indices \u2014 Long-Term S&P 500 Nominal Return Benchmark (~10% annualized)"
+  ],
+  "chapter_1_paycheck_slices": {
+    "gross_paycheck_usd": 1000.0,
+    "fica_tax_rate_pct": 7.65,
+    "fica_tax_usd": 76.5,
+    "est_income_withholding_usd": 143.5,
+    "total_withheld_usd": 220.0,
+    "take_home_pay_usd": 780.0
+  },
+  "chapter_2_employer_match": {
+    "vanguard_avg_promised_match_pct": 4.7,
+    "monthly_employee_deposit_usd": 160.0,
+    "monthly_boss_match_usd": 160.0,
+    "thirty_yr_employee_only_usd": 364692.05,
+    "thirty_yr_with_match_usd": 729384.1,
+    "thirty_yr_free_match_value_usd": 364692.05
+  },
+  "chapter_3_tax_lunchboxes": {
+    "irs_2026_401k_limit_usd": 24500.0,
+    "irs_2026_ira_limit_usd": 7500.0,
+    "irs_2026_hsa_self_limit_usd": 4400.0,
+    "irs_2026_hsa_family_limit_usd": 8750.0,
+    "acorn_seed_usd": 1000.0,
+    "roth_seed_tax_paid_now_usd": 200.0,
+    "roth_30yr_tax_free_harvest_usd": 13959.52,
+    "trad_30yr_gross_harvest_usd": 17449.4,
+    "trad_30yr_tax_bill_20pct_usd": 3489.88
+  }
+}

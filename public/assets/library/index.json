@@ -1298,14 +1298,15 @@
   },
   {
     "asset_id": "s08_silver_stopwatch_timer_isolated__0",
-    "title": "Classic stopwatch timer isolated on clean white background",
-    "original_path": "assets/money-management-part-16/s08_silver_stopwatch_timer_isolated__0.jpg",
-    "cutout_path": "assets/money-management-part-16/s08_silver_stopwatch_timer_isolated__0_cutout.png",
+    "title": "Classic silver stopwatch timer isolated on clean white background",
+    "original_path": "assets/money-management-part-17/s08_silver_stopwatch_timer_isolated__0.jpg",
+    "cutout_path": "assets/money-management-part-17/s08_silver_stopwatch_timer_isolated__0_cutout.png",
     "tags": [
       "stopwatch",
       "timer",
       "clock",
-      "minutes",
+      "day",
+      "wait",
       "silver",
       "isolated",
       "white",
@@ -1521,6 +1522,63 @@
       "picnic",
       "wicker",
       "woven",
+      "isolated"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s07_red_sale_price_tag_shopping_stor_0",
+    "title": "Red retail sale discount price tag hanging on denim jacket rack",
+    "original_path": "assets/money-management-part-17/s07_red_sale_price_tag_shopping_stor_0.jpg",
+    "cutout_path": null,
+    "tags": [
+      "sale",
+      "price",
+      "tag",
+      "discount",
+      "store",
+      "shopping",
+      "red",
+      "clothing",
+      "rack"
+    ],
+    "license_name": "Local / User Provided",
+    "attribution": "Local Project Asset",
+    "is_ai_generated": false
+  },
+  {
+    "asset_id": "s02_denim_jacket_clothing_apparel_is_0",
+    "title": "Classic casual denim jacket isolated on clean studio background",
+    "original_path": "assets/money-management-part-17/s02_denim_jacket_clothing_apparel_is_0.jpg",
+    "cutout_path": "assets/money-management-part-17/s02_denim_jacket_clothing_apparel_is_0_cutout.png",
+    "tags": [
+      "jacket",
+      "coat",
+      "clothing",
+      "denim",
+      "apparel",
+      "isolated",
+      "white",
+      "background"
+    ],
+    "license_name": "AI Generated (Photorealistic Fallback)",
+    "attribution": "AI Generated Asset",
+    "is_ai_generated": true
+  },
+  {
+    "asset_id": "s05_pink_ceramic_piggy_bank_isolated_0",
+    "title": "Classic pink ceramic piggy bank isolated on clean studio background",
+    "original_path": "assets/money-management-part-17/s05_pink_ceramic_piggy_bank_isolated_0.jpg",
+    "cutout_path": "assets/money-management-part-17/s05_pink_ceramic_piggy_bank_isolated_0_cutout.png",
+    "tags": [
+      "piggy",
+      "bank",
+      "savings",
+      "ceramic",
+      "coin",
+      "pink",
       "isolated"
     ],
     "license_name": "AI Generated (Photorealistic Fallback)",

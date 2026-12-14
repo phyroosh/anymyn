@@ -2426,3 +2426,137 @@ Extend Study Mode with the `Stuff/` textbook PDF library, per-subject chapter & 
 - `cd study/player && npm run build`: Vite bundle built in `2.07s`.
 - Live `scripts/study/server.mjs` SSE smoke test: `SSE_OK: true | Chapters: 1 | Parts: 1`, `YouTube leaked count: 0`.
 - `npx remotion still src/study/index.ts StudyJsonEpisode ... --frame=0`: rendered `323,057`-byte PNG cleanly from JSON props.
+
+
+## [Task #52] — System-Wide Tier-1 US/UK/CA/AU YouTube Growth Metadata Engine (`metadata_generator.js`, `localization_manager.js`, Studio UI & Skills)
+**Date/Timestamp:** 2026-12-14 16:44:00 +05:30  
+**Status:** Complete & Verified  
+
+### 1. Objective
+Audit both registered YouTube channels (`ANYMYN Finance` / `UCErtMW3bYySt662FiE0R3eQ` and `Lifethingsxd` / `UCsRmyC_93fGmQSk3rMJa9pA`) across 56 synced videos in `anymyn_studio.db` and upgrade the `anymyn` metadata pipeline so every future Short-Form and Long-Form episode across every channel automatically ships Tier-1 US/UK/CA/AU browse/suggested-optimized metadata.
+
+### 2. Changes Implemented
+- **Tier-1 Localization Guardrails ([`studio/control-center/localization_manager.js`](file:///home/phyroosh/anymyn/studio/control-center/localization_manager.js)):**
+  - Added hard blocks on regional/legacy tag leaks (`personal finance india`, `indian stock market`, `nifty 50`, `sensex`, `sebi`, `paisa`, `crorepati`, `judy insights`) and added US-English spelling warnings (`colour`, `behaviour`, `realise`, `favour`).
+- **Elite Metadata & Title Engine ([`studio/control-center/metadata_generator.js`](file:///home/phyroosh/anymyn/studio/control-center/metadata_generator.js)):**
+  - Replaced series-prefix titling (`Series — Part N: ...`) with hook-first titles strictly `<= 60` chars (`clampHookTitle`, `buildSeriesAwareTitle`) front-loading the strongest curiosity hook in the first `50` chars while preserving `SERIES:` continuity in descriptions and playlists.
+  - Added `generateTitleAngles` producing 5 distinct psychological title + non-overlapping 2–4 word thumbnail hook angles (`Negativity Bias`, `Curiosity Gap`, `Extreme Specificity`, `Contrarian / Secret`, `High-Stakes Challenge`).
+  - Added `generateProjectMetadataAI` (using `gemini-3.8-flash` with fallback to `gemini-3.5-flash-lite` / `gemini-flash-latest` and deterministic `v2` fallback) generating `<150`-char above-the-fold semantic hooks, tailored comment-velocity prompts, and clean `<=35`-char US/UK search tags (`buildCleanTags`).
+  - Upgraded `extractChaptersFromProject` (eliminates `S01_` prefixes and groups noisy micro-scenes into 4–8 clean chapters for long-form), added `extractSourcesFromProject` (parses primary citations from `research_notes.md`), and added `auditMetadataQuality` (`--audit <slug>` CLI flag).
+- **Studio Backend & UI ([`studio/control-center/server.js`](file:///home/phyroosh/anymyn/studio/control-center/server.js), [`studio/control-center/scanner.js`](file:///home/phyroosh/anymyn/studio/control-center/scanner.js), [`studio/control-center/src/components/WorkspaceView.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/WorkspaceView.jsx), [`studio/control-center/src/components/MetadataEditorModal.jsx`](file:///home/phyroosh/anymyn/studio/control-center/src/components/MetadataEditorModal.jsx)):**
+  - Updated `POST /api/projects/:slug/metadata/generate` to invoke `generateProjectMetadataAI` asynchronously.
+  - Surfaced `titleAngles`, `thumbnailHook`, and `qualityAudit` in `scanner.js` and rendered angle badges + paired thumbnail hooks + `60`-char mobile threshold indicators in `WorkspaceView.jsx` and `MetadataEditorModal.jsx`.
+- **Skills & Tests:**
+  - Updated [`.agents/skills/video-series-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/video-series-director/SKILL.md), [`.agents/skills/longform-video-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-video-director/SKILL.md), and [`.agents/skills/longform-thumbnail-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-thumbnail-director/SKILL.md).
+  - Updated [`studio/control-center/test_localization_suite.js`](file:///home/phyroosh/anymyn/studio/control-center/test_localization_suite.js), [`studio/control-center/test_series_suite.js`](file:///home/phyroosh/anymyn/studio/control-center/test_series_suite.js), and [`studio/control-center/test_multichannel_suite.js`](file:///home/phyroosh/anymyn/studio/control-center/test_multichannel_suite.js).
+
+### 3. Verification & Evidence
+- `node studio/control-center/metadata_generator.js learn-money-long-part-1 --force`: `gemini_3_8_flash_v2`, Title `"Why Your Cash Quietly Vanishes in Normal Banks"` (`46/60`), `--audit` passed `100/100`.
+- `node studio/control-center/metadata_generator.js learn-money-long-part-2 --force`: `gemini_3_8_flash_v2`, Title `"Why Your Paycheck Loses 22% Instantly"` (`37/60`), `--audit` passed `100/100`.
+- `node studio/control-center/localization_manager.js audit` on `learn-money-long-part-1` & `learn-money-long-part-2`: `✅ PASS` (`0` errors, `0` warnings).
+- `node studio/control-center/test_localization_suite.js`: **8 Passed, 0 Failed**.
+- `node studio/control-center/test_series_suite.js`: **15 passed, 0 failed**.
+- `node studio/control-center/test_multichannel_suite.js`: **16 passed, 0 failed**.
+- `node studio/control-center/test_upload_first_suite.js`: **12 Passed, 0 Failed**.
+- `npm --prefix studio/control-center run build`: Vite production bundle built in `3.51s` (exit `0`).
+- `npm run lint` (`eslint src && tsc`): exited `0`.
+
+
+---
+
+## [Task #53] — Upgrade Long-Form 16:9 Style to Programmatic Visual Essay (3B1B / Manim Lineage) & Produce `learn-money-long-part-2`
+**Date:** `2026-12-14` | **Status:** Complete & QC Certified (`PRODUCED`)
+
+### 1. Objective
+Upgrade `anymyn`'s Long-Form (`1920×1080` @ `60 FPS`) editing system from Shorts-derived kinetic motion graphics to the **Programmatic Visual Essay** aesthetic (3Blue1Brown / Manim lineage: continuous spatial persistence, Deep Midnight Navy `#0B0E20`, Tri-Color Semantic Lock, `CMU Serif` + MathJax SVG LaTeX, Dual-Pane teaching splits, 1-line color-coded bottom captions, zero-SFX 10s-delayed low-pass lo-fi audio), update skills and tooling, and produce Episode 2 (`learn-money-long-part-2`).
+
+### 2. Changes Implemented
+- **Dependencies (`package.json`):** Installed `mathjax-full` (`3.2.2`) and `@fontsource/cmu-serif` (`5.2.2`).
+- **Programmatic Visual Essay Remotion Kit (`src/kit/longform/essay/`):**
+  - [`tokens.ts`](file:///home/phyroosh/anymyn/src/kit/longform/essay/tokens.ts): Locked `1920×1080 @ 60 FPS` coordinates (`1.5×` scaled from `1280×720`), `f30()` frame scaler, `#0B0E20` canvas, `#EFC565` Gold / `#59C0DF` Sky Blue / `#E07890` Coral triad, neutral slate tones, Dual-Pane geometry, and Manim `ESSAY_EASING` curves.
+  - [`fonts.ts`](file:///home/phyroosh/anymyn/src/kit/longform/essay/fonts.ts), [`mathjaxEnv.ts`](file:///home/phyroosh/anymyn/src/kit/longform/essay/mathjaxEnv.ts), [`latex.ts`](file:///home/phyroosh/anymyn/src/kit/longform/essay/latex.ts): Synchronous cached TeX-to-SVG path compiler (`CMMI` math italics, `\color` support, Rspack-safe `PACKAGE_VERSION` shim).
+  - Primitives: [`CanvasPlate.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/CanvasPlate.tsx), [`ChapterHeader.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/ChapterHeader.tsx), [`BottomCaption.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/BottomCaption.tsx), [`WriteLaTeX.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/WriteLaTeX.tsx), [`GrowArrow.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/GrowArrow.tsx), [`ArcSweep.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/ArcSweep.tsx), [`HighlightGlide.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/HighlightGlide.tsx), [`GhostedLayer.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/GhostedLayer.tsx), [`ProofStrikeout.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/ProofStrikeout.tsx), [`LiveBarMeters.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/LiveBarMeters.tsx), [`ChapterReset.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/ChapterReset.tsx), [`EssayOutro.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/EssayOutro.tsx), [`EssayThumbnailStage.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/EssayThumbnailStage.tsx), re-exported cleanly via [`src/kit/longform/index.ts`](file:///home/phyroosh/anymyn/src/kit/longform/index.ts).
+- **Audio, Stills & Pipeline Tooling:**
+  - [`scripts/audio_mixer.py`](file:///home/phyroosh/anymyn/scripts/audio_mixer.py): Added `smart_mix_essay_stems` & `print_essay_telemetry_report` (zero SFX, `10.0s` dry opening, `1.0s` fade-in, `0.5s` fade-out, `+5 dB` silent showcase lifts, `-14.2 LUFS` / `-1.0 dBTP`).
+  - [`scripts/essay_lofi_bed.py`](file:///home/phyroosh/anymyn/scripts/essay_lofi_bed.py): `68 BPM` low-pass Lo-Fi Chillhop Rhodes & brushed drum bed generator.
+  - [`scripts/audit_longform_stills.py`](file:///home/phyroosh/anymyn/scripts/audit_longform_stills.py): Added `--essay` / `--breather-frames` `#0B0E20` canvas verification.
+  - Updated [`AGENTS.md`](file:///home/phyroosh/anymyn/AGENTS.md), [`CLAUDE.md`](file:///home/phyroosh/anymyn/CLAUDE.md), [`GEMINI.md`](file:///home/phyroosh/anymyn/GEMINI.md), [`.agents/skills/longform-video-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-video-director/SKILL.md), [`.agents/skills/creative-director-blueprint/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/creative-director-blueprint/SKILL.md), and [`.agents/skills/longform-thumbnail-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-thumbnail-director/SKILL.md).
+- **Episode 2 Production (`learn-money-long-part-2`):**
+  - [`scripts/build_learn_money_long_part_2_audio.py`](file:///home/phyroosh/anymyn/scripts/build_learn_money_long_part_2_audio.py) -> `public/audio/learn-money-long-part-2/master_audio.mp3` (`365.00s` @ `48 kHz` stereo, including two `6.00s` silent visual showcases at `169.53s–175.53s` and `236.38s–242.38s`).
+  - [`videos/learn-money-long-part-2/storyboard/storyboard.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-2/storyboard/storyboard.md), [`src/learn-money-long-part-2/`](file:///home/phyroosh/anymyn/src/learn-money-long-part-2/LearnMoneyLongPart2.tsx), [`Thumbnail.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-2/Thumbnail.tsx), registered in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx).
+
+### 3. Architectural Decisions & Invariants Preserved
+- Legacy `LongformSceneRenderer` & `ThumbnailStage` remain exported in `src/kit/longform/` so `learn-money-long-part-1` and `longform-showcase` continue compiling cleanly; Short-Form `9:16` grammar and rules remain untouched.
+- Chapter 3 (`3 Bucket three: seed vs. tree`) -> Chapter 4 (`4 The three-lock doctor vault`) preserves exact coordinate continuity in-place (`skipFadeOut` + `skipFadeIn` + `24f` `ChapterHeader` crossfade).
+
+### 4. Verification & Evidence
+- `npm run lint` (`eslint src && tsc`): exited `0`.
+- `python3 scripts/build_learn_money_long_part_2_audio.py`: Zero SFX (`0 hits`), Active VO `-14.85 dBFS`, Voice-to-Music `+12.2 dB (PASS)`, `-14.1 LUFS`, `-1.00 dBFS` Peak.
+- `python3 scripts/audit_thumbnail.py videos/learn-money-long-part-2/qc/thumbnail.png --slug learn-money-long-part-2 --register`: `1280×720`, `106,426 bytes`, Clock Corner `CLEAR`, visual squint verified via `read_file`.
+- `python3 scripts/audit_longform_stills.py --composition LearnMoneyLongPart2 --essay --frames 0,940,4200,13920,16750`: `[ALL PASS]`, `NavyRGB=(11,14,32) err=0.2`, visual inspection passed via `read_file`.
+- `npx remotion render LearnMoneyLongPart2 out/learn-money-long-part-2-master.mp4 --gl=angle`: exited `0` (`21,900` frames, `29.5 MB`).
+- `python3 scripts/finalize_episode.py --slug learn-money-long-part-2 --topic learn-money-long-part-2 --mp4 out/learn-money-long-part-2-master.mp4 --format longform --certify-qc --skip-whisper --no-start-studio`: `1920×1080 @ 60.0 FPS`, `365.013s`, `-14.1 LUFS`, `-1.0 dBFS`, ELI10 `100/100` (`Grade 4.18`), USA Localization `PASS`, marked `PRODUCED (QC verified)`.
+- `python3 scripts/test_longform_pipeline.py`: `Ran 3 tests in 0.019s — OK`.
+
+### 5. Next Steps
+- Review `videos/learn-money-long-part-2/renders/learn_money_long_part_2_master.mp4` and `videos/learn-money-long-part-2/qc/thumbnail.png` in Studio (`./studio.sh` on `http://127.0.0.1:4242`) and publish when ready.
+
+
+---
+
+## [Task #54] — Editorial Hybrid Long-Form Architecture (`src/kit/longform/hybrid/`), 10/10 Thumbnail Upgrade & 1-Minute Hybrid Showcase
+**Date:** `2026-12-14` | **Status:** Complete & Verified
+
+### 1. Objective
+Synthesize the best of ANYMYN's studio theming, fast-paced visual storytelling, and real-world imagery with the new Whisper-locked Manim animation precision (`ArcSweep`, `GrowArrow`, `GhostedLayer`, `LiveBarMeters`, `WriteLaTeX`), restore the 10/10 `ThumbnailStage` portrait+prop packaging for `learn-money-long-part-2`, and deliver a 1-minute (`60.00s` @ `60 FPS`) Hybrid showcase recreation.
+
+### 2. Changes Implemented
+- **Editorial Hybrid Kit (`src/kit/longform/hybrid/`):**
+  - [`tokens.ts`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/tokens.ts): 3 curated studio surfaces (`void` `#090C18`, `studio` `#F2F4F8`, `emerald` `#073E29`) with `1px` architectural grid, zero film grain, and `HYBRID_EASING` symmetrical curves.
+  - [`HybridSceneRenderer.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/HybridSceneRenderer.tsx) (`HybridSceneContainer`, `HybridSplitPane`), [`HybridCutoutStage.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/HybridCutoutStage.tsx) (`HybridCutout`, `HybridMaskedCard`), [`HybridSubBeatHeadline.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/HybridSubBeatHeadline.tsx) (`HybridEditorialStack`), re-exported via [`src/kit/longform/index.ts`](file:///home/phyroosh/anymyn/src/kit/longform/index.ts).
+  - Updated [`LiveBarMeters.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/LiveBarMeters.tsx) with surface-aware `textColor`, `trackBgColor`, and `colorOverrides` so meters render cleanly on both light `studio` and dark `void`/`emerald` themes.
+- **10/10 Thumbnail Upgrade & Custom Cutouts:**
+  - Generated studio props via `image-generator` and cut out with `rembg` (`isnet-general-use`): [`paycheck_envelope_cutout.png`](file:///home/phyroosh/anymyn/public/assets/learn-money-long-part-2/paycheck_envelope_cutout.png) and [`fire_truck_cutout.png`](file:///home/phyroosh/anymyn/public/assets/learn-money-long-part-2/fire_truck_cutout.png).
+  - Restored [`src/learn-money-long-part-2/Thumbnail.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-2/Thumbnail.tsx) onto [`ThumbnailStage`](file:///home/phyroosh/anymyn/src/kit/longform/ThumbnailStage.tsx) (studio portrait cutout + `WHERE DID / $220 GO?` Monument hook + `$1,000 → $780` cash stack card + `4 BUCKETS` coin jar card).
+- **1-Minute Hybrid Showcase (`LearnMoneyLongPart2HybridShowcase`):**
+  - [`scripts/build_learn_money_long_part_2_hybrid_showcase_audio.py`](file:///home/phyroosh/anymyn/scripts/build_learn_money_long_part_2_hybrid_showcase_audio.py): `60.00s` @ `48 kHz` stereo (`0.80s` warm Rhodes bed entry, 5 surgical tactile accents, `-13.6 LUFS`, `-0.50 dBFS` Peak, `+17.1 dB` Voice-to-Music).
+  - [`src/learn-money-long-part-2/HybridShowcase.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-2/HybridShowcase.tsx) registered in [`src/Root.tsx`](file:///home/phyroosh/anymyn/src/Root.tsx): `void` Paycheck Envelope (`-$220` `ArcSweep` + `LiveBarMeters`) -> `emerald` Boss's Bonus Cash + 4 Jars (`GrowArrow` flow) -> `studio` Pepperoni Pizza (10-slice radial spokes + `ArcSweep` peel into coin jars) -> `void` Paved Highway card + Red Fire Truck cutout + `WriteLaTeX`.
+- **Skills & Rules Synced to Hybrid Standard (v4.0):**
+  - Updated [`.agents/skills/longform-video-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-video-director/SKILL.md), [`.agents/skills/creative-director-blueprint/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/creative-director-blueprint/SKILL.md), [`.agents/skills/longform-thumbnail-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-thumbnail-director/SKILL.md), [`AGENTS.md`](file:///home/phyroosh/anymyn/AGENTS.md), [`CLAUDE.md`](file:///home/phyroosh/anymyn/CLAUDE.md), and [`GEMINI.md`](file:///home/phyroosh/anymyn/GEMINI.md).
+
+### 3. Verification & Evidence
+- `python3 scripts/audit_thumbnail.py videos/learn-money-long-part-2/qc/thumbnail.png --slug learn-money-long-part-2 --register`: `1280×720`, `1,136,064 bytes`, `Contrast/Dyn Std=59.1 P95-P5=206.0 -> PASS`, `Clock Corner CLEAR`, visually verified via `read_file`.
+- `python3 scripts/build_learn_money_long_part_2_hybrid_showcase_audio.py`: `-13.6 LUFS`, `-0.50 dBFS` Peak, Voice-to-Music `+17.1 dB (PASS)`.
+- `npm run lint` (`eslint src && tsc`): exited `0`.
+- `python3 scripts/audit_longform_stills.py --composition LearnMoneyLongPart2HybridShowcase --frames 0,1150,1580,2100,3420`: `[ALL PASS]` (`MarginStd=1.0–1.2`, `ActiveStd=39.5–61.4`).
+- `npx remotion render LearnMoneyLongPart2HybridShowcase out/learn-money-long-part-2-hybrid-showcase.mp4 --gl=angle`: exited `0` (`3,600` frames, `60.011s`, `1920×1080 @ 60 fps`, `6.9 MB`), contact sheet inspected via `read_file`.
+- `python3 scripts/test_longform_pipeline.py`: `Ran 3 tests in 0.021s — OK`.
+
+### 4. Next Steps
+- Watch [`out/learn-money-long-part-2-hybrid-showcase.mp4`](file:///home/phyroosh/anymyn/out/learn-money-long-part-2-hybrid-showcase.mp4) and confirm if you'd like the remaining 4.5 minutes (`Bucket 2 Boss Match -> Bucket 3 Acorn/Oak & HSA -> Bucket 4 Payday Map`) rebuilt in this exact Editorial Hybrid style for the full `learn-money-long-part-2` master.
+
+
+---
+
+## [Task #55] — Minimalist Centered Hybrid Refactor (`HybridCenteredStage`) & Sequential 1-Minute Showcase
+**Date:** `2026-12-14` | **Status:** Complete & Verified
+
+### 1. Objective
+Address user review on the first Hybrid contact sheet: eliminate side-column crowding, unasked bar meters/equations, and simultaneous visual clutter by making centered sequential minimalism (`HybridCenteredStage`) the default Long-Form Hybrid layout.
+
+### 2. Changes Implemented
+- **Centered Stage Kit ([`HybridSceneRenderer.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/HybridSceneRenderer.tsx), [`index.ts`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/index.ts)):**
+  - Added [`HybridCenteredStage`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/HybridSceneRenderer.tsx) (`70%+` negative space, centered visual hero + single centered headline below, zero sidebar clutter).
+  - Updated [`.agents/skills/longform-video-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-video-director/SKILL.md), [`.agents/skills/creative-director-blueprint/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/creative-director-blueprint/SKILL.md), [`AGENTS.md`](file:///home/phyroosh/anymyn/AGENTS.md), [`CLAUDE.md`](file:///home/phyroosh/anymyn/CLAUDE.md), and [`GEMINI.md`](file:///home/phyroosh/anymyn/GEMINI.md) so `HybridCenteredStage` + sequential one-after-another reveals are canonical.
+- **Minimalist Sequential 1-Minute Showcase ([`HybridShowcase.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-2/HybridShowcase.tsx)):**
+  - Removed all bar meters, corner breadcrumbs, and extra math formulas.
+  - Re-staged every beat dead center (`x = 960`) with strict one-after-another reveals (`Paycheck Envelope` -> Coral `-$220` arc -> `$780` cash stack -> Boss Jar + Cash + `GrowArrow` -> 4 Jars appearing 1-by-1 -> Centered Pepperoni Pizza -> 2 slices peeling into 2 sequential Shared Jars -> Jar 1 -> Paved Road card -> Shiny Red Fire Truck).
+
+### 3. Verification & Evidence
+- `npm run lint` (`eslint src && tsc`): exited `0`.
+- `python3 scripts/audit_longform_stills.py --composition LearnMoneyLongPart2HybridShowcase --frames 0,470,750,1150,1680,1920,2130,2480,3180,3420`: `[ALL PASS]` (`MarginStd=1.0–1.2`, `ActiveStd=35.0–56.6`).
+- `npx remotion render LearnMoneyLongPart2HybridShowcase out/learn-money-long-part-2-hybrid-showcase.mp4 --gl=angle`: exited `0` (`3,600` frames @ `60 FPS`, `7 MB`), contact sheet visually inspected via `read_file`.
+- `python3 scripts/test_longform_pipeline.py`: `Ran 3 tests in 0.021s — OK`.
+
+### 4. Next Steps
+- Watch [`out/learn-money-long-part-2-hybrid-showcase.mp4`](file:///home/phyroosh/anymyn/out/learn-money-long-part-2-hybrid-showcase.mp4) and confirm if you want the rest of `learn-money-long-part-2` rebuilt with this minimalist centered Hybrid rhythm.

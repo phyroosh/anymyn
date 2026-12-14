@@ -1,0 +1,138 @@
+[
+  {
+    "scene_id": 2,
+    "slug": "s02_normal_jacket",
+    "narration": "Picture a sneaky store selling a normal fifty-dollar jacket.",
+    "visual_intent": "Classic casual denim jacket isolated on clean studio background",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "denim jacket clothing apparel isolated white background",
+        "custom_asset_path": "assets_inbox/ai_s02_denim_jacket_clothing_apparel_is_0.png",
+        "context_keywords": ["jacket", "coat", "clothing", "denim", "apparel"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 450,
+        "min_relevance": 0.35,
+        "callouts": [
+          {
+            "id": "fair_50_tag",
+            "label": "REAL PRICE: $50",
+            "sublabel": "Normal Retail Value",
+            "trigger_frame_offset": 120,
+            "anchor_x": 0.58,
+            "anchor_y": 0.38,
+            "dx": 145,
+            "dy": -60,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 5,
+    "slug": "s05_lighter_piggy_bank",
+    "narration": "Your piggy bank is just fifty dollars lighter.",
+    "visual_intent": "Classic pink ceramic piggy bank isolated on clean studio background",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "pink ceramic piggy bank isolated",
+        "custom_asset_path": "assets_inbox/ai_s05_pink_ceramic_piggy_bank_isolated_0.png",
+        "context_keywords": ["piggy", "bank", "savings", "ceramic", "coin"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "square",
+        "min_width": 450,
+        "min_height": 380,
+        "min_relevance": 0.35,
+        "callouts": [
+          {
+            "id": "minus_50_tag",
+            "label": "-$50 GONE",
+            "sublabel": "Not Saved!",
+            "trigger_frame_offset": 170,
+            "anchor_x": 0.56,
+            "anchor_y": 0.42,
+            "dx": 150,
+            "dy": -55,
+            "accent_color": "#D32F2F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "scene_id": 7,
+    "slug": "s07_cover_red_sticker",
+    "narration": "Cover up that red sale sticker in your head.",
+    "visual_intent": "Red retail sale discount price tag hanging on denim jacket rack",
+    "luminance": "dark",
+    "composition_mode": "masked_card",
+    "layers": [
+      {
+        "role": "environment_plate",
+        "entity_type": "scene",
+        "query": "red sale price tag shopping store clothing rack",
+        "custom_asset_path": "assets_inbox/ai_s07_red_sale_tag_rack_0.png",
+        "context_keywords": ["sale", "price", "tag", "discount", "store", "shopping"],
+        "needs_cutout": false,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "landscape",
+        "min_width": 800,
+        "min_height": 500,
+        "min_relevance": 0.35,
+        "callouts": []
+      }
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "s08_wait_full_day",
+    "narration": "Wait a full day, then ask yourself, would I pay full cash for this right now?",
+    "visual_intent": "Classic silver stopwatch timer isolated on clean white background",
+    "luminance": "light",
+    "composition_mode": "hero_cutout",
+    "layers": [
+      {
+        "role": "subject_cutout",
+        "entity_type": "object",
+        "query": "silver stopwatch timer isolated white background",
+        "custom_asset_path": "assets_inbox/ai_s08_silver_stopwatch_timer_isolated__0.png",
+        "context_keywords": ["stopwatch", "timer", "clock", "day", "wait"],
+        "needs_cutout": true,
+        "prefer_ai": false,
+        "allow_ai_fallback": false,
+        "preferred_aspect": "square",
+        "min_width": 400,
+        "min_height": 400,
+        "min_relevance": 0.35,
+        "callouts": [
+          {
+            "id": "wait_24h_tag",
+            "label": "WAIT 24 HOURS",
+            "sublabel": "Cool-Off Test",
+            "trigger_frame_offset": 30,
+            "anchor_x": 0.56,
+            "anchor_y": 0.42,
+            "dx": 150,
+            "dy": -55,
+            "accent_color": "#22A06B"
+          }
+        ]
+      }
+    ]
+  }
+]

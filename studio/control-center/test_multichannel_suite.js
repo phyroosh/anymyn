@@ -438,12 +438,13 @@ print(json.dumps({"preset": d_preset, "chan": d_chan, "koda": d_koda}))
     assert.strictEqual(decodedAddState.nonce, 'testnonce1');
     ok('Standalone OAuth Client ID save preserves existing channel auth & encodes add_channel Google login flow');
 
-    // 8. Public title humanization (zero format labels) + qc/thumbnail priority resolution
+    // 8. Public title humanization (zero format labels, hook-first <=60 chars) + qc/thumbnail priority resolution
     assert.strictEqual(stripFormatQualifiers('Learn Money Like a Baby (Long-Form)'), 'Learn Money Like a Baby');
     assert.strictEqual(stripFormatQualifiers('Focus Habits [Short-Form] (16:9)'), 'Focus Habits');
     const cleanLongTitle = buildSeriesAwareTitle('Learn Money Like a Baby (Long-Form)', 1, 'The Whole Money Game From Zero (4 Rules Nobody Taught You)');
     assert(!/long[- ]?form|short[- ]?form|16:9/i.test(cleanLongTitle), `Public title leaked format tag: ${cleanLongTitle}`);
-    assert(cleanLongTitle.includes('Learn Money Like a Baby') && cleanLongTitle.includes('Part 1'));
+    assert(cleanLongTitle.length <= 60, `Public title exceeded 60 chars (${cleanLongTitle.length}): ${cleanLongTitle}`);
+    assert(!cleanLongTitle.startsWith('Learn Money Like a Baby'), `Title should front-load hook instead of series name: ${cleanLongTitle}`);
 
     const cleanSeries = seriesManager.startEpisode({
       channelKey: 'anymyn-finance',
@@ -463,6 +464,10 @@ print(json.dumps({"preset": d_preset, "chan": d_chan, "koda": d_koda}))
     }));
     const genMeta = generateProjectMetadata('money-mindset-part-1', { force: true });
     assert(!/long[- ]?form/i.test(genMeta.title), `Generated title leaked Long-Form: ${genMeta.title}`);
+    assert(genMeta.title.length <= 60, `Generated title exceeded 60 chars: ${genMeta.title}`);
+    assert.strictEqual(genMeta.titleAngles.length, 5, 'Must generate 5 distinct psychological title+thumbnail angles');
+    assert(genMeta.tags.every(t => t.length <= 35), 'All tags must be concise <=35 chars');
+    assert.strictEqual(genMeta.qualityAudit.passed, true, 'Generated metadata must pass qualityAudit');
     assert(!/long[- ]?form/i.test(genMeta.description), `Generated description leaked Long-Form`);
     assert(genMeta.hashtags.every(h => !/longform/i.test(h)), `Generated hashtags leaked LongForm: ${genMeta.hashtags.join(',')}`);
     assert.strictEqual(genMeta.chapters[0].title, 'Glass Box');

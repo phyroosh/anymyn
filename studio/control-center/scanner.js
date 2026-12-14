@@ -678,6 +678,9 @@ function scanProject(slug, { includeDocuments = true } = {}) {
     isMetadataOutdated,
     metadataStatus,
     alternativeTitles: aiMetadata ? (aiMetadata.alternativeTitles || aiMetadata.alternative_titles || []) : [],
+    titleAngles: aiMetadata ? (aiMetadata.titleAngles || []) : [],
+    thumbnailHook: aiMetadata ? (aiMetadata.thumbnailHook || '') : '',
+    qualityAudit: aiMetadata ? (aiMetadata.qualityAudit || null) : null,
     chapters: aiMetadata ? (aiMetadata.chapters || []) : [],
     latestUpload: latestUpload ? {
       id: latestUpload.id,

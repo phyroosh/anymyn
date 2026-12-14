@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "sourceOfTruth": "studio/control-center/data/anymyn_studio.db",
-  "updatedAt": "2026-12-09T22:07:06.909Z",
+  "updatedAt": "2026-12-14T11:53:47.391Z",
   "seriesCount": 4,
   "series": [
     {
@@ -18,15 +18,15 @@
       "currency": "USD",
       "localizationProfile": "usa",
       "status": "active",
-      "producedCount": 1,
-      "latestCompletedPart": 1,
-      "nextPartNumber": 2,
+      "producedCount": 2,
+      "latestCompletedPart": 2,
+      "nextPartNumber": 3,
       "hasInProgress": false,
       "inProgressParts": [],
       "youtubePlaylistId": null,
       "manifestPath": "series/learn-money-like-a-baby-longform/series_manifest.json",
       "createdAt": "2026-12-09T07:49:48.437Z",
-      "updatedAt": "2026-12-09T22:07:06.904Z"
+      "updatedAt": "2026-12-14T11:53:47.388Z"
     },
     {
       "seriesId": "ser_951b2db673fb",
@@ -50,7 +50,31 @@
       "youtubePlaylistId": null,
       "manifestPath": "series/the-hidden-rules-of-how-life-actually-works/series_manifest.json",
       "createdAt": "2026-12-03T08:22:00.896Z",
-      "updatedAt": "2026-12-09T22:07:06.897Z"
+      "updatedAt": "2026-12-14T11:01:05.064Z"
+    },
+    {
+      "seriesId": "ser_a5ed2045a057",
+      "slug": "money-management-skills-you-need-to-know",
+      "channelKey": "anymyn-finance",
+      "canonicalTitle": "Money Management Skills You Need to Know",
+      "description": "Practical, behavioral-economics-backed money management skills explained through tactile physical analogies.",
+      "generalTopic": "Personal Finance & Cashflow Systems",
+      "targetAudience": "Curious general learners with zero assumed financial background",
+      "language": "en",
+      "languageLocale": "en-US",
+      "targetMarket": "United States",
+      "currency": "USD",
+      "localizationProfile": "usa",
+      "status": "active",
+      "producedCount": 17,
+      "latestCompletedPart": 17,
+      "nextPartNumber": 18,
+      "hasInProgress": false,
+      "inProgressParts": [],
+      "youtubePlaylistId": null,
+      "manifestPath": "series/money-management-skills-you-need-to-know/series_manifest.json",
+      "createdAt": "2026-11-11T16:26:52.111Z",
+      "updatedAt": "2026-12-14T11:01:04.069Z"
     },
     {
       "seriesId": "ser_d9c14b45546d",
@@ -74,31 +98,7 @@
       "youtubePlaylistId": null,
       "manifestPath": "series/learn-money-like-a-baby/series_manifest.json",
       "createdAt": "2026-12-05T10:40:28.875Z",
-      "updatedAt": "2026-12-09T22:07:06.872Z"
-    },
-    {
-      "seriesId": "ser_a5ed2045a057",
-      "slug": "money-management-skills-you-need-to-know",
-      "channelKey": "anymyn-finance",
-      "canonicalTitle": "Money Management Skills You Need to Know",
-      "description": "Practical, behavioral-economics-backed money management skills explained through tactile physical analogies.",
-      "generalTopic": "Personal Finance & Cashflow Systems",
-      "targetAudience": "Curious general learners with zero assumed financial background",
-      "language": "en",
-      "languageLocale": "en-US",
-      "targetMarket": "United States",
-      "currency": "USD",
-      "localizationProfile": "usa",
-      "status": "active",
-      "producedCount": 16,
-      "latestCompletedPart": 16,
-      "nextPartNumber": 17,
-      "hasInProgress": false,
-      "inProgressParts": [],
-      "youtubePlaylistId": null,
-      "manifestPath": "series/money-management-skills-you-need-to-know/series_manifest.json",
-      "createdAt": "2026-11-11T16:26:52.111Z",
-      "updatedAt": "2026-12-09T22:07:06.853Z"
+      "updatedAt": "2026-12-14T11:01:01.710Z"
     }
   ]
 }

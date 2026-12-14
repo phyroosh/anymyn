@@ -1,5 +1,14 @@
 import React from "react";
 import { Composition, Still } from "remotion";
+import { LearnMoneyLongPart2 } from "./learn-money-long-part-2/LearnMoneyLongPart2";
+import {
+  HYBRID_SHOWCASE_CONFIG,
+  LearnMoneyLongPart2HybridShowcase,
+} from "./learn-money-long-part-2/HybridShowcase";
+import { LearnMoneyLongPart2Thumbnail } from "./learn-money-long-part-2/Thumbnail";
+import { VIDEO_CONFIG as LEARN_MONEY_LONG_PART_2_CONFIG } from "./learn-money-long-part-2/constants";
+import { MoneyManagementPart17 } from "./money-management-part-17/MoneyManagementPart17";
+import { VIDEO_CONFIG as MONEY_MANAGEMENT_PART_17_CONFIG } from "./money-management-part-17/constants";
 import { LearnMoneyLongPart1 } from "./learn-money-long-part-1/LearnMoneyLongPart1";
 import { LearnMoneyLongPart1Thumbnail } from "./learn-money-long-part-1/Thumbnail";
 import { VIDEO_CONFIG as LEARN_MONEY_LONG_PART_1_CONFIG } from "./learn-money-long-part-1/constants";
@@ -61,6 +70,36 @@ import { MyComposition } from "./Composition";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="LearnMoneyLongPart2HybridShowcase"
+        component={LearnMoneyLongPart2HybridShowcase}
+        durationInFrames={HYBRID_SHOWCASE_CONFIG.totalFrames}
+        fps={HYBRID_SHOWCASE_CONFIG.fps}
+        width={HYBRID_SHOWCASE_CONFIG.width}
+        height={HYBRID_SHOWCASE_CONFIG.height}
+      />
+      <Composition
+        id="LearnMoneyLongPart2"
+        component={LearnMoneyLongPart2}
+        durationInFrames={LEARN_MONEY_LONG_PART_2_CONFIG.totalFrames}
+        fps={LEARN_MONEY_LONG_PART_2_CONFIG.fps}
+        width={LEARN_MONEY_LONG_PART_2_CONFIG.width}
+        height={LEARN_MONEY_LONG_PART_2_CONFIG.height}
+      />
+      <Still
+        id="LearnMoneyLongPart2Thumb"
+        component={LearnMoneyLongPart2Thumbnail}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="MoneyManagementPart17"
+        component={MoneyManagementPart17}
+        durationInFrames={MONEY_MANAGEMENT_PART_17_CONFIG.totalFrames}
+        fps={MONEY_MANAGEMENT_PART_17_CONFIG.fps}
+        width={MONEY_MANAGEMENT_PART_17_CONFIG.width}
+        height={MONEY_MANAGEMENT_PART_17_CONFIG.height}
+      />
       <Composition
         id="LearnMoneyLongPart1"
         component={LearnMoneyLongPart1}

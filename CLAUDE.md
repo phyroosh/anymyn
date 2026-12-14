@@ -154,20 +154,22 @@ Scripts MUST NOT sound like a serious documentary, school textbook, or dry finan
 
 ---
 
-## 8. LONG-FORM 16:9 VIDEO PIPELINE (ADAPTED FROM SHORT-FORM PIPELINE)
+## 8. LONG-FORM 16:9 VIDEO PIPELINE (EDITORIAL HYBRID STANDARD)
 
 When producing **16:9 Widescreen Long-Form** videos (`1920×1080` @ 60 FPS):
 
-1. **Follow the Long-Form, Creative Director & Thumbnail Skills:**
-   - Orchestration: `.agents/skills/longform-video-director/SKILL.md`
-   - Visual Editing Direction (same Vox/Apple Luminance Pendulum, 4-Typeface Engine, Kinetic Choreography, Camera Impulses & Optical Transitions adapted to 16:9): `.agents/skills/creative-director-blueprint/SKILL.md`
-   - Eye-Catching YouTube Thumbnail (`1280×720`, VidIQ-backed 3-Element Rule & mobile squint test): `.agents/skills/longform-thumbnail-director/SKILL.md`
-2. **Human-Sounding Public Titles & 16:9 Widescreen Composition (`src/kit/longform/`):**
-   - **Never** write `"Long-Form"`, `"Long Form"`, `"Short-Form"`, or `"16:9"` in public-facing YouTube video titles, series lines, tags, or hashtags; use human-sounding titles such as `Learn Money Like a Baby... Part 1`.
-   - Build scenes with [`LongformSceneRenderer`](src/kit/longform/LongformSceneRenderer.tsx) (`LongformSceneMeta`), reusing [`SafeZoneContainer`](src/kit/scene/SafeZoneContainer.tsx) (`1920×1080`, safe box `X: 120–1800px`, `Y: 80–1000px`), [`TypographyStack`](src/kit/scene/Typography.tsx), [`SmartHeroSlot`](src/kit/media/SmartHeroSlot.tsx), and [`SceneTransitionOverlay`](src/kit/scene/Transitions.tsx) across `split_hero_left`, `split_hero_right`, `stacked_cinema`, and `typo_hero` layouts while preserving Zero-Blank-Frame (`localFrame = 0` visible).
-3. **Long-Form Pipeline Gates:**
+1. **Follow the Long-Form, Creative Director & Thumbnail Skills (Short-Form 9:16 stays unchanged):**
+   - Orchestration: `.agents/skills/longform-video-director/SKILL.md` (v4.0 Editorial Hybrid Standard)
+   - Visual Editing Direction (Real-world cutouts + Manim smooth vector animations + Studio theming): `.agents/skills/creative-director-blueprint/SKILL.md` (16:9 Editorial Hybrid Override)
+   - High-CTR YouTube Thumbnail (`1280×720`, VidIQ 3-Element Rule): `.agents/skills/longform-thumbnail-director/SKILL.md` using [`ThumbnailStage`](src/kit/longform/ThumbnailStage.tsx) (portrait cutout + bold `monument` hook + real-cutout proof cards)
+2. **Minimalist Centered Hybrid Staging (`src/kit/longform/hybrid/`):**
+   - **Never** write `"Long-Form"`, `"Long Form"`, `"Short-Form"`, or `"16:9"` in public-facing YouTube video titles, series lines, tags, or hashtags; keep titles under `<= 60` chars.
+   - Use [`HybridSceneContainer`](src/kit/longform/hybrid/HybridSceneRenderer.tsx) alternating `void` (`#090C18`), `studio` (`#F2F4F8`), and `emerald` (`#073E29`) studio themes (`0%` muddy grain/camera shake) with [`HybridCenteredStage`](src/kit/longform/hybrid/HybridSceneRenderer.tsx) as the **default centered layout** (`70%+` open space, zero sidebar clutter, zero unasked bar meters/equations/breadcrumbs).
+   - Introduce real cutouts/photos ([`HybridCutout`](src/kit/longform/hybrid/HybridCutoutStage.tsx), [`HybridMaskedCard`](src/kit/longform/hybrid/HybridCutoutStage.tsx)) and Manim vector animations ([`ArcSweep`](src/kit/longform/essay/primitives/ArcSweep.tsx), [`GrowArrow`](src/kit/longform/essay/primitives/GrowArrow.tsx), [`GhostedLayer`](src/kit/longform/essay/primitives/GhostedLayer.tsx)) **sequentially one after another** synced to Whisper, paired with one crisp centered [`HybridEditorialStack`](src/kit/longform/hybrid/HybridSubBeatHeadline.tsx) (`ESSAY_EASING`, zero bouncy springs).
+3. **Hybrid Audio & Long-Form Pipeline Gates:**
+   - Warm low-pass Lo-Fi Rhodes bed entering early (`~0.8–1.5s`) + subtle restrained tactile UI cues (`<= -20 dBFS` on key reveals, zero harsh whoosh/boom spam), mastered to `-13.5` to `-14.0 LUFS`.
    - Script audit: `python3 scripts/audit_script.py videos/<slug>/script/script.md --format longform`
-   - Chunked Gemini TTS: `python3 scripts/generate_gemini_tts.py --slug "<slug>" --channel "<channel-key>"` (auto-chunks >1,800 chars and stitches WAVs cleanly)
+   - Chunked Gemini TTS: `python3 scripts/generate_gemini_tts.py --slug "<slug>" --channel "<channel-key>"`
    - Stills verification: `python3 scripts/audit_longform_stills.py --composition <CompositionId> --frames ...`
    - Custom Thumbnail (`1280×720` `< 2 MB`): render via `<Still>` / [`ThumbnailStage`](src/kit/longform/ThumbnailStage.tsx) and run `python3 scripts/audit_thumbnail.py videos/<slug>/qc/thumbnail.png --slug <slug> --register`
    - Finalization & 16:9 QC: `python3 scripts/finalize_episode.py --slug <slug> --topic <topic> --mp4 out/<topic>-master.mp4 --format longform`

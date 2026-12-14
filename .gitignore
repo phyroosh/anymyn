@@ -25,3 +25,4 @@ videos/**/audio/*.mp3
 videos/**/audio/*.wav
 videos/**/audio/*.aac
 videos/**/audio/*.m4a
+public/audio/learn-money-long-*/*.wav

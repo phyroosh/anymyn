@@ -78,6 +78,7 @@ const {
 
 const {
   generateProjectMetadata,
+  generateProjectMetadataAI,
   generateAllMetadata
 } = require('./metadata_generator');
 
@@ -637,13 +638,13 @@ const handleSaveMetadata = (req, res) => {
 app.put('/api/projects/:slug/metadata', handleSaveMetadata);
 app.post('/api/projects/:slug/metadata', handleSaveMetadata);
 
-app.post('/api/projects/:slug/metadata/generate', (req, res) => {
+app.post('/api/projects/:slug/metadata/generate', async (req, res) => {
   const { slug } = req.params;
-  const { force = false, stage = 'STAGE_B_FINAL' } = req.body || {};
+  const { force = false, stage = 'STAGE_B_FINAL', useAI = true } = req.body || {};
   if (!isSafeSlug(slug)) return res.status(400).json({ success: false, error: 'Invalid slug' });
 
   try {
-    const generated = generateProjectMetadata(slug, { force, stage });
+    const generated = await generateProjectMetadataAI(slug, { force, stage, useAI });
     res.json({ success: true, metadata: generated });
   } catch (err) {
     console.error(`Error generating metadata for ${slug}:`, err.message);

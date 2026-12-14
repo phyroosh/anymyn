@@ -1,0 +1,2560 @@
+{
+  "source": "openai-whisper-small-word-timestamps",
+  "language": "en",
+  "fps": 60,
+  "audio_duration_sec": 53.56,
+  "total_frames": 3214,
+  "transcript": "See a giant red half off sticker and feel like you just won 50 bucks? Wait, you didn't win a thing. You actually lost 50 bucks. Picture a sneaky store selling a normal $50 jacket. Nobody wants it at full price. So the store owner slaps a fake $100 sticker right on top. Then they cross it out and yell, big sale, half off. Suddenly your brain cheers, I just saved $50. Here's the funny trick. If you weren't even shopping for a jacket today, you didn't save $50. Your piggy bank is just $50 lighter. Skip just two fake deals like that each month for 10 years. Drop that spare cash in a growing basket instead, and it can snowball past 20,000 bucks. Here's your super easy pocket rule before you tap buy. Cover up that red sale sticker in your head. Wait a full day, then ask yourself, would I pay full cash for this right now? If the answer is no, put it right back on the shelf.",
+  "total_words": 172,
+  "speech_end_sec": 53.3,
+  "emphasis_threshold_dbfs": -22.17,
+  "words": [
+    {
+      "word": "See",
+      "start_sec": 0.0,
+      "end_sec": 0.18,
+      "duration_sec": 0.18,
+      "probability": 0.426,
+      "start_frame": 0,
+      "end_frame": 11,
+      "rms_dbfs": -19.73,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "a",
+      "start_sec": 0.18,
+      "end_sec": 0.3,
+      "duration_sec": 0.12,
+      "probability": 0.958,
+      "start_frame": 11,
+      "end_frame": 18,
+      "rms_dbfs": -14.14,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "giant",
+      "start_sec": 0.3,
+      "end_sec": 0.56,
+      "duration_sec": 0.26,
+      "probability": 0.981,
+      "start_frame": 18,
+      "end_frame": 34,
+      "rms_dbfs": -19.46,
+      "markers": [
+        "[P]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "red",
+      "start_sec": 0.56,
+      "end_sec": 0.88,
+      "duration_sec": 0.32,
+      "probability": 0.961,
+      "start_frame": 34,
+      "end_frame": 53,
+      "rms_dbfs": -19.78,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "half",
+      "start_sec": 0.88,
+      "end_sec": 1.34,
+      "duration_sec": 0.46,
+      "probability": 0.668,
+      "start_frame": 53,
+      "end_frame": 80,
+      "rms_dbfs": -23.26,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "off",
+      "start_sec": 1.34,
+      "end_sec": 1.5,
+      "duration_sec": 0.16,
+      "probability": 0.739,
+      "start_frame": 80,
+      "end_frame": 90,
+      "rms_dbfs": -25.67,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "sticker",
+      "start_sec": 1.5,
+      "end_sec": 1.8,
+      "duration_sec": 0.3,
+      "probability": 0.989,
+      "start_frame": 90,
+      "end_frame": 108,
+      "rms_dbfs": -24.69,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "and",
+      "start_sec": 1.8,
+      "end_sec": 2.1,
+      "duration_sec": 0.3,
+      "probability": 0.954,
+      "start_frame": 108,
+      "end_frame": 126,
+      "rms_dbfs": -20.5,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "feel",
+      "start_sec": 2.1,
+      "end_sec": 2.3,
+      "duration_sec": 0.2,
+      "probability": 0.992,
+      "start_frame": 126,
+      "end_frame": 138,
+      "rms_dbfs": -23.05,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "like",
+      "start_sec": 2.3,
+      "end_sec": 2.44,
+      "duration_sec": 0.14,
+      "probability": 0.996,
+      "start_frame": 138,
+      "end_frame": 146,
+      "rms_dbfs": -22.51,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "you",
+      "start_sec": 2.44,
+      "end_sec": 2.52,
+      "duration_sec": 0.08,
+      "probability": 0.997,
+      "start_frame": 146,
+      "end_frame": 151,
+      "rms_dbfs": -24.76,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "just",
+      "start_sec": 2.52,
+      "end_sec": 2.66,
+      "duration_sec": 0.14,
+      "probability": 0.992,
+      "start_frame": 151,
+      "end_frame": 160,
+      "rms_dbfs": -25.4,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "won",
+      "start_sec": 2.66,
+      "end_sec": 2.84,
+      "duration_sec": 0.18,
+      "probability": 0.973,
+      "start_frame": 160,
+      "end_frame": 170,
+      "rms_dbfs": -24.49,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "50",
+      "start_sec": 2.84,
+      "end_sec": 3.16,
+      "duration_sec": 0.32,
+      "probability": 0.68,
+      "start_frame": 170,
+      "end_frame": 190,
+      "rms_dbfs": -26.33,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "bucks?",
+      "start_sec": 3.16,
+      "end_sec": 3.46,
+      "duration_sec": 0.3,
+      "probability": 0.987,
+      "start_frame": 190,
+      "end_frame": 208,
+      "rms_dbfs": -24.31,
+      "markers": [
+        "[P]",
+        "[~]"
+      ],
+      "pause_after_ms": 540,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "Wait,",
+      "start_sec": 4.0,
+      "end_sec": 4.36,
+      "duration_sec": 0.36,
+      "probability": 0.971,
+      "start_frame": 240,
+      "end_frame": 262,
+      "rms_dbfs": -26.34,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 320,
+      "pause_symbol": "[\u25ae]"
+    },
+    {
+      "word": "you",
+      "start_sec": 4.68,
+      "end_sec": 4.82,
+      "duration_sec": 0.14,
+      "probability": 0.993,
+      "start_frame": 281,
+      "end_frame": 289,
+      "rms_dbfs": -23.76,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "didn't",
+      "start_sec": 4.82,
+      "end_sec": 4.98,
+      "duration_sec": 0.16,
+      "probability": 0.997,
+      "start_frame": 289,
+      "end_frame": 299,
+      "rms_dbfs": -25.96,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "win",
+      "start_sec": 4.98,
+      "end_sec": 5.12,
+      "duration_sec": 0.14,
+      "probability": 0.997,
+      "start_frame": 299,
+      "end_frame": 307,
+      "rms_dbfs": -19.47,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "a",
+      "start_sec": 5.12,
+      "end_sec": 5.24,
+      "duration_sec": 0.12,
+      "probability": 0.996,
+      "start_frame": 307,
+      "end_frame": 314,
+      "rms_dbfs": -19.61,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "thing.",
+      "start_sec": 5.24,
+      "end_sec": 5.5,
+      "duration_sec": 0.26,
+      "probability": 0.999,
+      "start_frame": 314,
+      "end_frame": 330,
+      "rms_dbfs": -19.41,
+      "markers": [
+        "[P]",
+        "[!]",
+        "[~]"
+      ],
+      "pause_after_ms": 400,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "You",
+      "start_sec": 5.9,
+      "end_sec": 6.0,
+      "duration_sec": 0.1,
+      "probability": 0.995,
+      "start_frame": 354,
+      "end_frame": 360,
+      "rms_dbfs": -20.09,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "actually",
+      "start_sec": 6.0,
+      "end_sec": 6.24,
+      "duration_sec": 0.24,
+      "probability": 0.996,
+      "start_frame": 360,
+      "end_frame": 374,
+      "rms_dbfs": -21.79,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "lost",
+      "start_sec": 6.24,
+      "end_sec": 6.72,
+      "duration_sec": 0.48,
+      "probability": 0.97,
+      "start_frame": 374,
+      "end_frame": 403,
+      "rms_dbfs": -19.13,
+      "markers": [
+        "[S]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "50",
+      "start_sec": 6.72,
+      "end_sec": 7.06,
+      "duration_sec": 0.34,
+      "probability": 0.968,
+      "start_frame": 403,
+      "end_frame": 424,
+      "rms_dbfs": -26.78,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "bucks.",
+      "start_sec": 7.06,
+      "end_sec": 7.36,
+      "duration_sec": 0.3,
+      "probability": 0.991,
+      "start_frame": 424,
+      "end_frame": 442,
+      "rms_dbfs": -33.23,
+      "markers": [
+        "[P]",
+        "[~]"
+      ],
+      "pause_after_ms": 540,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "Picture",
+      "start_sec": 7.9,
+      "end_sec": 8.3,
+      "duration_sec": 0.4,
+      "probability": 0.964,
+      "start_frame": 474,
+      "end_frame": 498,
+      "rms_dbfs": -26.11,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "a",
+      "start_sec": 8.3,
+      "end_sec": 8.56,
+      "duration_sec": 0.26,
+      "probability": 0.996,
+      "start_frame": 498,
+      "end_frame": 514,
+      "rms_dbfs": -20.66,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "sneaky",
+      "start_sec": 8.56,
+      "end_sec": 8.86,
+      "duration_sec": 0.3,
+      "probability": 0.994,
+      "start_frame": 514,
+      "end_frame": 532,
+      "rms_dbfs": -20.33,
+      "markers": [
+        "[S]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "store",
+      "start_sec": 8.86,
+      "end_sec": 9.22,
+      "duration_sec": 0.36,
+      "probability": 0.994,
+      "start_frame": 532,
+      "end_frame": 553,
+      "rms_dbfs": -22.24,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "selling",
+      "start_sec": 9.22,
+      "end_sec": 9.54,
+      "duration_sec": 0.32,
+      "probability": 0.98,
+      "start_frame": 553,
+      "end_frame": 572,
+      "rms_dbfs": -22.87,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "a",
+      "start_sec": 9.54,
+      "end_sec": 9.7,
+      "duration_sec": 0.16,
+      "probability": 0.996,
+      "start_frame": 572,
+      "end_frame": 582,
+      "rms_dbfs": -20.53,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "normal",
+      "start_sec": 9.7,
+      "end_sec": 9.92,
+      "duration_sec": 0.22,
+      "probability": 0.998,
+      "start_frame": 582,
+      "end_frame": 595,
+      "rms_dbfs": -18.0,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "$50",
+      "start_sec": 9.92,
+      "end_sec": 10.3,
+      "duration_sec": 0.38,
+      "probability": 0.86,
+      "start_frame": 595,
+      "end_frame": 618,
+      "rms_dbfs": -21.66,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "jacket.",
+      "start_sec": 10.3,
+      "end_sec": 10.86,
+      "duration_sec": 0.56,
+      "probability": 0.941,
+      "start_frame": 618,
+      "end_frame": 652,
+      "rms_dbfs": -27.66,
+      "markers": [
+        "[S]",
+        "[~]"
+      ],
+      "pause_after_ms": 460,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "Nobody",
+      "start_sec": 11.32,
+      "end_sec": 11.68,
+      "duration_sec": 0.36,
+      "probability": 0.992,
+      "start_frame": 679,
+      "end_frame": 701,
+      "rms_dbfs": -18.47,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "wants",
+      "start_sec": 11.68,
+      "end_sec": 11.98,
+      "duration_sec": 0.3,
+      "probability": 0.983,
+      "start_frame": 701,
+      "end_frame": 719,
+      "rms_dbfs": -19.47,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "it",
+      "start_sec": 11.98,
+      "end_sec": 12.1,
+      "duration_sec": 0.12,
+      "probability": 0.98,
+      "start_frame": 719,
+      "end_frame": 726,
+      "rms_dbfs": -29.5,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "at",
+      "start_sec": 12.1,
+      "end_sec": 12.24,
+      "duration_sec": 0.14,
+      "probability": 0.991,
+      "start_frame": 726,
+      "end_frame": 734,
+      "rms_dbfs": -30.83,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "full",
+      "start_sec": 12.24,
+      "end_sec": 12.34,
+      "duration_sec": 0.1,
+      "probability": 0.992,
+      "start_frame": 734,
+      "end_frame": 740,
+      "rms_dbfs": -28.3,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "price.",
+      "start_sec": 12.34,
+      "end_sec": 12.62,
+      "duration_sec": 0.28,
+      "probability": 0.996,
+      "start_frame": 740,
+      "end_frame": 757,
+      "rms_dbfs": -32.09,
+      "markers": [
+        "[P]",
+        "[~]"
+      ],
+      "pause_after_ms": 340,
+      "pause_symbol": "[\u25ae]"
+    },
+    {
+      "word": "So",
+      "start_sec": 12.96,
+      "end_sec": 13.22,
+      "duration_sec": 0.26,
+      "probability": 0.991,
+      "start_frame": 778,
+      "end_frame": 793,
+      "rms_dbfs": -25.19,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "the",
+      "start_sec": 13.22,
+      "end_sec": 13.34,
+      "duration_sec": 0.12,
+      "probability": 0.974,
+      "start_frame": 793,
+      "end_frame": 800,
+      "rms_dbfs": -26.61,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "store",
+      "start_sec": 13.34,
+      "end_sec": 13.62,
+      "duration_sec": 0.28,
+      "probability": 0.995,
+      "start_frame": 800,
+      "end_frame": 817,
+      "rms_dbfs": -24.57,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "owner",
+      "start_sec": 13.62,
+      "end_sec": 13.86,
+      "duration_sec": 0.24,
+      "probability": 0.983,
+      "start_frame": 817,
+      "end_frame": 832,
+      "rms_dbfs": -20.66,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "slaps",
+      "start_sec": 13.86,
+      "end_sec": 14.26,
+      "duration_sec": 0.4,
+      "probability": 0.968,
+      "start_frame": 832,
+      "end_frame": 856,
+      "rms_dbfs": -25.65,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "a",
+      "start_sec": 14.26,
+      "end_sec": 14.42,
+      "duration_sec": 0.16,
+      "probability": 0.996,
+      "start_frame": 856,
+      "end_frame": 865,
+      "rms_dbfs": -26.5,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "fake",
+      "start_sec": 14.42,
+      "end_sec": 14.68,
+      "duration_sec": 0.26,
+      "probability": 0.999,
+      "start_frame": 865,
+      "end_frame": 881,
+      "rms_dbfs": -20.56,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "$100",
+      "start_sec": 14.68,
+      "end_sec": 15.24,
+      "duration_sec": 0.56,
+      "probability": 0.871,
+      "start_frame": 881,
+      "end_frame": 914,
+      "rms_dbfs": -21.33,
+      "markers": [
+        "[S]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "sticker",
+      "start_sec": 15.24,
+      "end_sec": 15.64,
+      "duration_sec": 0.4,
+      "probability": 0.988,
+      "start_frame": 914,
+      "end_frame": 938,
+      "rms_dbfs": -24.44,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "right",
+      "start_sec": 15.64,
+      "end_sec": 15.92,
+      "duration_sec": 0.28,
+      "probability": 0.992,
+      "start_frame": 938,
+      "end_frame": 955,
+      "rms_dbfs": -24.74,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "on",
+      "start_sec": 15.92,
+      "end_sec": 16.12,
+      "duration_sec": 0.2,
+      "probability": 0.999,
+      "start_frame": 955,
+      "end_frame": 967,
+      "rms_dbfs": -24.42,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "top.",
+      "start_sec": 16.12,
+      "end_sec": 16.4,
+      "duration_sec": 0.28,
+      "probability": 0.999,
+      "start_frame": 967,
+      "end_frame": 984,
+      "rms_dbfs": -35.02,
+      "markers": [
+        "[P]",
+        "[~]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "Then",
+      "start_sec": 16.54,
+      "end_sec": 16.88,
+      "duration_sec": 0.34,
+      "probability": 0.993,
+      "start_frame": 992,
+      "end_frame": 1013,
+      "rms_dbfs": -23.37,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "they",
+      "start_sec": 16.88,
+      "end_sec": 17.0,
+      "duration_sec": 0.12,
+      "probability": 0.995,
+      "start_frame": 1013,
+      "end_frame": 1020,
+      "rms_dbfs": -24.17,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "cross",
+      "start_sec": 17.0,
+      "end_sec": 17.28,
+      "duration_sec": 0.28,
+      "probability": 0.994,
+      "start_frame": 1020,
+      "end_frame": 1037,
+      "rms_dbfs": -27.42,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "it",
+      "start_sec": 17.28,
+      "end_sec": 17.44,
+      "duration_sec": 0.16,
+      "probability": 0.999,
+      "start_frame": 1037,
+      "end_frame": 1046,
+      "rms_dbfs": -23.13,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "out",
+      "start_sec": 17.44,
+      "end_sec": 17.6,
+      "duration_sec": 0.16,
+      "probability": 0.999,
+      "start_frame": 1046,
+      "end_frame": 1056,
+      "rms_dbfs": -16.77,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "and",
+      "start_sec": 17.6,
+      "end_sec": 17.78,
+      "duration_sec": 0.18,
+      "probability": 0.989,
+      "start_frame": 1056,
+      "end_frame": 1067,
+      "rms_dbfs": -26.28,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "yell,",
+      "start_sec": 17.78,
+      "end_sec": 17.94,
+      "duration_sec": 0.16,
+      "probability": 0.991,
+      "start_frame": 1067,
+      "end_frame": 1076,
+      "rms_dbfs": -19.9,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 220,
+      "pause_symbol": "[\u25ae]"
+    },
+    {
+      "word": "big",
+      "start_sec": 18.16,
+      "end_sec": 18.32,
+      "duration_sec": 0.16,
+      "probability": 0.329,
+      "start_frame": 1090,
+      "end_frame": 1099,
+      "rms_dbfs": -24.19,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "sale,",
+      "start_sec": 18.32,
+      "end_sec": 18.6,
+      "duration_sec": 0.28,
+      "probability": 0.926,
+      "start_frame": 1099,
+      "end_frame": 1116,
+      "rms_dbfs": -20.41,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "half",
+      "start_sec": 18.78,
+      "end_sec": 18.98,
+      "duration_sec": 0.2,
+      "probability": 0.99,
+      "start_frame": 1127,
+      "end_frame": 1139,
+      "rms_dbfs": -20.74,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "off.",
+      "start_sec": 18.98,
+      "end_sec": 19.22,
+      "duration_sec": 0.24,
+      "probability": 0.983,
+      "start_frame": 1139,
+      "end_frame": 1153,
+      "rms_dbfs": -18.72,
+      "markers": [
+        "[!]",
+        "[~]"
+      ],
+      "pause_after_ms": 520,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "Suddenly",
+      "start_sec": 19.74,
+      "end_sec": 20.24,
+      "duration_sec": 0.5,
+      "probability": 0.992,
+      "start_frame": 1184,
+      "end_frame": 1214,
+      "rms_dbfs": -25.44,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "your",
+      "start_sec": 20.24,
+      "end_sec": 20.44,
+      "duration_sec": 0.2,
+      "probability": 0.711,
+      "start_frame": 1214,
+      "end_frame": 1226,
+      "rms_dbfs": -21.41,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "brain",
+      "start_sec": 20.44,
+      "end_sec": 20.64,
+      "duration_sec": 0.2,
+      "probability": 0.992,
+      "start_frame": 1226,
+      "end_frame": 1238,
+      "rms_dbfs": -25.82,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "cheers,",
+      "start_sec": 20.64,
+      "end_sec": 20.92,
+      "duration_sec": 0.28,
+      "probability": 0.732,
+      "start_frame": 1238,
+      "end_frame": 1255,
+      "rms_dbfs": -25.07,
+      "markers": [],
+      "pause_after_ms": 440,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "I",
+      "start_sec": 21.36,
+      "end_sec": 21.52,
+      "duration_sec": 0.16,
+      "probability": 0.903,
+      "start_frame": 1282,
+      "end_frame": 1291,
+      "rms_dbfs": -28.78,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "just",
+      "start_sec": 21.52,
+      "end_sec": 21.72,
+      "duration_sec": 0.2,
+      "probability": 0.999,
+      "start_frame": 1291,
+      "end_frame": 1303,
+      "rms_dbfs": -23.93,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "saved",
+      "start_sec": 21.72,
+      "end_sec": 21.96,
+      "duration_sec": 0.24,
+      "probability": 0.998,
+      "start_frame": 1303,
+      "end_frame": 1318,
+      "rms_dbfs": -21.36,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "$50.",
+      "start_sec": 21.96,
+      "end_sec": 22.36,
+      "duration_sec": 0.4,
+      "probability": 0.981,
+      "start_frame": 1318,
+      "end_frame": 1342,
+      "rms_dbfs": -23.44,
+      "markers": [
+        "[~]"
+      ],
+      "pause_after_ms": 840,
+      "pause_symbol": "[\u25ae\u25ae\u25ae]"
+    },
+    {
+      "word": "Here's",
+      "start_sec": 23.2,
+      "end_sec": 23.72,
+      "duration_sec": 0.52,
+      "probability": 0.997,
+      "start_frame": 1392,
+      "end_frame": 1423,
+      "rms_dbfs": -24.28,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "the",
+      "start_sec": 23.72,
+      "end_sec": 23.82,
+      "duration_sec": 0.1,
+      "probability": 0.999,
+      "start_frame": 1423,
+      "end_frame": 1429,
+      "rms_dbfs": -26.93,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "funny",
+      "start_sec": 23.82,
+      "end_sec": 23.94,
+      "duration_sec": 0.12,
+      "probability": 0.999,
+      "start_frame": 1429,
+      "end_frame": 1436,
+      "rms_dbfs": -28.91,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "trick.",
+      "start_sec": 23.94,
+      "end_sec": 24.22,
+      "duration_sec": 0.28,
+      "probability": 0.996,
+      "start_frame": 1436,
+      "end_frame": 1453,
+      "rms_dbfs": -33.46,
+      "markers": [
+        "[P]",
+        "[~]"
+      ],
+      "pause_after_ms": 360,
+      "pause_symbol": "[\u25ae]"
+    },
+    {
+      "word": "If",
+      "start_sec": 24.58,
+      "end_sec": 24.76,
+      "duration_sec": 0.18,
+      "probability": 0.995,
+      "start_frame": 1475,
+      "end_frame": 1486,
+      "rms_dbfs": -22.74,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "you",
+      "start_sec": 24.76,
+      "end_sec": 24.94,
+      "duration_sec": 0.18,
+      "probability": 0.999,
+      "start_frame": 1486,
+      "end_frame": 1496,
+      "rms_dbfs": -23.41,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "weren't",
+      "start_sec": 24.94,
+      "end_sec": 25.12,
+      "duration_sec": 0.18,
+      "probability": 0.998,
+      "start_frame": 1496,
+      "end_frame": 1507,
+      "rms_dbfs": -28.97,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "even",
+      "start_sec": 25.12,
+      "end_sec": 25.26,
+      "duration_sec": 0.14,
+      "probability": 0.999,
+      "start_frame": 1507,
+      "end_frame": 1516,
+      "rms_dbfs": -25.68,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "shopping",
+      "start_sec": 25.26,
+      "end_sec": 25.7,
+      "duration_sec": 0.44,
+      "probability": 0.998,
+      "start_frame": 1516,
+      "end_frame": 1542,
+      "rms_dbfs": -26.37,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "for",
+      "start_sec": 25.7,
+      "end_sec": 25.96,
+      "duration_sec": 0.26,
+      "probability": 1.0,
+      "start_frame": 1542,
+      "end_frame": 1558,
+      "rms_dbfs": -24.37,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "a",
+      "start_sec": 25.96,
+      "end_sec": 26.08,
+      "duration_sec": 0.12,
+      "probability": 1.0,
+      "start_frame": 1558,
+      "end_frame": 1565,
+      "rms_dbfs": -27.29,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "jacket",
+      "start_sec": 26.08,
+      "end_sec": 26.34,
+      "duration_sec": 0.26,
+      "probability": 0.996,
+      "start_frame": 1565,
+      "end_frame": 1580,
+      "rms_dbfs": -31.95,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "today,",
+      "start_sec": 26.34,
+      "end_sec": 26.66,
+      "duration_sec": 0.32,
+      "probability": 0.997,
+      "start_frame": 1580,
+      "end_frame": 1600,
+      "rms_dbfs": -25.51,
+      "markers": [
+        "[P]",
+        "[S]"
+      ],
+      "pause_after_ms": 400,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "you",
+      "start_sec": 27.06,
+      "end_sec": 27.32,
+      "duration_sec": 0.26,
+      "probability": 0.995,
+      "start_frame": 1624,
+      "end_frame": 1639,
+      "rms_dbfs": -25.92,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "didn't",
+      "start_sec": 27.32,
+      "end_sec": 27.72,
+      "duration_sec": 0.4,
+      "probability": 0.999,
+      "start_frame": 1639,
+      "end_frame": 1663,
+      "rms_dbfs": -28.73,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "save",
+      "start_sec": 27.72,
+      "end_sec": 28.02,
+      "duration_sec": 0.3,
+      "probability": 0.996,
+      "start_frame": 1663,
+      "end_frame": 1681,
+      "rms_dbfs": -23.51,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "$50.",
+      "start_sec": 28.02,
+      "end_sec": 28.4,
+      "duration_sec": 0.38,
+      "probability": 0.989,
+      "start_frame": 1681,
+      "end_frame": 1704,
+      "rms_dbfs": -25.23,
+      "markers": [
+        "[~]"
+      ],
+      "pause_after_ms": 700,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "Your",
+      "start_sec": 29.1,
+      "end_sec": 29.34,
+      "duration_sec": 0.24,
+      "probability": 0.323,
+      "start_frame": 1746,
+      "end_frame": 1760,
+      "rms_dbfs": -33.47,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "piggy",
+      "start_sec": 29.34,
+      "end_sec": 29.58,
+      "duration_sec": 0.24,
+      "probability": 0.994,
+      "start_frame": 1760,
+      "end_frame": 1775,
+      "rms_dbfs": -27.49,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "bank",
+      "start_sec": 29.58,
+      "end_sec": 29.84,
+      "duration_sec": 0.26,
+      "probability": 0.979,
+      "start_frame": 1775,
+      "end_frame": 1790,
+      "rms_dbfs": -20.87,
+      "markers": [
+        "[P]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "is",
+      "start_sec": 29.84,
+      "end_sec": 29.98,
+      "duration_sec": 0.14,
+      "probability": 0.997,
+      "start_frame": 1790,
+      "end_frame": 1799,
+      "rms_dbfs": -26.08,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "just",
+      "start_sec": 29.98,
+      "end_sec": 30.16,
+      "duration_sec": 0.18,
+      "probability": 0.966,
+      "start_frame": 1799,
+      "end_frame": 1810,
+      "rms_dbfs": -26.62,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "$50",
+      "start_sec": 30.16,
+      "end_sec": 30.56,
+      "duration_sec": 0.4,
+      "probability": 0.911,
+      "start_frame": 1810,
+      "end_frame": 1834,
+      "rms_dbfs": -24.81,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "lighter.",
+      "start_sec": 30.56,
+      "end_sec": 31.04,
+      "duration_sec": 0.48,
+      "probability": 0.982,
+      "start_frame": 1834,
+      "end_frame": 1862,
+      "rms_dbfs": -22.31,
+      "markers": [
+        "[S]",
+        "[~]"
+      ],
+      "pause_after_ms": 600,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "Skip",
+      "start_sec": 31.64,
+      "end_sec": 32.12,
+      "duration_sec": 0.48,
+      "probability": 0.98,
+      "start_frame": 1898,
+      "end_frame": 1927,
+      "rms_dbfs": -28.87,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "just",
+      "start_sec": 32.12,
+      "end_sec": 32.36,
+      "duration_sec": 0.24,
+      "probability": 0.949,
+      "start_frame": 1927,
+      "end_frame": 1942,
+      "rms_dbfs": -25.28,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "two",
+      "start_sec": 32.36,
+      "end_sec": 32.68,
+      "duration_sec": 0.32,
+      "probability": 0.876,
+      "start_frame": 1942,
+      "end_frame": 1961,
+      "rms_dbfs": -25.52,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "fake",
+      "start_sec": 32.68,
+      "end_sec": 32.92,
+      "duration_sec": 0.24,
+      "probability": 0.99,
+      "start_frame": 1961,
+      "end_frame": 1975,
+      "rms_dbfs": -22.23,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "deals",
+      "start_sec": 32.92,
+      "end_sec": 33.22,
+      "duration_sec": 0.3,
+      "probability": 0.998,
+      "start_frame": 1975,
+      "end_frame": 1993,
+      "rms_dbfs": -26.92,
+      "markers": [
+        "[P]",
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "like",
+      "start_sec": 33.22,
+      "end_sec": 33.4,
+      "duration_sec": 0.18,
+      "probability": 0.982,
+      "start_frame": 1993,
+      "end_frame": 2004,
+      "rms_dbfs": -29.5,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "that",
+      "start_sec": 33.4,
+      "end_sec": 33.58,
+      "duration_sec": 0.18,
+      "probability": 0.997,
+      "start_frame": 2004,
+      "end_frame": 2015,
+      "rms_dbfs": -30.1,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "each",
+      "start_sec": 33.58,
+      "end_sec": 33.86,
+      "duration_sec": 0.28,
+      "probability": 0.917,
+      "start_frame": 2015,
+      "end_frame": 2032,
+      "rms_dbfs": -29.62,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "month",
+      "start_sec": 33.86,
+      "end_sec": 34.08,
+      "duration_sec": 0.22,
+      "probability": 0.997,
+      "start_frame": 2032,
+      "end_frame": 2045,
+      "rms_dbfs": -25.49,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "for",
+      "start_sec": 34.08,
+      "end_sec": 34.26,
+      "duration_sec": 0.18,
+      "probability": 0.988,
+      "start_frame": 2045,
+      "end_frame": 2056,
+      "rms_dbfs": -29.89,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "10",
+      "start_sec": 34.26,
+      "end_sec": 34.6,
+      "duration_sec": 0.34,
+      "probability": 0.745,
+      "start_frame": 2056,
+      "end_frame": 2076,
+      "rms_dbfs": -28.24,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "years.",
+      "start_sec": 34.6,
+      "end_sec": 34.86,
+      "duration_sec": 0.26,
+      "probability": 0.995,
+      "start_frame": 2076,
+      "end_frame": 2092,
+      "rms_dbfs": -26.98,
+      "markers": [
+        "[~]"
+      ],
+      "pause_after_ms": 460,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "Drop",
+      "start_sec": 35.32,
+      "end_sec": 35.5,
+      "duration_sec": 0.18,
+      "probability": 0.992,
+      "start_frame": 2119,
+      "end_frame": 2130,
+      "rms_dbfs": -24.15,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "that",
+      "start_sec": 35.5,
+      "end_sec": 35.68,
+      "duration_sec": 0.18,
+      "probability": 0.99,
+      "start_frame": 2130,
+      "end_frame": 2141,
+      "rms_dbfs": -20.69,
+      "markers": [
+        "[P]",
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "spare",
+      "start_sec": 35.68,
+      "end_sec": 35.94,
+      "duration_sec": 0.26,
+      "probability": 0.965,
+      "start_frame": 2141,
+      "end_frame": 2156,
+      "rms_dbfs": -27.24,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "cash",
+      "start_sec": 35.94,
+      "end_sec": 36.2,
+      "duration_sec": 0.26,
+      "probability": 0.995,
+      "start_frame": 2156,
+      "end_frame": 2172,
+      "rms_dbfs": -23.4,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "in",
+      "start_sec": 36.2,
+      "end_sec": 36.38,
+      "duration_sec": 0.18,
+      "probability": 0.973,
+      "start_frame": 2172,
+      "end_frame": 2183,
+      "rms_dbfs": -26.18,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "a",
+      "start_sec": 36.38,
+      "end_sec": 36.48,
+      "duration_sec": 0.1,
+      "probability": 0.994,
+      "start_frame": 2183,
+      "end_frame": 2189,
+      "rms_dbfs": -26.15,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "growing",
+      "start_sec": 36.48,
+      "end_sec": 36.8,
+      "duration_sec": 0.32,
+      "probability": 0.986,
+      "start_frame": 2189,
+      "end_frame": 2208,
+      "rms_dbfs": -26.03,
+      "markers": [
+        "[P]",
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "basket",
+      "start_sec": 36.8,
+      "end_sec": 37.28,
+      "duration_sec": 0.48,
+      "probability": 0.999,
+      "start_frame": 2208,
+      "end_frame": 2237,
+      "rms_dbfs": -28.41,
+      "markers": [
+        "[P]",
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "instead,",
+      "start_sec": 37.28,
+      "end_sec": 37.66,
+      "duration_sec": 0.38,
+      "probability": 0.935,
+      "start_frame": 2237,
+      "end_frame": 2260,
+      "rms_dbfs": -24.6,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 320,
+      "pause_symbol": "[\u25ae]"
+    },
+    {
+      "word": "and",
+      "start_sec": 37.98,
+      "end_sec": 38.24,
+      "duration_sec": 0.26,
+      "probability": 0.995,
+      "start_frame": 2279,
+      "end_frame": 2294,
+      "rms_dbfs": -26.73,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "it",
+      "start_sec": 38.24,
+      "end_sec": 38.36,
+      "duration_sec": 0.12,
+      "probability": 0.992,
+      "start_frame": 2294,
+      "end_frame": 2302,
+      "rms_dbfs": -20.58,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "can",
+      "start_sec": 38.36,
+      "end_sec": 38.46,
+      "duration_sec": 0.1,
+      "probability": 0.995,
+      "start_frame": 2302,
+      "end_frame": 2308,
+      "rms_dbfs": -23.04,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "snowball",
+      "start_sec": 38.46,
+      "end_sec": 38.82,
+      "duration_sec": 0.36,
+      "probability": 0.972,
+      "start_frame": 2308,
+      "end_frame": 2329,
+      "rms_dbfs": -23.43,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "past",
+      "start_sec": 38.82,
+      "end_sec": 39.12,
+      "duration_sec": 0.3,
+      "probability": 0.991,
+      "start_frame": 2329,
+      "end_frame": 2347,
+      "rms_dbfs": -23.87,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "20",
+      "start_sec": 39.12,
+      "end_sec": 39.6,
+      "duration_sec": 0.48,
+      "probability": 0.431,
+      "start_frame": 2347,
+      "end_frame": 2376,
+      "rms_dbfs": -25.12,
+      "markers": [
+        "[S]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": ",000",
+      "start_sec": 39.6,
+      "end_sec": 39.98,
+      "duration_sec": 0.38,
+      "probability": 0.948,
+      "start_frame": 2376,
+      "end_frame": 2399,
+      "rms_dbfs": -24.93,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "bucks.",
+      "start_sec": 39.98,
+      "end_sec": 40.2,
+      "duration_sec": 0.22,
+      "probability": 0.97,
+      "start_frame": 2399,
+      "end_frame": 2412,
+      "rms_dbfs": -27.63,
+      "markers": [
+        "[P]",
+        "[~]"
+      ],
+      "pause_after_ms": 760,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "Here's",
+      "start_sec": 40.96,
+      "end_sec": 41.3,
+      "duration_sec": 0.34,
+      "probability": 0.992,
+      "start_frame": 2458,
+      "end_frame": 2478,
+      "rms_dbfs": -21.77,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "your",
+      "start_sec": 41.3,
+      "end_sec": 41.4,
+      "duration_sec": 0.1,
+      "probability": 0.997,
+      "start_frame": 2478,
+      "end_frame": 2484,
+      "rms_dbfs": -25.74,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "super",
+      "start_sec": 41.4,
+      "end_sec": 41.8,
+      "duration_sec": 0.4,
+      "probability": 0.976,
+      "start_frame": 2484,
+      "end_frame": 2508,
+      "rms_dbfs": -26.25,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "easy",
+      "start_sec": 41.8,
+      "end_sec": 42.06,
+      "duration_sec": 0.26,
+      "probability": 0.909,
+      "start_frame": 2508,
+      "end_frame": 2524,
+      "rms_dbfs": -22.6,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "pocket",
+      "start_sec": 42.06,
+      "end_sec": 42.36,
+      "duration_sec": 0.3,
+      "probability": 0.992,
+      "start_frame": 2524,
+      "end_frame": 2542,
+      "rms_dbfs": -26.1,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "rule",
+      "start_sec": 42.36,
+      "end_sec": 42.64,
+      "duration_sec": 0.28,
+      "probability": 0.924,
+      "start_frame": 2542,
+      "end_frame": 2558,
+      "rms_dbfs": -23.28,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "before",
+      "start_sec": 42.64,
+      "end_sec": 42.9,
+      "duration_sec": 0.26,
+      "probability": 0.985,
+      "start_frame": 2558,
+      "end_frame": 2574,
+      "rms_dbfs": -24.16,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "you",
+      "start_sec": 42.9,
+      "end_sec": 43.06,
+      "duration_sec": 0.16,
+      "probability": 0.998,
+      "start_frame": 2574,
+      "end_frame": 2584,
+      "rms_dbfs": -21.42,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "tap",
+      "start_sec": 43.06,
+      "end_sec": 43.28,
+      "duration_sec": 0.22,
+      "probability": 0.992,
+      "start_frame": 2584,
+      "end_frame": 2597,
+      "rms_dbfs": -31.64,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "buy.",
+      "start_sec": 43.28,
+      "end_sec": 43.56,
+      "duration_sec": 0.28,
+      "probability": 0.884,
+      "start_frame": 2597,
+      "end_frame": 2614,
+      "rms_dbfs": -31.43,
+      "markers": [
+        "[P]",
+        "[~]"
+      ],
+      "pause_after_ms": 440,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "Cover",
+      "start_sec": 44.0,
+      "end_sec": 44.34,
+      "duration_sec": 0.34,
+      "probability": 0.996,
+      "start_frame": 2640,
+      "end_frame": 2660,
+      "rms_dbfs": -26.76,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "up",
+      "start_sec": 44.34,
+      "end_sec": 44.54,
+      "duration_sec": 0.2,
+      "probability": 0.992,
+      "start_frame": 2660,
+      "end_frame": 2672,
+      "rms_dbfs": -20.97,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "that",
+      "start_sec": 44.54,
+      "end_sec": 44.7,
+      "duration_sec": 0.16,
+      "probability": 0.986,
+      "start_frame": 2672,
+      "end_frame": 2682,
+      "rms_dbfs": -22.71,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "red",
+      "start_sec": 44.7,
+      "end_sec": 44.84,
+      "duration_sec": 0.14,
+      "probability": 0.93,
+      "start_frame": 2682,
+      "end_frame": 2690,
+      "rms_dbfs": -21.62,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "sale",
+      "start_sec": 44.84,
+      "end_sec": 45.08,
+      "duration_sec": 0.24,
+      "probability": 0.801,
+      "start_frame": 2690,
+      "end_frame": 2705,
+      "rms_dbfs": -25.29,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "sticker",
+      "start_sec": 45.08,
+      "end_sec": 45.42,
+      "duration_sec": 0.34,
+      "probability": 0.991,
+      "start_frame": 2705,
+      "end_frame": 2725,
+      "rms_dbfs": -29.75,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "in",
+      "start_sec": 45.42,
+      "end_sec": 45.56,
+      "duration_sec": 0.14,
+      "probability": 0.992,
+      "start_frame": 2725,
+      "end_frame": 2734,
+      "rms_dbfs": -29.43,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "your",
+      "start_sec": 45.56,
+      "end_sec": 45.66,
+      "duration_sec": 0.1,
+      "probability": 0.998,
+      "start_frame": 2734,
+      "end_frame": 2740,
+      "rms_dbfs": -29.92,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "head.",
+      "start_sec": 45.66,
+      "end_sec": 45.86,
+      "duration_sec": 0.2,
+      "probability": 0.998,
+      "start_frame": 2740,
+      "end_frame": 2752,
+      "rms_dbfs": -32.77,
+      "markers": [
+        "[~]"
+      ],
+      "pause_after_ms": 500,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "Wait",
+      "start_sec": 46.36,
+      "end_sec": 46.54,
+      "duration_sec": 0.18,
+      "probability": 0.989,
+      "start_frame": 2782,
+      "end_frame": 2792,
+      "rms_dbfs": -25.57,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "a",
+      "start_sec": 46.54,
+      "end_sec": 46.64,
+      "duration_sec": 0.1,
+      "probability": 0.997,
+      "start_frame": 2792,
+      "end_frame": 2798,
+      "rms_dbfs": -24.08,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "full",
+      "start_sec": 46.64,
+      "end_sec": 46.76,
+      "duration_sec": 0.12,
+      "probability": 0.993,
+      "start_frame": 2798,
+      "end_frame": 2806,
+      "rms_dbfs": -22.34,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "day,",
+      "start_sec": 46.76,
+      "end_sec": 47.0,
+      "duration_sec": 0.24,
+      "probability": 0.999,
+      "start_frame": 2806,
+      "end_frame": 2820,
+      "rms_dbfs": -19.79,
+      "markers": [
+        "[P]",
+        "[!]"
+      ],
+      "pause_after_ms": 280,
+      "pause_symbol": "[\u25ae]"
+    },
+    {
+      "word": "then",
+      "start_sec": 47.28,
+      "end_sec": 47.48,
+      "duration_sec": 0.2,
+      "probability": 0.984,
+      "start_frame": 2837,
+      "end_frame": 2849,
+      "rms_dbfs": -25.87,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "ask",
+      "start_sec": 47.48,
+      "end_sec": 47.72,
+      "duration_sec": 0.24,
+      "probability": 0.998,
+      "start_frame": 2849,
+      "end_frame": 2863,
+      "rms_dbfs": -25.57,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "yourself,",
+      "start_sec": 47.72,
+      "end_sec": 48.0,
+      "duration_sec": 0.28,
+      "probability": 0.999,
+      "start_frame": 2863,
+      "end_frame": 2880,
+      "rms_dbfs": -35.03,
+      "markers": [],
+      "pause_after_ms": 420,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "would",
+      "start_sec": 48.42,
+      "end_sec": 48.52,
+      "duration_sec": 0.1,
+      "probability": 0.668,
+      "start_frame": 2905,
+      "end_frame": 2911,
+      "rms_dbfs": -24.16,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "I",
+      "start_sec": 48.52,
+      "end_sec": 48.68,
+      "duration_sec": 0.16,
+      "probability": 0.996,
+      "start_frame": 2911,
+      "end_frame": 2921,
+      "rms_dbfs": -23.55,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "pay",
+      "start_sec": 48.68,
+      "end_sec": 48.92,
+      "duration_sec": 0.24,
+      "probability": 0.998,
+      "start_frame": 2921,
+      "end_frame": 2935,
+      "rms_dbfs": -25.5,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "full",
+      "start_sec": 48.92,
+      "end_sec": 49.18,
+      "duration_sec": 0.26,
+      "probability": 0.992,
+      "start_frame": 2935,
+      "end_frame": 2951,
+      "rms_dbfs": -22.07,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "cash",
+      "start_sec": 49.18,
+      "end_sec": 49.42,
+      "duration_sec": 0.24,
+      "probability": 0.999,
+      "start_frame": 2951,
+      "end_frame": 2965,
+      "rms_dbfs": -26.22,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "for",
+      "start_sec": 49.42,
+      "end_sec": 49.62,
+      "duration_sec": 0.2,
+      "probability": 0.997,
+      "start_frame": 2965,
+      "end_frame": 2977,
+      "rms_dbfs": -26.55,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "this",
+      "start_sec": 49.62,
+      "end_sec": 49.8,
+      "duration_sec": 0.18,
+      "probability": 0.999,
+      "start_frame": 2977,
+      "end_frame": 2988,
+      "rms_dbfs": -23.5,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "right",
+      "start_sec": 49.8,
+      "end_sec": 50.08,
+      "duration_sec": 0.28,
+      "probability": 0.984,
+      "start_frame": 2988,
+      "end_frame": 3005,
+      "rms_dbfs": -29.93,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "now?",
+      "start_sec": 50.08,
+      "end_sec": 50.36,
+      "duration_sec": 0.28,
+      "probability": 0.999,
+      "start_frame": 3005,
+      "end_frame": 3022,
+      "rms_dbfs": -30.61,
+      "markers": [
+        "[~]"
+      ],
+      "pause_after_ms": 380,
+      "pause_symbol": "[\u25ae]"
+    },
+    {
+      "word": "If",
+      "start_sec": 50.74,
+      "end_sec": 51.06,
+      "duration_sec": 0.32,
+      "probability": 0.994,
+      "start_frame": 3044,
+      "end_frame": 3064,
+      "rms_dbfs": -31.25,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "the",
+      "start_sec": 51.06,
+      "end_sec": 51.18,
+      "duration_sec": 0.12,
+      "probability": 0.998,
+      "start_frame": 3064,
+      "end_frame": 3071,
+      "rms_dbfs": -27.49,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "answer",
+      "start_sec": 51.18,
+      "end_sec": 51.36,
+      "duration_sec": 0.18,
+      "probability": 0.981,
+      "start_frame": 3071,
+      "end_frame": 3082,
+      "rms_dbfs": -25.53,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "is",
+      "start_sec": 51.36,
+      "end_sec": 51.48,
+      "duration_sec": 0.12,
+      "probability": 0.716,
+      "start_frame": 3082,
+      "end_frame": 3089,
+      "rms_dbfs": -29.15,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "no,",
+      "start_sec": 51.48,
+      "end_sec": 51.76,
+      "duration_sec": 0.28,
+      "probability": 0.953,
+      "start_frame": 3089,
+      "end_frame": 3106,
+      "rms_dbfs": -18.71,
+      "markers": [
+        "[!]"
+      ],
+      "pause_after_ms": 400,
+      "pause_symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "word": "put",
+      "start_sec": 52.16,
+      "end_sec": 52.3,
+      "duration_sec": 0.14,
+      "probability": 0.997,
+      "start_frame": 3130,
+      "end_frame": 3138,
+      "rms_dbfs": -28.99,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "it",
+      "start_sec": 52.3,
+      "end_sec": 52.4,
+      "duration_sec": 0.1,
+      "probability": 0.999,
+      "start_frame": 3138,
+      "end_frame": 3144,
+      "rms_dbfs": -23.8,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "right",
+      "start_sec": 52.4,
+      "end_sec": 52.68,
+      "duration_sec": 0.28,
+      "probability": 0.998,
+      "start_frame": 3144,
+      "end_frame": 3161,
+      "rms_dbfs": -27.42,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "back",
+      "start_sec": 52.68,
+      "end_sec": 52.9,
+      "duration_sec": 0.22,
+      "probability": 1.0,
+      "start_frame": 3161,
+      "end_frame": 3174,
+      "rms_dbfs": -23.51,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "on",
+      "start_sec": 52.9,
+      "end_sec": 53.04,
+      "duration_sec": 0.14,
+      "probability": 0.999,
+      "start_frame": 3174,
+      "end_frame": 3182,
+      "rms_dbfs": -25.6,
+      "markers": [],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "the",
+      "start_sec": 53.04,
+      "end_sec": 53.14,
+      "duration_sec": 0.1,
+      "probability": 0.999,
+      "start_frame": 3182,
+      "end_frame": 3188,
+      "rms_dbfs": -23.17,
+      "markers": [
+        "[P]"
+      ],
+      "pause_after_ms": 0
+    },
+    {
+      "word": "shelf.",
+      "start_sec": 53.14,
+      "end_sec": 53.3,
+      "duration_sec": 0.16,
+      "probability": 0.998,
+      "start_frame": 3188,
+      "end_frame": 3198,
+      "rms_dbfs": -27.89,
+      "markers": [
+        "[~]"
+      ],
+      "pause_after_ms": 0
+    }
+  ],
+  "pauses": [
+    {
+      "after_word_index": 14,
+      "after_word": "bucks?",
+      "before_word": "Wait,",
+      "start_sec": 3.46,
+      "end_sec": 4.0,
+      "duration_ms": 540,
+      "start_frame": 208,
+      "end_frame": 240,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 15,
+      "after_word": "Wait,",
+      "before_word": "you",
+      "start_sec": 4.36,
+      "end_sec": 4.68,
+      "duration_ms": 320,
+      "start_frame": 262,
+      "end_frame": 281,
+      "symbol": "[\u25ae]"
+    },
+    {
+      "after_word_index": 20,
+      "after_word": "thing.",
+      "before_word": "You",
+      "start_sec": 5.5,
+      "end_sec": 5.9,
+      "duration_ms": 400,
+      "start_frame": 330,
+      "end_frame": 354,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 25,
+      "after_word": "bucks.",
+      "before_word": "Picture",
+      "start_sec": 7.36,
+      "end_sec": 7.9,
+      "duration_ms": 540,
+      "start_frame": 442,
+      "end_frame": 474,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 34,
+      "after_word": "jacket.",
+      "before_word": "Nobody",
+      "start_sec": 10.86,
+      "end_sec": 11.32,
+      "duration_ms": 460,
+      "start_frame": 652,
+      "end_frame": 679,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 40,
+      "after_word": "price.",
+      "before_word": "So",
+      "start_sec": 12.62,
+      "end_sec": 12.96,
+      "duration_ms": 340,
+      "start_frame": 757,
+      "end_frame": 778,
+      "symbol": "[\u25ae]"
+    },
+    {
+      "after_word_index": 59,
+      "after_word": "yell,",
+      "before_word": "big",
+      "start_sec": 17.94,
+      "end_sec": 18.16,
+      "duration_ms": 220,
+      "start_frame": 1076,
+      "end_frame": 1090,
+      "symbol": "[\u25ae]"
+    },
+    {
+      "after_word_index": 63,
+      "after_word": "off.",
+      "before_word": "Suddenly",
+      "start_sec": 19.22,
+      "end_sec": 19.74,
+      "duration_ms": 520,
+      "start_frame": 1153,
+      "end_frame": 1184,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 67,
+      "after_word": "cheers,",
+      "before_word": "I",
+      "start_sec": 20.92,
+      "end_sec": 21.36,
+      "duration_ms": 440,
+      "start_frame": 1255,
+      "end_frame": 1282,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 71,
+      "after_word": "$50.",
+      "before_word": "Here's",
+      "start_sec": 22.36,
+      "end_sec": 23.2,
+      "duration_ms": 840,
+      "start_frame": 1342,
+      "end_frame": 1392,
+      "symbol": "[\u25ae\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 75,
+      "after_word": "trick.",
+      "before_word": "If",
+      "start_sec": 24.22,
+      "end_sec": 24.58,
+      "duration_ms": 360,
+      "start_frame": 1453,
+      "end_frame": 1475,
+      "symbol": "[\u25ae]"
+    },
+    {
+      "after_word_index": 84,
+      "after_word": "today,",
+      "before_word": "you",
+      "start_sec": 26.66,
+      "end_sec": 27.06,
+      "duration_ms": 400,
+      "start_frame": 1600,
+      "end_frame": 1624,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 88,
+      "after_word": "$50.",
+      "before_word": "Your",
+      "start_sec": 28.4,
+      "end_sec": 29.1,
+      "duration_ms": 700,
+      "start_frame": 1704,
+      "end_frame": 1746,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 95,
+      "after_word": "lighter.",
+      "before_word": "Skip",
+      "start_sec": 31.04,
+      "end_sec": 31.64,
+      "duration_ms": 600,
+      "start_frame": 1862,
+      "end_frame": 1898,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 107,
+      "after_word": "years.",
+      "before_word": "Drop",
+      "start_sec": 34.86,
+      "end_sec": 35.32,
+      "duration_ms": 460,
+      "start_frame": 2092,
+      "end_frame": 2119,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 116,
+      "after_word": "instead,",
+      "before_word": "and",
+      "start_sec": 37.66,
+      "end_sec": 37.98,
+      "duration_ms": 320,
+      "start_frame": 2260,
+      "end_frame": 2279,
+      "symbol": "[\u25ae]"
+    },
+    {
+      "after_word_index": 124,
+      "after_word": "bucks.",
+      "before_word": "Here's",
+      "start_sec": 40.2,
+      "end_sec": 40.96,
+      "duration_ms": 760,
+      "start_frame": 2412,
+      "end_frame": 2458,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 134,
+      "after_word": "buy.",
+      "before_word": "Cover",
+      "start_sec": 43.56,
+      "end_sec": 44.0,
+      "duration_ms": 440,
+      "start_frame": 2614,
+      "end_frame": 2640,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 143,
+      "after_word": "head.",
+      "before_word": "Wait",
+      "start_sec": 45.86,
+      "end_sec": 46.36,
+      "duration_ms": 500,
+      "start_frame": 2752,
+      "end_frame": 2782,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 147,
+      "after_word": "day,",
+      "before_word": "then",
+      "start_sec": 47.0,
+      "end_sec": 47.28,
+      "duration_ms": 280,
+      "start_frame": 2820,
+      "end_frame": 2837,
+      "symbol": "[\u25ae]"
+    },
+    {
+      "after_word_index": 150,
+      "after_word": "yourself,",
+      "before_word": "would",
+      "start_sec": 48.0,
+      "end_sec": 48.42,
+      "duration_ms": 420,
+      "start_frame": 2880,
+      "end_frame": 2905,
+      "symbol": "[\u25ae\u25ae]"
+    },
+    {
+      "after_word_index": 159,
+      "after_word": "now?",
+      "before_word": "If",
+      "start_sec": 50.36,
+      "end_sec": 50.74,
+      "duration_ms": 380,
+      "start_frame": 3022,
+      "end_frame": 3044,
+      "symbol": "[\u25ae]"
+    },
+    {
+      "after_word_index": 164,
+      "after_word": "no,",
+      "before_word": "put",
+      "start_sec": 51.76,
+      "end_sec": 52.16,
+      "duration_ms": 400,
+      "start_frame": 3106,
+      "end_frame": 3130,
+      "symbol": "[\u25ae\u25ae]"
+    }
+  ]
+}

@@ -1,21 +1,61 @@
 {
   "slug": "learn-money-long-part-1",
   "channelKey": "anymyn-finance",
-  "version": "1.0",
+  "version": "2.0",
   "stage": "STAGE_B_FINAL",
   "status": "ai_generated",
   "isApproved": false,
   "isEditedByHuman": false,
-  "generatedAt": "2026-12-09T16:11:03.328Z",
-  "updatedAt": "2026-12-09T16:11:03.328Z",
-  "title": "Learn Money Like a Baby — Part 1: The Whole Money Game From Zero",
-  "recommendedTitle": "Learn Money Like a Baby — Part 1: The Whole Money Game From Zero",
+  "generatedAt": "2026-12-14T11:11:53.430Z",
+  "updatedAt": "2026-12-14T11:11:53.430Z",
+  "title": "Why Your Cash Quietly Vanishes in Normal Banks",
+  "recommendedTitle": "Why Your Cash Quietly Vanishes in Normal Banks",
   "alternativeTitles": [
-    "Learn Money Like a Baby... Part 1",
-    "The Whole Money Game From Zero (4 Rules Nobody Taught You) (Learn Money Like a Baby, Part 1)",
-    "Learn Money Like a Baby — Part 1"
+    "The 4 Money Rules Nobody Taught You in School",
+    "Turn $100 a Month Into $220,000 Using 3 Jars",
+    "Why Holding Cash Is Making You Poor Every Day",
+    "Escape the Snowball Debt Trap Before It Hits You"
   ],
-  "description": "Imagine locking a crisp hundred-dollar bill inside a glass box for ten years. Nobody steals a single penny—yet half your snacks vanish anyway. Wait... how?\n\nCash sitting still slowly melts, debt makes snowballs roll over you, and splitting every dollar into three simple jars puts time on your side.\n\nSERIES: Learn Money Like a Baby — Part 1\nUp Next: Part 2 in the Learn Money Like a Baby series\n\nTIMESTAMPS:\n00:00 Rule 1: Why Sitting Cash Melts\n00:16 Shrinking Cart\n00:27 Invisible Mouse\n00:44 Sleepy Banks vs. Shield Jars\n01:02 Shield Jar Fix\n01:13 Ten K Gap\n01:32 Rule 2: The Uphill Debt Snowball\n01:45 Credit Card Spoon\n02:05 Uphill Snowball\n02:19 Double Price Payoff\n02:38 Rule 3: The 500-Company Snowball\n02:56 Five Hundred Basket\n03:23 Thirty Year Snowball\n03:46 Six Times Reveal\n04:04 Rule 4: The Three Kitchen Jars\n04:19 Three Jars Intro\n04:38 Umbrella And Snowball Jars\n05:19 Pocket Rule Finale\n\nRESEARCH & DATA SOURCES:\n• Official Economic and Financial Data Archives\n\nDISCLAIMER:\nThis video is produced for educational and informational purposes only. It does not constitute individual financial, investment, or tax advice.\n\n#LearnMoneyLikeaBaby #Part1 #PersonalFinance #MoneyManagement #FinancialLiteracy #ANYMYN",
+  "titleAngles": [
+    {
+      "angle": "Negativity Bias",
+      "title": "Why Your Cash Quietly Vanishes in Normal Banks",
+      "charCount": 46,
+      "thumbnailHook": "HIDDEN CASH TRAP",
+      "rationale": "Triggers immediate loss aversion for Western savers unaware that low bank yields allow inflation to erode purchasing power."
+    },
+    {
+      "angle": "Curiosity Gap",
+      "title": "The 4 Money Rules Nobody Taught You in School",
+      "charCount": 45,
+      "thumbnailHook": "FIX YOUR WEALTH",
+      "rationale": "Appeals to broad curiosity by exposing institutional gaps in practical financial education."
+    },
+    {
+      "angle": "Extreme Specificity",
+      "title": "Turn $100 a Month Into $220,000 Using 3 Jars",
+      "charCount": 44,
+      "thumbnailHook": "THE COMPOUND FORMULA",
+      "rationale": "Anchors verified compounding math to clear tactile steps, sparking high click-through intent."
+    },
+    {
+      "angle": "Contrarian / Secret",
+      "title": "Why Holding Cash Is Making You Poor Every Day",
+      "charCount": 45,
+      "thumbnailHook": "STOP SAVING WRONG",
+      "rationale": "Challenges the traditional dogma of hoarding cash in basic checking accounts."
+    },
+    {
+      "angle": "High-Stakes Challenge",
+      "title": "Escape the Snowball Debt Trap Before It Hits You",
+      "charCount": 48,
+      "thumbnailHook": "CRUSH THE MINIMUMS",
+      "rationale": "Frames high-interest credit cards as an urgent financial emergency requiring immediate defensive action."
+    }
+  ],
+  "thumbnailHook": "HIDDEN CASH TRAP",
+  "engagementPrompt": "Which bank or app do you use to protect your emergency savings from inflation?",
+  "description": "Your cash is quietly melting away in regular bank accounts. Discover the 4 basic rules to protect your money and grow real wealth.\n\nLearn how compound interest and index funds outpace inflation while avoiding high-interest credit card traps using a simple 3-jar budgeting strategy.\n\n💬 Which bank or app do you use to protect your emergency savings from inflation?\n\nSERIES: Learn Money Like a Baby — Part 1\nUp Next: Part 2: Where Every Paycheck Dollar Goes (4 Hidden Buckets)\n\nTIMESTAMPS:\n00:00 Rule 1: Why Sitting Cash Melts\n01:32 Rule 2: The Uphill Debt Snowball\n02:38 Rule 3: The 500-Company Snowball\n04:04 Rule 4: The Three Kitchen Jars\n\nRESEARCH & DATA SOURCES:\n• U.S. Bureau of Labor Statistics (BLS) — Consumer Price Index (CPI-U)\n• FDIC National Deposit Rates & High-Yield Savings Benchmark\n• Federal Reserve G.19 Consumer Credit Report\n• S&P Dow Jones Indices — Historical U.S. Large-Cap Equity Return\n\nDISCLAIMER:\nThis video is produced for educational and informational purposes only. It does not constitute individual financial, investment, or tax advice.\n\n#PersonalFinance #InvestingForBeginners #CompoundInterest #FinancialFreedom",
   "chapters": [
     {
       "time": "00:00",
@@ -23,49 +63,9 @@
       "sec": 0
     },
     {
-      "time": "00:16",
-      "title": "Shrinking Cart",
-      "sec": 16.9
-    },
-    {
-      "time": "00:27",
-      "title": "Invisible Mouse",
-      "sec": 27
-    },
-    {
-      "time": "00:44",
-      "title": "Sleepy Banks vs. Shield Jars",
-      "sec": 44.3
-    },
-    {
-      "time": "01:02",
-      "title": "Shield Jar Fix",
-      "sec": 62.6
-    },
-    {
-      "time": "01:13",
-      "title": "Ten K Gap",
-      "sec": 73.5
-    },
-    {
       "time": "01:32",
       "title": "Rule 2: The Uphill Debt Snowball",
       "sec": 92.1
-    },
-    {
-      "time": "01:45",
-      "title": "Credit Card Spoon",
-      "sec": 105.2
-    },
-    {
-      "time": "02:05",
-      "title": "Uphill Snowball",
-      "sec": 125.6
-    },
-    {
-      "time": "02:19",
-      "title": "Double Price Payoff",
-      "sec": 139
     },
     {
       "time": "02:38",
@@ -73,48 +73,26 @@
       "sec": 158.4
     },
     {
-      "time": "02:56",
-      "title": "Five Hundred Basket",
-      "sec": 176.4
-    },
-    {
-      "time": "03:23",
-      "title": "Thirty Year Snowball",
-      "sec": 203.3
-    },
-    {
-      "time": "03:46",
-      "title": "Six Times Reveal",
-      "sec": 226
-    },
-    {
       "time": "04:04",
       "title": "Rule 4: The Three Kitchen Jars",
       "sec": 244.3
-    },
-    {
-      "time": "04:19",
-      "title": "Three Jars Intro",
-      "sec": 259.4
-    },
-    {
-      "time": "04:38",
-      "title": "Umbrella And Snowball Jars",
-      "sec": 278.7
-    },
-    {
-      "time": "05:19",
-      "title": "Pocket Rule Finale",
-      "sec": 319
     }
   ],
   "tags": [
-    "learn money like a baby",
-    "learn money like a baby part 1",
-    "how cash shrinks over time, why normal bank accounts lag behind, how credit card debt snowballs backward, and how a simple 3-jar system + 500-company basket builds wealth",
-    "personal finance",
-    "financial literacy",
-    "money management"
+    "personal finance basics",
+    "how to invest money",
+    "compound interest explained",
+    "high yield savings account",
+    "credit card debt snowball",
+    "index funds for beginners",
+    "how money works",
+    "building wealth from zero",
+    "inflation explained",
+    "simple budgeting system",
+    "sp 500 index fund",
+    "emergency fund guide",
+    "whole money game from zero",
+    "inflation"
   ],
   "category": "27",
   "language": "en",
@@ -124,18 +102,20 @@
   "currency": "USD",
   "localizationProfile": "usa",
   "hashtags": [
-    "#LearnMoneyLikeaBaby",
-    "#Part1",
     "#PersonalFinance",
-    "#MoneyManagement",
-    "#FinancialLiteracy",
-    "#ANYMYN"
+    "#InvestingForBeginners",
+    "#CompoundInterest",
+    "#FinancialFreedom"
   ],
   "sources": [
-    "Official Economic and Financial Data Archives"
+    "U.S. Bureau of Labor Statistics (BLS) — Consumer Price Index (CPI-U)",
+    "FDIC National Deposit Rates & High-Yield Savings Benchmark",
+    "Federal Reserve G.19 Consumer Credit Report",
+    "S&P Dow Jones Indices — Historical U.S. Large-Cap Equity Return"
   ],
   "disclaimer": "This video is produced for educational and informational purposes only. It does not constitute individual financial, investment, or tax advice.",
   "isSynthetic": true,
+  "generatorMode": "gemini_3_8_flash_v2",
   "series": {
     "seriesId": "ser_010874d5ef26",
     "seriesSlug": "learn-money-like-a-baby-longform",
@@ -143,5 +123,18 @@
     "episodeId": "ep_259f41adb9a8",
     "partNumber": 1,
     "youtubePlaylistId": null
+  },
+  "qualityAudit": {
+    "passed": true,
+    "score": 100,
+    "issues": [],
+    "warnings": [],
+    "metrics": {
+      "titleLength": 46,
+      "aboveFoldLength": 130,
+      "tagsCount": 14,
+      "chaptersCount": 4,
+      "anglesCount": 5
+    }
   }
 }
