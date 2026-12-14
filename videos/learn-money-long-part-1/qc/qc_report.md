@@ -2,7 +2,7 @@
 **Project:** `learn-money-long-part-1`
 **Master Render File:** `videos/learn-money-long-part-1/renders/learn_money_long_part_1_master.mp4`
 **Source Master File:** `/home/phyroosh/anymyn/out/learn-money-long-part-1-master.mp4`
-**Audit Timestamp:** `2026-12-09 14:28:02 UTC`
+**Audit Timestamp:** `2026-12-14 13:43:20 UTC`
 **Overall Verdict:** **PASS (Approved / Broadcast-Ready)**
 
 ---
@@ -15,7 +15,7 @@
 | **Frame Rate** | `60.0 FPS` (`20160` frames) | **PASS** |
 | **Video Codec** | `h264` (`yuv420p`) | **PASS** |
 | **Audio Codec** | `aac` (2ch, 48000 Hz) | **PASS** |
-| **Duration / Size** | `336.000s` (`57.65 MB`) | **PASS** |
+| **Duration / Size** | `336.000s` (`23.26 MB`) | **PASS** |
 
 ---
 
@@ -24,8 +24,8 @@
 | Metric | Target Standard | Measured Value | Status |
 | :--- | :--- | :--- | :---: |
 | **Integrated Loudness** | `-13.5 LUFS` (±0.5 LUFS Shorts target) | `-13.3 LUFS` | **PASS** |
-| **Loudness Range (LRA)** | `< 7.0 LU` | `3.1 LU` | **PASS** |
-| **True Peak** | `<= -0.5 dBFS` | `-0.40 dBFS` | **PASS** |
+| **Loudness Range (LRA)** | `< 7.0 LU` | `3.5 LU` | **PASS** |
+| **True Peak** | `<= -0.5 dBFS` | `-0.50 dBFS` | **PASS** |
 | **Whisper Word Alignment** | Real timestamps extracted | `940` words (`speech_end_sec: 333.32s`) | **PASS** |
 
 ---

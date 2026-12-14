@@ -1,60 +1,51 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
-import { BottomCaptionTrack, CanvasPlate } from "../kit/longform/essay";
-import { CAPTION_CUES } from "./captions";
-import { SCENES, VIDEO_CONFIG } from "./constants";
-import { Scene00Hook } from "./scenes/Scene00Hook";
-import { Scene01Taxes } from "./scenes/Scene01Taxes";
-import { Scene02BossMatch } from "./scenes/Scene02BossMatch";
-import { Scene03SeedVsTree } from "./scenes/Scene03SeedVsTree";
-import { Scene04HsaVault } from "./scenes/Scene04HsaVault";
-import { Scene05PaydayMap } from "./scenes/Scene05PaydayMap";
-import { Scene06VerdictAndOutro } from "./scenes/Scene06VerdictAndOutro";
+import { HYBRID_THEMES } from "../kit/longform/hybrid";
+import { VIDEO_CONFIG } from "./constants";
+import { Scene01Paycheck } from "./scenes/Scene01Paycheck";
+import { Scene02BossAndJars } from "./scenes/Scene02BossAndJars";
+import { Scene03PizzaTaxJars } from "./scenes/Scene03PizzaTaxJars";
+import { Scene04TaxesDeepDive } from "./scenes/Scene04TaxesDeepDive";
+import { Scene05BossMatch } from "./scenes/Scene05BossMatch";
+import { Scene06AcornAndHSA } from "./scenes/Scene06AcornAndHSA";
+import { Scene07PaydayMapBookend } from "./scenes/Scene07PaydayMapBookend";
 
-const renderChapter = (slug: string, durationFrames: number) => {
-  switch (slug) {
-    case "hook-paycheck-mystery":
-      return <Scene00Hook durationFrames={durationFrames} />;
-    case "bucket-one-two-tax-jars":
-      return <Scene01Taxes durationFrames={durationFrames} />;
-    case "bucket-two-employer-match":
-      return <Scene02BossMatch durationFrames={durationFrames} />;
-    case "bucket-three-seed-vs-tree":
-      return <Scene03SeedVsTree durationFrames={durationFrames} />;
-    case "bucket-three-hsa-vault":
-      return <Scene04HsaVault durationFrames={durationFrames} />;
-    case "bucket-four-payday-map":
-      return <Scene05PaydayMap durationFrames={durationFrames} />;
-    case "verdict-bookend-outro":
-      return <Scene06VerdictAndOutro durationFrames={durationFrames} />;
-    default:
-      return null;
-  }
-};
-
+/**
+ * Learn Money Like a Baby — Ep. 2: Where Every Paycheck Dollar Goes (4 Hidden Buckets)
+ * Full 5.6-minute (336.00s) Minimalist Centered Hybrid Master (1920x1080 @ 60 FPS)
+ */
 export const LearnMoneyLongPart2: React.FC = () => {
   return (
-    <AbsoluteFill>
-      {/* Layer 1 & 2: Permanent #0B0E20 Deep Midnight Navy canvas + subtle 1px #1D2038 grid */}
-      <CanvasPlate grid="cartesian" gridSpacingPx={90} gridOpacity={0.85} />
+    <AbsoluteFill style={{ backgroundColor: HYBRID_THEMES.void.bg }}>
+      <Audio src={staticFile(VIDEO_CONFIG.audioSrc)} />
 
-      {/* Zero-SFX 48 kHz Stereo Master (10s dry intro + 68 BPM low-pass lo-fi bed) */}
-      <Audio src={staticFile(VIDEO_CONFIG.audioSrc)} volume={1} />
+      <Sequence durationInFrames={885} name="S01_Paycheck_Mystery">
+        <Scene01Paycheck />
+      </Sequence>
 
-      {/* Continuous-Canvas Chapters */}
-      {SCENES.map((scene) => (
-        <Sequence
-          key={scene.id}
-          from={scene.startFrame}
-          durationInFrames={scene.durationFrames}
-          name={`Scene_${String(scene.id).padStart(2, "0")}_${scene.slug}`}
-        >
-          {renderChapter(scene.slug, scene.durationFrames)}
-        </Sequence>
-      ))}
+      <Sequence from={885} durationInFrames={894} name="S02_Boss_And_Four_Jars">
+        <Scene02BossAndJars />
+      </Sequence>
 
-      {/* Layer 6: Persistent 1-Line Bottom-Third Subtitle Track (inline tri-color variables) */}
-      <BottomCaptionTrack cues={CAPTION_CUES} />
+      <Sequence from={1779} durationInFrames={1151} name="S03_Bucket1_Pizza_Tax_Jars">
+        <Scene03PizzaTaxJars />
+      </Sequence>
+
+      <Sequence from={2930} durationInFrames={3600} name="S04_Bucket1_FireTruck_And_ColdPizza">
+        <Scene04TaxesDeepDive />
+      </Sequence>
+
+      <Sequence from={6530} durationInFrames={4324} name="S05_Bucket2_401k_Boss_Match">
+        <Scene05BossMatch />
+      </Sequence>
+
+      <Sequence from={10854} durationInFrames={6057} name="S06_Bucket3_Acorn_Oak_And_HSA">
+        <Scene06AcornAndHSA />
+      </Sequence>
+
+      <Sequence from={16911} durationInFrames={3249} name="S07_Bucket4_Payday_Map_Bookend">
+        <Scene07PaydayMapBookend />
+      </Sequence>
     </AbsoluteFill>
   );
 };

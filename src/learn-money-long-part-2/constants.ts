@@ -1,77 +1,26 @@
-export interface EssaySceneDef {
+export interface HybridPart2SceneMeta {
   id: number;
   slug: string;
-  chapterTitle?: string;
+  chapterTitle: string;
   startFrame: number;
   durationFrames: number;
+  surface: "void" | "studio" | "emerald";
 }
 
 export const VIDEO_CONFIG = {
   width: 1920,
   height: 1080,
   fps: 60,
-  totalFrames: 21900, // 365.00s
+  totalFrames: 20160, // 336.00s @ 60 FPS (328.48s unshifted Whisper VO + 7.52s calm tail)
   audioSrc: "audio/learn-money-long-part-2/master_audio.mp3",
 } as const;
 
-// Silent visual showcase windows (60 FPS timeline frames)
-export const SILENT_SHOWCASE_1 = {
-  startFrame: 10172, // 169.53s
-  endFrame: 10532, // 175.53s
-} as const;
-
-export const SILENT_SHOWCASE_2 = {
-  startFrame: 14183, // 236.38s
-  endFrame: 14543, // 242.38s
-} as const;
-
-export const SCENES: EssaySceneDef[] = [
-  {
-    id: 0,
-    slug: "hook-paycheck-mystery",
-    startFrame: 0,
-    durationFrames: 1779,
-  },
-  {
-    id: 1,
-    slug: "bucket-one-two-tax-jars",
-    chapterTitle: "1 Bucket one: the two tax jars",
-    startFrame: 1779,
-    durationFrames: 4751,
-  },
-  {
-    id: 2,
-    slug: "bucket-two-employer-match",
-    chapterTitle: "2 Bucket two: the employer match",
-    startFrame: 6530,
-    durationFrames: 4684,
-  },
-  {
-    id: 3,
-    slug: "bucket-three-seed-vs-tree",
-    chapterTitle: "3 Bucket three: seed vs. tree",
-    startFrame: 11214,
-    durationFrames: 4341,
-  },
-  {
-    id: 4,
-    slug: "bucket-three-hsa-vault",
-    chapterTitle: "4 The three-lock doctor vault",
-    startFrame: 15555,
-    durationFrames: 2076,
-  },
-  {
-    id: 5,
-    slug: "bucket-four-payday-map",
-    chapterTitle: "5 The four-step payday map",
-    startFrame: 17631,
-    durationFrames: 2031,
-  },
-  {
-    id: 6,
-    slug: "verdict-bookend-outro",
-    chapterTitle: "6 The payday rule and what comes next",
-    startFrame: 19662,
-    durationFrames: 2238,
-  },
+export const SCENES: HybridPart2SceneMeta[] = [
+  { id: 1, slug: "s01_paycheck_mystery", chapterTitle: "The $1,000 Paycheck Mystery", startFrame: 0, durationFrames: 885, surface: "void" },
+  { id: 2, slug: "s02_four_simple_kitchen_jars", chapterTitle: "Four Simple Kitchen Jars", startFrame: 885, durationFrames: 894, surface: "emerald" },
+  { id: 3, slug: "s03_bucket1_pizza_tax_jars", chapterTitle: "Bucket 1: The Two Tax Jars", startFrame: 1779, durationFrames: 1151, surface: "studio" },
+  { id: 4, slug: "s04_bucket1_fire_truck_and_cold_pizza", chapterTitle: "Where Tax Slices Go & Cold Pizza", startFrame: 2930, durationFrames: 3600, surface: "void" },
+  { id: 5, slug: "s05_bucket2_401k_boss_match", chapterTitle: "Bucket 2: The 401(k) Boss Match", startFrame: 6530, durationFrames: 4324, surface: "emerald" },
+  { id: 6, slug: "s06_bucket3_acorn_oak_and_hsa", chapterTitle: "Bucket 3: Tax-Proof Lunchboxes", startFrame: 10854, durationFrames: 6057, surface: "studio" },
+  { id: 7, slug: "s07_bucket4_payday_map_bookend", chapterTitle: "Bucket 4: Your 4-Step Payday Map", startFrame: 16911, durationFrames: 3249, surface: "void" },
 ];

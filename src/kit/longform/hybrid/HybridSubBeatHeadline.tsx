@@ -70,7 +70,7 @@ export const HybridEditorialStack: React.FC<HybridEditorialStackProps> = ({
           flexWrap: "wrap",
           justifyContent: align === "center" ? "center" : "flex-start",
           alignItems: "baseline",
-          gap: "0.24em",
+          gap: "0.32em",
           lineHeight: 1.12,
         }}
       >
@@ -78,6 +78,9 @@ export const HybridEditorialStack: React.FC<HybridEditorialStackProps> = ({
           const offset = sp.frameOffset ?? active.startFrame;
           // At frame === active.startFrame (especially localFrame=0), keep initial word >= 0.92 visible for Zero-Blank-Frame
           const isInitial = offset <= active.startFrame + 2 && active.startFrame === 0;
+          if (align === "center" && !isInitial && frame < offset) {
+            return null;
+          }
           const enterP = isInitial
             ? 1
             : interpolate(frame, [offset, offset + 14], [0, 1], {
@@ -125,7 +128,7 @@ export const HybridEditorialStack: React.FC<HybridEditorialStackProps> = ({
                     : color,
                 opacity: enterP,
                 transform: `translateY(${ySlide.toFixed(1)}px)`,
-                padding: sp.highlightBg ? "2px 14px" : "0 2px",
+                padding: sp.highlightBg ? "2px 16px" : sp.italic ? "0 12px 0 4px" : "0 4px",
                 marginRight: sp.noTrailingSpace ? "-0.16em" : 0,
                 letterSpacing: fontKey === "monument" ? "0.04em" : "-0.02em",
               }}

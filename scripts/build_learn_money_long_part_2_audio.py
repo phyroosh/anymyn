@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-Zero-SFX Visual Essay Audio Engineering for learn-money-long-part-2:
+Minimalist Centered Hybrid Long-Form Audio Engineering for learn-money-long-part-2:
 "Where Every Paycheck Dollar Goes (4 Hidden Buckets)"
-48 kHz Stereo | 10.0s dry intro | 68 BPM low-pass Lo-Fi Chillhop | 2x 6.0s silent showcases
-Outputs public/audio/learn-money-long-part-2/master_audio.wav & .mp3 at -14.2 LUFS / -1.0 dBTP.
+- 336.00s @ 48 kHz Stereo (328.48s unshifted Whisper speech + 7.52s calm resolving tail)
+- Warm 68 BPM low-pass Lo-Fi Rhodes bed entering smoothly at 0.80s
+- Ultra-restrained micro-tactile studio accents at key visual transitions only
+- Mastered via smart_mix_hybrid_longform to -13.5 LUFS / -0.5 dBFS True Peak
 """
 
 from __future__ import annotations
@@ -17,37 +19,17 @@ import scipy.signal
 import soundfile as sf
 
 sys.path.insert(0, os.path.dirname(__file__))
-from audio_mixer import print_essay_telemetry_report, smart_mix_essay_stems
+from audio_mixer import print_telemetry_report, smart_mix_hybrid_longform
 from essay_lofi_bed import build_lofi_chillhop_bed
+from sfx_library import place_sfx
 
 SAMPLE_RATE = 48000
-TOTAL_DURATION_SEC = 365.00  # 21,900 frames @ 60 FPS
+TOTAL_DURATION_SEC = 336.00  # 20,160 frames @ 60 FPS
 TOTAL_SAMPLES = int(TOTAL_DURATION_SEC * SAMPLE_RATE)
-
-# Exact Whisper [||] breath pause midpoints for two 6.00s silent visual showcases
-SPLIT1_SEC = 169.53
-GAP1_SEC = 6.00
-SPLIT2_SEC = 230.38
-GAP2_SEC = 6.00
-
-SILENT_SHOWCASES = [
-    (SPLIT1_SEC, SPLIT1_SEC + GAP1_SEC),                        # 169.53s - 175.53s
-    (SPLIT2_SEC + GAP1_SEC, SPLIT2_SEC + GAP1_SEC + GAP2_SEC),  # 236.38s - 242.38s
-]
 
 OUT_DIR = "/home/phyroosh/anymyn/public/audio/learn-money-long-part-2"
 RAW_MP3 = "/home/phyroosh/anymyn/videos/learn-money-long-part-2/audio/voiceover_gemini_original.mp3"
 RAW_48K_WAV = "/home/phyroosh/anymyn/videos/learn-money-long-part-2/audio/voiceover_48k_mono.wav"
-
-
-def _micro_fade(arr: np.ndarray, edge_samples: int = 240) -> np.ndarray:
-    res = arr.copy()
-    n = min(edge_samples, len(res) // 2)
-    if n > 0:
-        t = np.linspace(0.0, np.pi, n)
-        res[:n] *= 0.5 * (1.0 - np.cos(t))
-        res[-n:] *= 0.5 * (1.0 + np.cos(t))
-    return res
 
 
 def main() -> int:
@@ -72,49 +54,57 @@ def main() -> int:
     else:
         voice_mono = raw_audio.astype(np.float32)
 
-    i_split1 = int(SPLIT1_SEC * SAMPLE_RATE)
-    i_split2 = int(SPLIT2_SEC * SAMPLE_RATE)
-    gap1_n = int(GAP1_SEC * SAMPLE_RATE)
-    gap2_n = int(GAP2_SEC * SAMPLE_RATE)
-
-    part1 = _micro_fade(voice_mono[:i_split1])
-    part2 = _micro_fade(voice_mono[i_split1:i_split2])
-    part3 = _micro_fade(voice_mono[i_split2:])
-
     aligned_voice = np.zeros(TOTAL_SAMPLES, dtype=np.float32)
-    cursor = 0
-    for seg, post_gap in ((part1, gap1_n), (part2, gap2_n), (part3, 0)):
-        end = min(TOTAL_SAMPLES, cursor + len(seg))
-        aligned_voice[cursor:end] = seg[: end - cursor]
-        cursor = end + post_gap
+    copy_len = min(len(voice_mono), TOTAL_SAMPLES)
+    aligned_voice[:copy_len] = voice_mono[:copy_len]
 
-    voice_aligned_path = os.path.join(OUT_DIR, "voiceover_aligned.wav")
-    sf.write(voice_aligned_path, aligned_voice, SAMPLE_RATE)
-    print(f"Aligned 48 kHz voiceover -> {voice_aligned_path} ({TOTAL_DURATION_SEC:.2f}s)")
+    voice_wav_path = os.path.join(OUT_DIR, "voiceover_aligned.wav")
+    sf.write(voice_wav_path, aligned_voice, SAMPLE_RATE)
+    print(f"Saved aligned 48 kHz voiceover ({TOTAL_DURATION_SEC:.2f}s) -> {voice_wav_path}")
 
+    # Warm 68 BPM low-pass Lo-Fi Rhodes bed entering cleanly at 0.80s
     music_stereo = build_lofi_chillhop_bed(
         duration_sec=TOTAL_DURATION_SEC, sr=SAMPLE_RATE, bpm=68.0, seed=707
     )
 
+    sfx_l = np.zeros(TOTAL_SAMPLES, dtype=np.float32)
+    sfx_r = np.zeros(TOTAL_SAMPLES, dtype=np.float32)
+    tactile_cues = [
+        ("pop", 0.35, 0.18),       # $1,000 Paycheck Envelope
+        ("blip", 6.50, 0.18),      # -$220 slice
+        ("pop", 14.75, 0.20),      # Boss desk Emerald transition
+        ("thock", 29.65, 0.20),    # Bucket 1 Pizza Box
+        ("blip", 49.18, 0.18),     # Jar 1 Fire Truck / Roads
+        ("thock", 65.50, 0.20),    # Jar 2 8 cents Grandpa Club
+        ("blip", 85.30, 0.18),     # Cold pizza spring tax check
+        ("pop", 108.83, 0.20),     # Bucket 2 401(k) Boss Match
+        ("thock", 137.18, 0.20),   # $160 + $160 match
+        ("blip", 165.16, 0.18),    # $720,000+ Double reveal
+        ("pop", 180.90, 0.20),     # Bucket 3 Tax-Proof Lunchboxes
+        ("thock", 193.44, 0.20),   # Acorn $1K -> Oak $17K
+        ("blip", 251.68, 0.18),    # 3-Lock Doctor HSA Kit
+        ("pop", 281.85, 0.20),     # Bucket 4 4-Step Payday Map
+        ("blip", 319.26, 0.18),    # Pocket Rule bookend
+    ]
+    for name, t_sec, gain in tactile_cues:
+        place_sfx(sfx_l, sfx_r, name, t_sec=t_sec, gain=gain, sr=SAMPLE_RATE)
+    sfx_stem = np.column_stack([sfx_l, sfx_r]).astype(np.float32)
+
     master_wav = os.path.join(OUT_DIR, "master_audio.wav")
     master_mp3 = os.path.join(OUT_DIR, "master_audio.mp3")
 
-    _, telemetry = smart_mix_essay_stems(
+    _, telemetry = smart_mix_hybrid_longform(
         voice=aligned_voice,
         music=music_stereo,
+        sfx=sfx_stem,
         sr=SAMPLE_RATE,
-        music_delay_sec=10.0,
-        music_fade_in_sec=1.0,
-        music_fade_out_sec=0.5,
-        music_speech_offset_db=-13.5,
-        music_showcase_boost_db=5.0,
-        silent_showcase_windows=SILENT_SHOWCASES,
-        target_lufs=-14.2,
-        true_peak_dbfs=-1.0,
+        music_delay_sec=0.80,
+        music_fade_in_sec=0.85,
+        music_fade_out_sec=0.60,
         output_wav_path=master_wav,
         output_mp3_path=master_mp3,
     )
-    print_essay_telemetry_report(telemetry)
+    print_telemetry_report(telemetry)
     return 0
 
 

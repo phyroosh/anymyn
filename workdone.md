@@ -2560,3 +2560,40 @@ Address user review on the first Hybrid contact sheet: eliminate side-column cro
 
 ### 4. Next Steps
 - Watch [`out/learn-money-long-part-2-hybrid-showcase.mp4`](file:///home/phyroosh/anymyn/out/learn-money-long-part-2-hybrid-showcase.mp4) and confirm if you want the rest of `learn-money-long-part-2` rebuilt with this minimalist centered Hybrid rhythm.
+
+
+---
+
+## [Task #56] — Recreated Full Long-Form Ep. 1 & Ep. 2 Masters in Minimalist Centered Hybrid Standard & GitHub Sync
+**Date:** `2026-12-14` | **Status:** Complete & Verified (`PRODUCED` / Ready for YouTube Upload)
+
+### 1. Objective
+Ensure the Minimalist Centered Hybrid Standard (`HybridCenteredStage`, sequential one-after-another reveals, real studio cutouts + smooth Manim vector curves, crisp 3-surface luminance alternation, warm early-entry Lo-Fi Rhodes mix, and 10/10 `ThumbnailStage` packaging) is locked across the pipeline on GitHub, and recreate both `learn-money-long-part-1` and `learn-money-long-part-2` (`1920×1080 @ 60 FPS`, `336.00s` each) end-to-end so both episodes are `PRODUCED` and ready for YouTube upload.
+
+### 2. Changes Implemented
+- **New Studio Cutout Props (`rembg isnet-general-use` + foliage refinement):**
+  - `learn-money-long-part-1`: [`ice_cube_cutout.png`](file:///home/phyroosh/anymyn/public/assets/learn-money-long-part-1/ice_cube_cutout.png) `(734×592)`
+  - `learn-money-long-part-2`: [`acorn_cutout.png`](file:///home/phyroosh/anymyn/public/assets/learn-money-long-part-2/acorn_cutout.png) `(526×499)`, [`oak_tree_cutout.png`](file:///home/phyroosh/anymyn/public/assets/learn-money-long-part-2/oak_tree_cutout.png) `(1024×1024)`, [`doctor_kit_cutout.png`](file:///home/phyroosh/anymyn/public/assets/learn-money-long-part-2/doctor_kit_cutout.png) `(826×621)`.
+- **Hybrid Kit Center-Alignment Polish ([`HybridSubBeatHeadline.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/HybridSubBeatHeadline.tsx)):**
+  - Updated `align === "center"` to omit un-entered spans (`frame < offset && !isInitial`) so active headline phrases always center horizontally around `x = 960`, and expanded serif italic padding + flex gap (`0.32em`) to eliminate glyph collisions.
+- **Part 1 Recreation (`LearnMoneyLongPart1` — `learn-money-long-part-1`):**
+  - Audio ([`build_learn_money_long_part_1_audio.py`](file:///home/phyroosh/anymyn/scripts/build_learn_money_long_part_1_audio.py)): Upgraded to `smart_mix_hybrid_longform` (`48 kHz` stereo, `0.80s` warm Rhodes bed entry, restrained micro-tactile accents, `-13.2 LUFS`, `-0.50 dBFS` Peak, `+16.6 dB` Voice-to-Music).
+  - Scenes ([`constants.ts`](file:///home/phyroosh/anymyn/src/learn-money-long-part-1/constants.ts), [`LearnMoneyLongPart1.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-1/LearnMoneyLongPart1.tsx), `src/learn-money-long-part-1/scenes/Scene01..Scene06.tsx`): Replaced legacy scene renderer with 6 Whisper-locked `HybridCenteredStage` chapters (`336.00s` = `20,160` frames). Removed unused legacy `SceneProps.tsx`.
+- **Part 2 Recreation (`LearnMoneyLongPart2` — `learn-money-long-part-2`):**
+  - Audio ([`build_learn_money_long_part_2_audio.py`](file:///home/phyroosh/anymyn/scripts/build_learn_money_long_part_2_audio.py)): Replaced `365s` zero-SFX essay mix with natural unshifted `336.00s` (`328.48s` VO + `7.52s` resolving tail) via `smart_mix_hybrid_longform` (`-13.2 LUFS`, `-0.50 dBFS` Peak, `+16.9 dB` Voice-to-Music).
+  - Scenes ([`constants.ts`](file:///home/phyroosh/anymyn/src/learn-money-long-part-2/constants.ts), [`LearnMoneyLongPart2.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-2/LearnMoneyLongPart2.tsx), `src/learn-money-long-part-2/scenes/Scene01..Scene07.tsx`): Replaced math-essay scenes and bottom captions with 7 sequential `HybridCenteredStage` chapters (`Paycheck -> Boss Match & 4 Jars -> Pizza & Fire Truck -> 8¢ Grandpa Club & Cold Pizza -> 401(k) $720K+ -> Acorn/Oak & 3-Lock HSA Kit -> 4-Step Payday Map`).
+
+### 3. Verification & Evidence
+- `python3 scripts/build_learn_money_long_part_1_audio.py`: `-13.2 LUFS`, `-0.50 dBFS`, `+16.6 dB` Voice-to-Music (`Intelligibility QA: [PASS]`, `Loudness QA: [PASS]`).
+- `python3 scripts/build_learn_money_long_part_2_audio.py`: `-13.2 LUFS`, `-0.50 dBFS`, `+16.9 dB` Voice-to-Music (`Intelligibility QA: [PASS]`, `Loudness QA: [PASS]`).
+- `audit_longform_stills.py`: Part 1 (`f18304` `ActiveStd=41.0 MarginStd=1.0 -> [PASS]`; 10-frame sweep `[ALL PASS]`) & Part 2 (`f11002` `ActiveStd=35.1 MarginStd=1.0 -> [PASS]`; 10-frame sweep `[ALL PASS]`).
+- Full MP4 Renders: [`out/learn-money-long-part-1-master.mp4`](file:///home/phyroosh/anymyn/out/learn-money-long-part-1-master.mp4) and [`out/learn-money-long-part-2-master.mp4`](file:///home/phyroosh/anymyn/out/learn-money-long-part-2-master.mp4) (`28 MB`), both `1920×1080 @ 60.0 FPS`, `336.000s`.
+- Thumbnails registered via `audit_thumbnail.py --register`: Part 1 (`1280×720`, `1,125,386 bytes`, `CLEAR`) & Part 2 (`1280×720`, `1,136,064 bytes`, `CLEAR`).
+- `audit_script.py --format longform`: Part 1 `PASS (100/100, Grade 3.25)` & Part 2 `PASS (100/100, Grade 4.18)`.
+- `metadata_generator.js --audit` & `localization_manager.js audit`: Both `100/100` & `PASS (0 errors, 0 warnings)`.
+- Visual QC (`read_file` on both 12-tile `contact_sheet.png`s) + `finalize_episode.py --certify-qc`: Both episodes marked **`PRODUCED (QC verified)`** (`Part 1: -13.3 LUFS / -0.5 dBFS`, `Part 2: -13.2 LUFS / -0.4 dBFS`).
+- `npm run lint` (`eslint src && tsc`): exited `0` (0 errors, 0 warnings).
+- `python3 scripts/test_longform_pipeline.py`: `Ran 3 tests in 0.020s — OK`.
+
+### 4. Next Steps
+- Both `learn-money-long-part-1` and `learn-money-long-part-2` are certified `PRODUCED` and ready for YouTube upload from the Localhost Studio Control Center (`./studio.sh` -> `http://127.0.0.1:4242`).

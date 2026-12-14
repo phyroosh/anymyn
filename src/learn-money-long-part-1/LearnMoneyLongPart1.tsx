@@ -1,152 +1,51 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
-import { LongformSceneRenderer } from "../kit/longform";
-import { EntranceStyle, RevealStyle } from "../kit/media/types";
-import { COLORS } from "../kit/scene/types";
-import { SCENE_ASSETS } from "./assetManifest";
-import { FINANCE_THEME, SCENES, VIDEO_CONFIG } from "./constants";
-import {
-  Scene01GlassBoxOverlay,
-  Scene02ShrinkingCartOverlay,
-  Scene04NormalBankOverlay,
-  Scene05ShieldJarOverlay,
-  Scene07BankFlipOverlay,
-  Scene08CreditCardSpoonOverlay,
-  Scene11LemonadeOwnerOverlay,
-  Scene12PicnicBasketOverlay,
-  SceneProps,
-} from "./SceneProps";
+import { VIDEO_CONFIG } from "./constants";
+import { Scene01GlassBox } from "./scenes/Scene01GlassBox";
+import { Scene02BankVsShield } from "./scenes/Scene02BankVsShield";
+import { Scene03DebtSnowball } from "./scenes/Scene03DebtSnowball";
+import { Scene04CompanySnowball } from "./scenes/Scene04CompanySnowball";
+import { Scene05KitchenJars } from "./scenes/Scene05KitchenJars";
+import { Scene06PocketRule } from "./scenes/Scene06PocketRule";
 
-const getSceneVisualConfig = (
-  sceneId: number
-): {
-  fallbackHero: React.ReactNode;
-  foregroundOverlay?: React.ReactNode;
-  revealStyle?: RevealStyle;
-  entranceStyle?: EntranceStyle;
-  showOutline?: boolean;
-  outlineColor?: string;
-  accentColor?: string;
-  cutoutMaxWidth?: number;
-  cutoutMaxHeight?: number;
-} => {
-  switch (sceneId) {
-    case 1:
-      return {
-        entranceStyle: "spring_pop",
-        showOutline: true,
-        outlineColor: COLORS.darkCyan,
-        accentColor: COLORS.darkCyan,
-        cutoutMaxWidth: 500,
-        cutoutMaxHeight: 360,
-        foregroundOverlay: <Scene01GlassBoxOverlay />,
-        fallbackHero: <Scene01GlassBoxOverlay />,
-      };
-    case 2:
-      return {
-        entranceStyle: "slide_right",
-        showOutline: true,
-        outlineColor: COLORS.lightText,
-        accentColor: COLORS.lightCrimson,
-        cutoutMaxWidth: 460,
-        cutoutMaxHeight: 400,
-        foregroundOverlay: <Scene02ShrinkingCartOverlay />,
-        fallbackHero: <Scene02ShrinkingCartOverlay />,
-      };
-    case 4:
-      return {
-        entranceStyle: "spring_pop",
-        showOutline: true,
-        outlineColor: COLORS.darkCrimson,
-        accentColor: COLORS.darkCrimson,
-        cutoutMaxWidth: 400,
-        cutoutMaxHeight: 360,
-        foregroundOverlay: <Scene04NormalBankOverlay />,
-        fallbackHero: <Scene04NormalBankOverlay />,
-      };
-    case 5:
-      return {
-        entranceStyle: "spring_pop",
-        showOutline: true,
-        outlineColor: COLORS.lightMint,
-        accentColor: COLORS.lightMint,
-        cutoutMaxWidth: 390,
-        cutoutMaxHeight: 390,
-        foregroundOverlay: <Scene05ShieldJarOverlay />,
-        fallbackHero: <Scene05ShieldJarOverlay />,
-      };
-    case 7:
-      return {
-        revealStyle: "editorial_arch",
-        accentColor: COLORS.darkCyan,
-        foregroundOverlay: <Scene07BankFlipOverlay />,
-        fallbackHero: <Scene07BankFlipOverlay />,
-      };
-    case 8:
-      return {
-        entranceStyle: "slide_left",
-        showOutline: true,
-        outlineColor: COLORS.lightCrimson,
-        accentColor: COLORS.lightCrimson,
-        cutoutMaxWidth: 420,
-        cutoutMaxHeight: 320,
-        foregroundOverlay: <Scene08CreditCardSpoonOverlay />,
-        fallbackHero: <Scene08CreditCardSpoonOverlay />,
-      };
-    case 11:
-      return {
-        revealStyle: "diagonal_wipe",
-        accentColor: COLORS.darkResolutionCyan,
-        foregroundOverlay: <Scene11LemonadeOwnerOverlay />,
-        fallbackHero: <Scene11LemonadeOwnerOverlay />,
-      };
-    case 12:
-      return {
-        entranceStyle: "spring_pop",
-        showOutline: true,
-        outlineColor: COLORS.lightMint,
-        accentColor: COLORS.lightMint,
-        cutoutMaxWidth: 450,
-        cutoutMaxHeight: 420,
-        foregroundOverlay: <Scene12PicnicBasketOverlay />,
-        fallbackHero: <Scene12PicnicBasketOverlay />,
-      };
-    default:
-      return { fallbackHero: <SceneProps sceneId={sceneId} /> };
-  }
-};
-
+/**
+ * Learn Money Like a Baby — Ep. 1: The Whole Money Game From Zero
+ * Recreated in the Minimalist Centered Hybrid Standard (1920x1080 @ 60 FPS, 336.00s)
+ */
 export const LearnMoneyLongPart1: React.FC = () => {
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.darkBg }}>
-      <Audio src={staticFile(VIDEO_CONFIG.audioSrc ?? "audio/learn-money-long-part-1/master_audio.mp3")} volume={1} />
+    <AbsoluteFill style={{ backgroundColor: "#090C18" }}>
+      <Audio src={staticFile(VIDEO_CONFIG.audioSrc)} />
 
-      {SCENES.map((scene) => {
-        const cfg = getSceneVisualConfig(scene.id);
-        return (
-          <Sequence
-            key={scene.id}
-            from={scene.startFrame}
-            durationInFrames={scene.durationFrames}
-            name={`Scene_${String(scene.id).padStart(2, "0")}_${scene.slug}`}
-          >
-            <LongformSceneRenderer
-              scene={scene}
-              assetBundle={SCENE_ASSETS[scene.id]}
-              brandTheme={FINANCE_THEME}
-              revealStyle={cfg.revealStyle}
-              entranceStyle={cfg.entranceStyle}
-              foregroundOverlay={cfg.foregroundOverlay}
-              showOutline={cfg.showOutline}
-              outlineColor={cfg.outlineColor}
-              accentColor={cfg.accentColor}
-              cutoutMaxWidth={cfg.cutoutMaxWidth}
-              cutoutMaxHeight={cfg.cutoutMaxHeight}
-              fallbackHero={cfg.fallbackHero}
-            />
-          </Sequence>
-        );
-      })}
+      {/* 1. Glass Box -> Cart -> Inflation Prices -> Melting Ice Cube (0..2658f) */}
+      <Sequence durationInFrames={2658}>
+        <Scene01GlassBox />
+      </Sequence>
+
+      {/* 2. Sleepy Bank vs. High-Yield Shield Jar ($400 vs $4,802 = 12x) (2658..5526f) */}
+      <Sequence from={2658} durationInFrames={2868}>
+        <Scene02BankVsShield />
+      </Sequence>
+
+      {/* 3. Rule 2: Uphill Debt Snowball ($1,000 setup -> $1,800 paid) (5526..9504f) */}
+      <Sequence from={5526} durationInFrames={3978}>
+        <Scene03DebtSnowball />
+      </Sequence>
+
+      {/* 4. Rule 3: Downhill 500-Company Snowball ($100/mo -> $220K+ / 6x) (9504..14658f) */}
+      <Sequence from={9504} durationInFrames={5154}>
+        <Scene04CompanySnowball />
+      </Sequence>
+
+      {/* 5. Rule 4: The Three Kitchen Jars ($50 Today / $30 Umbrella / $20 Snowball) (14658..19140f) */}
+      <Sequence from={14658} durationInFrames={4482}>
+        <Scene05KitchenJars />
+      </Sequence>
+
+      {/* 6. Pocket Rule Bookend (19140..20160f) */}
+      <Sequence from={19140} durationInFrames={1020}>
+        <Scene06PocketRule />
+      </Sequence>
     </AbsoluteFill>
   );
 };

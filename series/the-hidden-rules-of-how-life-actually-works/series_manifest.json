@@ -22,7 +22,7 @@
   "narrativeIdentityNotes": "Curious 10-Year-Old standard, spoken delivery, retention-engineered open loops",
   "educationalRoadmap": [],
   "createdAt": "2026-12-03T08:22:00.896Z",
-  "updatedAt": "2026-12-14T11:01:05.064Z",
+  "updatedAt": "2026-12-14T13:47:58.095Z",
   "episodes": [
     {
       "episodeId": "ep_ad2d4ecd2c27",
@@ -71,7 +71,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-03T08:22:01.035Z",
-      "updatedAt": "2026-12-14T11:01:04.203Z",
+      "updatedAt": "2026-12-14T13:47:57.283Z",
       "completedAt": "2026-12-03T08:36:25.555Z"
     },
     {
@@ -116,7 +116,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-04T15:46:42.685Z",
-      "updatedAt": "2026-12-14T11:01:04.335Z",
+      "updatedAt": "2026-12-14T13:47:57.407Z",
       "completedAt": "2026-12-04T16:16:58.575Z"
     },
     {
@@ -161,7 +161,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-04T20:04:32.530Z",
-      "updatedAt": "2026-12-14T11:01:04.474Z",
+      "updatedAt": "2026-12-14T13:47:57.539Z",
       "completedAt": "2026-12-04T20:43:22.120Z"
     },
     {
@@ -206,7 +206,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-07T13:23:20.119Z",
-      "updatedAt": "2026-12-14T11:01:04.605Z",
+      "updatedAt": "2026-12-14T13:47:57.683Z",
       "completedAt": "2026-12-07T13:42:52.993Z"
     },
     {
@@ -251,7 +251,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-08T07:47:15.223Z",
-      "updatedAt": "2026-12-14T11:01:04.737Z",
+      "updatedAt": "2026-12-14T13:47:57.822Z",
       "completedAt": "2026-12-08T08:27:19.899Z"
     },
     {
@@ -302,7 +302,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-09T01:27:01.108Z",
-      "updatedAt": "2026-12-14T11:01:04.878Z",
+      "updatedAt": "2026-12-14T13:47:57.958Z",
       "completedAt": "2026-12-09T01:35:59.698Z"
     },
     {
@@ -353,7 +353,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-09T07:16:46.732Z",
-      "updatedAt": "2026-12-14T11:01:05.063Z",
+      "updatedAt": "2026-12-14T13:47:58.094Z",
       "completedAt": "2026-12-09T07:33:22.394Z"
     }
   ]
