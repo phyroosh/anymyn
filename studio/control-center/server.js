@@ -1,3 +1,20 @@
+// Strip ephemeral IDE session proxy env vars before loading googleapis/gaxios so the
+// long-lived Studio server never breaks with ECONNREFUSED after an IDE restart.
+if (
+  (process.env.NODE_EXTRA_CA_CERTS || '').startsWith('/tmp/proxy_cert_') ||
+  (process.env.SSL_CERT_FILE || '').startsWith('/tmp/proxy_cert_') ||
+  Boolean(process.env.ANTIGRAVITY_SOURCE_METADATA)
+) {
+  for (const k of [
+    'HTTP_PROXY', 'HTTPS_PROXY', 'http_proxy', 'https_proxy', 'ALL_PROXY', 'all_proxy',
+    'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE', 'CURL_CA_BUNDLE', 'GIT_SSL_CAINFO',
+    'REQUESTS_CA_BUNDLE', 'PIP_CERT', 'AWS_CA_BUNDLE', 'npm_config_cafile',
+    'GRPC_DEFAULT_SSL_ROOTS_FILE_PATH'
+  ]) {
+    delete process.env[k];
+  }
+}
+
 const express = require('express');
 const cors = require('cors');
 const path = require('path');

@@ -21,4 +21,13 @@ if command -v lsof >/dev/null 2>&1; then
   fi
 fi
 
+# Strip ephemeral IDE sandbox proxy variables when paired with /tmp/proxy_cert_*
+# so long-lived Studio server survives IDE restarts without ECONNREFUSED on Google APIs.
+if [[ "${NODE_EXTRA_CA_CERTS:-}" == /tmp/proxy_cert_* ]] || [[ "${SSL_CERT_FILE:-}" == /tmp/proxy_cert_* ]] || [[ -n "${ANTIGRAVITY_SOURCE_METADATA:-}" ]]; then
+  unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy ALL_PROXY all_proxy \
+        NODE_EXTRA_CA_CERTS SSL_CERT_FILE CURL_CA_BUNDLE GIT_SSL_CAINFO \
+        REQUESTS_CA_BUNDLE PIP_CERT AWS_CA_BUNDLE npm_config_cafile \
+        GRPC_DEFAULT_SSL_ROOTS_FILE_PATH
+fi
+
 exec node studio/control-center/server.js "$@"

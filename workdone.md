@@ -2624,3 +2624,24 @@ Diagnose and resolve why YouTube uploads failed with `invalid_grant` even after 
 - Live YouTube Data API v3 (`youtube.channels.list({ mine: true })`) via `getOAuthClient(4242, ...)`:
   - `anymyn-finance` -> `UCErtMW3bYySt662FiE0R3eQ` (`Green Matter`) — OK.
   - `lifethingsxd` -> `UCsRmyC_93fGmQSk3rMJa9pA` (`Life Things`) — OK.
+
+
+---
+
+## [Task #58] — Fix `ECONNREFUSED 127.0.0.1:<port>` on YouTube Upload & OAuth Reconnect
+**Date:** `2026-12-15` | **Status:** Complete & Verified
+
+### 1. Objective
+Resolve `request to https://oauth2.googleapis.com/token failed, reason: connect ECONNREFUSED 127.0.0.1:39951` when uploading videos or clicking Reconnect in ANYMYN Studio (`http://127.0.0.1:4242`).
+
+### 2. Root Cause & Changes Implemented
+- **Root Cause:** Launching `./studio.sh` or `node studio/control-center/server.js` from inside an agent shell caused the long-lived background Studio daemon to inherit ephemeral session `HTTP_PROXY` / `HTTPS_PROXY` (`http://127.0.0.1:<port>`) and `/tmp/proxy_cert_*.pem` env vars. When that ephemeral port closed across IDE/server restarts, `googleapis`/`gaxios` in the still-running Studio server routed OAuth token exchange & video uploads through the dead loopback port (`ECONNREFUSED 127.0.0.1:39951`).
+- **Fix ([`studio.sh`](file:///home/phyroosh/anymyn/studio.sh), [`studio/control-center/server.js`](file:///home/phyroosh/anymyn/studio/control-center/server.js)):**
+  - Cleared ephemeral IDE sandbox proxy & CA bundle env vars (`HTTP_PROXY`, `HTTPS_PROXY`, `http_proxy`, `https_proxy`, `ALL_PROXY`, `all_proxy`, `NODE_EXTRA_CA_CERTS`, `SSL_CERT_FILE`, etc.) when paired with `/tmp/proxy_cert_*` or `ANTIGRAVITY_SOURCE_METADATA` both in `studio.sh` and at line 1 of `studio/control-center/server.js` before `googleapis` loads.
+  - Replaced the lingering server PID (`133788`/`156699`) cleanly via `studio.sh` on `127.0.0.1:4242`.
+
+### 3. Verification & Evidence
+- Inspected `/proc/204469/environ`: zero `HTTP_PROXY` / `HTTPS_PROXY` / `/tmp/proxy_cert_*` variables present.
+- Verified startup log `/tmp/anymyn_studio.log`: live Google token refresh & sync succeeded (`[YouTube Auth] Refreshed tokens received from Google (anymyn-finance)`, `Found 18 videos in uploads playlist`).
+- `node studio/control-center/test_multichannel_suite.js`: `16 passed, 0 failed`.
+- `node studio/control-center/test_upload_first_suite.js`: `12 Passed, 0 Failed`.
