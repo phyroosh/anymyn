@@ -6,44 +6,44 @@
   "status": "ai_generated",
   "isApproved": false,
   "isEditedByHuman": false,
-  "generatedAt": "2026-12-14T13:46:20.414Z",
-  "updatedAt": "2026-12-14T13:46:20.414Z",
-  "title": "Where Your Paycheck Actually Goes (4 Hidden Buckets)",
-  "recommendedTitle": "Where Your Paycheck Actually Goes (4 Hidden Buckets)",
+  "generatedAt": "2026-12-15T10:56:39.482Z",
+  "updatedAt": "2026-12-15T10:56:39.482Z",
+  "title": "The 4 Hidden Buckets in Every Paycheck",
+  "recommendedTitle": "The 4 Hidden Buckets in Every Paycheck",
   "alternativeTitles": [
-    "Why Your $1,000 Paycheck Shrinks to $780 Instantly",
-    "Stop Walking Past Free Boss Match Money Every Payday",
-    "The 4-Step Payday Routine Every Smart Worker Uses",
+    "Where Your Paycheck Actually Goes",
+    "Stop Walking Past Free Boss Cash",
+    "Why Your Paycheck Shrinks Before You See It",
     "Where Every Paycheck Dollar Goes (4 Hidden Buckets)"
   ],
   "titleAngles": [
     {
       "angle": "Curiosity Gap",
-      "title": "Where Your Paycheck Actually Goes (4 Hidden Buckets)",
-      "charCount": 52,
-      "thumbnailHook": "PIZZA BOX MYSTERY",
-      "rationale": "Triggers immediate curiosity about missing paycheck dollars by comparing payroll deductions to a shared pizza box."
+      "title": "Where Your Paycheck Actually Goes",
+      "charCount": 33,
+      "thumbnailHook": "PIZZA BOX SECRET",
+      "rationale": "Triggers immediate curiosity for first-time earners watching their gross pay shrink."
     },
     {
       "angle": "Extreme Specificity",
-      "title": "Why Your $1,000 Paycheck Shrinks to $780 Instantly",
-      "charCount": 50,
-      "thumbnailHook": "DISAPPEARING CASH",
-      "rationale": "Uses exact dollar figures to hook financial viewers searching for payroll tax and withholding explanations."
+      "title": "The 4 Hidden Buckets in Every Paycheck",
+      "charCount": 38,
+      "thumbnailHook": "FOUR MYSTERY JARS",
+      "rationale": "Leverages numbers and concrete buckets to promise an organized system."
     },
     {
       "angle": "Contrarian / Secret",
-      "title": "Stop Walking Past Free Boss Match Money Every Payday",
-      "charCount": 52,
-      "thumbnailHook": "FREE MATCHING CASH",
-      "rationale": "Leverages loss aversion by exposing the thousands of dollars workers leave on the table by ignoring employer matches."
+      "title": "Stop Walking Past Free Boss Cash",
+      "charCount": 32,
+      "thumbnailHook": "DOUBLE YOUR MONEY",
+      "rationale": "Calls out a massive blind spot that average workers ignore on payday."
     },
     {
       "angle": "High-Stakes Challenge",
-      "title": "The 4-Step Payday Routine Every Smart Worker Uses",
-      "charCount": 49,
-      "thumbnailHook": "TAX PROOF LUNCHBOX",
-      "rationale": "Promises a tactical framework that transforms confusing tax rules and retirement accounts into a simple step-by-step map."
+      "title": "Why Your Paycheck Shrinks Before You See It",
+      "charCount": 43,
+      "thumbnailHook": "MISSING MONEY MYSTERY",
+      "rationale": "Frames routine payroll deductions as a high-stakes mystery to solve."
     },
     {
       "angle": "Curiosity Gap",
@@ -53,9 +53,9 @@
       "rationale": "Front-loads the core paradox inside the first 50 characters so mobile and Shorts feeds cannot truncate the hook."
     }
   ],
-  "thumbnailHook": "PIZZA BOX MYSTERY",
-  "engagementPrompt": "Which of the four paycheck buckets surprised you the most?",
-  "description": "Ever wonder why your paycheck shrinks before hitting your bank account? Discover how payroll FICA taxes, employer 401(k) matches, and tax-free HSA and Roth IRA limits shape every dollar.\n\nBreak down US payroll deductions, employer 401(k) matching rules, and tax-advantaged accounts like Roth IRAs and HSAs using simple visual models.\n\n💬 Which of the four paycheck buckets surprised you the most?\n\nSERIES: Learn Money Like a Baby — Part 2\nPrevious Episode (Part 1): The Whole Money Game From Zero (4 Rules Nobody Taught You)\nUp Next: Part 3 in the Learn Money Like a Baby series\n\nTIMESTAMPS:\n00:00 The $1,000 Paycheck Mystery\n00:14 Four Simple Kitchen Jars\n00:29 Bucket 1: The Two Tax Jars\n00:48 Where Tax Slices Go & Cold Pizza\n01:48 Bucket 2: The 401(k) Boss Match\n03:00 Bucket 3: Tax-Proof Lunchboxes\n04:41 Bucket 4: Your 4-Step Payday Map\n\nRESEARCH & DATA SOURCES:\n• Payroll FICA Rate (SSA / IRS 2026)\n• Official 2026 IRS Contribution Limits\n\nDISCLAIMER:\nThis video is produced for educational and informational purposes only. It does not constitute individual financial, investment, or tax advice.\n\n#PersonalFinance #FinancialLiteracy #MoneyTips",
+  "thumbnailHook": "FOUR MYSTERY JARS",
+  "engagementPrompt": "What is the most surprising deduction you discovered on your very first paycheck?",
+  "description": "Ever wonder why your paycheck shrinks before it hits your bank account? Uncover the four hidden buckets taking slices from your gross pay, master FICA taxes, and claim your free boss match.\n\nLearn how US payroll deductions, federal withholding, employer 401(k) matches, and triple-tax-free HSA accounts work from day one to protect your hard-earned money.\n\n💬 What is the most surprising deduction you discovered on your very first paycheck?\n\nSERIES: Learn Money Like a Baby — Part 2\nPrevious Episode (Part 1): The Whole Money Game From Zero (4 Rules Nobody Taught You) (https://youtu.be/rWNeUXp9y5A)\nUp Next: Part 3 in the Learn Money Like a Baby series\n\nTIMESTAMPS:\n00:00 The $1,000 Paycheck Mystery\n00:14 Four Simple Kitchen Jars\n00:29 Bucket 1: The Two Tax Jars\n00:48 Where Tax Slices Go & Cold Pizza\n01:48 Bucket 2: The 401(k) Boss Match\n03:00 Bucket 3: Tax-Proof Lunchboxes\n04:41 Bucket 4: Your 4-Step Payday Map\n\nRESEARCH & DATA SOURCES:\n• Payroll FICA Rate (SSA / IRS 2026)\n• Official 2026 IRS Contribution Limits\n\nDISCLAIMER:\nThis video is produced for educational and informational purposes only. It does not constitute individual financial, investment, or tax advice.\n\n#PersonalFinance #Paycheck #FinancialLiteracy #MoneyTips",
   "chapters": [
     {
       "time": "00:00",
@@ -96,18 +96,18 @@
   "tags": [
     "paycheck breakdown",
     "fica tax explained",
-    "employer match 401k",
-    "roth ira limits 2026",
-    "hsa triple tax free",
-    "how paychecks work",
+    "401k employer match",
+    "roth ira limits",
+    "hsa tax benefits",
+    "first paycheck guide",
     "payroll deductions",
-    "personal finance basics",
-    "retirement accounts",
+    "how taxes work",
+    "money management basics",
+    "personal finance for beginners",
     "tax advantage accounts",
+    "take home pay",
     "where every paycheck dollar goes",
-    "payroll taxes",
-    "401k match",
-    "roth ira"
+    "payroll taxes"
   ],
   "category": "27",
   "language": "en",
@@ -118,6 +118,7 @@
   "localizationProfile": "usa",
   "hashtags": [
     "#PersonalFinance",
+    "#Paycheck",
     "#FinancialLiteracy",
     "#MoneyTips"
   ],
@@ -142,8 +143,8 @@
     "issues": [],
     "warnings": [],
     "metrics": {
-      "titleLength": 52,
-      "aboveFoldLength": 186,
+      "titleLength": 38,
+      "aboveFoldLength": 189,
       "tagsCount": 14,
       "chaptersCount": 7,
       "anglesCount": 5

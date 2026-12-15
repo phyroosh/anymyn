@@ -1,45 +1,39 @@
-# Programmatic Visual Essay Blueprint — `learn-money-long-part-2`
+# Remotion Visual Choreographer Blueprint — `learn-money-long-part-2`
 **Title:** Where Every Paycheck Dollar Goes (4 Hidden Buckets)  
-**Format:** `1920×1080` (`16:9`, `1.5×` scaled from `1280×720` baseline) @ `60.000 fps` CFR, `48 kHz` Stereo  
-**Total Duration:** `365.00s` (`21,900 frames`) — `328.48s` Koda VO + `2× 6.00s` Silent Visual Showcases + `24.52s` Calm Outro  
-**Aesthetic Lineage:** 3Blue1Brown / Manim Programmatic Visual Essay (`src/kit/longform/essay/`)
+**Format:** `1920×1080` (`16:9` Widescreen) @ `60.000 fps` CFR, `48 kHz` Stereo  
+**Total Duration:** `336.00s` (`20,160 frames`) — `328.48s` Koda VO + `7.52s` calm resolving tail  
+**Directing Standard:** `remotion-visual-choreographer` (2–3.5s connected beats, `24–36f` smooth `Easing.out(cubic)` cross-morphs, critically damped `damping >= 24` springs, 3-layer focus: 1 hero cutout + 1 procedural glass/UI + 1 `HybridEditorialStack` headline, continuous camera drift).
 
 ---
 
-## 1. Canvas & Tri-Color Semantic Lock
-- **Base Canvas:** Deep Midnight Navy `#0B0E20` (`rgb(11, 14, 32)`) + `1px` `#1D2038` Cartesian grid (`0%` grain, vignette, bloom, shadows, camera shake, or spring bounce).
-- **Typography:** `CMU Serif` Regular (`500` optical weight, never bold) + MathJax SVG `WriteLaTeX` (`CMMI` italic variables) + `tabular-nums` live counters/bars.
-- **Tri-Color Semantic Lock (Locked Across Every Diagram, Equation, Table, Bar & Caption):**
-  - **Gold `#EFC565` (Concept A / Free Wealth & Growth):** Boss Match (`+$160`), `$729,384` Matched Snowball, Acorn->Oak (`$17,449`), `$200` Upfront Seed Tax, 3-Lock Tax-Free HSA (`$4,400/yr`), Steps 1 & 3.
-  - **Sky Blue `#59C0DF` (Concept B / Your Effort & Shield):** `$780` Take-Home Pay, `$160` Employee Deposit, `$364,692` Solo Snowball, Rainy-Day Shield (`Step 2`).
-  - **Coral `#E07890` (Concept C / Taxes & Shrinkage):** `-$220` Missing Paycheck, `$143.50` Town/Country Tax, `$76.50` (`8¢/$1`) FICA Health & Grandpa Club, `$3,490` Deferred Oak Tax Bill.
+## 1. 3-Layer Visual Philosophy & Continuity
+- **Layer 1 (Environment):** `ChoreoScene` alternating **light-studio surfaces only** — `studio` (`#F4F6FA`), `sage` (`#EDF6F1`), `cream` (`#FAF7F0`), `sky` (`#EEF5FB`) — with subtle `1px` grid + continuous sub-pixel `translate3d` `driftIn` / `driftOut` / `floatPan` camera motion (zero dark themes, zero jarring shakes).
+- **Layer 2 (Hero Cutout):** `GlideCutout` (`Easing.out(cubic)` over `26f`, full sub-pixel `translate3d`, soft ambient shadow, gentle hover).
+- **Layer 3 (Procedural Motion UI + Typography):** Pure minimalist `TranslucentGlassCase` (crystal glass enclosure with zero extra top pills/text), `SmoothProgressGauge`, `SmoothYearRoll`, `SmoothGlassJar`, `SmoothGlassLock`, paired with ANYMYN's zero-jump `HybridEditorialStack` (`monument` / `prestige` italic / `authority` / `human`).
+- **Overlapping Cross-Morphs (`SmoothMorphSlot`):** Consecutive visual moments overlap by `18–28f` with `Easing.out(Easing.cubic)` exit scaling (`1.0 -> 0.96`) so scenes flow seamlessly like one continuous camera.
 
 ---
 
-## 2. Audio Mixing & Silent Visual Showcases (`smart_mix_essay_stems`)
-- **Strict Zero-SFX Policy:** `0` whooshes, clicks, pops, chimes, or risers.
-- **`00:00.00 – 00:10.00` (`f00000 – f00600`):** 100% dry baritone voiceover (zero music).
-- **`00:10.00 – 00:11.00` (`f00600 – f00660`):** `68 BPM` low-pass Lo-Fi Chillhop Rhodes bed fades in (`60f` cosine ramp), sitting `-13.5 dB` under active speech.
-- **Silent Visual Showcase #1 (`02:49.53 – 02:55.53` | `f10172 – f10532`, `6.00s`):** Inserted cleanly at Whisper `[▮▮]` pause after *"past $720,000."* Lo-fi bed rises `+5.0 dB` while the 30-year compounding curves and `LiveBarMeters` sweep smoothly to `$729,384` vs `$364,692`.
-- **Silent Visual Showcase #2 (`03:56.38 – 04:02.38` | `f14183 – f14543`, `6.00s`):** Inserted cleanly at Whisper `[▮▮]` pause after *"nearly 3,500 bucks later?"* Lo-fi bed rises `+5.0 dB` while the Acorn->Oak growth curve displays the `$200` Gold vs `$3,490` Coral tax gap.
-- **`06:04.50 – 06:05.00` (`f21870 – f21900`):** `30f` clean music fade-out (`-14.2 LUFS`, `-1.0 dBTP`).
-
----
-
-## 3. Continuous-Canvas Chapter Map & Transitions
-
-| # | Scene / Chapter | Timeline (`60 FPS`) | Transition / Continuity | Left Pane (Geometric) | Right Pane / Center (Algebra, Tables, Cards) |
-|:-:|:---|:---|:---|:---|:---|
-| **0** | `hook` | `0.00s–29.65s` (`f0–f1779`) | `12f` `#0B0E20` blank -> 2-line premise -> `36f` breather -> Origin Circle -> `ChapterReset` | Centered `$1,000` vector ring morphs into `$780` Blue + `-$220` Coral + `+$160` Gold | 2-line premise card (`"A $1,000 paycheck hits your desk."` / `"Only $780 arrives."`), closing on Thesis Card `"Where does every dollar go?"` |
-| **1** | `1 Bucket one: the two tax jars` | `29.65s–108.83s` (`f1779–f6530`) | `ChapterResetEnvelope` (`30f` fade out -> breather) | 10-slice circular vector ring + **Ghosted `28%` full ring**; 2 Coral sectors peel into Town & FICA arcs | `WriteLaTeX` deduction (`$1000 - $143.50 - $76.50 = $780`), `LiveBarMeters` (`tabular-nums`), `ProofStrikeout` on Spring Check myth |
-| **2** | `2 Bucket two: the employer match` | `108.83s–186.90s` (`f6530–f11214`) | `ChapterResetEnvelope` (hosts **Silent Showcase #1**) | `$160` Blue + `$160` Gold vectors feed 30-year compounding plot with **Ghosted solo curve** | `WriteLaTeX` `$160 + $160 = $320/mo`, continuous `LiveBarMeters` sweep (`$364,692` vs `$729,384`) |
-| **3** | `3 Bucket three: seed vs. tree` | `186.90s–259.25s` (`f11214–f15555`) | `ChapterReset` in; **NO clear out** (hosts **Silent Showcase #2**) | Acorn `$1,000` -> Oak `$17,449` exponential growth curve & node pulse | Roth vs. Traditional table + `HighlightGlide` (`$200` Gold vs `$3,490` Coral) + `ProofStrikeout` on Choice 2 |
-| **4** | `4 The three-lock doctor vault` | `259.25s–293.85s` (`f15555–f17631`) | **In-Place Spatial Continuity** (`24f` `ChapterHeader` crossfade only) | Same left-pane tax curve transforms **in-place** with 3 concentric shield rings (`HSA`) | Right table morphs **in-place** into 3-Lock Matrix (`Normal` / `Roth` / `HSA`), `HighlightGlide` across 3 `"$0 Tax"` rows |
-| **5** | `5 The four-step payday map` | `293.85s–327.70s` (`f17631–f19662`) | `ChapterResetEnvelope` | 4 vertical bucket nodes connected by sequential `GrowArrow` flow vectors | `HighlightGlide` + `WriteLaTeX` stepping `1 Match -> 2 Shield -> 3 Seed & HSA -> 4 Free Spend` |
-| **6** | `verdict-bookend` | `327.70s–340.50s` (`f19662–f20430`) | Rapid centered compression (`12f` breathers) | Bookend `$1,000` circle cleanly partitioned into the 4 semantic buckets | Refuted spreadsheet (`ProofStrikeout`) -> `"Four buckets. One order."` -> **Gold `#EFC565` Punchline Card** -> Bookend |
-| **7** | `outro-sequence` | `340.50s–365.00s` (`f20430–f21900`) | `ChapterResetEnvelope` + `30f` music fade-out | `EssayEmblemCTA`: `45°/s` linear CCW spinning triad logo | 4-line calm takeaway (`10.0s`) -> 4-item sequel teaser list (`9px` Gold/Blue/Coral/White bars, `8.5s`) -> 2-line CTA (`6.0s`) |
-
----
-
-## 4. Visual Lead-In Discipline (`8–16 frames` @ 60 FPS)
-Every `WriteLaTeX`, `GrowArrow`, `ArcSweep`, `HighlightGlide`, and `ProofStrikeout` initiates **`10–14 frames` (`0.17–0.23s`) ahead** of the narrator's corresponding Whisper onset so the motion lands right as the phrase completes. All bottom captions remain strictly 1 line (`7–13 words`), anchored `51px` above the bottom edge, swapping with `16f` (`8f` @ 30fps) linear opacity fades and `0px` vertical drift.
+## 2. Scene Choreography (2–3.5s Connected Beats @ 60 FPS)
+1. **Scene 1 — `s01_paycheck_mystery` (`0–885f` | `void` | `driftIn`):**
+   - `0–385f`: Crisp envelope inside `TranslucentGlassCase` (`$1,000.00 EARNED`) + `SmoothProgressGauge` (`$1,000`).
+   - `360–575f`: Glass case softly dissolves (`dissolveStartFrame=375`) as `$220` lifts away feather-light and gauge glides `$1,000 -> $780`.
+   - `550–715f`: Envelope glides into calm `ProofStrikeout` check (`NOT DROPPED / NOT ROBBED`).
+   - `690–885f`: `$100` bills inside `TranslucentGlassCase` (`$780.00 KEPT`) + `78%` Blue `ArcSweep`.
+2. **Scene 2 — `s02_four_simple_kitchen_jars` (`885–1779f` | `emerald` | `floatPan`):**
+   - `0–345f`: Boss Desk `SmoothGlassJar` + strapped cash inside `TranslucentGlassCase` (`FREE BONUS`).
+   - `320–550f`: Paycheck envelope gently scales inside Coral `ArcSweep` + `SmoothProgressGauge` (`$1,000 -> $780`).
+   - `525–894f`: 4 translucent `SmoothGlassJar`s glide in smoothly one by one (`Taxes`, `Match`, `Tax-Free`, `Spend`).
+3. **Scene 3 — `s03_bucket1_pizza_tax_jars` (`1779–2930f` | `studio` | `driftOut`):**
+   - `0–265f`: 10-slice `InteractivePizzaWheel` inside `TranslucentGlassCase` (`$1,000 = 10 SLICES`).
+   - `240–500f`: Glass case dissolves as 2 slices glide smoothly outward (`8 WARM SLICES LEFT`).
+   - `475–860f`: 2 slices morph into 2 filling `SmoothGlassJar`s (`JAR 1: TOWN` & `JAR 2: HEALTH`).
+   - `835–1151f`: Both frosted jars center smoothly (`PAYCHECK TAXES`).
+4. **Scene 4 — `s04_bucket1_fire_truck_and_cold_pizza` (`2930–6530f` | `void` | `driftIn`):**
+   - Smooth 2.5–3.5s cross-morphing beats: Jar 1 -> Highway `HybridMaskedCard` -> Fire Truck inside frosted rescue frame -> Worker slices converging -> Jar 2 (`8¢ / $1` gauge) -> Grandpa & Doctor Club (`50/50` split jars) -> Young-to-Gray `SmoothYearRoll` -> Over-withheld Jar -> `ProofStrikeout` on `SURPRISE PRIZE?` -> Cold frosted pizza inside icy `TranslucentGlassCase` (`NO EXTRA CHEESE`) -> Bucket 1 2-Jar Summary.
+5. **Scene 5 — `s05_bucket2_401k_boss_match` (`6530–10854f` | `emerald` | `floatPan`):**
+   - 8 warm slices -> Boss's `TranslucentGlassCase` Work Jar -> Your `$160` glides in -> Boss `+$160` glides on top -> `ProofStrikeout` on `WALK PAST FREE CASH?` -> `401(K) MATCH` glass lock -> `$320/MO` gauge -> `500 COMPANIES` picnic basket -> `SmoothYearRoll` (`2026 -> 2056`) -> Smooth dual-curve growth (`$364,692` vs `$729,384`) -> Bucket 2 Rule.
+6. **Scene 6 — `s06_bucket3_acorn_oak_and_hsa` (`10854–16911f` | `studio` | `driftIn`):**
+   - Shared + Boss jars -> Tax Wall `TranslucentGlassCase` -> 2 Magic Lunchboxes -> Acorn `$1,000` in sunny glass dome -> `SmoothYearRoll` (`2026 -> 2056`) morphing into `$17,449` Giant Oak -> Choice 1 (`$200` Acorn Glass Case) vs Choice 2 (`~$3,500` Struck Out) -> Roth IRA Lunchbox (`$7,500/YR` gauge) -> HSA Doctor Kit inside `TranslucentGlassCase` -> 3 `SmoothGlassLock`s gliding open -> `3× TAX-FREE` summary.
+7. **Scene 7 — `s07_bucket4_payday_map_bookend` (`16911–20160f` | `void` | `driftOut`):**
+   - 4-Step Payday Track -> Step 1 (`Boss Match` glass case) -> Step 2 (`Shield Umbrella` glass case) -> Step 3 (`HSA & Roth Lunchbox`) -> Step 4 (`Leftover Cash` gauge) -> Taco & Pizza celebration -> `ProofStrikeout` on `MESSY SPREADSHEET` -> Serene Pocket Rule bookend.

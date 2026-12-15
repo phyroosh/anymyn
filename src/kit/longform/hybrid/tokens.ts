@@ -1,6 +1,6 @@
 import { ESSAY_EASING } from "../essay";
 
-export type HybridSurface = "void" | "studio" | "emerald";
+export type HybridSurface = "void" | "studio" | "emerald" | "sage" | "cream" | "sky";
 
 export interface HybridPalette {
   bg: string;
@@ -15,6 +15,18 @@ export interface HybridPalette {
   cardBg: string;
   cardBorder: string;
 }
+
+const LIGHT_BASE_ACCENTS = {
+  text: "#121622",
+  secondary: "#4F586E",
+  axis: "#8A94AA",
+  gold: "#B86E00",
+  blue: "#0284C7",
+  coral: "#D32F2F",
+  emerald: "#15803D",
+  cardBg: "rgba(255, 255, 255, 0.94)",
+  cardBorder: "rgba(18, 22, 34, 0.10)",
+} as const;
 
 export const HYBRID_THEMES: Record<HybridSurface, HybridPalette> = {
   void: {
@@ -31,17 +43,30 @@ export const HYBRID_THEMES: Record<HybridSurface, HybridPalette> = {
     cardBorder: "rgba(255, 255, 255, 0.12)",
   },
   studio: {
-    bg: "#F2F4F8",
-    grid: "#DFE4EE",
-    text: "#121622",
-    secondary: "#4F586E",
-    axis: "#8A94AA",
-    gold: "#B86E00",
-    blue: "#0284C7",
-    coral: "#D32F2F",
-    emerald: "#15803D",
-    cardBg: "rgba(255, 255, 255, 0.92)",
-    cardBorder: "rgba(18, 22, 34, 0.12)",
+    bg: "#F4F6FA",
+    grid: "#E2E7F0",
+    ...LIGHT_BASE_ACCENTS,
+  },
+  sage: {
+    bg: "#EDF6F1",
+    grid: "#D7EAE0",
+    ...LIGHT_BASE_ACCENTS,
+    text: "#0F291E",
+    secondary: "#3F6251",
+  },
+  cream: {
+    bg: "#FAF7F0",
+    grid: "#EAE3D5",
+    ...LIGHT_BASE_ACCENTS,
+    text: "#1C1917",
+    secondary: "#57534E",
+  },
+  sky: {
+    bg: "#EEF5FB",
+    grid: "#DAE7F3",
+    ...LIGHT_BASE_ACCENTS,
+    text: "#0F172A",
+    secondary: "#475569",
   },
   emerald: {
     bg: "#073E29",

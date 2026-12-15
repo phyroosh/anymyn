@@ -31,18 +31,18 @@
     "youtubeMetadataPath": "videos/learn-money-part-4/youtube_metadata.json"
   },
   "youtube": {
-    "videoId": null,
-    "url": null,
-    "publicationStatus": "not_uploaded",
+    "videoId": "KBwiUM6iRa8",
+    "url": "https://youtu.be/KBwiUM6iRa8",
+    "publicationStatus": "scheduled",
     "playlistId": null
   },
-  "status": "produced",
-  "statusLabel": "Produced",
+  "status": "scheduled",
+  "statusLabel": "Scheduled",
   "isProduced": true,
   "isInProgress": false,
   "qcPassed": true,
   "lastError": null,
   "createdAt": "2026-12-09T05:40:59.834Z",
-  "updatedAt": "2026-12-14T13:48:01.490Z",
+  "updatedAt": "2026-12-15T10:56:46.020Z",
   "completedAt": "2026-12-09T07:05:09.211Z"
 }

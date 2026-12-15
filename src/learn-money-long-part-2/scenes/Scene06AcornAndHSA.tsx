@@ -1,155 +1,202 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
-import { ArcSweep, GhostedLayer, GrowArrow, ProofStrikeout } from "../../kit/longform/essay";
+import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { GrowArrow, ProofStrikeout } from "../../kit/longform/essay";
+import { HYBRID_THEMES, HybridCenteredStage, HybridEditorialStack } from "../../kit/longform/hybrid";
 import {
-  HYBRID_THEMES,
-  HybridCenteredStage,
-  HybridCutout,
-  HybridEditorialStack,
-  HybridSceneContainer,
-} from "../../kit/longform/hybrid";
+  ChoreoScene,
+  GlideCutout,
+  SmoothGlassJar,
+  SmoothGlassLock,
+  SmoothMorphSlot,
+  SmoothProgressGauge,
+  SmoothYearRoll,
+  TranslucentGlassCase,
+} from "../../kit/longform/choreographer";
 
 /**
- * Scene 6 (10854..16911 | 0..6057f local, 180.90s..281.85s): Studio Light — Bucket 3 Acorn -> Giant Oak -> Roth IRA -> 3-Lock HSA Kit
+ * Scene 6 (10854..16911f | 0..6057f local | 180.90s..281.85s): Warm Alabaster (`cream`)
  */
 export const Scene06AcornAndHSA: React.FC = () => {
-  const frame = useCurrentFrame(); // 0..6057 (offset = +10854)
-  const palette = HYBRID_THEMES.studio;
-
-  // 0..740: Tax-proof lunchboxes intro
-  // 740..1600: Acorn ($1,000) -> 30-Yr Oak ($17,449)
-  // 1600..2980: Tax Choice ($200 now on Acorn vs ~$3,500 lost on Oak)
-  // 2980..4220: Roth IRA Vault ($7,500 / yr tax-free forever)
-  // 4220..6057: 3-Lock Doctor HSA Lunchbox ($4,400 / yr triple tax-free)
-  const inIntro = frame < 740;
-  const inAcornOak = frame >= 740 && frame < 1600;
-  const inChoice = frame >= 1600 && frame < 2980;
-  const inRoth = frame >= 2980 && frame < 4220;
-  const inHSA = frame >= 4220;
-
-  const reveal = (t0: number) =>
-    interpolate(frame, [t0, t0 + 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const frame = useCurrentFrame();
+  const palette = HYBRID_THEMES.cream;
 
   return (
-    <HybridSceneContainer surface="studio" durationFrames={6057} fadeInFrames={14} fadeOutFrames={14}>
+    <ChoreoScene
+      surface="cream"
+      durationFrames={6057}
+      spotlightColor={
+        frame >= 260 && frame < 495
+          ? palette.coral
+          : frame >= 4245
+            ? palette.blue
+            : palette.emerald
+      }
+      spotlightOpacity={0.11}
+      cameraMove="driftIn"
+      fadeInFrames={22}
+      fadeOutFrames={24}
+    >
       <HybridCenteredStage
         visualHeight={560}
         visual={
-          <div style={{ position: "relative", width: 960, height: 560, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            {inIntro && (
-              <>
-                {frame < 320 ? (
-                  <div style={{ position: "relative", width: 640, height: 520, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <svg width={640} height={520} viewBox="0 0 640 520" style={{ position: "absolute", inset: 0 }}>
-                      <ArcSweep cx={320} cy={260} radius={220} startDeg={-90} endDeg={270} color={palette.coral} strokeWidth={8} startFrame={12} durationFrames={46} showVector={false} />
-                    </svg>
-                    <HybridCutout src="assets/learn-money-long-part-1/s12_woven_wicker_picnic_basket_isola_0_cutout.png" width={340} height={300} startFrame={0} durationFrames={18} slideFrom="bottom" />
-                    {frame >= 180 && (
-                      <div style={{ position: "absolute", top: 14, backgroundColor: palette.coral, color: "#FFFFFF", fontSize: 28, fontWeight: 800, padding: "8px 24px", borderRadius: 12, opacity: reveal(180) }}>
-                        STOP TAXES FROM SHRINKING IT
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 64 }}>
-                    <HybridCutout src="assets/hsa-vault/s02_stainless_steel_combination_safe_0_cutout.png" width={310} height={310} startFrame={320} durationFrames={22} slideFrom="bottom" />
-                    {frame >= 490 && (
-                      <HybridCutout src="assets/learn-money-long-part-2/doctor_kit_cutout.png" width={340} height={270} startFrame={490} durationFrames={22} slideFrom="right" />
-                    )}
-                  </div>
-                )}
-              </>
-            )}
+          <div style={{ position: "relative", width: 1140, height: 560 }}>
+            <SmoothMorphSlot startFrame={0} endFrame={275} exitFrames={28}>
+              <div style={{ display: "flex", alignItems: "center", gap: 48 }}>
+                <SmoothGlassJar label="1 · SHARED JARS" fillLevel={0.68} fillColor={palette.coral} strokeColor={palette.text} textColor={palette.text} startFrame={0} width={200} height={240} />
+                <SmoothGlassJar label="2 · BOSS JAR" fillLevel={0.85} fillColor={palette.gold} strokeColor={palette.text} textColor={palette.text} startFrame={24} width={200} height={240} />
+              </div>
+            </SmoothMorphSlot>
 
-            {inAcornOak && (
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 46 }}>
-                <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
-                  <HybridCutout src="assets/learn-money-long-part-2/acorn_cutout.png" width={220} height={210} startFrame={745} durationFrames={20} slideFrom="bottom" />
-                  <div style={{ backgroundColor: palette.gold, color: "#FFFFFF", fontSize: 28, fontWeight: 800, padding: "8px 22px", borderRadius: 12 }}>
-                    ACORN: $1,000
-                  </div>
-                </div>
+            <SmoothMorphSlot startFrame={250} endFrame={505} exitFrames={28}>
+              <TranslucentGlassCase width={430} height={335} accentColor={palette.coral} isLightSurface={true} startFrame={255}>
+                <GlideCutout src="assets/learn-money-long-part-1/s12_woven_wicker_picnic_basket_isola_0_cutout.png" width={310} height={265} startFrame={250} slideFrom="left" />
+              </TranslucentGlassCase>
+            </SmoothMorphSlot>
 
-                {frame >= 1110 && (
-                  <svg width={130} height={100} viewBox="0 0 130 100">
-                    <GrowArrow x0={10} y0={50} x1={120} y1={50} color={palette.emerald} strokeWidth={7} startFrame={1110} durationFrames={30} />
+            <SmoothMorphSlot startFrame={480} endFrame={760} exitFrames={28}>
+              <div style={{ display: "flex", alignItems: "center", gap: 56 }}>
+                <TranslucentGlassCase width={360} height={310} accentColor={palette.emerald} isLightSurface={true} startFrame={485}>
+                  <GlideCutout src="assets/learn-money-long-part-2/lunchbox_cutout.png" width={285} height={245} startFrame={480} slideFrom="left" />
+                </TranslucentGlassCase>
+                <TranslucentGlassCase width={360} height={310} accentColor={palette.blue} isLightSurface={true} startFrame={510}>
+                  <GlideCutout src="assets/learn-money-long-part-2/doctor_kit_cutout.png" width={295} height={235} startFrame={505} slideFrom="right" />
+                </TranslucentGlassCase>
+              </div>
+            </SmoothMorphSlot>
+
+            <SmoothMorphSlot startFrame={735} endFrame={1125} exitFrames={28}>
+              <div style={{ display: "flex", alignItems: "center", gap: 48 }}>
+                <TranslucentGlassCase width={330} height={290} accentColor={palette.gold} isLightSurface={true} startFrame={740}>
+                  <GlideCutout src="assets/learn-money-long-part-2/acorn_cutout.png" width={215} height={205} startFrame={735} slideFrom="top" />
+                </TranslucentGlassCase>
+                <SmoothYearRoll
+                  fromYear={2026}
+                  toYear={2056}
+                  startFrame={975}
+                  durationFrames={120}
+                  accentColor={palette.emerald}
+                  bgColor={palette.cardBg}
+                  textColor={palette.secondary}
+                  label="SUNNY SOIL GROWTH"
+                />
+              </div>
+            </SmoothMorphSlot>
+
+            <SmoothMorphSlot startFrame={1100} endFrame={1610} exitFrames={28}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 38 }}>
+                  <GlideCutout src="assets/learn-money-long-part-2/acorn_cutout.png" width={155} height={150} startFrame={1100} slideFrom="none" />
+                  <svg width={110} height={80} viewBox="0 0 110 80">
+                    <GrowArrow x0={10} y0={40} x1={100} y1={40} color={palette.emerald} strokeWidth={7} startFrame={1115} durationFrames={36} />
                   </svg>
-                )}
+                  <GlideCutout src="assets/learn-money-long-part-2/oak_tree_cutout.png" width={345} height={345} startFrame={1135} slideFrom="bottom" />
+                </div>
+                <SmoothProgressGauge
+                  title="30-Year Seed Growth"
+                  startValue={1000}
+                  endValue={17449}
+                  maxValue={18000}
+                  startFrame={1160}
+                  durationFrames={68}
+                  barColor={palette.emerald}
+                  trackBg={palette.cardBg}
+                  textColor={palette.secondary}
+                  width={580}
+                />
+              </div>
+            </SmoothMorphSlot>
 
-                {frame >= 1120 && (
-                  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, opacity: reveal(1120) }}>
-                    <HybridCutout src="assets/learn-money-long-part-2/oak_tree_cutout.png" width={390} height={390} startFrame={1120} durationFrames={24} slideFrom="bottom" />
-                    <div style={{ backgroundColor: palette.emerald, color: "#FFFFFF", fontSize: 30, fontWeight: 800, padding: "8px 24px", borderRadius: 12 }}>
-                      30 YRS OAK: $17,449
+            <SmoothMorphSlot startFrame={1585} endFrame={3000} exitFrames={28}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 48 }}>
+                <div
+                  style={{
+                    width: 390,
+                    height: 310,
+                    borderRadius: 24,
+                    backgroundColor: palette.cardBg,
+                    border: `2.5px solid ${palette.emerald}`,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 12,
+                  }}
+                >
+                  <GlideCutout src="assets/learn-money-long-part-2/acorn_cutout.png" width={175} height={165} startFrame={1585} slideFrom="bottom" />
+                  <span style={{ fontSize: 28, fontWeight: 900, color: palette.emerald }}>CHOICE 1: $200 NOW</span>
+                </div>
+
+                <div
+                  style={{
+                    opacity: interpolate(frame, [2110, 2138], [0, 1], {
+                      extrapolateLeft: "clamp",
+                      extrapolateRight: "clamp",
+                      easing: Easing.out(Easing.cubic),
+                    }),
+                  }}
+                >
+                  <ProofStrikeout width={390} height={310} startFrame={2635} strokeFrames={22}>
+                    <div
+                      style={{
+                        width: 390,
+                        height: 310,
+                        borderRadius: 24,
+                        backgroundColor: palette.cardBg,
+                        border: `2.5px solid ${palette.coral}`,
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 12,
+                      }}
+                    >
+                      <GlideCutout src="assets/learn-money-long-part-2/oak_tree_cutout.png" width={185} height={185} startFrame={2110} slideFrom="bottom" />
+                      <span style={{ fontSize: 28, fontWeight: 900, color: palette.coral }}>CHOICE 2: ~$3,500</span>
                     </div>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {inChoice && (
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 60 }}>
-                {/* Choice 1: Pay $200 today -> $0 later */}
-                <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14, backgroundColor: palette.cardBg, border: `3px solid ${palette.emerald}`, borderRadius: 20, padding: "26px 34px" }}>
-                  <HybridCutout src="assets/learn-money-long-part-2/acorn_cutout.png" width={170} height={160} startFrame={1605} durationFrames={18} slideFrom="none" />
-                  <div style={{ color: palette.emerald, fontSize: 32, fontWeight: 800 }}>CHOICE 1: PAY $200 NOW</div>
-                  <div style={{ color: palette.text, fontSize: 24, fontWeight: 700 }}>$0 TAX ON OAK LATER</div>
-                </div>
-
-                {/* Choice 2: Wait & lose ~$3,500 -> struck out */}
-                {frame >= 2110 && (
-                  <div style={{ opacity: reveal(2110) }}>
-                    <ProofStrikeout width={420} height={330} startFrame={2630} strokeFrames={20}>
-                      <div style={{ width: 420, height: 330, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, backgroundColor: palette.cardBg, border: `3px solid ${palette.coral}`, borderRadius: 20, padding: "26px 34px" }}>
-                        <HybridCutout src="assets/learn-money-long-part-2/oak_tree_cutout.png" width={190} height={190} startFrame={2110} durationFrames={18} slideFrom="none" />
-                        <div style={{ color: palette.coral, fontSize: 32, fontWeight: 800 }}>CHOICE 2: PAY ~$3,500</div>
-                      </div>
-                    </ProofStrikeout>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {inRoth && (
-              <>
-                <svg width={760} height={540} viewBox="0 0 760 540" style={{ position: "absolute" }}>
-                  <GhostedLayer opacity={0.22}>
-                    <circle cx={380} cy={270} r={230} fill="none" stroke={palette.emerald} strokeWidth={4} strokeDasharray="8 8" />
-                  </GhostedLayer>
-                  <ArcSweep cx={380} cy={270} radius={230} startDeg={-90} endDeg={270} color={palette.emerald} strokeWidth={8} startFrame={2990} durationFrames={46} showVector={false} />
-                </svg>
-                <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
-                  <HybridCutout src="assets/learn-money-long-part-2/acorn_cutout.png" width={230} height={220} startFrame={2985} durationFrames={20} slideFrom="bottom" />
-                  <HybridCutout src="assets/hsa-vault/s02_stainless_steel_combination_safe_0_cutout.png" width={260} height={260} startFrame={3060} durationFrames={20} slideFrom="right" />
-                </div>
-                {frame >= 3710 && (
-                  <div style={{ position: "absolute", top: 14, backgroundColor: palette.emerald, color: "#FFFFFF", fontSize: 32, fontWeight: 800, padding: "8px 26px", borderRadius: 12, opacity: reveal(3710) }}>
-                    ROTH IRA • OVER $7,000 / YR
-                  </div>
-                )}
-              </>
-            )}
-
-            {inHSA && (
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>
-                <HybridCutout src="assets/learn-money-long-part-2/doctor_kit_cutout.png" width={400} height={310} startFrame={4230} durationFrames={22} slideFrom="bottom" />
-
-                <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-                  {[
-                    { showAt: 4780, label: "1. $0 TAX IN", color: palette.blue },
-                    { showAt: 4930, label: "2. $0 TAX GROWTH", color: palette.emerald },
-                    { showAt: 5110, label: "3. $0 TAX DOCTOR", color: palette.gold },
-                  ].map((lk) =>
-                    frame >= lk.showAt ? (
-                      <div key={lk.label} style={{ display: "flex", alignItems: "center", gap: 10, backgroundColor: palette.cardBg, border: `2px solid ${lk.color}`, color: lk.color, fontSize: 24, fontWeight: 800, padding: "10px 20px", borderRadius: 12, whiteSpace: "nowrap", opacity: reveal(lk.showAt) }}>
-                        <HybridCutout src="assets/hsa-vault/s11_unlocked_brushed_brass_padlock_0_cutout.png" width={42} height={42} startFrame={lk.showAt} durationFrames={12} slideFrom="none" softShadow={false} />
-                        <span>{lk.label}</span>
-                      </div>
-                    ) : null
-                  )}
+                  </ProofStrikeout>
                 </div>
               </div>
-            )}
+            </SmoothMorphSlot>
+
+            <SmoothMorphSlot startFrame={2975} endFrame={4255} exitFrames={28}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
+                <TranslucentGlassCase width={510} height={310} accentColor={palette.emerald} isLightSurface={true} startFrame={2980}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
+                    <GlideCutout src="assets/learn-money-long-part-2/lunchbox_cutout.png" width={250} height={225} startFrame={2975} slideFrom="left" />
+                    <GlideCutout src="assets/learn-money-long-part-2/acorn_cutout.png" width={170} height={160} startFrame={3000} slideFrom="right" />
+                  </div>
+                </TranslucentGlassCase>
+                <SmoothProgressGauge
+                  title={frame >= 3710 ? "Roth Annual Room (US)" : "Tax Shield"}
+                  startValue={0}
+                  endValue={frame >= 3710 ? 7500 : 1000}
+                  maxValue={8000}
+                  startFrame={frame >= 3710 ? 3710 : 3060}
+                  durationFrames={58}
+                  barColor={palette.emerald}
+                  trackBg={palette.cardBg}
+                  textColor={palette.secondary}
+                  width={590}
+                />
+              </div>
+            </SmoothMorphSlot>
+
+            <SmoothMorphSlot startFrame={4230} endFrame={6057} exitFrames={24}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
+                <TranslucentGlassCase width={530} height={305} accentColor={palette.blue} isLightSurface={true} startFrame={4235}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
+                    <GlideCutout src="assets/learn-money-long-part-2/doctor_kit_cutout.png" width={275} height={215} startFrame={4230} slideFrom="left" />
+                    <GlideCutout src="assets/learn-money-long-part-2/lunchbox_cutout.png" width={220} height={200} startFrame={4270} slideFrom="right" />
+                  </div>
+                </TranslucentGlassCase>
+
+                <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+                  <SmoothGlassLock label="1. $0 TAX IN" accentColor={palette.blue} bgColor={palette.cardBg} textColor={palette.text} startFrame={4775} unlockFrame={4800} />
+                  <SmoothGlassLock label="2. $0 TAX GROWTH" accentColor={palette.emerald} bgColor={palette.cardBg} textColor={palette.text} startFrame={4925} unlockFrame={4950} />
+                  <SmoothGlassLock label="3. $0 TAX DOCTOR" accentColor={palette.gold} bgColor={palette.cardBg} textColor={palette.text} startFrame={5105} unlockFrame={5130} />
+                </div>
+              </div>
+            </SmoothMorphSlot>
           </div>
         }
         headline={
@@ -159,57 +206,81 @@ export const Scene06AcornAndHSA: React.FC = () => {
             beats={[
               {
                 startFrame: 0,
-                endFrame: 320,
+                endFrame: 495,
                 line1: [
-                  { text: "HOW DO YOU", font: "monument", size: 76, color: palette.text, frameOffset: 10 },
-                  { text: "SHIELD YOUR SNOWBALL", font: "monument", size: 76, highlightBg: palette.coral, highlightText: "#FFFFFF", frameOffset: 170 },
-                  { text: "from future taxes?", font: "prestige", size: 62, italic: true, color: palette.emerald, frameOffset: 240 },
+                  { text: "STOP TAXES FROM", font: "monument", size: 74, color: palette.text, frameOffset: 0 },
+                  { text: "SHRINKING YOUR SNOWBALL.", font: "monument", size: 74, highlightBg: palette.coral, highlightText: "#FFFFFF", frameOffset: 8 },
                 ],
               },
               {
-                startFrame: 320,
-                endFrame: 740,
+                startFrame: 495,
+                endFrame: 750,
                 line1: [
-                  { text: "BUCKET 3:", font: "monument", size: 78, color: palette.emerald, frameOffset: 330 },
-                  { text: "2 Tax-Proof Lunchboxes.", font: "prestige", size: 64, italic: true, color: palette.text, frameOffset: 490 },
+                  { text: "BUCKET 3:", font: "monument", size: 80, color: palette.emerald, frameOffset: 495 },
+                  { text: "2 Magic Tax-Proof Lunchboxes.", font: "prestige", size: 60, italic: true, color: palette.text, frameOffset: 502 },
                 ],
               },
               {
-                startFrame: 740,
+                startFrame: 750,
+                endFrame: 1115,
+                line1: [
+                  { text: "TINY $1,000 ACORN", font: "monument", size: 80, color: palette.gold, frameOffset: 750 },
+                  { text: "planted in sunny soil.", font: "prestige", size: 62, italic: true, color: palette.text, frameOffset: 758 },
+                ],
+              },
+              {
+                startFrame: 1115,
                 endFrame: 1600,
                 line1: [
-                  { text: "Tiny $1,000 Acorn →", font: "authority", size: 58, color: palette.gold, frameOffset: 750 },
-                  { text: "$17,449 GIANT OAK.", font: "monument", size: 78, highlightBg: palette.emerald, highlightText: "#FFFFFF", frameOffset: 1120 },
+                  { text: "30 YEARS LATER →", font: "authority", size: 56, color: palette.secondary, frameOffset: 1115 },
+                  { text: "$17,449 GIANT OAK.", font: "monument", size: 82, highlightBg: palette.emerald, highlightText: "#FFFFFF", frameOffset: 1122 },
                 ],
               },
               {
                 startFrame: 1600,
-                endFrame: 2980,
+                endFrame: 2115,
                 line1: [
-                  { text: "PAY $200 ONCE", font: "monument", size: 80, highlightBg: palette.emerald, highlightText: "#FFFFFF", frameOffset: 1625 },
-                  { text: "instead of ~$3,500 later.", font: "prestige", size: 60, italic: true, color: palette.coral, frameOffset: 2305 },
+                  { text: "CHOICE 1:", font: "monument", size: 78, color: palette.emerald, frameOffset: 1600 },
+                  { text: "PAY $200 ONCE", font: "monument", size: 82, highlightBg: palette.emerald, highlightText: "#FFFFFF", frameOffset: 1606 },
+                  { text: "keep tree forever.", font: "prestige", size: 60, italic: true, color: palette.text, frameOffset: 1612 },
                 ],
               },
               {
-                startFrame: 2980,
-                endFrame: 4220,
+                startFrame: 2115,
+                endFrame: 2990,
                 line1: [
-                  { text: "ROTH IRA:", font: "monument", size: 80, color: palette.emerald, frameOffset: 3000 },
-                  { text: "Tax-free forever.", font: "prestige", size: 66, italic: true, color: palette.text, frameOffset: 3600 },
+                  { text: "PAY $200 TODAY", font: "monument", size: 80, highlightBg: palette.emerald, highlightText: "#FFFFFF", frameOffset: 2115 },
+                  { text: "instead of ~$3,500 later.", font: "prestige", size: 60, italic: true, color: palette.coral, frameOffset: 2122 },
                 ],
               },
               {
-                startFrame: 4220,
+                startFrame: 2990,
+                endFrame: 4245,
+                line1: [
+                  { text: "ROTH IRA LUNCHBOX:", font: "monument", size: 78, color: palette.emerald, frameOffset: 2990 },
+                  { text: "Tax-free forever.", font: "prestige", size: 66, italic: true, color: palette.text, frameOffset: 2998 },
+                ],
+              },
+              {
+                startFrame: 4245,
+                endFrame: 5375,
+                line1: [
+                  { text: "3-LOCK HSA:", font: "monument", size: 80, highlightBg: palette.blue, highlightText: "#FFFFFF", frameOffset: 4245 },
+                  { text: "Unicorn piggy bank.", font: "prestige", size: 64, italic: true, color: palette.emerald, frameOffset: 4252 },
+                ],
+              },
+              {
+                startFrame: 5375,
                 endFrame: 6057,
                 line1: [
-                  { text: "3-LOCK HSA:", font: "monument", size: 78, highlightBg: palette.blue, highlightText: "#FFFFFF", frameOffset: 4540 },
-                  { text: "Over $4,000/yr triple tax-free.", font: "prestige", size: 58, italic: true, color: palette.emerald, frameOffset: 5560 },
+                  { text: "DODGES TAX 3×:", font: "monument", size: 78, highlightBg: palette.emerald, highlightText: "#FFFFFF", frameOffset: 5375 },
+                  { text: "Over $4,000 / year.", font: "prestige", size: 64, italic: true, color: palette.blue, frameOffset: 5382 },
                 ],
               },
             ]}
           />
         }
       />
-    </HybridSceneContainer>
+    </ChoreoScene>
   );
 };

@@ -1,14 +1,14 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { FONTS } from "../../scene/fonts";
-import { HYBRID_EASING, HybridPalette } from "./tokens";
+import { HybridPalette } from "./tokens";
 
 export interface HybridSpan {
   text: string;
   font?: "authority" | "prestige" | "human" | "monument";
   size?: number;
   color?: string;
-  /** Scene-local frame offset (leads Whisper word onset by 8-12f). */
+  /** Scene-local frame offset (leads Whisper word onset). */
   frameOffset?: number;
   highlightBg?: string;
   highlightText?: string;
@@ -33,10 +33,13 @@ export interface HybridEditorialStackProps {
   align?: "left" | "center";
 }
 
+const SMOOTH_CUBIC = Easing.out(Easing.cubic);
+
 /**
  * Editorial kinetic headline stack:
- * Combines ANYMYN's readable 4-Typeface hierarchy (Inter, Bodoni, Dancing Script, Bebas)
- * with smooth Manim deceleration curves and Whisper-locked highlight wipes (zero jitter/bounce).
+ * - Zero layout-jump stutter: spans remain mounted inside centered rows so appearing words
+ *   never push already-visible words sideways.
+ * - Full-precision GPU translate3d + smooth Easing.out(cubic) entrance/exit cross-dissolves.
  */
 export const HybridEditorialStack: React.FC<HybridEditorialStackProps> = ({
   beats,
@@ -48,15 +51,23 @@ export const HybridEditorialStack: React.FC<HybridEditorialStackProps> = ({
   const active = beats.find((b) => frame >= b.startFrame && frame < b.endFrame);
   if (!active) return null;
 
-  // Smooth fade-out only on the final 10 frames before next sub-beat
-  const outAlpha = interpolate(
+  const isSceneStart = active.startFrame === 0;
+  const beatInAlpha = isSceneStart
+    ? 1
+    : interpolate(frame, [active.startFrame, active.startFrame + 18], [0, 1], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: SMOOTH_CUBIC,
+      });
+
+  const beatOutAlpha = interpolate(
     frame,
-    [active.endFrame - 10, active.endFrame],
+    [active.endFrame - 18, active.endFrame],
     [1, 0],
     {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-      easing: HYBRID_EASING.chapterClear,
+      easing: SMOOTH_CUBIC,
     }
   );
 
@@ -75,40 +86,43 @@ export const HybridEditorialStack: React.FC<HybridEditorialStackProps> = ({
         }}
       >
         {spans.map((sp, idx) => {
-          const offset = sp.frameOffset ?? active.startFrame;
-          // At frame === active.startFrame (especially localFrame=0), keep initial word >= 0.92 visible for Zero-Blank-Frame
-          const isInitial = offset <= active.startFrame + 2 && active.startFrame === 0;
-          if (align === "center" && !isInitial && frame < offset) {
-            return null;
-          }
+          const rawOffset = sp.frameOffset ?? active.startFrame;
+          // Keep spans mounted in-place (never return null) and cap stagger near beat start
+          // when centered so sentences glide in cohesively without horizontal jumps.
+          const offset =
+            align === "center"
+              ? Math.min(rawOffset, active.startFrame + idx * 5)
+              : rawOffset;
+
+          const isInitial = isSceneStart && offset <= 2;
           const enterP = isInitial
             ? 1
-            : interpolate(frame, [offset, offset + 14], [0, 1], {
+            : interpolate(frame, [offset, offset + 20], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
-                easing: HYBRID_EASING.growArrow,
+                easing: SMOOTH_CUBIC,
               });
 
-          const ySlide = isInitial ? 0 : (1 - enterP) * 16;
+          const ySlide = isInitial ? 0 : (1 - enterP) * 14;
           const fontKey = sp.font ?? "authority";
           const size = sp.size ?? 64;
           const color = sp.color ?? palette.text;
 
           const hlStart = sp.highlightOffset ?? offset + 6;
           const hlProgress = sp.highlightBg
-            ? interpolate(frame, [hlStart, hlStart + 14], [0, 1], {
+            ? interpolate(frame, [hlStart, hlStart + 18], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
-                easing: HYBRID_EASING.growArrow,
+                easing: SMOOTH_CUBIC,
               })
             : 0;
 
           const ulStart = sp.underlineOffset ?? offset + 8;
           const ulProgress = sp.underlineColor
-            ? interpolate(frame, [ulStart, ulStart + 14], [0, 1], {
+            ? interpolate(frame, [ulStart, ulStart + 18], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
-                easing: HYBRID_EASING.growArrow,
+                easing: SMOOTH_CUBIC,
               })
             : 0;
 
@@ -127,7 +141,8 @@ export const HybridEditorialStack: React.FC<HybridEditorialStackProps> = ({
                     ? sp.highlightText
                     : color,
                 opacity: enterP,
-                transform: `translateY(${ySlide.toFixed(1)}px)`,
+                transform: `translate3d(0, ${ySlide}px, 0)`,
+                willChange: "transform, opacity",
                 padding: sp.highlightBg ? "2px 16px" : sp.italic ? "0 12px 0 4px" : "0 4px",
                 marginRight: sp.noTrailingSpace ? "-0.16em" : 0,
                 letterSpacing: fontKey === "monument" ? "0.04em" : "-0.02em",
@@ -141,7 +156,8 @@ export const HybridEditorialStack: React.FC<HybridEditorialStackProps> = ({
                     backgroundColor: sp.highlightBg,
                     borderRadius: 10,
                     transformOrigin: "left center",
-                    transform: `scaleX(${hlProgress.toFixed(3)})`,
+                    transform: `scaleX(${hlProgress})`,
+                    willChange: "transform",
                     zIndex: -1,
                   }}
                 />
@@ -158,7 +174,8 @@ export const HybridEditorialStack: React.FC<HybridEditorialStackProps> = ({
                     borderRadius: 3,
                     backgroundColor: sp.underlineColor,
                     transformOrigin: "left center",
-                    transform: `scaleX(${ulProgress.toFixed(3)})`,
+                    transform: `scaleX(${ulProgress})`,
+                    willChange: "transform",
                   }}
                 />
               )}
@@ -175,7 +192,8 @@ export const HybridEditorialStack: React.FC<HybridEditorialStackProps> = ({
         display: "flex",
         flexDirection: "column",
         gap: 14,
-        opacity: outAlpha,
+        opacity: beatInAlpha * beatOutAlpha,
+        willChange: "opacity",
       }}
     >
       {renderLine(active.line1, "l1")}

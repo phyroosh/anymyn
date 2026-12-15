@@ -16,7 +16,7 @@ import { Scene07PaydayMapBookend } from "./scenes/Scene07PaydayMapBookend";
  */
 export const LearnMoneyLongPart2: React.FC = () => {
   return (
-    <AbsoluteFill style={{ backgroundColor: HYBRID_THEMES.void.bg }}>
+    <AbsoluteFill style={{ backgroundColor: HYBRID_THEMES.studio.bg }}>
       <Audio src={staticFile(VIDEO_CONFIG.audioSrc)} />
 
       <Sequence durationInFrames={885} name="S01_Paycheck_Mystery">

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Minimalist Centered Hybrid Long-Form Audio Engineering for learn-money-long-part-2:
+Remotion Visual Choreographer + Hybrid Long-Form Audio Engineering for learn-money-long-part-2:
 "Where Every Paycheck Dollar Goes (4 Hidden Buckets)"
 - 336.00s @ 48 kHz Stereo (328.48s unshifted Whisper speech + 7.52s calm resolving tail)
 - Warm 68 BPM low-pass Lo-Fi Rhodes bed entering smoothly at 0.80s
-- Ultra-restrained micro-tactile studio accents at key visual transitions only
+- Silky, tactile glass/paper/chime foley cues synced to smooth morph transitions (no harsh buzzes)
 - Mastered via smart_mix_hybrid_longform to -13.5 LUFS / -0.5 dBFS True Peak
 """
 
@@ -62,32 +62,85 @@ def main() -> int:
     sf.write(voice_wav_path, aligned_voice, SAMPLE_RATE)
     print(f"Saved aligned 48 kHz voiceover ({TOTAL_DURATION_SEC:.2f}s) -> {voice_wav_path}")
 
-    # Warm 68 BPM low-pass Lo-Fi Rhodes bed entering cleanly at 0.80s
     music_stereo = build_lofi_chillhop_bed(
         duration_sec=TOTAL_DURATION_SEC, sr=SAMPLE_RATE, bpm=68.0, seed=707
     )
 
     sfx_l = np.zeros(TOTAL_SAMPLES, dtype=np.float32)
     sfx_r = np.zeros(TOTAL_SAMPLES, dtype=np.float32)
-    tactile_cues = [
-        ("pop", 0.35, 0.18),       # $1,000 Paycheck Envelope
-        ("blip", 6.50, 0.18),      # -$220 slice
-        ("pop", 14.75, 0.20),      # Boss desk Emerald transition
-        ("thock", 29.65, 0.20),    # Bucket 1 Pizza Box
-        ("blip", 49.18, 0.18),     # Jar 1 Fire Truck / Roads
-        ("thock", 65.50, 0.20),    # Jar 2 8 cents Grandpa Club
-        ("blip", 85.30, 0.18),     # Cold pizza spring tax check
-        ("pop", 108.83, 0.20),     # Bucket 2 401(k) Boss Match
-        ("thock", 137.18, 0.20),   # $160 + $160 match
-        ("blip", 165.16, 0.18),    # $720,000+ Double reveal
-        ("pop", 180.90, 0.20),     # Bucket 3 Tax-Proof Lunchboxes
-        ("thock", 193.44, 0.20),   # Acorn $1K -> Oak $17K
-        ("blip", 251.68, 0.18),    # 3-Lock Doctor HSA Kit
-        ("pop", 281.85, 0.20),     # Bucket 4 4-Step Payday Map
-        ("blip", 319.26, 0.18),    # Pocket Rule bookend
+
+    # Silky glass/paper/chime foley cues synced to smooth morph beats
+    silky_cues: list[tuple[str, float, float]] = [
+        ("paper", 0.12, 0.22),
+        ("pop", 3.42, 0.18),
+        ("shimmer", 6.25, 0.20),      # Glass case gently dissolves
+        ("odometer", 6.33, 0.18),     # Smooth gauge $1,000 -> $780
+        ("paper", 9.58, 0.18),        # Not dropped / robbed
+        ("warm_chime", 11.67, 0.18),  # $780 kept glass case
+
+        ("pop", 14.75, 0.18),         # Boss desk glass jar
+        ("success", 17.50, 0.18),     # Free bonus cash
+        ("shimmer", 20.17, 0.20),     # Envelope squeeze
+        ("blip", 25.50, 0.18),        # 4 kitchen jars glide in
+
+        ("paper", 29.65, 0.20),       # Hot pizza glass case
+        ("whoosh", 34.08, 0.18),      # 2 slices glide outward
+        ("blip", 37.92, 0.18),        # 2 shared jars fill
+        ("shimmer", 44.65, 0.18),     # Peek inside both jars
+
+        ("thock", 48.83, 0.18),       # Jar 1
+        ("shutter", 52.17, 0.18),     # Highway card
+        ("whoosh", 55.83, 0.20),      # Fire truck glass case
+        ("pop", 60.00, 0.18),         # Shared slices
+        ("blip", 64.83, 0.18),        # Jar 2 8 cents
+        ("warm_chime", 68.83, 0.18),  # Health & Grandpa Club
+        ("paper", 72.50, 0.18),       # 50/50 split jars
+        ("odometer", 77.92, 0.18),    # Smooth year roll
+        ("shimmer", 92.50, 0.20),     # Surprise prize strikeout
+        ("whoosh", 97.67, 0.18),      # Cold frosted pizza case
+        ("warm_chime", 103.42, 0.18), # Bucket 1 complete
+
+        ("pop", 108.83, 0.18),        # 8 warm slices
+        ("shimmer", 112.17, 0.20),    # Boss's glass work jar
+        ("pop", 123.33, 0.18),        # Your $160
+        ("success", 126.83, 0.22),    # Boss +$160
+        ("paper", 133.17, 0.18),      # Skip free cash?
+        ("warm_chime", 136.83, 0.20), # 401(k) Match glass lock
+        ("odometer", 148.67, 0.18),   # 500-company basket
+        ("riser_ticks", 154.00, 0.18),# 30-year year roll
+        ("odometer", 156.92, 0.18),   # Solo curve $364,692
+        ("success", 165.08, 0.24),    # Boss match doubles to $729,384!
+        ("warm_chime", 165.42, 0.18),
+        ("chord_swell", 172.83, 0.20),
+
+        ("shimmer", 185.08, 0.20),    # Future tax threat
+        ("pop", 188.92, 0.18),        # 2 magic lunchboxes
+        ("blip", 193.17, 0.18),       # Tiny $1,000 Acorn
+        ("riser_ticks", 199.33, 0.18),# 30-year oak growth
+        ("success", 199.83, 0.20),    # $17,449 Giant Oak
+        ("thock", 207.42, 0.18),      # Choice 1: $200 now
+        ("paper", 216.00, 0.18),      # Choice 2: ~$3,500
+        ("shimmer", 224.83, 0.20),    # Strikeout Choice 2
+        ("warm_chime", 230.50, 0.20), # Roth IRA Lunchbox
+        ("odometer", 242.73, 0.18),   # $7,500 / yr gauge
+        ("pop", 251.42, 0.18),        # Unicorn Piggy Bank HSA
+        ("detent", 260.48, 0.20),     # Lock 1
+        ("detent", 262.98, 0.20),     # Lock 2
+        ("detent", 265.98, 0.20),     # Lock 3
+        ("success", 270.48, 0.20),
+
+        ("paper", 281.85, 0.20),      # 4-Step Payday March
+        ("pop", 289.85, 0.18),        # Step 1
+        ("blip", 295.10, 0.18),       # Step 2
+        ("thock", 299.52, 0.18),      # Step 3
+        ("odometer", 305.68, 0.18),   # Step 4
+        ("success", 309.02, 0.22),    # Tacos & Pizza Fun Today
+        ("shimmer", 315.77, 0.18),    # No messy spreadsheet
+        ("chord_swell", 319.10, 0.24),# Serene Pocket Rule closing swell
     ]
-    for name, t_sec, gain in tactile_cues:
+    for name, t_sec, gain in silky_cues:
         place_sfx(sfx_l, sfx_r, name, t_sec=t_sec, gain=gain, sr=SAMPLE_RATE)
+
     sfx_stem = np.column_stack([sfx_l, sfx_r]).astype(np.float32)
 
     master_wav = os.path.join(OUT_DIR, "master_audio.wav")

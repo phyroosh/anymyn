@@ -22,7 +22,7 @@
   "narrativeIdentityNotes": "Explain-Like-I-m-10 (ELI10) storytelling: toy-first analogies, zero textbook attribution, 3-number diet, kitchen-table spoken English, scripts/audit_script.py PASS",
   "educationalRoadmap": [],
   "createdAt": "2026-12-09T07:49:48.437Z",
-  "updatedAt": "2026-12-14T13:47:57.147Z",
+  "updatedAt": "2026-12-15T10:56:46.011Z",
   "episodes": [
     {
       "episodeId": "ep_259f41adb9a8",
@@ -60,19 +60,19 @@
         "youtubeMetadataPath": "videos/learn-money-long-part-1/youtube_metadata.json"
       },
       "youtube": {
-        "videoId": null,
-        "url": null,
-        "publicationStatus": "not_uploaded",
+        "videoId": "rWNeUXp9y5A",
+        "url": "https://youtu.be/rWNeUXp9y5A",
+        "publicationStatus": "scheduled",
         "playlistId": null
       },
-      "status": "produced",
-      "statusLabel": "Produced",
+      "status": "scheduled",
+      "statusLabel": "Scheduled",
       "isProduced": true,
       "isInProgress": false,
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-09T07:50:06.564Z",
-      "updatedAt": "2026-12-14T13:47:57.025Z",
+      "updatedAt": "2026-12-15T10:56:46.011Z",
       "completedAt": "2026-12-14T13:43:32.927Z"
     },
     {
@@ -123,8 +123,8 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-10T06:55:28.484Z",
-      "updatedAt": "2026-12-14T13:47:57.147Z",
-      "completedAt": "2026-12-14T13:46:20.930Z"
+      "updatedAt": "2026-12-15T10:56:41.160Z",
+      "completedAt": "2026-12-15T10:47:28.567Z"
     }
   ]
 }

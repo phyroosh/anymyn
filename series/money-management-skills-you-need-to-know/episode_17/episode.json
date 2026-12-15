@@ -37,18 +37,18 @@
     "youtubeMetadataPath": "videos/money-management-part-17/youtube_metadata.json"
   },
   "youtube": {
-    "videoId": null,
-    "url": null,
-    "publicationStatus": "not_uploaded",
+    "videoId": "Wb5J8ZtVKW0",
+    "url": "https://youtu.be/Wb5J8ZtVKW0",
+    "publicationStatus": "published",
     "playlistId": null
   },
-  "status": "produced",
-  "statusLabel": "Produced",
+  "status": "published",
+  "statusLabel": "Published",
   "isProduced": true,
   "isInProgress": false,
   "qcPassed": true,
   "lastError": null,
   "createdAt": "2026-12-10T06:34:32.410Z",
-  "updatedAt": "2026-12-14T13:48:00.856Z",
+  "updatedAt": "2026-12-15T10:56:46.029Z",
   "completedAt": "2026-12-10T06:50:37.466Z"
 }

@@ -219,12 +219,10 @@ Generate all 5 sections cleanly in order:
 
 ---
 
-# 16:9 LONG-FORM OVERRIDE — MINIMALIST CENTERED HYBRID MODE (CUTOUTS + MANIM PRECISION)
+# 16:9 LONG-FORM OVERRIDE — REMOTION VISUAL CHOREOGRAPHER + HYBRID TYPOGRAPHY MODE
 
-When executing a **Long-Form 16:9 (`1920×1080` @ 60 FPS)** blueprint, prioritize **minimalist centered staging and sequential clarity** (`src/kit/longform/hybrid/`):
+When executing a **Long-Form 16:9 (`1920×1080` @ 60 FPS)** blueprint, follow **`.agents/skills/remotion-visual-choreographer/SKILL.md`** paired with ANYMYN's editorial typography and studio surfaces (`src/kit/longform/choreographer/` + `src/kit/longform/hybrid/`):
 
-- **Center-First Layout (`HybridCenteredStage`):** Place the primary cutout/photo **dead center** with `70%+` clean negative space and **one** concise `HybridEditorialStack` headline underneath (`align="center"`). Reserve `HybridSplitPane` strictly for true 2-item comparisons — never clutter screens with unasked bar meters, equations, or corner labels.
-- **One-After-Another Reveals:** Bring objects and annotations onto screen **sequentially** one beat at a time so the viewer understands smoothly without visual noise.
-- **Studio Luminance Theming (`HybridSurface`):** Alternate `void` (`#090C18`), `studio` (`#F2F4F8`), and `emerald` (`#073E29`) across scenes with a subtle `1px` grid (`0%` grain, `0%` camera shake).
-- **Real Cutouts + Smooth Manim Motion:** Pair `HybridCutout` / `HybridMaskedCard` with `ArcSweep`, `GrowArrow`, `GhostedLayer`, and `ESSAY_EASING` deceleration curves (`8–12f` Whisper lead-in, zero bouncy springs).
-- **Audio & 10/10 Thumbnail:** Warm Rhodes/chillhop groove entering at `~0.8–1.5s` + restrained tactile cues (`<= -20 dBFS`, `-13.5` to `-14.0 LUFS`), and [`ThumbnailStage`](file:///home/phyroosh/anymyn/src/kit/longform/ThumbnailStage.tsx) for high-CTR thumbnails.
+- **Choreographed Continuity (2–3.5s Beats, `120–210f @ 60fps`):** Break sentences into connected visual moments with smooth `24–36f` `Easing.out(Easing.cubic)` cross-morphs—never abrupt hard cuts.
+- **Critically Damped Smooth Physics (`damping >= 22`) + 3-Layer Focus:** Layer (1) `void`/`studio`/`emerald` soft radial environment + 1px grid, (2) 1 hero cutout (`GlideCutout`, `0 28px 45px rgba(0,0,0,0.45)`), (3) 1 cohesive procedural visual (`TranslucentGlassCase`, `SmoothProgressGauge`, `SmoothGlassJar`, `SmoothPizzaWheel`, `SmoothYearRoll`) + 1 crisp `HybridEditorialStack` 4-Typeface headline.
+- **Silky Tactile Audio & 10/10 Thumbnail:** Warm Rhodes/chillhop groove entering at `0.80s` + silky glass/paper/chime foley cues (`-13.5 LUFS`), plus [`ThumbnailStage`](file:///home/phyroosh/anymyn/src/kit/longform/ThumbnailStage.tsx) for high-CTR thumbnails.

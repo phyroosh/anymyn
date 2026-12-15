@@ -154,20 +154,21 @@ Scripts MUST NOT sound like a serious documentary, school textbook, or dry finan
 
 ---
 
-## 8. LONG-FORM 16:9 VIDEO PIPELINE (EDITORIAL HYBRID STANDARD)
+## 8. LONG-FORM 16:9 VIDEO PIPELINE (REMOTION VISUAL CHOREOGRAPHER + EDITORIAL HYBRID)
 
 When producing **16:9 Widescreen Long-Form** videos (`1920×1080` @ 60 FPS):
 
-1. **Follow the Long-Form, Creative Director & Thumbnail Skills (Short-Form 9:16 stays unchanged):**
-   - Orchestration: `.agents/skills/longform-video-director/SKILL.md` (v4.0 Editorial Hybrid Standard)
-   - Visual Editing Direction (Real-world cutouts + Manim smooth vector animations + Studio theming): `.agents/skills/creative-director-blueprint/SKILL.md` (16:9 Editorial Hybrid Override)
-   - High-CTR YouTube Thumbnail (`1280×720`, VidIQ 3-Element Rule): `.agents/skills/longform-thumbnail-director/SKILL.md` using [`ThumbnailStage`](src/kit/longform/ThumbnailStage.tsx) (portrait cutout + bold `monument` hook + real-cutout proof cards)
-2. **Minimalist Centered Hybrid Staging (`src/kit/longform/hybrid/`):**
+1. **Follow the Long-Form, Remotion Visual Choreographer, Creative Director & Thumbnail Skills (Short-Form 9:16 stays unchanged):**
+   - Orchestration: `.agents/skills/longform-video-director/SKILL.md`
+   - Smooth Visual Choreography: `.agents/skills/remotion-visual-choreographer/SKILL.md` (2–3.5s connected beats, `24–36f` smooth `Easing.out(Easing.cubic)` morphs, critically damped `damping >= 22` springs, 3-layer depth: 1 hero cutout + 1 procedural glass/UI + 1 headline, continuous camera drift)
+   - Visual Blueprint & Typography: `.agents/skills/creative-director-blueprint/SKILL.md` (16:9 Override)
+   - High-CTR YouTube Thumbnail (`1280×720`, VidIQ 3-Element Rule): `.agents/skills/longform-thumbnail-director/SKILL.md` using [`ThumbnailStage`](src/kit/longform/ThumbnailStage.tsx)
+2. **Smooth Choreographed Staging + ANYMYN Editorial Typography (`src/kit/longform/choreographer/` + `src/kit/longform/hybrid/`):**
    - **Never** write `"Long-Form"`, `"Long Form"`, `"Short-Form"`, or `"16:9"` in public-facing YouTube video titles, series lines, tags, or hashtags; keep titles under `<= 60` chars.
-   - Use [`HybridSceneContainer`](src/kit/longform/hybrid/HybridSceneRenderer.tsx) alternating `void` (`#090C18`), `studio` (`#F2F4F8`), and `emerald` (`#073E29`) studio themes (`0%` muddy grain/camera shake) with [`HybridCenteredStage`](src/kit/longform/hybrid/HybridSceneRenderer.tsx) as the **default centered layout** (`70%+` open space, zero sidebar clutter, zero unasked bar meters/equations/breadcrumbs).
-   - Introduce real cutouts/photos ([`HybridCutout`](src/kit/longform/hybrid/HybridCutoutStage.tsx), [`HybridMaskedCard`](src/kit/longform/hybrid/HybridCutoutStage.tsx)) and Manim vector animations ([`ArcSweep`](src/kit/longform/essay/primitives/ArcSweep.tsx), [`GrowArrow`](src/kit/longform/essay/primitives/GrowArrow.tsx), [`GhostedLayer`](src/kit/longform/essay/primitives/GhostedLayer.tsx)) **sequentially one after another** synced to Whisper, paired with one crisp centered [`HybridEditorialStack`](src/kit/longform/hybrid/HybridSubBeatHeadline.tsx) (`ESSAY_EASING`, zero bouncy springs).
-3. **Hybrid Audio & Long-Form Pipeline Gates:**
-   - Warm low-pass Lo-Fi Rhodes bed entering early (`~0.8–1.5s`) + subtle restrained tactile UI cues (`<= -20 dBFS` on key reveals, zero harsh whoosh/boom spam), mastered to `-13.5` to `-14.0 LUFS`.
+   - Use [`ChoreoScene`](src/kit/longform/choreographer/ChoreoScene.tsx) alternating **light-theme surfaces only** (`studio` `#F4F6FA`, `sage` `#EDF6F1`, `cream` `#FAF7F0`, `sky` `#EEF5FB` + 1px architectural grid + sub-pixel `translate3d` camera drift) paired with `HybridCenteredStage`, `SmoothMorphSlot`, pure minimalist `TranslucentGlassCase` (zero extra header pills), and [`HybridEditorialStack`](src/kit/longform/hybrid/HybridSubBeatHeadline.tsx) (`monument`, `prestige` italic, `authority`, `human` with zero layout-jump stutter).
+   - Keep every beat focused (1 hero cutout + 1 procedural visual + 1 short text anchor) with smooth critically damped entrances (`smoothGlide`/`softFloatIn`) and `24–36f` cubic exits.
+3. **Silky Tactile Audio + Long-Form Pipeline Gates:**
+   - Warm low-pass Lo-Fi Rhodes bed entering early (`~0.80s`) + silky glass/paper/chime foley cues triggered on beat transitions via `scripts/sfx_library.py`, mastered to `-13.5` to `-14.0 LUFS` (`Voice-to-Music >= +14 dB`, `Voice-to-SFX >= +10 dB`).
    - Script audit: `python3 scripts/audit_script.py videos/<slug>/script/script.md --format longform`
    - Chunked Gemini TTS: `python3 scripts/generate_gemini_tts.py --slug "<slug>" --channel "<channel-key>"`
    - Stills verification: `python3 scripts/audit_longform_stills.py --composition <CompositionId> --frames ...`

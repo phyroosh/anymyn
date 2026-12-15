@@ -19,12 +19,11 @@ metadata:
 
 Use this skill whenever the user chooses **Long-Form (16:9 Widescreen)** or asks for a full-length YouTube video (`1920×1080` @ 60 FPS) in `anymyn`.
 
-> **Visual Editing Direction (v4.1 — Minimalist Centered Hybrid Standard):** Combines **calm visual minimalism & centered storytelling** with **real-world images** and **Manim-smooth Whisper-locked animations** (`src/kit/longform/hybrid/` + `src/kit/longform/essay/`):
-> - **Center-First Minimalism (`HybridCenteredStage`):** Keep the main visual metaphor/cutout **dead center** (`70%+` clean open space) with **one** crisp headline underneath. Avoid cramming sidebars, bar meters, math equations, or corner breadcrumbs onto the screen unless a scene explicitly needs a side-by-side comparison.
-> - **Sequential One-After-Another Reveals:** Introduce elements **strictly one after another** in sync with the narrator (`object -> peel/arrow -> next object`), never dumping multiple simultaneous panels onto the viewer at once.
-> - **Best-of-Both-Worlds Theming (`HybridSurface`):** Alternate clean studio surfaces — **Obsidian Void `#090C18`**, **Crisp Light Studio `#F2F4F8`**, and **Wealth Emerald `#073E29`** — with subtle `1px` architectural grid (`0%` muddy grain or screen shake).
-> - **Real Images + Smooth Manim Motion:** Ground every metaphor in real cutouts/photos (`HybridCutout` / `HybridMaskedCard`) paired with smooth `ESSAY_EASING` animations (`ArcSweep`, `GrowArrow`, `GhostedLayer`, `HighlightWipe`) — zero bouncy cartoon springs.
-> - **Audio:** Warm low-pass Lo-Fi Rhodes groove entering early (`~0.8–1.5s`) with subtle micro-tactile cues (`<= -20 dBFS`), mastered to `-13.5` to `-14.0 LUFS`.
+> **Visual Editing Direction (v4.4 — Light-Theme Minimalist Visual Choreographer + ANYMYN Editorial Hybrid):** Combines **buttery, zero-stutter visual choreography (`remotion-visual-choreographer`)** with **ANYMYN's 4-Typeface Editorial Text Engine (`HybridEditorialStack`)**, **real-world cutouts**, and **light-studio minimalism** (`src/kit/longform/choreographer/` + `src/kit/longform/hybrid/`):
+> - **Airy Light-Theme Surfaces Only:** Alternate crisp light palettes across chapters — `studio` (`#F4F6FA`), `sage` (`#EDF6F1`), `cream` (`#FAF7F0`), `sky` (`#EEF5FB`) — never dark backgrounds.
+> - **Zero-Stutter Subpixel Smoothness:** All motion uses full-precision GPU `translate3d(...)` + `Easing.out(Easing.cubic)` (`24–36f` cross-morphs), and `HybridEditorialStack` keeps spans mounted in-place so appearing words never push visible words sideways.
+> - **Radical Minimalism (Zero Extra Pills):** `TranslucentGlassCase` stays pure crystal glass with zero header badges or extra text. Keep at most **1 hero cutout + 1 procedural motion UI + 1 crisp `HybridEditorialStack` headline** per beat.
+> - **Silky Tactile Audio (`-13.5 LUFS`):** Warm `68 BPM` Lo-Fi Rhodes bed entering at `0.80s` with smooth paper/glass/chime foley cues (`scripts/sfx_library.py` + `smart_mix_hybrid_longform`).
 > - **10/10 High-CTR Thumbnail (`ThumbnailStage`):** Expressive studio portrait cutout + bold 3–5 word `Bebas Neue` curiosity hook + two high-contrast real-cutout proof cards.
 
 ---

@@ -3,11 +3,11 @@
   "channelKey": "anymyn-finance",
   "version": "2.0",
   "stage": "STAGE_B_FINAL",
-  "status": "ai_generated",
+  "status": "user_edited",
   "isApproved": false,
-  "isEditedByHuman": false,
+  "isEditedByHuman": true,
   "generatedAt": "2026-12-14T13:43:32.497Z",
-  "updatedAt": "2026-12-14T13:43:32.497Z",
+  "updatedAt": "2026-12-15T06:41:31.250Z",
   "title": "How $100 Turns Into $220,000 Using Math",
   "recommendedTitle": "How $100 Turns Into $220,000 Using Math",
   "alternativeTitles": [
@@ -146,5 +146,6 @@
       "chaptersCount": 6,
       "anglesCount": 5
     }
-  }
+  },
+  "languageLocale": "en-US"
 }

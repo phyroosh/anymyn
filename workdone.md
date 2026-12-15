@@ -2645,3 +2645,105 @@ Resolve `request to https://oauth2.googleapis.com/token failed, reason: connect 
 - Verified startup log `/tmp/anymyn_studio.log`: live Google token refresh & sync succeeded (`[YouTube Auth] Refreshed tokens received from Google (anymyn-finance)`, `Found 18 videos in uploads playlist`).
 - `node studio/control-center/test_multichannel_suite.js`: `16 passed, 0 failed`.
 - `node studio/control-center/test_upload_first_suite.js`: `12 Passed, 0 Failed`.
+
+
+---
+
+## [Task #59] — Integrate `remotion-motion-director` Skill, Modular Motion Kit (`src/kit/longform/motion/`), & Recreate Long-Form Part 2 (`learn-money-long-part-2`)
+**Date:** `2026-12-15` | **Status:** Complete & Verified (`PRODUCED` / QC Verified)
+
+### 1. Objective
+Eliminate static slideshow-style long-form edits by integrating the `remotion-motion-director` editing skill into `anymyn` (preserving ANYMYN's 4-Typeface `HybridEditorialStack` typography, 60 FPS Whisper alignment, 3-surface luminance alternation, and `-13.5 LUFS` audio engineering), building a reusable 4-layer `<MotionScene>` + procedural explanation kit, and recreating Finance Long-Form Episode 2 (`learn-money-long-part-2`, *"Where Every Paycheck Dollar Goes (4 Hidden Buckets)"*).
+
+### 2. Changes Implemented
+- **Skill & Pipeline Integration:**
+  - Created [`.agents/skills/remotion-motion-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/remotion-motion-director/SKILL.md) adapted to ANYMYN's `60 FPS` timing (`90–180f` 1.5–3s visual resets), `HybridEditorialStack` 4-Typeface engine, `public/audio/sfx/` studio foley, and cutout pipeline.
+  - Updated [`.agents/skills/longform-video-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-video-director/SKILL.md), [`.agents/skills/creative-director-blueprint/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/creative-director-blueprint/SKILL.md), [`AGENTS.md`](file:///home/phyroosh/anymyn/AGENTS.md), and [`GEMINI.md`](file:///home/phyroosh/anymyn/GEMINI.md) to enforce the `remotion-motion-director` + `HybridEditorialStack` standard on 16:9 Long-Form videos.
+- **Modular 4-Layer Motion Kit (`src/kit/longform/motion/`):**
+  - Added [`physics.ts`](file:///home/phyroosh/anymyn/src/kit/longform/motion/physics.ts) (`SNAPPY_POP`, `HEAVY_SLAM`, `SMOOTH_SLIDE`, `getMotionSpring`, `getIdleFloat`), [`BackgroundLayer.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/motion/BackgroundLayer.tsx), [`CameraRig.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/motion/CameraRig.tsx), [`ImpactFlash.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/motion/ImpactFlash.tsx), [`SpringCutout.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/motion/SpringCutout.tsx), [`MotionScene.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/motion/MotionScene.tsx), and [`ProceduralProps.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/motion/ProceduralProps.tsx) (`PaycheckMeter`, `ProceduralGlassJar`, `InteractivePizzaWheel`, `AnimatedPadlock`, `SpringBadge`).
+  - Exported `./motion` from [`src/kit/longform/index.ts`](file:///home/phyroosh/anymyn/src/kit/longform/index.ts).
+- **Custom Part 2 Studio Cutout Props (`rembg isnet-general-use`):**
+  - Generated and cut out [`pizza_slice_cutout.png`](file:///home/phyroosh/anymyn/public/assets/learn-money-long-part-2/pizza_slice_cutout.png) `(866×602)`, [`lunchbox_cutout.png`](file:///home/phyroosh/anymyn/public/assets/learn-money-long-part-2/lunchbox_cutout.png) `(775×706)`, and [`taco_cutout.png`](file:///home/phyroosh/anymyn/public/assets/learn-money-long-part-2/taco_cutout.png) `(747×645)`.
+- **Recreated `LearnMoneyLongPart2` (`336.00s` = `20,160` frames @ 60 FPS):**
+  - Updated [`videos/learn-money-long-part-2/storyboard/storyboard.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-2/storyboard/storyboard.md) and recreated all 7 scenes (`Scene01Paycheck.tsx`–`Scene07PaydayMapBookend.tsx`) with 1.5–3s visual resets, metaphor-driven procedural animations, `CameraRig` drift/punch zooms, `ImpactFlash` beats, and Whisper-locked `HybridEditorialStack` headlines.
+  - Upgraded [`scripts/build_learn_money_long_part_2_audio.py`](file:///home/phyroosh/anymyn/scripts/build_learn_money_long_part_2_audio.py) with 55 frame-synced studio foley cues from `public/audio/sfx/` mixed via `smart_mix_hybrid_longform`.
+
+### 3. Verification & Evidence
+- `python3 scripts/build_learn_money_long_part_2_audio.py`: `-13.2 LUFS`, `-0.50 dBFS` Peak, Voice-to-Music `+16.9 dB`, Voice-to-SFX `+26.8 dB`, `Intelligibility QA: [PASS]`, `Loudness QA: [PASS]`.
+- `npm run lint` (`eslint src && tsc`): exited `0` (0 errors, 0 warnings).
+- `python3 scripts/test_longform_pipeline.py`: `Ran 3 tests in 0.018s — OK`.
+- `python3 scripts/audit_longform_stills.py --composition LearnMoneyLongPart2 --frames 0,420,750,1060,1600,2100,3375,5900,7650,10000,12500,15800,18600`: all 13 frames `[PASS]` (`ActiveStd` 26.8–50.6, `MarginStd` 1.0–8.1).
+- `npx remotion render LearnMoneyLongPart2 out/learn-money-long-part-2-master.mp4 --gl=angle`: exited `0` (`20160/20160` frames, `63.5 MB` raw / `60.53 MB` synced master).
+- `python3 scripts/audit_script.py videos/learn-money-long-part-2/script/script.md --format longform`: `PASS (100/100, Grade 4.18)`.
+- `node studio/control-center/localization_manager.js audit learn-money-long-part-2`: `PASS (0 errors, 0 warnings)`.
+- Visually inspected `videos/learn-money-long-part-2/qc/contact_sheet.png` + `finalize_episode.py ... --certify-qc`: exited `0`, episode marked **`PRODUCED (QC verified)`**.
+
+### 4. Next Steps
+- Review or upload `learn-money-long-part-2` (`videos/learn-money-long-part-2/renders/learn_money_long_part_2_master.mp4`) from the Localhost Studio Control Center (`http://127.0.0.1:4242`).
+
+
+---
+
+## [Task #60] — Back Up `remotion-motion-director` Snapshot, Implement `remotion-visual-choreographer`, & Recreate `learn-money-long-part-2` for A/B Comparison
+**Date:** `2026-12-15` | **Status:** Complete & Verified (`PRODUCED` / Ready for User A/B Choice)
+
+### 1. Objective
+Preserve the `remotion-motion-director` implementation and Part 2 render in a complete backup, then implement `remotion-visual-choreographer` (`Prompt-LONGFORMVID.md` — critically damped `damping >= 24` springs, `24–36f` `Easing.out(cubic)` cross-morphs, `TranslucentGlassCase` enclosures, 3-layer focus, and preserved `HybridEditorialStack` 4-typeface typography) and recreate `learn-money-long-part-2` so the user can compare both versions side-by-side and choose which style to make permanent.
+
+### 2. Changes Implemented
+- **Full Backup (`backups/part2_motion_director_v1/`):**
+  - Saved `remotion-motion-director/SKILL.md`, `source_snapshot.tar.gz` (`src/kit/longform/motion/` + `src/learn-money-long-part-2/scenes/`), `storyboard.md`, `build_learn_money_long_part_2_audio.py`, `master_audio.mp3`, [`learn_money_long_part_2_motion_director.mp4`](file:///home/phyroosh/anymyn/backups/part2_motion_director_v1/renders/learn_money_long_part_2_motion_director.mp4), and [`contact_sheet_motion_director.png`](file:///home/phyroosh/anymyn/backups/part2_motion_director_v1/qc/contact_sheet_motion_director.png).
+- **Skill & Pipeline Integration:**
+  - Created [`.agents/skills/remotion-visual-choreographer/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/remotion-visual-choreographer/SKILL.md) and updated [`.agents/skills/longform-video-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-video-director/SKILL.md), [`.agents/skills/creative-director-blueprint/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/creative-director-blueprint/SKILL.md), [`AGENTS.md`](file:///home/phyroosh/anymyn/AGENTS.md), and [`GEMINI.md`](file:///home/phyroosh/anymyn/GEMINI.md).
+- **Modular Smooth Choreographer Kit (`src/kit/longform/choreographer/`):**
+  - Added [`physics.ts`](file:///home/phyroosh/anymyn/src/kit/longform/choreographer/physics.ts) (`smoothGlide` `damping: 24`, `softFloatIn` `damping: 28`, `getSmoothMorphWindow` with `24–36f` `Easing.out(cubic)` exit), [`ChoreoScene.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/choreographer/ChoreoScene.tsx) (`driftIn`/`driftOut`/`floatPan`), [`GlideCutout.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/choreographer/GlideCutout.tsx), [`SmoothMorphSlot.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/choreographer/SmoothMorphSlot.tsx), [`TranslucentGlassCase.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/choreographer/TranslucentGlassCase.tsx) (crystal-clear glass enclosure preserving sharp cutout details), and [`ChoreoProps.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/choreographer/ChoreoProps.tsx) (`SmoothProgressGauge`, `SmoothYearRoll`, `SmoothGlassJar`, `SmoothGlassLock`, `ChoreoPill`).
+  - Exported `./choreographer` from [`src/kit/longform/index.ts`](file:///home/phyroosh/anymyn/src/kit/longform/index.ts).
+- **Recreated `LearnMoneyLongPart2` (`336.00s` = `20,160` frames @ 60 FPS):**
+  - Updated [`videos/learn-money-long-part-2/storyboard/storyboard.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-2/storyboard/storyboard.md) and recreated all 7 scenes (`Scene01Paycheck.tsx`–`Scene07PaydayMapBookend.tsx`) preserving `HybridEditorialStack` 4-Typeface typography.
+  - Updated [`scripts/build_learn_money_long_part_2_audio.py`](file:///home/phyroosh/anymyn/scripts/build_learn_money_long_part_2_audio.py) with 55 silky glass/paper/chime foley cues synced to smooth beat morphs over the `68 BPM` Lo-Fi Rhodes bed.
+
+### 3. Verification & Evidence
+- `python3 scripts/build_learn_money_long_part_2_audio.py`: `-13.2 LUFS`, `-0.50 dBFS` Peak, Voice-to-Music `+16.9 dB`, Voice-to-SFX `+29.1 dB`, `Intelligibility QA: [PASS]`, `Loudness QA: [PASS]`.
+- `npm run lint` (`eslint src && tsc`): exited `0` (0 errors, 0 warnings).
+- `python3 scripts/test_longform_pipeline.py`: `Ran 3 tests in 0.023s — OK`.
+- `python3 scripts/audit_longform_stills.py`: all 13 representative frames + 5 glass-case re-check frames `[PASS]` (`MarginStd <= 3.9`).
+- `npx remotion render LearnMoneyLongPart2 out/learn-money-long-part-2-master.mp4 --gl=angle`: exited `0` (`20160/20160` frames, `56.7 MB`).
+- `python3 scripts/audit_script.py videos/learn-money-long-part-2/script/script.md --format longform`: `PASS (100/100, Grade 4.18)`.
+- `node studio/control-center/localization_manager.js audit learn-money-long-part-2`: `PASS (0 errors, 0 warnings)`.
+- Visually inspected [`videos/learn-money-long-part-2/qc/contact_sheet.png`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-2/qc/contact_sheet.png) + `finalize_episode.py ... --certify-qc`: exited `0`, episode marked **`PRODUCED (QC verified)`**.
+
+### 4. Next Steps
+- User compares Version 1 (`backups/part2_motion_director_v1/renders/learn_money_long_part_2_motion_director.mp4`) vs Version 2 (`videos/learn-money-long-part-2/renders/learn_money_long_part_2_master.mp4`) and decides which skill to keep permanent.
+
+
+---
+
+## [Task #61] — Permanent Stutter Fix, Minimalist Glass Cases, Light-Theme-Only Palettes, GitHub Push & Part 2 Re-Render
+**Date:** `2026-12-15` | **Status:** Complete & Verified (`PRODUCED` / Pushed to `origin/master`)
+
+### 1. Objective
+Address all visual smoothness, minimalism, and theming feedback on `remotion-visual-choreographer` and `learn-money-long-part-2`:
+1. Permanently eliminate element/text stutter on appearance (`HybridEditorialStack` horizontal flex jumps, sub-pixel `.toFixed()` quantization, conditional flex mounts).
+2. Remove extra top header pills/text inside `TranslucentGlassCase` for true minimalism.
+3. Replace dark theme switching with airy light-theme-only backgrounds (`studio` `#F4F6FA`, `sage` `#EDF6F1`, `cream` `#FAF7F0`, `sky` `#EEF5FB`).
+4. Push all changes to GitHub and re-render `learn-money-long-part-2`.
+
+### 2. Changes Implemented
+- **Permanent Zero-Stutter Fixes:**
+  - [`HybridSubBeatHeadline.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/HybridSubBeatHeadline.tsx): Kept all spans mounted inside centered flex rows (eliminating horizontal layout-shift snaps when words enter), added smooth `18f` beat cross-fade + `20f` `Easing.out(cubic)` word glides, and switched to full-precision `translate3d` + `willChange: "transform, opacity"`.
+  - [`physics.ts`](file:///home/phyroosh/anymyn/src/kit/longform/choreographer/physics.ts), [`ChoreoScene.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/choreographer/ChoreoScene.tsx), [`GlideCutout.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/choreographer/GlideCutout.tsx), [`SmoothMorphSlot.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/choreographer/SmoothMorphSlot.tsx), [`ChoreoProps.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/choreographer/ChoreoProps.tsx): Replaced `.toFixed(1)`/`.toFixed(3)` rounding with full-precision GPU `translate3d(...) scale(...)`, `overshootClamping: true`, and `Easing.out(cubic)` transitions; reserved flex sibling slots (`SmoothGlassLock`) so no appearing item pushes neighbors sideways.
+- **Minimalism & Light-Theme-Only Palettes:**
+  - [`TranslucentGlassCase.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/choreographer/TranslucentGlassCase.tsx): Removed extra top header pills (`accentText`, `subText`) so glass enclosures remain pure minimalist crystal glass.
+  - [`tokens.ts`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/tokens.ts) & [`BackgroundLayer.tsx`](file:///home/phyroosh/anymyn/src/kit/longform/motion/BackgroundLayer.tsx): Added light studio surfaces `sage` (`#EDF6F1`), `cream` (`#FAF7F0`), and `sky` (`#EEF5FB`) alongside `studio` (`#F4F6FA`), keeping all light backgrounds free of dark edge vignettes.
+  - Updated [`.agents/skills/remotion-visual-choreographer/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/remotion-visual-choreographer/SKILL.md), [`.agents/skills/longform-video-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/longform-video-director/SKILL.md), [`AGENTS.md`](file:///home/phyroosh/anymyn/AGENTS.md), [`GEMINI.md`](file:///home/phyroosh/anymyn/GEMINI.md), and [`storyboard.md`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-2/storyboard/storyboard.md).
+  - Updated [`constants.ts`](file:///home/phyroosh/anymyn/src/learn-money-long-part-2/constants.ts), [`LearnMoneyLongPart2.tsx`](file:///home/phyroosh/anymyn/src/learn-money-long-part-2/LearnMoneyLongPart2.tsx), and `Scene01Paycheck.tsx`–`Scene07PaydayMapBookend.tsx` across `studio` / `sage` / `cream` / `sky` light palettes.
+  - Added `backups/` to [`.gitignore`](file:///home/phyroosh/anymyn/.gitignore).
+
+### 3. Verification & Evidence
+- `npm run lint` (`eslint src && tsc`): exited `0` (0 errors, 0 warnings).
+- `python3 scripts/test_longform_pipeline.py`: `Ran 3 tests in 0.019s — OK`.
+- `python3 scripts/audit_longform_stills.py`: all 13 representative frames `[PASS]` (`MarginStd` `0.9–1.2`).
+- `npx remotion render LearnMoneyLongPart2 out/learn-money-long-part-2-master.mp4 --gl=angle`: exited `0` (`20160/20160` frames, `55.6 MB`).
+- `python3 scripts/audit_script.py videos/learn-money-long-part-2/script/script.md --format longform`: `PASS (100/100, Grade 4.18)`.
+- `node studio/control-center/localization_manager.js audit learn-money-long-part-2`: `PASS (0 errors, 0 warnings)`.
+- Visually inspected [`videos/learn-money-long-part-2/qc/contact_sheet.png`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-2/qc/contact_sheet.png) + `finalize_episode.py ... --certify-qc`: exited `0`, episode marked **`PRODUCED (QC verified)`**.

@@ -22,7 +22,7 @@
   "narrativeIdentityNotes": "Curious 10-Year-Old standard, spoken delivery, retention-engineered open loops",
   "educationalRoadmap": [],
   "createdAt": "2026-11-11T16:26:52.111Z",
-  "updatedAt": "2026-12-14T13:48:00.857Z",
+  "updatedAt": "2026-12-15T10:56:46.218Z",
   "episodes": [
     {
       "episodeId": "ep_816b93818ab0",
@@ -72,7 +72,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-11-11T16:26:52.311Z",
-      "updatedAt": "2026-12-14T13:47:58.297Z",
+      "updatedAt": "2026-12-15T10:56:46.218Z",
       "completedAt": "2026-11-11T16:32:11.270Z"
     },
     {
@@ -123,7 +123,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-11-12T03:34:19.794Z",
-      "updatedAt": "2026-12-14T13:47:58.483Z",
+      "updatedAt": "2026-12-15T10:56:46.206Z",
       "completedAt": "2026-11-12T04:04:16.725Z"
     },
     {
@@ -168,7 +168,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-11-14T06:58:29.477Z",
-      "updatedAt": "2026-12-14T13:47:58.684Z",
+      "updatedAt": "2026-12-15T10:56:41.561Z",
       "completedAt": "2026-11-14T07:28:45.742Z"
     },
     {
@@ -219,7 +219,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-11-16T06:48:17.849Z",
-      "updatedAt": "2026-12-14T13:47:58.882Z",
+      "updatedAt": "2026-12-15T10:56:41.690Z",
       "completedAt": "2026-11-16T07:16:42.909Z"
     },
     {
@@ -271,7 +271,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-11-17T09:01:44.873Z",
-      "updatedAt": "2026-12-14T13:47:59.085Z",
+      "updatedAt": "2026-12-15T10:56:46.191Z",
       "completedAt": "2026-11-17T13:34:40.269Z"
     },
     {
@@ -316,7 +316,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-11-19T07:13:29.429Z",
-      "updatedAt": "2026-12-14T13:47:59.258Z",
+      "updatedAt": "2026-12-15T10:56:46.182Z",
       "completedAt": "2026-11-19T08:10:24.655Z"
     },
     {
@@ -361,7 +361,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-11-20T15:21:19.662Z",
-      "updatedAt": "2026-12-14T13:47:59.456Z",
+      "updatedAt": "2026-12-15T10:56:46.173Z",
       "completedAt": "2026-11-20T16:29:42.897Z"
     },
     {
@@ -406,7 +406,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-11-22T11:07:36.648Z",
-      "updatedAt": "2026-12-14T13:47:59.611Z",
+      "updatedAt": "2026-12-15T10:56:46.163Z",
       "completedAt": "2026-11-23T17:21:39.949Z"
     },
     {
@@ -451,7 +451,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-11-25T04:30:13.008Z",
-      "updatedAt": "2026-12-14T13:47:59.745Z",
+      "updatedAt": "2026-12-15T10:56:46.152Z",
       "completedAt": "2026-11-25T05:28:31.105Z"
     },
     {
@@ -502,7 +502,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-11-29T15:31:20.011Z",
-      "updatedAt": "2026-12-14T13:47:59.888Z",
+      "updatedAt": "2026-12-15T10:56:46.140Z",
       "completedAt": "2026-11-29T16:44:40.956Z"
     },
     {
@@ -553,7 +553,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-11-30T19:17:12.624Z",
-      "updatedAt": "2026-12-14T13:48:00.033Z",
+      "updatedAt": "2026-12-15T10:56:46.128Z",
       "completedAt": "2026-12-02T21:12:11.133Z"
     },
     {
@@ -604,7 +604,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-03T05:32:38.644Z",
-      "updatedAt": "2026-12-14T13:48:00.164Z",
+      "updatedAt": "2026-12-15T10:56:46.115Z",
       "completedAt": "2026-12-03T05:57:41.135Z"
     },
     {
@@ -649,7 +649,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-04T14:06:28.564Z",
-      "updatedAt": "2026-12-14T13:48:00.294Z",
+      "updatedAt": "2026-12-15T10:56:46.103Z",
       "completedAt": "2026-12-04T15:33:09.483Z"
     },
     {
@@ -694,7 +694,7 @@
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-07T13:22:05.382Z",
-      "updatedAt": "2026-12-14T13:48:00.421Z",
+      "updatedAt": "2026-12-15T10:56:46.083Z",
       "completedAt": "2026-12-07T13:42:13.430Z"
     },
     {
@@ -735,17 +735,17 @@
       "youtube": {
         "videoId": "MZWQxk0XTgs",
         "url": "https://youtu.be/MZWQxk0XTgs",
-        "publicationStatus": "scheduled",
+        "publicationStatus": "published",
         "playlistId": null
       },
-      "status": "scheduled",
-      "statusLabel": "Scheduled",
+      "status": "published",
+      "statusLabel": "Published",
       "isProduced": true,
       "isInProgress": false,
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-09T01:15:31.337Z",
-      "updatedAt": "2026-12-14T13:48:00.567Z",
+      "updatedAt": "2026-12-15T10:56:46.052Z",
       "completedAt": "2026-12-09T01:26:01.023Z"
     },
     {
@@ -786,17 +786,17 @@
       "youtube": {
         "videoId": "PVbEuyL0tus",
         "url": "https://youtu.be/PVbEuyL0tus",
-        "publicationStatus": "scheduled",
+        "publicationStatus": "published",
         "playlistId": null
       },
-      "status": "scheduled",
-      "statusLabel": "Scheduled",
+      "status": "published",
+      "statusLabel": "Published",
       "isProduced": true,
       "isInProgress": false,
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-09T06:45:55.157Z",
-      "updatedAt": "2026-12-14T13:48:00.718Z",
+      "updatedAt": "2026-12-15T10:56:46.041Z",
       "completedAt": "2026-12-09T07:12:23.604Z"
     },
     {
@@ -835,19 +835,19 @@
         "youtubeMetadataPath": "videos/money-management-part-17/youtube_metadata.json"
       },
       "youtube": {
-        "videoId": null,
-        "url": null,
-        "publicationStatus": "not_uploaded",
+        "videoId": "Wb5J8ZtVKW0",
+        "url": "https://youtu.be/Wb5J8ZtVKW0",
+        "publicationStatus": "published",
         "playlistId": null
       },
-      "status": "produced",
-      "statusLabel": "Produced",
+      "status": "published",
+      "statusLabel": "Published",
       "isProduced": true,
       "isInProgress": false,
       "qcPassed": true,
       "lastError": null,
       "createdAt": "2026-12-10T06:34:32.410Z",
-      "updatedAt": "2026-12-14T13:48:00.856Z",
+      "updatedAt": "2026-12-15T10:56:46.029Z",
       "completedAt": "2026-12-10T06:50:37.466Z"
     }
   ]

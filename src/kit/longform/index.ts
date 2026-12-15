@@ -8,5 +8,7 @@ export type {
   LongformVideoConfig,
   LongformWidescreenLayout,
 } from "./types";
+export * from "./choreographer";
 export * from "./essay";
 export * from "./hybrid";
+export * from "./motion";

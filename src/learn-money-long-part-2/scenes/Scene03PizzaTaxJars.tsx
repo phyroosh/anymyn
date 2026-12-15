@@ -1,80 +1,158 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
-import { ArcSweep, GrowArrow } from "../../kit/longform/essay";
+import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { GrowArrow } from "../../kit/longform/essay";
+import { HYBRID_THEMES, HybridCenteredStage, HybridEditorialStack } from "../../kit/longform/hybrid";
 import {
-  HYBRID_EASING,
-  HYBRID_THEMES,
-  HybridCenteredStage,
-  HybridCutout,
-  HybridEditorialStack,
-  HybridSceneContainer,
-} from "../../kit/longform/hybrid";
+  ChoreoScene,
+  GlideCutout,
+  SmoothGlassJar,
+  SmoothMorphSlot,
+  TranslucentGlassCase,
+} from "../../kit/longform/choreographer";
+import { InteractivePizzaWheel } from "../../kit/longform/motion";
 
 /**
- * Scene 3 (1779..2930 | 0..1151f local, 29.65s..48.83s): Studio Light — Pizza Dead Center -> 2 Slices Peel -> 2 Shared Jars
+ * Scene 3 (1779..2930f | 0..1151f local | 29.65s..48.83s): Warm Alabaster (`cream`)
  */
 export const Scene03PizzaTaxJars: React.FC = () => {
-  const frame = useCurrentFrame(); // 0..1151
-  const palette = HYBRID_THEMES.studio;
+  const frame = useCurrentFrame();
+  const palette = HYBRID_THEMES.cream;
 
-  const slicePeel = interpolate(frame, [265, 375], [0, 58], {
+  const peelProgress = interpolate(frame, [265, 385], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: HYBRID_EASING.smoothRotate,
+    easing: Easing.inOut(Easing.cubic),
   });
 
-  const spokesOpacity = interpolate(frame, [210, 250], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-
-  const groupShiftX = interpolate(frame, [500, 560], [0, -140], {
+  const pizzaShiftX = interpolate(frame, [475, 555], [0, -185], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: HYBRID_EASING.smoothRotate,
+    easing: Easing.inOut(Easing.cubic),
+  });
+
+  const sliceGlide = interpolate(frame, [500, 650], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+
+  const jarFill = interpolate(frame, [535, 760], [0.16, 0.74], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.cubic),
   });
 
   return (
-    <HybridSceneContainer surface="studio" durationFrames={1151} fadeInFrames={14} fadeOutFrames={14}>
+    <ChoreoScene
+      surface="cream"
+      durationFrames={1151}
+      spotlightColor={frame >= 260 ? palette.coral : palette.gold}
+      spotlightOpacity={0.11}
+      cameraMove="driftOut"
+      fadeInFrames={22}
+      fadeOutFrames={24}
+    >
       <HybridCenteredStage
-        visualHeight={580}
+        visualHeight={560}
         visual={
-          <div style={{ position: "relative", width: 1200, height: 580, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <div style={{ position: "relative", width: 560, height: 560, transform: `translateX(${groupShiftX.toFixed(1)}px)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <HybridCutout src="assets/learn-money-part-1/s08_whole_hot_cheesy_pepperoni_pizza_0_cutout.png" width={490} height={490} startFrame={0} slideFrom="bottom" />
-              <svg width={560} height={560} viewBox="0 0 560 560" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-                <g opacity={spokesOpacity}>
-                  {Array.from({ length: 10 }).map((_, idx) => {
-                    const deg = -90 + idx * 36;
-                    const rad = (deg * Math.PI) / 180;
-                    return (
-                      <line key={idx} x1={280} y1={280} x2={280 + 252 * Math.cos(rad)} y2={280 + 252 * Math.sin(rad)} stroke="rgba(18, 22, 34, 0.32)" strokeWidth={2.5} strokeDasharray="6 6" />
-                    );
-                  })}
-                </g>
-                <ArcSweep cx={280} cy={280} radius={262} startDeg={-18} endDeg={270} color={palette.blue} strokeWidth={9} startFrame={220} durationFrames={44} showVector={false} />
-                {frame >= 260 && (
-                  <g transform={`translate(${(slicePeel * 0.85).toFixed(1)}, ${(-slicePeel * 0.72).toFixed(1)})`}>
-                    <ArcSweep cx={280} cy={280} radius={262} startDeg={-90} endDeg={-18} color={palette.coral} strokeWidth={11} startFrame={260} durationFrames={44} showVector={true} />
-                  </g>
+          <div style={{ position: "relative", width: 1200, height: 560 }}>
+            <SmoothMorphSlot startFrame={0} endFrame={925} exitFrames={30}>
+              <div style={{ position: "relative", width: 1140, height: 540, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ transform: `translate3d(${pizzaShiftX}px, 0, 0)` }}>
+                  <TranslucentGlassCase
+                    width={480}
+                    height={460}
+                    accentColor={frame >= 265 ? palette.coral : palette.gold}
+                    startFrame={0}
+                    dissolveStartFrame={475}
+                    dissolveDuration={36}
+                    isLightSurface={true}
+                  >
+                    <InteractivePizzaWheel
+                      peelProgress={peelProgress}
+                      peelColor={palette.coral}
+                      keepColor={palette.gold}
+                      size={395}
+                    />
+                  </TranslucentGlassCase>
+                </div>
+
+                {frame >= 490 && frame < 760 && (
+                  <div
+                    style={{
+                      position: "absolute",
+                      left: 500 + sliceGlide * 165,
+                      top: 175 - Math.sin(sliceGlide * Math.PI) * 50,
+                      opacity: 1 - sliceGlide * 0.9,
+                      transform: `scale(${0.95 - sliceGlide * 0.35})`,
+                    }}
+                  >
+                    <GlideCutout
+                      src="assets/learn-money-long-part-2/pizza_slice_cutout.png"
+                      width={185}
+                      height={130}
+                      startFrame={490}
+                      slideFrom="left"
+                    />
+                  </div>
                 )}
-              </svg>
-            </div>
 
-            {frame >= 510 && (
-              <svg width={1200} height={580} viewBox="0 0 1200 580" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-                <GrowArrow x0={710} y0={210} x1={805} y1={210} color={palette.coral} strokeWidth={6} startFrame={520} durationFrames={28} />
-              </svg>
-            )}
-
-            {frame >= 510 && (
-              <div style={{ position: "absolute", right: 205, top: 155 }}>
-                <HybridCutout src="assets/learn-money-part-4/s04_glass_jar_dollar_coins_0_cutout.png" width={180} height={215} startFrame={510} durationFrames={24} slideFrom="right" />
+                {frame >= 485 && (
+                  <>
+                    <svg width={1140} height={540} viewBox="0 0 1140 540" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+                      <GrowArrow x0={560} y0={270} x1={670} y1={270} color={palette.coral} strokeWidth={6} startFrame={495} durationFrames={38} />
+                    </svg>
+                    <div style={{ position: "absolute", right: 35, display: "flex", alignItems: "center", gap: 32 }}>
+                      <SmoothGlassJar
+                        label="JAR 1 · TOWN"
+                        fillLevel={jarFill}
+                        fillColor={palette.coral}
+                        strokeColor={palette.text}
+                        startFrame={490}
+                        width={190}
+                        height={235}
+                      />
+                      <SmoothGlassJar
+                        label="JAR 2 · HEALTH"
+                        fillLevel={jarFill}
+                        fillColor={palette.blue}
+                        strokeColor={palette.text}
+                        startFrame={535}
+                        width={190}
+                        height={235}
+                      />
+                    </div>
+                  </>
+                )}
               </div>
-            )}
+            </SmoothMorphSlot>
 
-            {frame >= 585 && (
-              <div style={{ position: "absolute", right: 20, top: 155 }}>
-                <HybridCutout src="assets/learn-money-part-4/s04_glass_jar_dollar_coins_0_cutout.png" width={180} height={215} startFrame={585} durationFrames={24} slideFrom="right" />
+            <SmoothMorphSlot startFrame={900} endFrame={1151} exitFrames={20}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 80 }}>
+                <SmoothGlassJar
+                  label="1 · TOWN & COUNTRY"
+                  amountLabel="Roads & Fire Trucks"
+                  fillLevel={0.76}
+                  fillColor={palette.coral}
+                  strokeColor={palette.text}
+                  textColor={palette.secondary}
+                  startFrame={900}
+                  width={225}
+                  height={265}
+                />
+                <SmoothGlassJar
+                  label="2 · HEALTH & GRANDPA"
+                  amountLabel="8¢ Out of $1"
+                  fillLevel={0.72}
+                  fillColor={palette.blue}
+                  strokeColor={palette.text}
+                  textColor={palette.secondary}
+                  startFrame={920}
+                  width={225}
+                  height={265}
+                />
               </div>
-            )}
+            </SmoothMorphSlot>
           </div>
         }
         headline={
@@ -86,38 +164,46 @@ export const Scene03PizzaTaxJars: React.FC = () => {
                 startFrame: 0,
                 endFrame: 255,
                 line1: [
-                  { text: "YOUR $1,000", font: "monument", size: 80, color: palette.gold, frameOffset: 55 },
-                  { text: "PIZZA BOX", font: "monument", size: 86, highlightBg: palette.gold, highlightText: "#FFFFFF", frameOffset: 100 },
+                  { text: "YOUR $1,000", font: "monument", size: 80, color: palette.gold, frameOffset: 0 },
+                  { text: "PIZZA BOX.", font: "monument", size: 86, highlightBg: palette.gold, highlightText: "#FFFFFF", frameOffset: 6 },
                 ],
               },
               {
                 startFrame: 255,
-                endFrame: 505,
+                endFrame: 485,
                 line1: [
-                  { text: "2 SLICES VANISH", font: "monument", size: 84, highlightBg: palette.coral, highlightText: "#FFFFFF", frameOffset: 265 },
-                  { text: "before it hits your table.", font: "prestige", size: 58, italic: true, color: palette.text, frameOffset: 310 },
+                  { text: "2 SLICES VANISH", font: "monument", size: 84, highlightBg: palette.coral, highlightText: "#FFFFFF", frameOffset: 255 },
+                  { text: "before it hits your table.", font: "prestige", size: 58, italic: true, color: palette.text, frameOffset: 262 },
                 ],
               },
               {
-                startFrame: 505,
-                endFrame: 855,
+                startFrame: 485,
+                endFrame: 715,
                 line1: [
-                  { text: "2 SHARED JARS", font: "monument", size: 84, color: palette.coral, frameOffset: 560 },
-                  { text: "fed first.", font: "prestige", size: 66, italic: true, color: palette.text, frameOffset: 625 },
+                  { text: "2 SHARED JARS", font: "monument", size: 84, color: palette.coral, frameOffset: 485 },
+                  { text: "fed automatically.", font: "prestige", size: 64, italic: true, color: palette.text, frameOffset: 492 },
                 ],
               },
               {
-                startFrame: 855,
+                startFrame: 715,
+                endFrame: 925,
+                line1: [
+                  { text: "PAYCHECK", font: "monument", size: 82, color: palette.text, frameOffset: 715 },
+                  { text: "TAXES.", font: "monument", size: 90, highlightBg: palette.coral, highlightText: "#FFFFFF", frameOffset: 722 },
+                ],
+              },
+              {
+                startFrame: 925,
                 endFrame: 1151,
                 line1: [
-                  { text: "PAYCHECK", font: "monument", size: 82, color: palette.text, frameOffset: 860 },
-                  { text: "TAXES", font: "monument", size: 90, highlightBg: palette.coral, highlightText: "#FFFFFF", frameOffset: 888 },
+                  { text: "PEEK INSIDE", font: "monument", size: 82, color: palette.blue, frameOffset: 925 },
+                  { text: "so nothing feels sneaky.", font: "prestige", size: 64, italic: true, color: palette.text, frameOffset: 932 },
                 ],
               },
             ]}
           />
         }
       />
-    </HybridSceneContainer>
+    </ChoreoScene>
   );
 };

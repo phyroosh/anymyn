@@ -37,18 +37,18 @@
     "youtubeMetadataPath": "videos/learn-money-long-part-1/youtube_metadata.json"
   },
   "youtube": {
-    "videoId": null,
-    "url": null,
-    "publicationStatus": "not_uploaded",
+    "videoId": "rWNeUXp9y5A",
+    "url": "https://youtu.be/rWNeUXp9y5A",
+    "publicationStatus": "scheduled",
     "playlistId": null
   },
-  "status": "produced",
-  "statusLabel": "Produced",
+  "status": "scheduled",
+  "statusLabel": "Scheduled",
   "isProduced": true,
   "isInProgress": false,
   "qcPassed": true,
   "lastError": null,
   "createdAt": "2026-12-09T07:50:06.564Z",
-  "updatedAt": "2026-12-14T13:47:57.025Z",
+  "updatedAt": "2026-12-15T10:56:46.011Z",
   "completedAt": "2026-12-14T13:43:32.927Z"
 }
