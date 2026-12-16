@@ -21,6 +21,7 @@ VALID_SCENE_KINDS = (
     "equation_build",
     "split_comparison",
     "quote_breakdown",
+    "nios_definition",
     "typo_hero",
 )
 
@@ -43,6 +44,9 @@ def compile_episode_scenes(episode_dir: Path) -> dict[str, Any]:
 
     meta_path = episode_dir / "episode_meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    ep_format = "shortform" if meta.get("format") == "shortform" or meta.get("aspectRatio") == "9:16" else "longform"
+    ep_width = int(meta.get("width") or (1080 if ep_format == "shortform" else 1920))
+    ep_height = int(meta.get("height") or (1920 if ep_format == "shortform" else 1080))
 
     compiled_scenes: list[dict[str, Any]] = []
     cursor_sec = 0.0
@@ -62,6 +66,7 @@ def compile_episode_scenes(episode_dir: Path) -> dict[str, Any]:
 
         sc.setdefault("id", idx)
         sc.setdefault("slug", sf.stem)
+        sc.setdefault("format", ep_format)
         sc["startSec"] = round(start_sec, 3)
         sc["durationSec"] = round(dur, 3)
         sc.setdefault("luminance", "dark" if idx % 2 == 1 else "light")
@@ -76,6 +81,9 @@ def compile_episode_scenes(episode_dir: Path) -> dict[str, Any]:
         "version": "1.0",
         "episodeId": meta.get("episodeId", episode_dir.name),
         "title": meta.get("title", episode_dir.name),
+        "format": ep_format,
+        "width": ep_width,
+        "height": ep_height,
         "audioSrc": meta.get("audioStaticPath"),
         "durationSec": total_duration_sec,
         "pauseCheckpoints": meta.get("pauseCheckpoints", []),
@@ -86,6 +94,11 @@ def compile_episode_scenes(episode_dir: Path) -> dict[str, Any]:
     out_path.write_text(json.dumps(bundle, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     if meta_path.exists():
+        meta["format"] = ep_format
+        meta["width"] = ep_width
+        meta["height"] = ep_height
+        if ep_format == "shortform" and not meta.get("compositionId"):
+            meta["compositionId"] = "StudyJsonConceptShort"
         meta["durationSec"] = total_duration_sec
         meta["durationFrames"] = max(1, round(total_duration_sec * float(meta.get("fps", 30))))
         meta["sceneCount"] = len(compiled_scenes)

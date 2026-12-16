@@ -10,6 +10,28 @@ export const STUDY_CANVAS = {
   actionHeight: LONGFORM_SAFE_ZONE.actionHeight, // 920
 } as const;
 
+export const STUDY_CANVAS_SHORT = {
+  width: 1080,
+  height: 1920,
+  marginX: 72,
+  marginY: 110,
+  actionWidth: 936,
+  actionHeight: 1700,
+} as const;
+
+export type StudyFormat = "longform" | "shortform";
+
+export interface NiosExamNotes {
+  board?: string;
+  syllabusCode?: string;
+  bookDefinition: string;
+  mustWriteKeywords?: string[];
+  formula?: string;
+  siUnit?: string;
+  examTip?: string;
+  markWeight?: string;
+}
+
 export type StudyRenderPreset = "live" | "draft" | "crisp";
 
 export const PRESET_FPS: Record<StudyRenderPreset, number> = {
@@ -118,6 +140,7 @@ export interface StudySceneMeta extends Omit<SceneMeta, "startFrame" | "duration
   durationSec: number;
   transitionDurationSec?: number;
   conceptBadge?: string;
+  format?: StudyFormat;
   widescreenLayout?: LongformWidescreenLayout | "full_stage";
 }
 

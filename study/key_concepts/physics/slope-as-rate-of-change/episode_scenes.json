@@ -1,0 +1,392 @@
+{
+  "version": "1.0",
+  "episodeId": "kc-physics-slope-as-rate-of-change",
+  "title": "Slope as Rate of Change (v-t Graph)",
+  "format": "shortform",
+  "width": 1080,
+  "height": 1920,
+  "audioSrc": "audio/study/physics/kc_slope_as_rate_of_change/master_audio.mp3",
+  "durationSec": 70.01,
+  "pauseCheckpoints": [],
+  "scenes": [
+    {
+      "slug": "s01_ramp_intuition",
+      "conceptBadge": "10-Year-Old Intuition",
+      "kind": "labeled_diagram",
+      "durationSec": 18.06,
+      "luminance": "light",
+      "transitionOut": "glide_x",
+      "lines": {
+        "spans1": [
+          {
+            "text": "HOW",
+            "font": "monument",
+            "size": 62,
+            "color": "#191919",
+            "sceneFrameOffset": 0
+          },
+          {
+            "text": "STEEP?",
+            "font": "monument",
+            "size": 62,
+            "color": "#085B3A",
+            "sceneFrameOffset": 0,
+            "noTrailingSpace": true
+          }
+        ],
+        "spans2": [
+          {
+            "text": "Every second across pushes speed",
+            "font": "authority",
+            "size": 36,
+            "color": "#525252",
+            "sceneFrameOffset": 0
+          },
+          {
+            "text": "upward",
+            "font": "prestige",
+            "size": 42,
+            "color": "#0284C7",
+            "sceneFrameOffset": 0,
+            "noTrailingSpace": true
+          }
+        ]
+      },
+      "stageProps": {
+        "title": "Slope = Climb Per Step Forward",
+        "showAxes": true,
+        "xAxisLabel": "Steps Forward (Time t)",
+        "yAxisLabel": "Height / Speed (v)",
+        "nodes": [
+          {
+            "id": "start",
+            "label": "Start: 0",
+            "sublabel": "t = 0s",
+            "x": 200,
+            "y": 430,
+            "color": "#0284C7",
+            "shape": "pill"
+          },
+          {
+            "id": "step1",
+            "label": "1s across -> +4 up",
+            "sublabel": "t = 1s",
+            "x": 510,
+            "y": 295,
+            "color": "#085B3A",
+            "shape": "box",
+            "revealAtSec": 3.0
+          },
+          {
+            "id": "top",
+            "label": "2s across -> 8 m/s",
+            "sublabel": "Steep climb = Slope!",
+            "x": 800,
+            "y": 150,
+            "color": "#D32F2F",
+            "shape": "pill",
+            "revealAtSec": 11.2
+          }
+        ],
+        "vectors": [
+          {
+            "id": "run_vec",
+            "x1": 210,
+            "y1": 405,
+            "x2": 775,
+            "y2": 405,
+            "label": "Run = Time Steps (Δt)",
+            "color": "#0284C7",
+            "revealAtSec": 1.4
+          },
+          {
+            "id": "rise_vec",
+            "x1": 775,
+            "y1": 405,
+            "x2": 775,
+            "y2": 185,
+            "label": "Rise = Speed Jump (Δv)",
+            "color": "#D32F2F",
+            "revealAtSec": 4.2
+          },
+          {
+            "id": "slope_vec",
+            "x1": 225,
+            "y1": 395,
+            "x2": 765,
+            "y2": 175,
+            "label": "Slope = Steepness",
+            "color": "#085B3A",
+            "revealAtSec": 7.5
+          }
+        ]
+      },
+      "id": 1,
+      "format": "shortform",
+      "startSec": 0.0,
+      "transitionDurationSec": 0.25
+    },
+    {
+      "slug": "s02_nios_definition",
+      "conceptBadge": "NIOS 12th Board Key",
+      "kind": "nios_definition",
+      "durationSec": 16.55,
+      "luminance": "dark",
+      "transitionOut": "crossfade",
+      "lines": {
+        "spans1": [
+          {
+            "text": "WRITE THIS",
+            "font": "monument",
+            "size": 56,
+            "color": "#00E5FF",
+            "sceneFrameOffset": 0
+          },
+          {
+            "text": "VERBATIM",
+            "font": "monument",
+            "size": 56,
+            "color": "#FFFFFF",
+            "sceneFrameOffset": 0,
+            "noTrailingSpace": true
+          }
+        ],
+        "spans2": [
+          {
+            "text": "Four exact keywords lock full",
+            "font": "authority",
+            "size": 36,
+            "color": "#B8B8B8",
+            "sceneFrameOffset": 0
+          },
+          {
+            "text": "board marks",
+            "font": "prestige",
+            "size": 42,
+            "color": "#22A06B",
+            "sceneFrameOffset": 0,
+            "noTrailingSpace": true
+          }
+        ]
+      },
+      "stageProps": {
+        "title": "NIOS Class 12 Physics (312) · Ch 2",
+        "boardLabel": "NIOS 12th Exam Standard",
+        "markWeight": "2-3 Marks",
+        "bookDefinition": "The slope of a velocity-time graph represents the acceleration of the object, equal to the change in velocity divided by the time interval.",
+        "mustWriteKeywords": [
+          "velocity-time graph",
+          "acceleration",
+          "change in velocity",
+          "time interval"
+        ],
+        "formula": "Slope = Δv / Δt = (v₂ − v₁) / (t₂ − t₁)",
+        "siUnit": "m/s²",
+        "kidIntuition": "Just ask: for every single second on the clock, how much new speed got added to the car?",
+        "examTip": "Include the SI unit m/s² right after your final answer so you never drop half a board mark.",
+        "revealIntuitionAtSec": 26.5
+      },
+      "id": 2,
+      "format": "shortform",
+      "startSec": 18.06,
+      "transitionDurationSec": 0.25
+    },
+    {
+      "slug": "s03_rise_over_run",
+      "conceptBadge": "Earned Formula",
+      "kind": "equation_build",
+      "durationSec": 18.58,
+      "luminance": "accent",
+      "transitionOut": "diagonal_slice",
+      "lines": {
+        "spans1": [
+          {
+            "text": "RISE ÷ RUN",
+            "font": "monument",
+            "size": 60,
+            "color": "#FFFFFF",
+            "sceneFrameOffset": 0,
+            "noTrailingSpace": true
+          }
+        ],
+        "spans2": [
+          {
+            "text": "Speed climb",
+            "font": "authority",
+            "size": 36,
+            "color": "#CBD5E1",
+            "sceneFrameOffset": 0
+          },
+          {
+            "text": "Δv / Δt",
+            "font": "prestige",
+            "size": 44,
+            "color": "#FBBF24",
+            "sceneFrameOffset": 0
+          },
+          {
+            "text": "= acceleration",
+            "font": "authority",
+            "size": 36,
+            "color": "#34D399",
+            "sceneFrameOffset": 0,
+            "noTrailingSpace": true
+          }
+        ]
+      },
+      "stageProps": {
+        "title": "From Ramp Steepness to Acceleration (a)",
+        "steps": [
+          {
+            "id": "step_ramp",
+            "revealAtSec": 34.61,
+            "annotation": "Start with playground steepness: Rise ÷ Run",
+            "tokens": [
+              {
+                "kind": "text",
+                "text": "Slope =",
+                "accent": "#ECEEF2"
+              },
+              {
+                "kind": "fraction",
+                "numerator": "Rise",
+                "denominator": "Run",
+                "highlightAtSec": 36.8,
+                "accent": "#FBBF24"
+              }
+            ]
+          },
+          {
+            "id": "step_symbols",
+            "revealAtSec": 39.4,
+            "annotation": "Rise is speed jump (Δv) and Run is clock time (Δt)",
+            "tokens": [
+              {
+                "kind": "text",
+                "text": "a =",
+                "accent": "#34D399"
+              },
+              {
+                "kind": "fraction",
+                "numerator": "Δv",
+                "denominator": "Δt",
+                "highlightAtSec": 41.2,
+                "accent": "#7C9BFF"
+              },
+              {
+                "kind": "text",
+                "text": "=",
+                "accent": "#9AA2B1"
+              },
+              {
+                "kind": "fraction",
+                "numerator": "v₂ − v₁",
+                "denominator": "t₂ − t₁"
+              }
+            ]
+          },
+          {
+            "id": "step_example",
+            "revealAtSec": 45.8,
+            "annotation": "Scooter +8 m/s in 2 seconds -> +4 m/s² every second",
+            "tokens": [
+              {
+                "kind": "text",
+                "text": "a =",
+                "accent": "#34D399"
+              },
+              {
+                "kind": "fraction",
+                "numerator": "8 m/s",
+                "denominator": "2 s",
+                "highlightAtSec": 48.0,
+                "accent": "#FBBF24"
+              },
+              {
+                "kind": "text",
+                "text": "= 4 m/s²",
+                "accent": "#34D399",
+                "highlightAtSec": 50.8
+              }
+            ]
+          }
+        ]
+      },
+      "id": 3,
+      "format": "shortform",
+      "startSec": 34.61,
+      "transitionDurationSec": 0.25
+    },
+    {
+      "slug": "s04_exam_trap",
+      "conceptBadge": "Board Exam Trap",
+      "kind": "split_comparison",
+      "durationSec": 16.82,
+      "luminance": "light",
+      "transitionOut": "crossfade",
+      "lines": {
+        "spans1": [
+          {
+            "text": "CHECK THE",
+            "font": "monument",
+            "size": 56,
+            "color": "#191919",
+            "sceneFrameOffset": 0
+          },
+          {
+            "text": "Y-AXIS",
+            "font": "monument",
+            "size": 56,
+            "color": "#D32F2F",
+            "sceneFrameOffset": 0,
+            "noTrailingSpace": true
+          }
+        ],
+        "spans2": [
+          {
+            "text": "Flat v-t line means zero acceleration,",
+            "font": "authority",
+            "size": 34,
+            "color": "#525252",
+            "sceneFrameOffset": 0
+          },
+          {
+            "text": "not zero speed",
+            "font": "prestige",
+            "size": 40,
+            "color": "#085B3A",
+            "sceneFrameOffset": 0,
+            "noTrailingSpace": true
+          }
+        ]
+      },
+      "stageProps": {
+        "title": "NIOS Classic Board Exam Check",
+        "left": {
+          "heading": "Common Student Trap",
+          "badge": "Wrong Guess",
+          "tone": "danger",
+          "points": [
+            "Thinking a flat line on a v-t graph means the car stopped.",
+            "Confusing Slope (Acceleration) with Area (Displacement)."
+          ],
+          "revealAtSec": 53.19
+        },
+        "right": {
+          "heading": "Full-Marks Answer",
+          "badge": "NIOS Correct",
+          "tone": "success",
+          "points": [
+            "Flat v-t line -> Constant speed -> Slope = 0 -> a = 0 m/s².",
+            "Check y-axis: Slope of v-t = a; Slope of x-t = Velocity."
+          ],
+          "revealAtSec": 61.2
+        }
+      },
+      "id": 4,
+      "format": "shortform",
+      "startSec": 53.19,
+      "transitionDurationSec": 0.25
+    }
+  ]
+}

@@ -5,7 +5,13 @@ import { SceneTransitionOverlay } from "../scene/Transitions";
 import { TypographyStack } from "../scene/Typography";
 import { FONTS } from "../scene/fonts";
 import { SceneMeta } from "../scene/types";
-import { getStudyPalette, secToFrame, STUDY_CANVAS, StudySceneMeta } from "./types";
+import {
+  getStudyPalette,
+  secToFrame,
+  STUDY_CANVAS,
+  STUDY_CANVAS_SHORT,
+  StudySceneMeta,
+} from "./types";
 
 export interface StudySceneRendererProps {
   scene: StudySceneMeta;
@@ -24,8 +30,10 @@ export const StudySceneRenderer: React.FC<StudySceneRendererProps> = ({
   showTypography = true,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
   const palette = getStudyPalette(scene.luminance);
+  const isPortrait = height > width || scene.format === "shortform";
+  const canvasCfg = isPortrait ? STUDY_CANVAS_SHORT : STUDY_CANVAS;
 
   const durationFrames = Math.max(1, secToFrame(scene.durationSec, fps));
   const transFrames = secToFrame(scene.transitionDurationSec ?? 0.2, fps);
@@ -58,7 +66,30 @@ export const StudySceneRenderer: React.FC<StudySceneRendererProps> = ({
   let typoH = 520;
   let typoAlign: "left" | "center" | "right" = "left";
 
-  if (layout === "split_hero_right") {
+  if (isPortrait) {
+    typoAlign = "center";
+    if (layout === "typo_hero" || !stageContent) {
+      typoLeft = 24;
+      typoTop = 180;
+      typoW = canvasCfg.actionWidth - 48;
+      typoH = 920;
+    } else if (!hasLines) {
+      stageLeft = 0;
+      stageTop = 84;
+      stageW = canvasCfg.actionWidth;
+      stageH = canvasCfg.actionHeight - 130;
+    } else {
+      stageLeft = 0;
+      stageTop = 84;
+      stageW = canvasCfg.actionWidth;
+      stageH = 900;
+
+      typoLeft = 20;
+      typoTop = 1020;
+      typoW = canvasCfg.actionWidth - 40;
+      typoH = 620;
+    }
+  } else if (layout === "split_hero_right") {
     typoLeft = 20;
     typoW = 680;
     stageLeft = 740;
@@ -94,14 +125,14 @@ export const StudySceneRenderer: React.FC<StudySceneRendererProps> = ({
         durationFrames={durationFrames}
         cameraMotion={scene.cameraMotion ?? "static"}
         cameraImpulses={scene.cameraImpulses}
-        width={STUDY_CANVAS.width}
-        height={STUDY_CANVAS.height}
-        safeMarginX={STUDY_CANVAS.marginX}
-        safeMarginTop={STUDY_CANVAS.marginY}
-        safeBoxWidth={STUDY_CANVAS.actionWidth}
-        safeBoxHeight={STUDY_CANVAS.actionHeight}
-        bloomTop={460}
-        bloomLeft={960}
+        width={canvasCfg.width}
+        height={canvasCfg.height}
+        safeMarginX={canvasCfg.marginX}
+        safeMarginTop={canvasCfg.marginY}
+        safeBoxWidth={canvasCfg.actionWidth}
+        safeBoxHeight={canvasCfg.actionHeight}
+        bloomTop={isPortrait ? 620 : 460}
+        bloomLeft={isPortrait ? 540 : 960}
       >
         {scene.conceptBadge && (
           <div

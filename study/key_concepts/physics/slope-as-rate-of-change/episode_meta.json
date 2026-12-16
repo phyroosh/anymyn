@@ -1,0 +1,41 @@
+{
+  "episodeId": "kc-physics-slope-as-rate-of-change",
+  "kind": "key_concept",
+  "format": "shortform",
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "compositionId": "StudyJsonConceptShort",
+  "subject": "physics",
+  "conceptSlug": "slope-as-rate-of-change",
+  "conceptId": "math.algebra.slope_as_rate",
+  "title": "Slope as Rate of Change (v-t Graph)",
+  "subtitle": "Why 'rise over run' on a velocity-time graph equals acceleration — exam phrasing + 10-year-old intuition.",
+  "status": "ready",
+  "watched": false,
+  "linkedChapters": [
+    "NIOS Class 12 Physics (312) · Ch 2 Motion in a Straight Line"
+  ],
+  "durationSec": 70.01,
+  "audioStaticPath": "audio/study/physics/kc_slope_as_rate_of_change/master_audio.mp3",
+  "niosExamNotes": {
+    "board": "NIOS Class 12",
+    "syllabusCode": "312 · Ch 2",
+    "markWeight": "2-3 Marks",
+    "bookDefinition": "The slope of a velocity-time graph represents the acceleration of the object, equal to the change in velocity divided by the time interval.",
+    "mustWriteKeywords": [
+      "velocity-time graph",
+      "acceleration",
+      "change in velocity",
+      "time interval"
+    ],
+    "formula": "Slope = Δv / Δt = (v₂ − v₁) / (t₂ − t₁)",
+    "siUnit": "m/s²",
+    "examTip": "Check the y-axis before answering: slope of a v-t graph is acceleration, whereas slope of a position-time graph is velocity."
+  },
+  "dependencies": [],
+  "updatedAt": "2026-12-16T14:03:11Z",
+  "durationFrames": 2100,
+  "sceneCount": 4
+}

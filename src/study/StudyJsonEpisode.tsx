@@ -10,12 +10,14 @@ import {
   EquationBuildStage,
   EquationStep,
   LabeledDiagramStage,
+  NiosDefinitionStage,
   PauseAndPredictOverlay,
   PauseCheckpointConfig,
   QuoteBreakdownStage,
   QuoteSegment,
   secToFrame,
   SplitComparisonStage,
+  StudyFormat,
   StudyRenderPreset,
   StudySceneMeta,
   StudySceneRenderer,
@@ -27,6 +29,7 @@ export type StudySceneKind =
   | "equation_build"
   | "split_comparison"
   | "quote_breakdown"
+  | "nios_definition"
   | "typo_hero";
 
 export interface StudySceneStageProps {
@@ -49,6 +52,16 @@ export interface StudySceneStageProps {
   // quote_breakdown
   segments?: QuoteSegment[];
   monospace?: boolean;
+  // nios_definition
+  boardLabel?: string;
+  markWeight?: string;
+  bookDefinition?: string;
+  mustWriteKeywords?: string[];
+  formula?: string;
+  siUnit?: string;
+  kidIntuition?: string;
+  examTip?: string;
+  revealIntuitionAtSec?: number;
 }
 
 export interface StudyJsonScene extends StudySceneMeta {
@@ -60,6 +73,9 @@ export interface StudyEpisodeBundle {
   version?: string;
   episodeId: string;
   title: string;
+  format?: StudyFormat;
+  width?: number;
+  height?: number;
   audioSrc?: string | null;
   durationSec: number;
   pauseCheckpoints?: PauseCheckpointConfig[];
@@ -143,6 +159,24 @@ const MemoStage = React.memo<{ scene: StudyJsonScene }>(({ scene }) => {
           luminance={scene.luminance}
           sceneStartSec={scene.startSec}
           monospace={sp.monospace}
+        />
+      );
+      break;
+    case "nios_definition":
+      content = (
+        <NiosDefinitionStage
+          title={sp.title || title}
+          boardLabel={sp.boardLabel}
+          markWeight={sp.markWeight}
+          bookDefinition={sp.bookDefinition || ""}
+          mustWriteKeywords={sp.mustWriteKeywords}
+          formula={sp.formula}
+          siUnit={sp.siUnit}
+          kidIntuition={sp.kidIntuition}
+          examTip={sp.examTip}
+          luminance={scene.luminance}
+          sceneStartSec={scene.startSec}
+          revealIntuitionAtSec={sp.revealIntuitionAtSec}
         />
       );
       break;

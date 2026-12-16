@@ -2747,3 +2747,42 @@ Address all visual smoothness, minimalism, and theming feedback on `remotion-vis
 - `python3 scripts/audit_script.py videos/learn-money-long-part-2/script/script.md --format longform`: `PASS (100/100, Grade 4.18)`.
 - `node studio/control-center/localization_manager.js audit learn-money-long-part-2`: `PASS (0 errors, 0 warnings)`.
 - Visually inspected [`videos/learn-money-long-part-2/qc/contact_sheet.png`](file:///home/phyroosh/anymyn/videos/learn-money-long-part-2/qc/contact_sheet.png) + `finalize_episode.py ... --certify-qc`: exited `0`, episode marked **`PRODUCED (QC verified)`**.
+
+
+---
+
+## [Task #62] — Fix Study Player UI Shattering, Add 9:16 Key Concepts Section & Mandatory NIOS Class 12 Board Pedagogy
+**Date:** `2026-12-16` | **Status:** Complete & Verified (All Tests, Lint & Live Browser Checks Pass)
+
+### 1. Objective
+Upgrade ANYMYN Study Mode (`127.0.0.1:4343`) while keeping the existing crisp Study editing style untouched and maintaining strict isolation from YouTube channels:
+1. Fix Study Local UI shattering/jitter during video playback (`App.jsx` & `index.css`).
+2. Add **Key Concepts** Short-Form (`9:16`, `1080×1920 @ 30fps`) pipeline (`"Create an explanation video for X topic/concept"`), Study Player **Key Concepts** section/tab, and clickable **`Watch 9:16 Explainer`** links from Long-Form Dependency X-Ray cards.
+3. Mandate **NIOS Class 12th Board Exam Research + Dual Pedagogy** (verbatim textbook definition with must-write keywords + 10-year-old intuition) across all Study lectures and Key Concepts.
+4. Seed and verify a full NIOS Class 12 sample Key Concept (`physics/slope-as-rate-of-change`), log progress, and push final changes to GitHub.
+
+### 2. Changes Implemented
+- **Zero-Shatter Study Player UI ([`study/player/src/App.jsx`](file:///home/phyroosh/anymyn/study/player/src/App.jsx), [`study/player/src/index.css`](file:///home/phyroosh/anymyn/study/player/src/index.css)):**
+  - Extracted memoized `LecturePlayerStage` (`React.memo`, `useMemo` `inputProps`, module-level `PLAYER_STYLE`) so `@remotion/player` never receives recreated props on 30fps `frameupdate` events, hover-scrubbing, or sidebar actions.
+  - Switched scrubber rail fill/thumb updates to direct DOM refs at 30fps and throttled clock/dependency React state (`currentSec`) to 1 Hz integer-second transitions.
+  - Replaced `backdrop-blur-md` on `<header>` and `.toast-pill` with solid `#0D0E11` / `#171B24`, isolated `.stage-frame-host` (`translateZ(0); contain: layout paint`), removed `transition-all` layout jitter on dependency cards, and deduplicated 10s SSE/poll library fetches via serialized JSON comparison.
+- **9:16 Key Concepts Section & Dependency Cross-Linking:**
+  - Backend [`scripts/study/library_cli.py`](file:///home/phyroosh/anymyn/scripts/study/library_cli.py) (`init-concept`, `set-concept`, `scan-concepts`) and [`scripts/study/server.mjs`](file:///home/phyroosh/anymyn/scripts/study/server.mjs) (`GET /api/study/key-concepts`, `POST /api/study/key-concepts/watched`, automatic `dep.keyConceptEpisodeId` enrichment in `scanCourses()`).
+  - Remotion composition & portrait layout support in [`src/kit/study/types.ts`](file:///home/phyroosh/anymyn/src/kit/study/types.ts), [`src/kit/study/StudySceneRenderer.tsx`](file:///home/phyroosh/anymyn/src/kit/study/StudySceneRenderer.tsx), [`src/study/StudyRoot.tsx`](file:///home/phyroosh/anymyn/src/study/StudyRoot.tsx) (`StudyJsonConceptShort` `1080×1920`), [`src/study/StudyJsonEpisode.tsx`](file:///home/phyroosh/anymyn/src/study/StudyJsonEpisode.tsx), and [`scripts/study/compile_scenes.py`](file:///home/phyroosh/anymyn/scripts/study/compile_scenes.py).
+  - Study Player UI header switcher (`Lectures` | `Key Concepts`), subject filters, search bar, centered `9:16` portrait stage, `NIOS 12th Exam Key` sidebar (`NiosExamSidebarCard`), and `Watch 9:16 Explainer` jump button on linked dependency cards.
+- **NIOS Class 12th Dual Pedagogy & Agent Skill Updates:**
+  - Created [`src/kit/study/NiosDefinitionStage.tsx`](file:///home/phyroosh/anymyn/src/kit/study/NiosDefinitionStage.tsx) (`nios_definition` scene primitive highlighting verbatim book definitions + `mustWriteKeywords`, formulas, SI units, 10-year-old intuition, and board exam tips for both `16:9` and `9:16`).
+  - Updated [`scripts/study/audit_study_script.py`](file:///home/phyroosh/anymyn/scripts/study/audit_study_script.py) (`--meta` flag validating `niosExamNotes.bookDefinition` and `mustWriteKeywords`).
+  - Updated [`.agents/skills/study-baby-director/SKILL.md`](file:///home/phyroosh/anymyn/.agents/skills/study-baby-director/SKILL.md) and [`study_pedagogy_playbook.md`](file:///home/phyroosh/anymyn/.agents/skills/study-baby-director/references/study_pedagogy_playbook.md) with mandatory NIOS Class 12 exam research and `"Create an explanation video for X topic/concept"` Key Concepts instructions.
+- **Verified Seed Key Concept (`kc-physics-slope-as-rate-of-change`):**
+  - Created [`study/key_concepts/physics/slope-as-rate-of-change/`](file:///home/phyroosh/anymyn/study/key_concepts/physics/slope-as-rate-of-change/episode_meta.json) linked to `math.algebra.slope_as_rate`, generated Gemini 3.8 Flash TTS (`eli10_storyteller`), Whisper-aligned `scenes/s01..s04.json`, mixed `master_audio.mp3` (`-13.5 LUFS`), compiled `episode_scenes.json` (`70.01s`), and published `status = ready`.
+- **Tests:** Extended [`scripts/study/tests/test_library_and_scenes.py`](file:///home/phyroosh/anymyn/scripts/study/tests/test_library_and_scenes.py) with Key Concept lifecycle, `9:16` compilation, and NIOS audit coverage.
+
+### 3. Verification & Evidence
+- `uv run --project scripts/study pytest scripts/study/tests/ -v`: **10 passed in 0.10s** (0 failures, 0 skipped).
+- `npm run lint` (`eslint src && tsc`): exited `0`.
+- `npm --prefix study/player run build`: `vite build` succeeded (`2.19s`).
+- `uv run --project scripts/study python scripts/study/audit_study_script.py study/key_concepts/physics/slope-as-rate-of-change/script.md --meta study/key_concepts/physics/slope-as-rate-of-change/episode_meta.json`: `PASS` (`0 errors`).
+- `python3 scripts/study/build_study_audio.py`: `-13.5 LUFS`, `voice_to_music_ratio_db: +23.2 dB`, `speech_intelligibility_pass: true`, `loudness_pass: true`.
+- `npx remotion still src/study/index.ts StudyJsonConceptShort ... --frame 830`: visually verified `NiosDefinitionStage` `9:16` layout.
+- Live browser verification on `http://127.0.0.1:4343`: confirmed 0 px layout delta across `.stage-frame-host`, `<header>`, and `<aside>` over ~4.5s playback (`00:00`–`00:04+`), working `Watch 9:16 Explainer` jump from `Slope as Rate of Change` dependency card to `Key Concepts` tab, smooth `9:16` (`350×622.21 px`) playback, `NIOS 12th Exam Key` sidebar rendering, and 0 console errors.

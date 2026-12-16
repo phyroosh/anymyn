@@ -20,6 +20,7 @@ from knowledge_cli import DEFAULT_ROOT, utc_now_iso
 DEFAULT_STUFF_DIR = DEFAULT_ROOT / "Stuff"
 DEFAULT_PROGRESS_PATH = DEFAULT_ROOT / "study" / "library_progress.json"
 DEFAULT_COURSES_DIR = DEFAULT_ROOT / "study" / "courses"
+DEFAULT_KEY_CONCEPTS_DIR = DEFAULT_ROOT / "study" / "key_concepts"
 
 VALID_CHAPTER_STATUSES = ("not_started", "in_progress", "completed")
 VALID_PART_STATUSES = ("queued", "generating", "ready")
@@ -407,21 +408,129 @@ def complete_chapter(
     return {"success": True, "chapter": ch_entry}
 
 
+def init_key_concept(
+    *,
+    subject_slug: str,
+    concept_slug: str,
+    title: str,
+    concept_id: str | None = None,
+    subtitle: str = "",
+    linked_chapter: str | None = None,
+    book_definition: str = "",
+    key_concepts_dir: Path = DEFAULT_KEY_CONCEPTS_DIR,
+) -> dict[str, Any]:
+    """Initialize a 9:16 Short-Form Key Concept directory and metadata under study/key_concepts/."""
+    clean_subj = slugify(subject_slug).replace("-", "_")
+    clean_slug = slugify(concept_slug)
+    ep_id = f"kc-{clean_subj}-{clean_slug}"
+    concept_dir = key_concepts_dir / clean_subj / clean_slug
+    (concept_dir / "scenes").mkdir(parents=True, exist_ok=True)
+    (concept_dir / "audio").mkdir(parents=True, exist_ok=True)
+
+    meta_path = concept_dir / "episode_meta.json"
+    existing = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    linked = list(existing.get("linkedChapters") or [])
+    if linked_chapter and linked_chapter not in linked:
+        linked.append(linked_chapter)
+
+    meta = {
+        "episodeId": ep_id,
+        "kind": "key_concept",
+        "format": "shortform",
+        "aspectRatio": "9:16",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "compositionId": "StudyJsonConceptShort",
+        "subject": clean_subj,
+        "conceptSlug": clean_slug,
+        "conceptId": concept_id or existing.get("conceptId") or f"{clean_subj}.{clean_slug.replace('-', '_')}",
+        "title": title,
+        "subtitle": subtitle or existing.get("subtitle", ""),
+        "status": existing.get("status", "generating"),
+        "watched": bool(existing.get("watched", False)),
+        "linkedChapters": linked,
+        "durationSec": existing.get("durationSec", 60),
+        "niosExamNotes": existing.get("niosExamNotes")
+        or {
+            "board": "NIOS Class 12",
+            "bookDefinition": book_definition,
+            "mustWriteKeywords": [],
+            "examTip": "",
+        },
+        "dependencies": existing.get("dependencies", []),
+        "updatedAt": utc_now_iso(),
+    }
+    meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"success": True, "concept": meta, "conceptDir": str(concept_dir)}
+
+
+def set_key_concept_status(
+    *,
+    subject_slug: str,
+    concept_slug: str,
+    status: str | None = None,
+    watched: bool | None = None,
+    duration_sec: float | None = None,
+    title: str | None = None,
+    key_concepts_dir: Path = DEFAULT_KEY_CONCEPTS_DIR,
+) -> dict[str, Any]:
+    clean_subj = slugify(subject_slug).replace("-", "_")
+    clean_slug = slugify(concept_slug)
+    meta_path = key_concepts_dir / clean_subj / clean_slug / "episode_meta.json"
+    if not meta_path.exists():
+        raise FileNotFoundError(f"Key concept metadata not found: {meta_path}")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    if status is not None:
+        if status not in VALID_PART_STATUSES:
+            raise ValueError(f"Invalid status '{status}'")
+        meta["status"] = status
+    if watched is not None:
+        meta["watched"] = bool(watched)
+        meta["watchedAt"] = utc_now_iso() if watched else None
+    if duration_sec is not None:
+        meta["durationSec"] = round(float(duration_sec), 2)
+        meta["durationFrames"] = max(1, round(float(duration_sec) * float(meta.get("fps", 30))))
+    if title is not None:
+        meta["title"] = title
+    meta["updatedAt"] = utc_now_iso()
+    meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"success": True, "concept": meta}
+
+
+def scan_key_concepts(key_concepts_dir: Path = DEFAULT_KEY_CONCEPTS_DIR) -> dict[str, Any]:
+    items: list[dict[str, Any]] = []
+    if key_concepts_dir.exists():
+        for subj_dir in sorted(p for p in key_concepts_dir.iterdir() if p.is_dir() and not p.name.startswith(".")):
+            for kc_dir in sorted(p for p in subj_dir.iterdir() if p.is_dir() and not p.name.startswith(".")):
+                meta_path = kc_dir / "episode_meta.json"
+                if not meta_path.exists():
+                    continue
+                meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                meta.setdefault("subject", subj_dir.name)
+                meta.setdefault("conceptSlug", kc_dir.name)
+                meta["hasScenesBundle"] = (kc_dir / "episode_scenes.json").exists()
+                items.append(meta)
+    return {"success": True, "concepts": items, "count": len(items)}
+
+
 def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--stuff", default=str(DEFAULT_STUFF_DIR))
     common.add_argument("--progress", default=str(DEFAULT_PROGRESS_PATH))
     common.add_argument("--courses", default=str(DEFAULT_COURSES_DIR))
+    common.add_argument("--key-concepts", default=str(DEFAULT_KEY_CONCEPTS_DIR))
     common.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
 
     parser = argparse.ArgumentParser(
-        description="Manage Stuff/ textbook library and chapter progress.",
+        description="Manage Stuff/ textbook library, chapter progress, and 9:16 Key Concepts.",
         parents=[common],
     )
     parser.set_defaults(
         stuff=str(DEFAULT_STUFF_DIR),
         progress=str(DEFAULT_PROGRESS_PATH),
         courses=str(DEFAULT_COURSES_DIR),
+        key_concepts=str(DEFAULT_KEY_CONCEPTS_DIR),
         json=False,
     )
 
@@ -446,6 +555,25 @@ def build_parser() -> argparse.ArgumentParser:
     p_comp.add_argument("--subject", required=True)
     p_comp.add_argument("--chapter", required=True)
 
+    p_kc_init = sub.add_parser("init-concept", parents=[common], help="Initialize a 9:16 Key Concept short")
+    p_kc_init.add_argument("--subject", required=True)
+    p_kc_init.add_argument("--concept", required=True)
+    p_kc_init.add_argument("--title", required=True)
+    p_kc_init.add_argument("--concept-id")
+    p_kc_init.add_argument("--subtitle", default="")
+    p_kc_init.add_argument("--linked-chapter")
+    p_kc_init.add_argument("--book-definition", default="")
+
+    p_kc_set = sub.add_parser("set-concept", parents=[common], help="Update Key Concept status / watched / duration")
+    p_kc_set.add_argument("--subject", required=True)
+    p_kc_set.add_argument("--concept", required=True)
+    p_kc_set.add_argument("--status", choices=VALID_PART_STATUSES)
+    p_kc_set.add_argument("--watched", choices=["true", "false"])
+    p_kc_set.add_argument("--duration-sec", type=float)
+    p_kc_set.add_argument("--title")
+
+    sub.add_parser("scan-concepts", parents=[common], help="List all 9:16 Key Concept explainers")
+
     return parser
 
 
@@ -454,6 +582,7 @@ def main(argv: list[str] | None = None) -> int:
     stuff_dir = Path(args.stuff)
     progress_path = Path(args.progress)
     courses_dir = Path(args.courses)
+    key_concepts_dir = Path(args.key_concepts)
 
     if args.cmd == "scan":
         res = scan_library(stuff_dir=stuff_dir, progress_path=progress_path)
@@ -503,6 +632,39 @@ def main(argv: list[str] | None = None) -> int:
             courses_dir=courses_dir,
         )
         print(json.dumps(res, indent=2) if args.json else f"Completed {args.subject}/{args.chapter}")
+        return 0
+
+    if args.cmd == "init-concept":
+        res = init_key_concept(
+            subject_slug=args.subject,
+            concept_slug=args.concept,
+            title=args.title,
+            concept_id=args.concept_id,
+            subtitle=args.subtitle,
+            linked_chapter=args.linked_chapter,
+            book_definition=args.book_definition,
+            key_concepts_dir=key_concepts_dir,
+        )
+        print(json.dumps(res, indent=2) if args.json else f"Initialized Key Concept -> {res['conceptDir']}")
+        return 0
+
+    if args.cmd == "set-concept":
+        watched_val = None if args.watched is None else (args.watched == "true")
+        res = set_key_concept_status(
+            subject_slug=args.subject,
+            concept_slug=args.concept,
+            status=args.status,
+            watched=watched_val,
+            duration_sec=args.duration_sec,
+            title=args.title,
+            key_concepts_dir=key_concepts_dir,
+        )
+        print(json.dumps(res, indent=2) if args.json else f"Updated Key Concept {args.subject}/{args.concept}")
+        return 0
+
+    if args.cmd == "scan-concepts":
+        res = scan_key_concepts(key_concepts_dir=key_concepts_dir)
+        print(json.dumps(res, indent=2) if args.json else f"Found {res['count']} Key Concept(s)")
         return 0
 
     return 1

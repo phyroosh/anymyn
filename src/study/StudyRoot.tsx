@@ -1,6 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
-import { STUDY_CANVAS, StudyRenderPreset } from "../kit/study";
+import { STUDY_CANVAS, STUDY_CANVAS_SHORT, StudyRenderPreset } from "../kit/study";
 import {
   getFpsForPreset,
   STUDY_EPISODES,
@@ -28,6 +28,27 @@ export const StudyRoot: React.FC = () => {
             durationInFrames: Math.max(1, Math.round(durSec * resolvedFps)),
             width: STUDY_CANVAS.width,
             height: STUDY_CANVAS.height,
+          };
+        }}
+      />
+
+      <Composition
+        id="StudyJsonConceptShort"
+        component={StudyJsonEpisode}
+        width={STUDY_CANVAS_SHORT.width}
+        height={STUDY_CANVAS_SHORT.height}
+        fps={getFpsForPreset("live")}
+        durationInFrames={1800}
+        defaultProps={{ renderPreset: "live" as StudyRenderPreset }}
+        calculateMetadata={({ props }) => {
+          const typed = props as StudyJsonEpisodeProps;
+          const resolvedFps = getFpsForPreset(typed.renderPreset ?? "live");
+          const durSec = Math.max(1, Number(typed.episodeData?.durationSec || 10));
+          return {
+            fps: resolvedFps,
+            durationInFrames: Math.max(1, Math.round(durSec * resolvedFps)),
+            width: STUDY_CANVAS_SHORT.width,
+            height: STUDY_CANVAS_SHORT.height,
           };
         }}
       />

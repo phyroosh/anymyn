@@ -16,6 +16,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "../..");
 const STUDY_DIR = path.join(ROOT_DIR, "study");
 const COURSES_DIR = path.join(STUDY_DIR, "courses");
+const KEY_CONCEPTS_DIR = path.join(STUDY_DIR, "key_concepts");
 const LEDGER_PATH = path.join(STUDY_DIR, "knowledge_state.json");
 const PROGRESS_PATH = path.join(STUDY_DIR, "library_progress.json");
 const PLAYER_DIST = path.join(STUDY_DIR, "player", "dist");
@@ -67,37 +68,111 @@ function loadLibraryProgress() {
   );
 }
 
-function hydrateDependencies(deps = [], ledger) {
+function hydrateDependencies(deps = [], ledger, keyConceptByConceptId = new Map()) {
   const concepts = ledger.concepts || {};
   return deps.map((dep) => {
     const entry = concepts[dep.id] || {};
+    const linkedKc = keyConceptByConceptId.get(dep.id) || null;
     return {
       ...dep,
       status: entry.status || "unseen",
       masteredAt: entry.masteredAt || null,
+      keyConceptEpisodeId: linkedKc?.episodeId || null,
+      keyConceptSubject: linkedKc?.subject || null,
     };
   });
 }
 
+function scanKeyConcepts() {
+  const results = [];
+  if (!fs.existsSync(KEY_CONCEPTS_DIR)) return results;
+  const ledger = loadLedger();
+  const conceptStates = ledger.concepts || {};
+
+  for (const subjName of fs.readdirSync(KEY_CONCEPTS_DIR).sort()) {
+    const subjDir = path.join(KEY_CONCEPTS_DIR, subjName);
+    if (!fs.statSync(subjDir).isDirectory() || subjName.startsWith(".")) continue;
+    for (const kcName of fs.readdirSync(subjDir).sort()) {
+      const kcDir = path.join(subjDir, kcName);
+      if (!fs.statSync(kcDir).isDirectory() || kcName.startsWith(".")) continue;
+      const metaPath = path.join(kcDir, "episode_meta.json");
+      const meta = readJsonSafe(metaPath);
+      if (!meta) continue;
+
+      const scenesPath = path.join(kcDir, "episode_scenes.json");
+      const hasScenesBundle = fs.existsSync(scenesPath);
+      const episodeId = meta.episodeId || `kc-${subjName}-${kcName}`;
+      const defaultMp4Rel = path.join("out", "study", "key-concepts", subjName, `${episodeId}.mp4`);
+      const mp4Rel = meta.draftMp4Path || defaultMp4Rel;
+      const mp4Abs = path.join(ROOT_DIR, mp4Rel);
+      const hasMp4 = fs.existsSync(mp4Abs) && fs.statSync(mp4Abs).size > 1024;
+      const conceptState = (meta.conceptId && conceptStates[meta.conceptId]) || {};
+
+      results.push({
+        ...meta,
+        episodeId,
+        kind: "key_concept",
+        format: "shortform",
+        aspectRatio: "9:16",
+        width: Number(meta.width || 1080),
+        height: Number(meta.height || 1920),
+        subject: meta.subject || subjName,
+        conceptSlug: meta.conceptSlug || kcName,
+        status: meta.status || "ready",
+        masteryStatus: conceptState.status || "unseen",
+        watched: Boolean(meta.watched ?? false),
+        hasScenesBundle,
+        scenesUrl: hasScenesBundle ? `/api/study/scenes/${encodeURIComponent(episodeId)}` : null,
+        compositionId: meta.compositionId || (hasScenesBundle ? "StudyJsonConceptShort" : undefined),
+        dependencies: hydrateDependencies(meta.dependencies || [], ledger),
+        draftMp4Url: hasMp4 ? `/${mp4Rel.replace(/\\/g, "/")}` : null,
+      });
+    }
+  }
+  return results;
+}
+
 function resolveEpisodeFilesIndex() {
   const index = new Map();
-  if (!fs.existsSync(COURSES_DIR)) return index;
-  for (const courseSlug of fs.readdirSync(COURSES_DIR)) {
-    const chaptersDir = path.join(COURSES_DIR, courseSlug, "chapters");
-    if (!fs.existsSync(chaptersDir)) continue;
-    for (const chName of fs.readdirSync(chaptersDir)) {
-      const epsDir = path.join(chaptersDir, chName, "episodes");
-      if (!fs.existsSync(epsDir)) continue;
-      for (const epName of fs.readdirSync(epsDir)) {
-        const epDir = path.join(epsDir, epName);
-        const meta = readJsonSafe(path.join(epDir, "episode_meta.json"));
-        const scenesPath = path.join(epDir, "episode_scenes.json");
-        const id = meta?.episodeId || `${courseSlug}-${chName}-${epName}`;
+  if (fs.existsSync(COURSES_DIR)) {
+    for (const courseSlug of fs.readdirSync(COURSES_DIR)) {
+      const chaptersDir = path.join(COURSES_DIR, courseSlug, "chapters");
+      if (!fs.existsSync(chaptersDir)) continue;
+      for (const chName of fs.readdirSync(chaptersDir)) {
+        const epsDir = path.join(chaptersDir, chName, "episodes");
+        if (!fs.existsSync(epsDir)) continue;
+        for (const epName of fs.readdirSync(epsDir)) {
+          const epDir = path.join(epsDir, epName);
+          const meta = readJsonSafe(path.join(epDir, "episode_meta.json"));
+          const scenesPath = path.join(epDir, "episode_scenes.json");
+          const id = meta?.episodeId || `${courseSlug}-${chName}-${epName}`;
+          index.set(id, {
+            courseSlug,
+            chapterKey: chName,
+            epDir,
+            metaPath: path.join(epDir, "episode_meta.json"),
+            scenesPath: fs.existsSync(scenesPath) ? scenesPath : null,
+          });
+        }
+      }
+    }
+  }
+  if (fs.existsSync(KEY_CONCEPTS_DIR)) {
+    for (const subjName of fs.readdirSync(KEY_CONCEPTS_DIR)) {
+      const subjDir = path.join(KEY_CONCEPTS_DIR, subjName);
+      if (!fs.statSync(subjDir).isDirectory()) continue;
+      for (const kcName of fs.readdirSync(subjDir)) {
+        const kcDir = path.join(subjDir, kcName);
+        if (!fs.statSync(kcDir).isDirectory()) continue;
+        const meta = readJsonSafe(path.join(kcDir, "episode_meta.json"));
+        const scenesPath = path.join(kcDir, "episode_scenes.json");
+        const id = meta?.episodeId || `kc-${subjName}-${kcName}`;
         index.set(id, {
-          courseSlug,
-          chapterKey: chName,
-          epDir,
-          metaPath: path.join(epDir, "episode_meta.json"),
+          courseSlug: "key-concepts",
+          subject: meta?.subject || subjName,
+          chapterKey: subjName,
+          epDir: kcDir,
+          metaPath: path.join(kcDir, "episode_meta.json"),
           scenesPath: fs.existsSync(scenesPath) ? scenesPath : null,
         });
       }
@@ -110,6 +185,13 @@ function scanCourses() {
   if (!fs.existsSync(COURSES_DIR)) return [];
   const ledger = loadLedger();
   const progress = loadLibraryProgress();
+  const keyConcepts = scanKeyConcepts().filter((k) => k.status === "ready");
+  const keyConceptByConceptId = new Map();
+  for (const kc of keyConcepts) {
+    if (kc.conceptId && !keyConceptByConceptId.has(kc.conceptId)) {
+      keyConceptByConceptId.set(kc.conceptId, kc);
+    }
+  }
   const entries = fs.readdirSync(COURSES_DIR).filter((name) => {
     const p = path.join(COURSES_DIR, name);
     return fs.statSync(p).isDirectory() && !name.startsWith(".");
@@ -166,7 +248,7 @@ function scanCourses() {
               hasScenesBundle,
               scenesUrl: hasScenesBundle ? `/api/study/scenes/${encodeURIComponent(meta.episodeId)}` : null,
               compositionId: meta.compositionId || (hasScenesBundle ? "StudyJsonEpisode" : undefined),
-              dependencies: hydrateDependencies(meta.dependencies || [], ledger),
+              dependencies: hydrateDependencies(meta.dependencies || [], ledger, keyConceptByConceptId),
               draftMp4Url: hasMp4 ? `/${mp4Rel.replace(/\\/g, "/")}` : null,
             };
 
@@ -259,6 +341,28 @@ app.get("/api/study/events", (req, res) => {
 
 app.get("/api/study/courses", (_req, res) => {
   res.json({ success: true, courses: scanCourses() });
+});
+
+app.get("/api/study/key-concepts", (_req, res) => {
+  res.json({ success: true, concepts: scanKeyConcepts() });
+});
+
+app.post("/api/study/key-concepts/watched", (req, res) => {
+  const { episodeId, watched } = req.body || {};
+  if (!episodeId || typeof watched !== "boolean") {
+    return res.status(400).json({ error: "episodeId and boolean watched required" });
+  }
+  const idx = resolveEpisodeFilesIndex();
+  const entry = idx.get(episodeId);
+  if (!entry || !fs.existsSync(entry.metaPath)) {
+    return res.status(404).json({ error: `Key concept '${episodeId}' not found` });
+  }
+  const meta = readJsonSafe(entry.metaPath, {});
+  meta.watched = watched;
+  meta.watchedAt = watched ? new Date().toISOString() : null;
+  writeJsonAtomic(entry.metaPath, meta);
+  broadcastLibraryUpdate("key_concept_watched");
+  return res.json({ success: true, episodeId, watched });
 });
 
 app.get("/api/study/scenes/:episodeId", (req, res) => {

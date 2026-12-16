@@ -12,6 +12,7 @@ from pathlib import Path
 STUDY_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(STUDY_SCRIPTS_DIR))
 
+import audit_study_script  # noqa: E402
 import compile_scenes  # noqa: E402
 import library_cli  # noqa: E402
 
@@ -148,6 +149,70 @@ class LibraryAndScenesTests(unittest.TestCase):
             bundle = json.loads((ep_dir / "episode_scenes.json").read_text(encoding="utf-8"))
             self.assertEqual(bundle["scenes"][0]["startSec"], 0.0)
             self.assertEqual(bundle["scenes"][1]["startSec"], 6.0)
+
+    def test_key_concept_lifecycle_shortform_compile_and_nios_audit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            kc_root = root / "study" / "key_concepts"
+
+            init_res = library_cli.init_key_concept(
+                subject_slug="physics",
+                concept_slug="slope-as-rate-of-change",
+                title="Slope as Rate of Change",
+                concept_id="math.algebra.slope_as_rate",
+                book_definition="The slope of a velocity-time graph represents acceleration.",
+                key_concepts_dir=kc_root,
+            )
+            self.assertTrue(init_res["success"])
+            kc_dir = Path(init_res["conceptDir"])
+            self.assertEqual(init_res["concept"]["format"], "shortform")
+            self.assertEqual(init_res["concept"]["compositionId"], "StudyJsonConceptShort")
+
+            scenes_dir = kc_dir / "scenes"
+            scenes_dir.mkdir(exist_ok=True)
+            (scenes_dir / "s01_nios.json").write_text(
+                json.dumps({
+                    "kind": "nios_definition",
+                    "durationSec": 12,
+                    "luminance": "light",
+                    "stageProps": {
+                        "title": "NIOS 12th Definition",
+                        "bookDefinition": "The slope of a velocity-time graph represents acceleration.",
+                        "mustWriteKeywords": ["velocity-time graph", "acceleration"],
+                        "kidIntuition": "Every second forward pushes speed upward.",
+                    },
+                }),
+                encoding="utf-8",
+            )
+            comp = compile_scenes.compile_episode_scenes(kc_dir)
+            self.assertTrue(comp["success"])
+            bundle = json.loads((kc_dir / "episode_scenes.json").read_text(encoding="utf-8"))
+            self.assertEqual(bundle["format"], "shortform")
+            self.assertEqual(bundle["width"], 1080)
+            self.assertEqual(bundle["height"], 1920)
+            self.assertEqual(bundle["scenes"][0]["format"], "shortform")
+
+            library_cli.set_key_concept_status(
+                subject_slug="physics",
+                concept_slug="slope-as-rate-of-change",
+                status="ready",
+                duration_sec=12.0,
+                watched=True,
+                key_concepts_dir=kc_root,
+            )
+            scanned = library_cli.scan_key_concepts(key_concepts_dir=kc_root)
+            self.assertEqual(scanned["count"], 1)
+            self.assertEqual(scanned["concepts"][0]["status"], "ready")
+            self.assertTrue(scanned["concepts"][0]["watched"])
+
+            meta = json.loads((kc_dir / "episode_meta.json").read_text(encoding="utf-8"))
+            meta["niosExamNotes"]["mustWriteKeywords"] = ["velocity-time graph"]
+            audit_res = audit_study_script.audit_study_text(
+                "Picture climbing a playground ramp. Notice it's steeper every step forward! "
+                "When we swap steps for seconds, steepness tells us how quickly speed climbs.",
+                meta_data=meta,
+            )
+            self.assertTrue(audit_res["passed"])
 
 
 if __name__ == "__main__":

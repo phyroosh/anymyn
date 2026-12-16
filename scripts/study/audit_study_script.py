@@ -44,7 +44,11 @@ def extract_spoken_lines(text: str) -> str:
     return " ".join(lines)
 
 
-def audit_study_text(script_text: str, voiceover_text: str | None = None) -> dict[str, Any]:
+def audit_study_text(
+    script_text: str,
+    voiceover_text: str | None = None,
+    meta_data: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     spoken = extract_spoken_lines(script_text)
     sentences = [s.strip() for s in re.split(r"(?<!\d)[.!?]+(?!\d)", spoken) if s.strip()]
     words = re.findall(r"[A-Za-z0-9'’-]+", spoken)
@@ -73,6 +77,15 @@ def audit_study_text(script_text: str, voiceover_text: str | None = None) -> dic
         if re.search(r"^\s*#|\[[0-9:.]+\]|```|\*\*", voiceover_text, flags=re.MULTILINE):
             errors.append("Voiceover TTS file contains markdown headers, bold markers, code fences, or bracketed timestamps.")
 
+    if meta_data is not None:
+        nios = meta_data.get("niosExamNotes")
+        if not isinstance(nios, dict) or len(str(nios.get("bookDefinition", "")).strip()) < 25:
+            errors.append(
+                "Missing NIOS 12th Board book definition in episode_meta.json (`niosExamNotes.bookDefinition`, >= 25 chars)."
+            )
+        elif not nios.get("mustWriteKeywords"):
+            warnings.append("Add `niosExamNotes.mustWriteKeywords` so key exam scoring words are highlighted on screen.")
+
     return {
         "passed": len(errors) == 0,
         "wordCount": len(words),
@@ -87,12 +100,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Audit Study Mode script clarity & TTS hygiene.")
     parser.add_argument("script", help="Path to episode script.md")
     parser.add_argument("--voiceover", help="Optional path to clean voiceover.txt")
+    parser.add_argument("--meta", help="Optional path to episode_meta.json (validates niosExamNotes)")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
 
     script_text = Path(args.script).read_text(encoding="utf-8")
     vo_text = Path(args.voiceover).read_text(encoding="utf-8") if args.voiceover else None
-    res = audit_study_text(script_text, vo_text)
+    meta_data = json.loads(Path(args.meta).read_text(encoding="utf-8")) if args.meta else None
+    res = audit_study_text(script_text, vo_text, meta_data=meta_data)
 
     if args.json:
         print(json.dumps(res, indent=2))
