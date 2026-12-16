@@ -26,7 +26,4 @@ videos/**/audio/*.wav
 videos/**/audio/*.aac
 videos/**/audio/*.m4a
 public/audio/learn-money-long-*/*.wav
-public/audio/study/**/*.wav
-study/**/audio/*.wav
-study/**/audio/*_raw.mp3
 backups/

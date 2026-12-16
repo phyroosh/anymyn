@@ -1,7 +1,0 @@
-Picture climbing a playground ramp. Every single step forward pushes you upward. How steeply the ramp climbs per step forward is called slope. Now swap height for a car's speed, and swap steps forward for seconds ticking on a clock.
-
-On your NIOS Class 12 Physics exam, write this exact idea: the slope of a velocity-time graph represents the acceleration of the object, equal to the change in velocity divided by the time interval. Include the SI unit, meters per second squared.
-
-Let's turn that picture into math. Slope is rise divided by run. Here, rise is the change in velocity, delta v, and run is the time interval, delta t. If a scooter gains eight meters per second in two seconds, eight divided by two gives four meters per second squared.
-
-And watch out for one classic board trap. A flat horizontal line on a velocity-time graph means constant velocity, not zero speed, so its slope and acceleration are zero. Always read the y-axis label before you answer.

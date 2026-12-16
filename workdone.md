@@ -2786,3 +2786,17 @@ Upgrade ANYMYN Study Mode (`127.0.0.1:4343`) while keeping the existing crisp St
 - `python3 scripts/study/build_study_audio.py`: `-13.5 LUFS`, `voice_to_music_ratio_db: +23.2 dB`, `speech_intelligibility_pass: true`, `loudness_pass: true`.
 - `npx remotion still src/study/index.ts StudyJsonConceptShort ... --frame 830`: visually verified `NiosDefinitionStage` `9:16` layout.
 - Live browser verification on `http://127.0.0.1:4343`: confirmed 0 px layout delta across `.stage-frame-host`, `<header>`, and `<aside>` over ~4.5s playback (`00:00`–`00:04+`), working `Watch 9:16 Explainer` jump from `Slope as Rate of Change` dependency card to `Key Concepts` tab, smooth `9:16` (`350×622.21 px`) playback, `NIOS 12th Exam Key` sidebar rendering, and 0 console errors.
+
+---
+
+## [Task #63] — Separate Study Pipeline Out into Standalone `/home/phyroosh/anymynScore` Repository
+
+### 1. Objective
+Move all NIOS Class 12 study, tutoring, textbook ingestion, Study Player (`:4343`), and study Remotion components out of `anymyn` into a dedicated standalone repository `/home/phyroosh/anymynScore`, leaving `anymyn` focused exclusively on YouTube video production.
+
+### 2. Changes Implemented
+- Migrated `study/`, `scripts/study/`, `src/study/`, `src/kit/study/`, `public/audio/study/`, `out/study/`, `study.sh`, and `.agents/skills/study-baby-director/` into `/home/phyroosh/anymynScore` (expanded with `StudyMaterial/`, 60-day NIOS syllabus planner, homework grader, flashcards, error notebook, and mock exam tracker).
+- Removed study directories, `study.sh`, `study` / `study:dev` scripts in `package.json`, and study rules in `.gitignore` from `/home/phyroosh/anymyn`.
+
+### 3. Verification & Evidence
+- `npm run lint` (`eslint src && tsc`) in `/home/phyroosh/anymyn` exited `0` after removing all study source directories.
