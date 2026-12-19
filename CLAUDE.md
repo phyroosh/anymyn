@@ -79,11 +79,23 @@ For 9:16 vertical video (1080×1920):
 
 ---
 
-## 3. ZERO-BLANK-FRAME INVARIANT
+## 3. REMOTION MOTION GRAPHICS EDITING STANDARD (MANDATORY — REPLACES LEGACY STYLES)
 
-- In every scene, from `localFrame = 0`:
-  - Both the Hero visual prop and typography Line 1 must be immediately visible (`opacity > 0`).
-  - Never allow blank or empty introductory frames in any scene.
+All video editing and motion graphics in `anymyn` MUST strictly follow **`.agents/skills/remotion-motion-graphics/SKILL.md`** (installed from `haidrrrry/claude-remotion-skill`), along with its references (`references/motion-patterns.md`, `references/design-rules.md`) and `src/theme.ts`. Always read `.agents/skills/remotion-motion-graphics/SKILL.md` BEFORE writing any Remotion code.
+
+The 10 non-negotiable editing rules for EVERY composition:
+1. **Never use linear interpolation.** Every `interpolate()` gets an easing curve from `theme.ease`; every entrance prefers `spring()` with `theme.spring`. Always `extrapolateLeft: "clamp", extrapolateRight: "clamp"`.
+2. **Entrances animate 2–3 properties together** (opacity + `translateY` + `scale`). A lone fade is forbidden.
+3. **Stagger everything.** Lists, words, rays, cards: 3–6 frame offsets. Nothing enters simultaneously.
+4. **Exits exist and are faster than entrances** (~10 frames vs ~20 at 30 fps; derive from `fps`).
+5. **Five-layer stack in every scene**, bottom to top: `BgMesh` → assets → graphics/type → `Grade` → `Grain` + `Vignette`. Never a flat solid background.
+6. **Every still image gets `KenBurns`** (slow scale `1→1.08` + pan; alternate zoom-in/zoom-out between consecutive shots). Every video asset uses `<OffthreadVideo>`, never `<Video>`.
+7. **Idle elements breathe**: anything on screen `> 2s` gets sin-wave micro-motion (`scale` / `translateY`).
+8. **All timing derives from `fps`** via `useVideoConfig()`. No magic frame numbers.
+9. **One `src/theme.ts`** (colors, easings, spring presets, fonts) — never inline hex colors or easings in components. Follow 60/30/10 color system with AT MOST one hero-colored/glowing element per frame.
+10. **Render → inspect frames → fix → re-render.** Never deliver an unverified render. Extract key frames via `npx remotion still` or `ffmpeg` and visually inspect every frame before finalizing.
+
+> **Legacy Notice:** Prior editing styles (`creative-director-blueprint`, `remotion-motion-director`, `remotion-visual-choreographer`, Luminance Pendulum, 4-Typeface Editorial Hybrid) have been removed. `src/kit/` is retained **strictly as read-only legacy** so older archived compositions in `src/` continue to type-check; do NOT use `src/kit/` for new compositions. Use `src/theme.ts` and `src/components/motion-graphics/` instead.
 
 ---
 
@@ -100,7 +112,8 @@ Before marking any video generation task complete:
 2. `npm run lint` (`eslint src && tsc`) must exit with code 0 (zero errors, zero warnings).
 3. If the composition uses real-world visual assets, `python3 scripts/audit_assets.py src/<topic>/assetManifest.ts` must exit with code 0.
 4. For any new episode script, `python3 scripts/audit_script.py videos/<slug>/script/script.md` must exit with code 0 (`PASS`, ELI10 clarity verified).
-5. Append progress to `workdone.md` under the next sequential task index `[Task #N]`.
+5. Run the mandatory visual verification loop from `.agents/skills/remotion-motion-graphics/references/design-rules.md` (render → extract key frames with `npx remotion still` or `ffmpeg` → inspect every frame via `read_file` → fix issues → re-render → re-inspect).
+6. Append progress to `workdone.md` under the next sequential task index `[Task #N]`.
 
 ---
 
@@ -115,9 +128,10 @@ When narration or scenes depict concrete real-world entities (people, objects, p
    - Subjects needing background removal (`needs_cutout: true`) are processed offline with `rembg` (`isnet-general-use`), tight-cropped, and edge-feathered into RGBA PNGs.
 2. **Quality & Graceful Fallback:**
    - Reject low-resolution, blurry, watermarked, or single-keyword off-topic images. If no real candidate (or AI fallback) clears the relevance bar, fall back cleanly to traditional 2D/2.5D SVG graphics (`pure_svg`).
-3. **Motion Compositing Kit (`src/kit/`):**
-   - Use [`UnifiedSceneRenderer`](src/kit/scene/UnifiedSceneRenderer.tsx) and [`SmartHeroSlot`](src/kit/media/SmartHeroSlot.tsx) (`CutoutSubject`, `MaskedPhotoCard`, `ParallaxComposite`, `SplitCompareVisual`, `CalloutOverlay`) to integrate real imagery with spring entrances, clip-path reveals, depth layering, animated contour outlines, and word-synced callouts inside the Golden Action Box (`Y: 280–1280px`) while strictly obeying the Zero-Blank-Frame invariant (`localFrame = 0` visible).
-   - Follow `.agents/skills/real-world-visual-assets/SKILL.md` for detailed procedures.
+3. **Motion Compositing (`src/theme.ts` + `src/components/motion-graphics/`):**
+   - Composite resolved offline images inside the `remotion-motion-graphics` 5-layer stack (`BgMesh` → assets with `KenBurns` / `<OffthreadVideo>` → graphics/type with `Entrance` / `WordReveal` / `Counter` / `Spark` → `Grade` → `Grain` + `Vignette`), wrapped in `SceneExit` for faster exits.
+   - Keep critical content inside the safe zone (middle ~75% vertically / `Y: 280–1280px` for 9:16), obey all 10 rules from `.agents/skills/remotion-motion-graphics/SKILL.md`, and follow `.agents/skills/real-world-visual-assets/SKILL.md` for offline asset resolution.
+   - (`src/kit/` is read-only legacy for archived episodes only; do not use it in new videos.)
 
 ---
 
@@ -130,9 +144,9 @@ This repository hosts the complete end-to-end production pipeline:
      `node studio/control-center/series_cli.js channels --json`, `list --json`, or `detect "<request>" --json`, and always ask unresolved **channel**, **format (`Short-Form 9:16` vs `Long-Form 16:9`)**, and **series** via `ask_question` before starting production.
    - Enforce USA-first localization (`studio/config/localization.json`, `node studio/control-center/localization_manager.js audit <slug>`).
    - **Automated Gemini 3.8 Flash TTS (Default at Phase 9):** Generate voiceovers automatically via `python3 scripts/generate_gemini_tts.py --slug <slug>` (`gemini-3.8-flash-tts`, speaker `en-us-mako` / **Mako**, style `Intense dramatic`, `en-US`, keyed via `.env` `GEMINI_API_KEY`) without stopping for manual ElevenLabs copy-paste unless explicitly requested.
-2. **Real Whisper Alignment & Creative Director Blueprint (`.agents/skills/creative-director-blueprint/SKILL.md`):**
-   - Once audio arrives, run `python3 scripts/extract_whisper_alignment.py --audio <path> --fps 60 --out-json videos/<slug>/audio/voiceover_alignment.json --out-score videos/<slug>/audio/vocal_score.md`.
-   - Generate the Phase 0–5 Vox/Apple/Wieden+Kennedy/Huge editing blueprint to `videos/<slug>/storyboard/storyboard.md` directly from real Whisper timestamps (or honor an externally supplied Gemini Neon blueprint).
+2. **Real Whisper Alignment & Remotion Motion Graphics Scene Plan (`.agents/skills/remotion-motion-graphics/SKILL.md`):**
+   - Once audio arrives, run `python3 scripts/extract_whisper_alignment.py --audio <path> --fps <fps> --out-json videos/<slug>/audio/voiceover_alignment.json --out-score videos/<slug>/audio/vocal_score.md`.
+   - Plan and build the scenes in `videos/<slug>/storyboard/storyboard.md` and `src/<topic>/` using `.agents/skills/remotion-motion-graphics/SKILL.md` (`references/motion-patterns.md` + `references/design-rules.md` + `src/theme.ts`), locking cuts, staggered entrances, and SFX 2–3 frames ahead of real Whisper timestamps (something moves in the first 15 frames; never `> 90` frames without a new visual element).
 3. **Post-Render Finalization & Localhost Control Center (`127.0.0.1:4242`):**
    - After rendering `out/<topic>-master.mp4`, bridge it into `videos/<slug>/` + `studio/renders/`, build the 12-frame `qc/contact_sheet.png` + `qc/qc_report.md`, generate `youtube_metadata.json`, inspect `contact_sheet.png` visually, certify QC, and boot `./studio.sh` via:
      `python3 scripts/finalize_episode.py --slug <video-slug> --topic <topic> --mp4 out/<topic>-master.mp4`
@@ -154,23 +168,23 @@ Scripts MUST NOT sound like a serious documentary, school textbook, or dry finan
 
 ---
 
-## 8. LONG-FORM 16:9 VIDEO PIPELINE (EDITORIAL HYBRID STANDARD)
+## 8. LONG-FORM 16:9 VIDEO PIPELINE (`remotion-motion-graphics`)
 
-When producing **16:9 Widescreen Long-Form** videos (`1920×1080` @ 60 FPS):
+When producing **16:9 Widescreen Long-Form** videos (`1920×1080`):
 
-1. **Follow the Long-Form, Creative Director & Thumbnail Skills (Short-Form 9:16 stays unchanged):**
-   - Orchestration: `.agents/skills/longform-video-director/SKILL.md` (v4.0 Editorial Hybrid Standard)
-   - Visual Editing Direction (Real-world cutouts + Manim smooth vector animations + Studio theming): `.agents/skills/creative-director-blueprint/SKILL.md` (16:9 Editorial Hybrid Override)
-   - High-CTR YouTube Thumbnail (`1280×720`, VidIQ 3-Element Rule): `.agents/skills/longform-thumbnail-director/SKILL.md` using [`ThumbnailStage`](src/kit/longform/ThumbnailStage.tsx) (portrait cutout + bold `monument` hook + real-cutout proof cards)
-2. **Minimalist Centered Hybrid Staging (`src/kit/longform/hybrid/`):**
+1. **Follow `remotion-motion-graphics` + Long-Form & Thumbnail Pipeline Skills:**
+   - Editing & Visual Style (BOTH 9:16 and 16:9): `.agents/skills/remotion-motion-graphics/SKILL.md` (with `references/motion-patterns.md`, `references/design-rules.md`, and `src/theme.ts`).
+   - Orchestration: `.agents/skills/longform-video-director/SKILL.md`
+   - High-CTR YouTube Thumbnail (`1280×720`, VidIQ 3-Element Rule): `.agents/skills/longform-thumbnail-director/SKILL.md`
+2. **Editing Rules & Staging (`src/theme.ts` + `src/components/motion-graphics/`):**
    - **Never** write `"Long-Form"`, `"Long Form"`, `"Short-Form"`, or `"16:9"` in public-facing YouTube video titles, series lines, tags, or hashtags; keep titles under `<= 60` chars.
-   - Use [`HybridSceneContainer`](src/kit/longform/hybrid/HybridSceneRenderer.tsx) alternating `void` (`#090C18`), `studio` (`#F2F4F8`), and `emerald` (`#073E29`) studio themes (`0%` muddy grain/camera shake) with [`HybridCenteredStage`](src/kit/longform/hybrid/HybridSceneRenderer.tsx) as the **default centered layout** (`70%+` open space, zero sidebar clutter, zero unasked bar meters/equations/breadcrumbs).
-   - Introduce real cutouts/photos ([`HybridCutout`](src/kit/longform/hybrid/HybridCutoutStage.tsx), [`HybridMaskedCard`](src/kit/longform/hybrid/HybridCutoutStage.tsx)) and Manim vector animations ([`ArcSweep`](src/kit/longform/essay/primitives/ArcSweep.tsx), [`GrowArrow`](src/kit/longform/essay/primitives/GrowArrow.tsx), [`GhostedLayer`](src/kit/longform/essay/primitives/GhostedLayer.tsx)) **sequentially one after another** synced to Whisper, paired with one crisp centered [`HybridEditorialStack`](src/kit/longform/hybrid/HybridSubBeatHeadline.tsx) (`ESSAY_EASING`, zero bouncy springs).
-3. **Hybrid Audio & Long-Form Pipeline Gates:**
-   - Warm low-pass Lo-Fi Rhodes bed entering early (`~0.8–1.5s`) + subtle restrained tactile UI cues (`<= -20 dBFS` on key reveals, zero harsh whoosh/boom spam), mastered to `-13.5` to `-14.0 LUFS`.
+   - Use the **5-layer stack** (`BgMesh` → assets with `KenBurns` / `<OffthreadVideo>` → graphics/type → `Grade` → `Grain` + `Vignette`), **60/30/10 color system** (one hero color, max one glowing/hero-colored element per frame), **display font >= 600 weight** (100–160px hero size at 1920 wide), `tabular-nums` counters, **pixel gaps** between large type blocks, and `HIT → hold (15–20 still frames) → build` rhythm.
+   - Strictly obey all 10 rules from `.agents/skills/remotion-motion-graphics/SKILL.md`: no linear interpolation, clamped curves, 2–3 property staggered entrances, faster exits (`SceneExit`), idle breathing for elements on screen `> 2s`, all timing derived from `fps`, and mandatory render → inspect frames → fix → re-render verification.
+3. **Audio & Long-Form Pipeline Gates:**
+   - SFX placed 2–3 frames BEFORE visual hits; mastered to `-13.5` to `-14.0 LUFS` (`Voice-to-Music >= +14 dB`, `Voice-to-SFX >= +10 dB`, True Peak `<= -0.5 dBFS`) via `scripts/audio_mixer.py` and `scripts/sfx_library.py`.
    - Script audit: `python3 scripts/audit_script.py videos/<slug>/script/script.md --format longform`
    - Chunked Gemini TTS: `python3 scripts/generate_gemini_tts.py --slug "<slug>" --channel "<channel-key>"`
-   - Stills verification: `python3 scripts/audit_longform_stills.py --composition <CompositionId> --frames ...`
-   - Custom Thumbnail (`1280×720` `< 2 MB`): render via `<Still>` / [`ThumbnailStage`](src/kit/longform/ThumbnailStage.tsx) and run `python3 scripts/audit_thumbnail.py videos/<slug>/qc/thumbnail.png --slug <slug> --register`
+   - Visual frame verification: extract key frames with `npx remotion still` / `ffmpeg` (or `python3 scripts/audit_longform_stills.py --composition <CompositionId> --frames ...`), visually inspect every frame via `read_file`, fix issues, and re-render before finalizing.
+   - Custom Thumbnail (`1280×720` `< 2 MB`): render via `<Still>` and run `python3 scripts/audit_thumbnail.py videos/<slug>/qc/thumbnail.png --slug <slug> --register`
    - Finalization & 16:9 QC: `python3 scripts/finalize_episode.py --slug <slug> --topic <topic> --mp4 out/<topic>-master.mp4 --format longform`
 

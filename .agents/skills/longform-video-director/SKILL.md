@@ -1,30 +1,30 @@
 ---
 name: longform-video-director
 description: >-
-  End-to-end ANYMYN Long-Form YouTube Video pipeline (16:9 Widescreen, 1920x1080
-  @ 60 FPS, Remotion) in the Editorial Hybrid Standard: real-world photo cutouts
-  & masked scenes paired directly with Manim-smooth vector animations (ArcSweep,
-  GrowArrow, GhostedLayer, LiveBarMeters, HighlightGlide, ProofStrikeout),
-  Whisper-locked sub-beat pacing (2.0-3.5s), studio luminance theming
-  (void/studio/emerald), warm Rhodes + subtle tactile audio (-13.5 LUFS), and
-  high-CTR ThumbnailStage portrait/prop packaging.
+  End-to-end ANYMYN Long-Form YouTube Video pipeline (16:9 Widescreen, 1920x1080,
+  Remotion) powered by the remotion-motion-graphics skill (claude-remotion-skill):
+  5-layer stack (BgMesh, assets with KenBurns/OffthreadVideo, graphics/type,
+  Grade, Grain+Vignette), src/theme.ts single source of truth, springs/bezier
+  with clamp, staggered choreography, faster exits, HIT->hold->build pacing,
+  -13.5 LUFS audio, mandatory frame inspection loop, and high-CTR thumbnail packaging.
 metadata:
-  version: "4.0"
+  version: "5.0"
   project: "ANYMYN"
   format: "longform-16x9"
-  tags: longform, 16x9, youtube, remotion, hybrid, cutouts, manim, chapters, tts, whisper, studio
+  tags: longform, 16x9, youtube, remotion, motion-graphics, chapters, tts, whisper, studio
 ---
 
-# ANYMYN Long-Form Video Director (16:9 Editorial Hybrid @ 60 FPS)
+# ANYMYN Long-Form Video Director (16:9 `remotion-motion-graphics`)
 
-Use this skill whenever the user chooses **Long-Form (16:9 Widescreen)** or asks for a full-length YouTube video (`1920×1080` @ 60 FPS) in `anymyn`.
+Use this skill whenever the user chooses **Long-Form (16:9 Widescreen)** or asks for a full-length YouTube video (`1920×1080`) in `anymyn`.
 
-> **Visual Editing Direction (v4.4 — Light-Theme Minimalist Visual Choreographer + ANYMYN Editorial Hybrid):** Combines **buttery, zero-stutter visual choreography (`remotion-visual-choreographer`)** with **ANYMYN's 4-Typeface Editorial Text Engine (`HybridEditorialStack`)**, **real-world cutouts**, and **light-studio minimalism** (`src/kit/longform/choreographer/` + `src/kit/longform/hybrid/`):
-> - **Airy Light-Theme Surfaces Only:** Alternate crisp light palettes across chapters — `studio` (`#F4F6FA`), `sage` (`#EDF6F1`), `cream` (`#FAF7F0`), `sky` (`#EEF5FB`) — never dark backgrounds.
-> - **Zero-Stutter Subpixel Smoothness:** All motion uses full-precision GPU `translate3d(...)` + `Easing.out(Easing.cubic)` (`24–36f` cross-morphs), and `HybridEditorialStack` keeps spans mounted in-place so appearing words never push visible words sideways.
-> - **Radical Minimalism (Zero Extra Pills):** `TranslucentGlassCase` stays pure crystal glass with zero header badges or extra text. Keep at most **1 hero cutout + 1 procedural motion UI + 1 crisp `HybridEditorialStack` headline** per beat.
-> - **Silky Tactile Audio (`-13.5 LUFS`):** Warm `68 BPM` Lo-Fi Rhodes bed entering at `0.80s` with smooth paper/glass/chime foley cues (`scripts/sfx_library.py` + `smart_mix_hybrid_longform`).
-> - **10/10 High-CTR Thumbnail (`ThumbnailStage`):** Expressive studio portrait cutout + bold 3–5 word `Bebas Neue` curiosity hook + two high-contrast real-cutout proof cards.
+> **Visual Editing Direction (v5.0 — `remotion-motion-graphics` from `haidrrrry/claude-remotion-skill`):** Always read [`.agents/skills/remotion-motion-graphics/SKILL.md`](../remotion-motion-graphics/SKILL.md) (plus `references/motion-patterns.md` and `references/design-rules.md`) BEFORE writing any Remotion code:
+> - **One `src/theme.ts`:** All colors, fonts, easings, and spring configs live in `src/theme.ts`. Follow 60/30/10 with AT MOST one hero-colored/glowing element per frame.
+> - **5-Layer Stack in Every Scene:** `BgMesh` → assets (`KenBurns` on every still, `<OffthreadVideo>` on footage) → graphics/type (`Entrance`, `WordReveal`, `Counter`, `Spark`) → `Grade` → `Grain` + `Vignette`.
+> - **Motion Craft:** Zero linear interpolation, clamped curves, 2–3 property staggered entrances (3–6 frame offsets), faster exits (`SceneExit`), idle breathing on elements `> 2s`, all timing derived from `fps`, `HIT → hold (15–20 still frames) → build` rhythm, something moving within the first 15 frames, never `> 90` frames without a new visual element.
+> - **Mandatory Visual Verification:** Render → extract key frames with `npx remotion still` / `ffmpeg` → inspect every frame via `read_file` → fix → re-render.
+> - **Audio (`-13.5 LUFS`):** SFX placed 2–3 frames BEFORE visual hits; mastered via `scripts/audio_mixer.py` + `scripts/sfx_library.py` (`Voice-to-Music >= +14 dB`, `Voice-to-SFX >= +10 dB`, True Peak `<= -0.5 dBFS`).
+> - **High-CTR Thumbnail (`1280×720`):** VidIQ 3-Element Rule via `.agents/skills/longform-thumbnail-director/SKILL.md`.
 
 ---
 
@@ -61,12 +61,12 @@ Use this skill whenever the user chooses **Long-Form (16:9 Widescreen)** or asks
        --out-score videos/<slug>/audio/vocal_score.md
      ```
 
-4. **16:9 Minimalist Centered Hybrid Blueprint & Real-World Assets:**
-   - Execute `.agents/skills/creative-director-blueprint/SKILL.md` in **16:9 Minimalist Centered Hybrid Mode** (`videos/<slug>/storyboard/storyboard.md`), mapping each scene with:
-     - Studio theme (`HybridSurface`: `void` `#090C18`, `studio` `#F2F4F8`, `emerald` `#073E29`), alternating themes cleanly across chapters.
-     - Primary layout [`HybridCenteredStage`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/HybridSceneRenderer.tsx) (`70%+` open negative space, centered hero visual + single centered [`HybridEditorialStack`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/HybridSubBeatHeadline.tsx) headline underneath; reserve `HybridSplitPane` strictly for true 2-item comparisons, zero unasked bar meters/equations/breadcrumbs).
-     - Strict **one-after-another sequential reveals** locked `8–12 f` ahead of Whisper word timestamps, pairing real cutouts/photos ([`HybridCutout`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/HybridCutoutStage.tsx), [`HybridMaskedCard`](file:///home/phyroosh/anymyn/src/kit/longform/hybrid/HybridCutoutStage.tsx)) with smooth Manim vector animations ([`ArcSweep`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/ArcSweep.tsx), [`GrowArrow`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/GrowArrow.tsx), [`GhostedLayer`](file:///home/phyroosh/anymyn/src/kit/longform/essay/primitives/GhostedLayer.tsx)).
-   - Resolve real objects, products, and scenes offline via `.agents/skills/real-world-visual-assets/SKILL.md` (and `image-generator` + `rembg` for custom studio props):
+4. **16:9 `remotion-motion-graphics` Scene Plan & Real-World Assets:**
+   - Read `.agents/skills/remotion-motion-graphics/SKILL.md`, `references/motion-patterns.md`, and `references/design-rules.md`. Author `videos/<slug>/storyboard/storyboard.md` mapping each scene to:
+     - The 5-layer stack (`BgMesh` → assets with `KenBurns`/`<OffthreadVideo>` → graphics/type → `Grade` → `Grain` + `Vignette`).
+     - `HIT → hold (15–20 still frames) → build` pacing synced to real Whisper word timestamps (movement in the first 15 frames, new visual element at least every 90 frames, one hero-colored/glowing element per frame).
+     - Transitions (`TransitionSeries`, whip pan, scale-through, mask wipe) and SFX cues starting 2–3 frames ahead of visual hits.
+   - Resolve real objects, products, and scenes offline via `.agents/skills/real-world-visual-assets/SKILL.md`:
      ```bash
      uv run --project scripts/media python -m media.cli resolve \
        --brief scripts/<topic>_visual_brief.json \
@@ -75,18 +75,16 @@ Use this skill whenever the user chooses **Long-Form (16:9 Widescreen)** or asks
      ```
    - Audit manifest (when `assetManifest.ts` is generated): `python3 scripts/audit_assets.py src/<topic>/assetManifest.ts` (must exit `0`).
 
-5. **Minimalist Hybrid Audio (`-13.5 LUFS`) & Remotion 16:9 Composition:**
-   - Build `scripts/build_<topic>_audio.py` using `scripts/audio_mixer.py` (`smart_mix_hybrid_longform`) and `scripts/essay_lofi_bed.py` (`build_lofi_chillhop_bed`):
-     - Warm low-pass `68 BPM` Lo-Fi Rhodes bed entering smoothly at `0.80s`, RMS-calibrated (`+15–18 dB` Voice-to-Music), restrained tactile accents (`blip`/`pop`/`thock` at `-21 dBFS` on key reveals only), mastered to `-13.5 LUFS` / `-0.5 dBTP`.
-   - Build `src/<topic>/` using `src/kit/longform/hybrid/` (`HybridSceneContainer`, `HybridCenteredStage`, `HybridCutout`, `HybridMaskedCard`, `HybridEditorialStack`, `ArcSweep`, `GrowArrow`, `GhostedLayer`) with `constants.ts` exporting `SCENES` (including `chapterTitle` for `finalize_episode.py` & `metadata_generator.js`) and register in `src/Root.tsx` (`width={1920}`, `height={1080}`, `fps={60}`).
+5. **Audio (`-13.5 LUFS`) & Remotion 16:9 Composition:**
+   - Build `scripts/build_<topic>_audio.py` using `scripts/audio_mixer.py` and `scripts/sfx_library.py`:
+     - Music bed ducked deeply under voiceover (`Voice-to-Music >= +14 dB`, `Voice-to-SFX >= +10 dB`), SFX placed 2–3 frames BEFORE hits, mastered to `-13.5 LUFS` / `-0.5 dBTP`.
+   - Build `src/<topic>/` using `src/theme.ts` and `src/components/motion-graphics/` (`BgMesh`, `Grade`, `Grain`, `Vignette`, `Entrance`, `WordReveal`, `SceneExit`, `KenBurns`, `Counter`, `Spark`) with `constants.ts` exporting `SCENES` (including `chapterTitle` for `finalize_episode.py` & `metadata_generator.js`) and register in `src/Root.tsx` (`width={1920}`, `height={1080}`).
+   - Do **not** use legacy `src/kit/` for new compositions (it is read-only legacy for older archived episodes).
    - Verify TypeScript & ESLint: `npm run lint` (exit `0`).
-   - Verify 16:9 Safe-Zone & Zero-Blank-Frame stills (and visually inspect rendered PNGs via `read_file`):
-     ```bash
-     python3 scripts/audit_longform_stills.py --composition <CompositionId> --frames <f0,f1,...>
-     ```
+   - Run the mandatory **render → inspect frames → fix → re-render** loop: extract key frames with `npx remotion still` (or `ffmpeg`) and visually inspect every PNG via `read_file`, fixing spacing, clamping, safe-zone, contrast, and layer-order issues before final render.
    - Render master video:
      ```bash
-     npx remotion render <CompositionId> out/<topic>-master.mp4 --gl=angle
+     npx remotion render <CompositionId> out/<topic>-master.mp4 --codec h264 --crf 16 --gl=angle
      ```
 
 6. **10/10 `1280×720` High-CTR Thumbnail & Finalization (`longform-thumbnail-director`):**

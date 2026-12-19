@@ -37,22 +37,19 @@ Remotion renders must remain 100% offline and deterministic. Always resolve asse
    - If real search finds no match meeting `min_relevance`, `scripts/media` uses `GEMINI_API_KEY`/`OPENAI_API_KEY` if configured, or writes `assets_inbox/_pending_ai_requests.json`.
    - In Antigravity, invoke the `image-generator` subagent to generate those prompts directly to the requested `target_inbox_path` (`assets_inbox/ai_<asset_id>.png`), then re-run `resolve` to cut out and register them into `src/<topic>/assetManifest.ts`.
 
-## 3. Remotion Motion Compositing (`src/kit/`)
+## 3. Remotion Motion Compositing (`src/theme.ts` + `src/components/motion-graphics/`)
 
-Import shared primitives from `src/kit/` instead of copying raw `<Img>` tags or duplicating SafeZone/Typography boilerplate:
+Composite resolved offline assets following **`.agents/skills/remotion-motion-graphics/SKILL.md`**:
 
-- [`UnifiedSceneRenderer`](file:///home/phyroosh/anymyn/src/kit/scene/UnifiedSceneRenderer.tsx): Combines `SafeZoneContainer` (`1080×1920`, Action Box `X: 90–990`, `Y: 280–1280`), `SmartHeroSlot`, `TypographyStack`, and `SceneTransitionOverlay`.
-- [`SmartHeroSlot`](file:///home/phyroosh/anymyn/src/kit/media/SmartHeroSlot.tsx): Dispatches `SCENE_ASSETS[scene.id]` across:
-  - [`ParallaxComposite`](file:///home/phyroosh/anymyn/src/kit/media/ParallaxComposite.tsx): 3-plane parallax depth stack (blurred environment plate + midground SVG graphics + foreground cutout breaking frame + word-synced callouts).
-  - [`CutoutSubject`](file:///home/phyroosh/anymyn/src/kit/media/CutoutSubject.tsx): Zero-Blank-Frame entrance (`opacity >= 0.84` at `frame=0`), grounded floor shadow, animated contour outline, 3D tilt, and beat emphasis pulse.
-  - [`MaskedPhotoCard`](file:///home/phyroosh/anymyn/src/kit/media/MaskedPhotoCard.tsx): `iris_circle` / `diagonal_wipe` / `split_curtain` / `editorial_arch` clip-path reveals, Ken Burns zoom, luminance-matched grading, and registration reticles.
-  - [`SplitCompareVisual`](file:///home/phyroosh/anymyn/src/kit/media/SplitCompareVisual.tsx): Side-by-side comparison pairing real photos/cutouts or photo + SVG graphic.
-  - [`CalloutOverlay`](file:///home/phyroosh/anymyn/src/kit/media/CalloutOverlay.tsx): Animated SVG elbow leader lines and editorial pills synced to Whisper word frame offsets.
-  - Graceful `fallback` prop renders the scene's SVG illustration whenever no real asset is bound.
+- Place still images inside `KenBurns` (slow zoom `1→1.08` + pan, alternating zoom-in/zoom-out between consecutive shots) and rounded cards with theme-matched borders/shadows.
+- Place video footage inside `<OffthreadVideo>` (never `<Video>`).
+- Stack all scenes inside the 5-layer stack: `BgMesh` → assets → graphics/type (`Entrance`, `WordReveal`, `Counter`, `Spark`) → `Grade` → `Grain` + `Vignette`, wrapped in `SceneExit` for faster exits.
+- Unify mismatched photos/stills with `Grade` (and per-asset `filter: "saturate(1.1) contrast(1.08)"` when needed).
+- (`src/kit/` is kept strictly as read-only legacy for archived episodes; do not use it in new compositions.)
 
 ## 4. Verification Checklist
 
 Before finishing any video using real-world assets:
 1. Run `python3 scripts/audit_assets.py src/<topic>/assetManifest.ts` (must exit 0, confirming files exist and cutouts have valid RGBA alpha).
 2. Run `npm run lint` (`eslint src && tsc` — must exit 0).
-3. Run `python3 scripts/audit_<topic>_stills.py` to confirm Safe-Zone (`TopRowStd < 15`, `BotRowStd < 15`) and Zero-Blank-Frame (`HeroStd > 6.5`, `TextStd > 6.5` at `localFrame = 0`).
+3. Extract and visually inspect key rendered frames (`npx remotion still` or `ffmpeg`) per `.agents/skills/remotion-motion-graphics/SKILL.md` to confirm safe-zone placement, clamping, contrast, and layer ordering.

@@ -26,7 +26,7 @@ Use this skill whenever the user says `"Let's create next video"`, asks to conti
 3. **USA-First Audience Localization.** Enforced by `studio/config/localization.json` and `studio/control-center/localization_manager.js` (`USD`, `$`, `en-US`, US conventions).
 4. **Channel-Aware Automated Gemini 3.8 Flash TTS Voiceover (Default).** Voiceover generation runs automatically at Phase 9 using `python3 scripts/generate_gemini_tts.py --slug "<slug>" --channel "<channel-key>"`. It automatically loads the channel's configured voice, style prompt, and temperature from SQLite `channels` / `studio/config/localization.json` (including optional `eli10_storyteller` preset) — **no manual ElevenLabs stop** unless the user explicitly asks to provide their own external audio recording. (Manual upload and optional ElevenLabs API remain supported in ANYMYN Studio UI at `http://127.0.0.1:4242`.)
 5. **Recorded Audio Is the Timing Master.** Visual editing blueprints, scene durations, and Remotion 60 FPS frames lock directly onto Whisper timestamps from the real voiceover recording.
-6. **60 FPS Motion & `-13.5 LUFS` Audio Standard.** All new videos render in Remotion 4.0.544 (`1080×1920`, **60 FPS**) using `src/kit/`, `scripts/media/`, and `scripts/audio_mixer.py` (**`-13.5 LUFS` ± 0.5 LUFS**, True Peak **`<= -0.5 dBFS`**).
+6. **Remotion Motion Graphics & `-13.5 LUFS` Audio Standard.** All new videos render in Remotion 4.0.544 using `.agents/skills/remotion-motion-graphics/SKILL.md` (`src/theme.ts`, `src/components/motion-graphics/`), `scripts/media/`, and `scripts/audio_mixer.py` (**`-13.5 LUFS` ± 0.5 LUFS**, True Peak **`<= -0.5 dBFS`**).
 7. **Inspect Artifacts, Not Just Commands.** Always audit `src/<topic>/assetManifest.ts`, `npm run lint`, `audit_<topic>_stills.py`, and visually inspect the 12-frame `videos/<slug>/qc/contact_sheet.png` before marking `produced`.
 
 ---
@@ -66,7 +66,7 @@ node studio/control-center/series_cli.js detect "<exact user request>" --json
   - If `detection.needsChannelSelection === true` (`channelAskQuestion`), `detection.needsFormatSelection === true` (`formatAskQuestion` — Short-Form 9:16 vs Long-Form 16:9), or `detection.needsSeriesSelection === true` (`seriesAskQuestion`), **immediately call `ask_question`** with the returned clickable payloads before starting research or scripting. Once channel is chosen, re-run `series_cli.js detect "<exact user request>" --channel "<selected-channel-key>" --json` if series matching was unscoped.
 - Never auto-create a series for a clear one-off standalone video.
 - If series membership is ambiguous (`detection.needsSeriesSelection === true` or `seriesAskQuestion`), call `ask_question` with clickable options (`seriesAskQuestion` or `["(Recommended) Add as Part <N> of \"<Series Title>\"", "Create as a standalone one-off video", "Start a new multi-part series"]`).
-- **Format Branching & Public Title Rule:** Once resolved, pass `--format <short|longform>` to `series_cli.js start-episode`. If **Long-Form (`16:9`)** is chosen, execute the production workflow via [`.agents/skills/longform-video-director/SKILL.md`](../longform-video-director/SKILL.md), [`.agents/skills/creative-director-blueprint/SKILL.md`](../creative-director-blueprint/SKILL.md), and [`.agents/skills/longform-thumbnail-director/SKILL.md`](../longform-thumbnail-director/SKILL.md); if **Short-Form (`9:16`)** is chosen, proceed with the Shorts workflow below. **Tier-1 US/UK/CA/AU Public Packaging Rule:** NEVER front-load a generic series label (`Series Title — Part N: ...`) or internal format labels (`Long-Form`, `Short-Form`, `16:9`, `#Shorts`) in YouTube titles; keep titles strictly `<= 60` characters with the strongest curiosity hook in the first `45–50` characters (and keep `SERIES:` continuity inside the description & playlist).
+- **Format Branching & Public Title Rule:** Once resolved, pass `--format <short|longform>` to `series_cli.js start-episode`. Always edit video visuals using [`.agents/skills/remotion-motion-graphics/SKILL.md`](../remotion-motion-graphics/SKILL.md) (plus `references/motion-patterns.md`, `references/design-rules.md`, and `src/theme.ts`). If **Long-Form (`16:9`)** is chosen, execute the production workflow via [`.agents/skills/longform-video-director/SKILL.md`](../longform-video-director/SKILL.md) and [`.agents/skills/longform-thumbnail-director/SKILL.md`](../longform-thumbnail-director/SKILL.md); if **Short-Form (`9:16`)** is chosen, proceed with the Shorts workflow below. **Tier-1 US/UK/CA/AU Public Packaging Rule:** NEVER front-load a generic series label (`Series Title — Part N: ...`) or internal format labels (`Long-Form`, `Short-Form`, `16:9`, `#Shorts`) in YouTube titles; keep titles strictly `<= 60` characters with the strongest curiosity hook in the first `45–50` characters (and keep `SERIES:` continuity inside the description & playlist).
 
 ### 3. Continuity & Non-Repetitive Planning (After Series Selection)
 1. Run:
@@ -146,9 +146,8 @@ Immediately after Phase 9 generates `voiceover_gemini_original.mp3` (or if the c
        --out-json videos/<slug>/audio/voiceover_alignment.json \
        --out-score videos/<slug>/audio/vocal_score.md
      ```
-3. **PHASE 11B — Creative Director Visual Editing Blueprint:**
-   - **Default (In-Repo):** Read and execute `.agents/skills/creative-director-blueprint/SKILL.md` using the real `voiceover_alignment.json` + `vocal_score.md` + `script.md` to generate the full Phase 0–5 production storyboard at `videos/<slug>/storyboard/storyboard.md`.
-   - **External Override:** If the creator explicitly pastes an external Gemini Neon Phase 0–5 blueprint, save/honor that blueprint at `videos/<slug>/storyboard/storyboard.md` while keeping the real Whisper MP3 timings authoritative (or applying natural clause pacing in `build_<topic>_audio.py` if locking to an exact target duration).
+3. **PHASE 11B — `remotion-motion-graphics` Scene Plan & Storyboard:**
+   - Read and execute `.agents/skills/remotion-motion-graphics/SKILL.md` (`references/motion-patterns.md` + `references/design-rules.md`) using the real `voiceover_alignment.json` + `vocal_score.md` + `script.md` to plan `videos/<slug>/storyboard/storyboard.md` with the 5-layer stack, 60/30/10 single-hero-color theme (`src/theme.ts`), staggered `spring()`/bezier motion, faster exits, `KenBurns` / `<OffthreadVideo>`, and `HIT → hold → build` rhythm locked to real Whisper timestamps.
 
 ---
 
@@ -166,14 +165,14 @@ Immediately after Phase 9 generates `voiceover_gemini_original.mp3` (or if the c
        --out-manifest src/<topic>/assetManifest.ts
      ```
    - Audit manifest: `python3 scripts/audit_assets.py src/<topic>/assetManifest.ts` (must exit 0).
-3. **PHASE 12C — Remotion 9:16 60 FPS Composition:**
-   - Build `src/<topic>/` using [`UnifiedSceneRenderer`](src/kit/scene/UnifiedSceneRenderer.tsx) and [`SmartHeroSlot`](src/kit/media/SmartHeroSlot.tsx) inside Golden Action Box (`Y: 280–1280px`) obeying Zero-Blank-Frame (`localFrame = 0` visible).
+3. **PHASE 12C — Remotion 9:16 Composition (`remotion-motion-graphics`):**
+   - Build `src/<topic>/` using `src/theme.ts` and `src/components/motion-graphics/` (`BgMesh`, `Grade`, `Grain`, `Vignette`, `Entrance`, `WordReveal`, `SceneExit`, `KenBurns`, `Counter`, `Spark`), keeping critical text/graphics inside the 9:16 safe zone (`Y: 280–1280px` / middle ~75% vertically). Do **not** use legacy `src/kit/` for new videos.
    - Register composition in `src/Root.tsx`.
    - Run `npm run lint` (`eslint src && tsc`, exit code 0).
-   - Write & run `scripts/audit_<topic>_stills.py` (verifying `localFrame = 0` and mid-scene peaks).
+   - Run the mandatory **render → inspect frames → fix → re-render** verification loop (`npx remotion still` or `ffmpeg` key frames, inspected via `read_file`).
    - Render master video:
      ```bash
-     npx remotion render <CompositionId> out/<topic>-master.mp4 --gl=angle
+     npx remotion render <CompositionId> out/<topic>-master.mp4 --codec h264 --crf 16 --gl=angle
      ```
 
 ---
